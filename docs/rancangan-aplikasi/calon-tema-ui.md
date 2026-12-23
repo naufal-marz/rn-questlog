@@ -18,8 +18,8 @@ Semua calon memakai kerangka yang sama. Yang berbeda hanya warna, gambar header,
 
 Suasana tenang dan magis. Header berupa langit malam cat air dengan bintang. Warna utama indigo lembut `#474770`, garis emas pucat `#B49B66`.
 
-![Hari Ini, tema Langit dan Bintang](gambar-tema/langit-hari-ini.png)
-![Karakter, tema Langit dan Bintang](gambar-tema/langit-karakter.png)
+![Hari Ini, tema Langit dan Bintang](../../.eksplorasi-desain-ui/langit-bintang-hari-ini.png)
+![Karakter, tema Langit dan Bintang](../../.eksplorasi-desain-ui/langit-bintang-karakter.png)
 
 ### 2. Pejuang (warrior)
 
@@ -27,8 +27,8 @@ Suasana semangat juang. Header berupa medan perang merah dengan kapak bersilang,
 
 Tugas terlambat dan streak api memakai oranye tua `#A8601C`, supaya tidak tertukar dengan warna utama yang merah.
 
-![Hari Ini, tema Pejuang](gambar-tema/pejuang-hari-ini.png)
-![Karakter, tema Pejuang](gambar-tema/pejuang-karakter.png)
+![Hari Ini, tema Pejuang](../../.eksplorasi-desain-ui/warrior-hari-ini.png)
+![Karakter, tema Pejuang](../../.eksplorasi-desain-ui/warrior-karakter.png)
 
 ## Masih dieksplorasi
 

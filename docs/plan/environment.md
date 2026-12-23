@@ -22,7 +22,7 @@ Tahap 3 grandplan. Data dari Ryal, 23 Desember 2026. Belum diverifikasi di PC (v
 
 | | Lokal | Staging | Production |
 | --- | --- | --- | --- |
-| Kode (branch Git, GitHub) | branch fitur | `staging` | `main` |
+| Kode (branch Git, GitHub) | branch fitur dan `development` | `staging` | `main` |
 | Database | Supabase di Docker | Proyek Supabase 1 | Proyek Supabase 2 |
 | Sinkronisasi | PowerSync di Docker | Instance 1 | Instance 2 |
 | Web | Chrome | Proyek Firebase staging | Proyek Firebase production |
@@ -32,6 +32,63 @@ Tahap 3 grandplan. Data dari Ryal, 23 Desember 2026. Belum diverifikasi di PC (v
 - Perubahan database lewat file migration yang sama: lokal, lalu staging, lalu production.
 - Production dibuat menjelang rilis agar tidak dijeda karena sepi.
 
-## Masih dibahas
+## Alur branch dan CI/CD (disetujui, 24 Desember 2026)
 
-- CI/CD: deploy otomatis ke Firebase saat push.
+```
+branch fitur -> development -> staging -> main
+                 (lokal)       (online)   (production)
+```
+
+| Branch | Dipakai untuk | Syarat naik ke tahap berikutnya |
+| --- | --- | --- |
+| Fitur | Mengerjakan satu fitur | Cek otomatis lolos |
+| `development` | Pengetesan lokal | Fitur lolos dicoba di emulator dan Chrome |
+| `staging` | Pengetesan online | Lolos di HP asli dan web, termasuk sinkronisasi dan offline |
+| `main` | Production, dipakai pengguna | Rilis |
+
+Repo GitHub bersifat publik. Pekerjaan otomatis memakai GitHub Actions:
+- **Setiap pull request:** cek kualitas kode, jalankan tes, dan pastikan aplikasi bisa dibuat.
+- **Masuk ke `staging`:** database dan web staging langsung diperbarui, dan APK dibuat untuk dites.
+- **Masuk ke `main`:** rilis menunggu Ryal menekan tombol.
+
+Dibuat bertahap: cek otomatis dan staging lebih dulu, tombol production menjelang rilis. Semua commit, push, dan merge dikerjakan Ryal.
+
+### Aturan rilis ke production
+
+1. Pilih jam sepi. Usulan awal malam hari, disesuaikan setelah ada data pemakaian.
+2. Cadangkan database sebelum rilis.
+3. Urutannya: database, aturan sinkronisasi, lalu aplikasi.
+4. Perubahan database hanya menambah, tidak menghapus atau mengganti nama kolom.
+5. Kalau web bermasalah, kembalikan ke versi sebelumnya lewat Firebase.
+6. Tidak ada rilis dalam 24 jam sebelum demo, kecuali perbaikan darurat.
+
+### Tambahan dari Ryal
+
+- Branch `staging` dan `main` hanya berisi file untuk build aplikasi. Folder seperti docs/ dan wireframe/ tidak ikut.
+- Database tiap environment terpisah, dengan jalur untuk mencocokkannya.
+- Staging dan production punya domain masing-masing.
+
+### Perpindahan data antar environment (disetujui, 24 Desember 2026)
+
+| Yang dipindah | Arah | Aturan |
+| --- | --- | --- |
+| Struktur (tabel, kolom, aturan akses) | Lokal ke staging ke production | Otomatis lewat file migration |
+| Data dummy | Lokal dan staging | Dari satu file yang sama |
+| Data production | Turun ke lokal atau staging | Email, nama, dan isi tugas disamarkan dulu. Dibuat setelah rilis |
+| Data lokal | Naik ke production | **Tidak boleh**, karena bisa mencampur atau menimpa data pengguna |
+
+### Tombol "Siapkan rilis staging"
+
+Tombol **Run workflow** di tab Actions GitHub. Isinya file resep buatan kita di `.github/workflows/`, yang ditulis di tahap kode.
+
+1. Isi `development` disalin ke branch sementara.
+2. docs/, wireframe/, dan folder lain yang bukan untuk build dibuang dari salinan itu.
+3. Cek kualitas dan tes dijalankan pada salinan itu.
+4. Kalau lolos, GitHub membuka pull request ke `staging`.
+5. Ryal memeriksa dan menekan Merge.
+
+Dari `staging` ke `main` cukup merge biasa.
+
+### Nama dan alamat
+
+Nama aplikasi: **RN Quest Log**. Rencana alamat web: `rn-quest-log-staging.web.app` dan `rn-quest-log.web.app`. Ketersediaannya baru pasti saat proyek Firebase dibuat.

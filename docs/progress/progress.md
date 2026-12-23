@@ -65,3 +65,6 @@
 - Keputusan Ryal: saat questline dihapus, tugasnya ikut terhapus setelah konfirmasi, tetapi XP yang sudah didapat tetap ada. Topik tabel database selesai; lanjut ke keamanan data per akun.
 - Keputusan Ryal: pengamanan data di tiga tempat dan cara pembuktiannya saat demo disetujui. Peringatan saat Keluar hanya muncul jika ada perubahan yang belum terkirim. Lanjut ke struktur kode Flutter.
 - Keputusan Ryal: struktur kode Flutter disetujui (per fitur, Riverpod, go_router); rilis pertama tanpa API luar. Dua aturan wajib: tampilan langsung berubah tanpa refresh, dan ada gestur tarik ke bawah untuk refresh. Lanjut ke rencana uji sinkronisasi.
+- Keputusan Ryal: alur branch development, staging, main dan aturan rilis production disetujui; repo GitHub publik. Lihat ../plan/environment.md.
+- Keputusan Ryal: data production hanya turun dalam bentuk samaran, dan data lokal tidak naik ke production.
+- Keputusan Ryal: nama aplikasi adalah RN Quest Log. Environment dan CI/CD menjadi topik 5 arsitektur, uji sinkronisasi topik 6, dan pengujian aplikasi topik 7.

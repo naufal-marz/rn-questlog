@@ -68,3 +68,5 @@
 - Keputusan Ryal: alur branch development, staging, main dan aturan rilis production disetujui; repo GitHub publik. Lihat ../plan/environment.md.
 - Keputusan Ryal: data production hanya turun dalam bentuk samaran, dan data lokal tidak naik ke production.
 - Keputusan Ryal: nama aplikasi adalah RN Quest Log. Environment dan CI/CD menjadi topik 5 arsitektur, uji sinkronisasi topik 6, dan pengujian aplikasi topik 7.
+- Keputusan Ryal: jika PowerSync di web tidak lulus dalam satu hari pengujian, versi web dibuat online saja. Rincian uji sinkronisasi ditulis di ../pengujian/uji-sinkronisasi.md, menunggu review.
+- Keputusan Ryal: rencana uji sinkronisasi ditetapkan (../pengujian/uji-sinkronisasi.md). Rencana pengujian aplikasi ditulis di ../pengujian/pengujian-aplikasi.md, menunggu review.

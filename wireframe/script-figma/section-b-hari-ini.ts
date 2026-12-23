@@ -249,27 +249,33 @@
   }
 
   function habit(f: Induk, y: number, nama: string, ket: string, tombolnya: ["tambah" | "kurang", boolean][]) {
-    const r = baris(f, y, 48, "Habit: " + nama)
-    teks(r, nama, 0, 5, { s: 14, m: true })
-    teks(r, ket, 0, 25, { s: 12, c: ABU })
-    tombolnya.forEach(([t, aktif], i) => tombolHabit(r, ISI - (tombolnya.length - i) * 44 + 8, 6, t, aktif))
-    return y + 48
+    // Dua tombol disusun atas bawah seperti di layar 14: + di atas, - di bawah
+    const dua = tombolnya.length > 1, tinggi = dua ? 76 : 48, geser = dua ? 14 : 0
+    const r = baris(f, y, tinggi, "Habit: " + nama)
+    teks(r, nama, 0, 5 + geser, { s: 14, m: true })
+    teks(r, ket, 0, 25 + geser, { s: 12, c: ABU })
+    if (dua) tombolnya.forEach(([t, aktif], i) => {
+      const k = kotak(r, ISI - 40, 4 + i * 36, 40, 32, { fill: aktif ? HITAM : PUTIH, stroke: HITAM, tebal: 1.75, r: 10, nama: "Tombol " + (t === "tambah" ? "+" : "-") })
+      ikon(k, t, 11, 7, 18, aktif ? PUTIH : HITAM, 2)
+    })
+    else tombolHabit(r, ISI - 38, 6, tombolnya[0][0], tombolnya[0][1])
+    return y + tinggi
   }
 
   function isiHariIni(f: FrameNode) {
     kepalaHariIni(f)
     kartuKarakter(f, "Lv 4 Novice", "120 / 200 XP", 0.6, "5 hari", "Daily Quest 2/3")
-    let y = judulBagian(f, 180, "Fokus", "1 dari 3 selesai")
+    let y = judulBagian(f, 176, "Fokus", "1 dari 3 selesai")
     y = tugas(f, y, "Tulis latar belakang", "Sub-tugas 2/5 · tenggat Jum", { label: "Skripsi" })
     y = tugas(f, y, "Kirim laporan mingguan", "Kerja · sedang, 25 XP")
     y = tugas(f, y, "Bayar tagihan internet", "Selesai · +10 XP", { selesai: true })
-    y = judulBagian(f, y + 12, "Terlambat", "1")
+    y = judulBagian(f, y + 7, "Terlambat", "1")
     y = tugas(f, y, "Balas email dosen", "Kuliah · tenggat kemarin")
-    y = judulBagian(f, y + 12, "Tugas lain", "1")
+    y = judulBagian(f, y + 7, "Tugas lain", "1")
     y = tugas(f, y, "Pesan tiket kereta", "Diri · tenggat besok")
-    y = judulBagian(f, y + 12, "Habit hari ini", "Lihat semua", "14")
+    y = judulBagian(f, y + 7, "Habit hari ini", "Lihat semua", "14")
     y = habit(f, y, "Membaca", "Latihan · streak 4", [["tambah", false]])
-    y = habit(f, y, "Minum obat", "Ikrar · streak 12", [["kurang", false], ["tambah", true]])
+    y = habit(f, y, "Minum obat", "Ikrar · streak 12", [["tambah", true], ["kurang", false]])
     const s = kotak(f, TEPI_X, y + 8, 200, 24, { nama: "Selesai (terlipat)" })
     ikon(s, "lanjut", -2, 3, 16)
     teks(s, "Selesai (1)", 18, 2, { s: 14, b: true })
@@ -310,7 +316,7 @@
   y = sisa(y, "Balas email dosen", "Kuliah · tenggat kemarin", 0)
   y = sisa(y, "Cuci motor", "Diri · tanpa tenggat", 1)
   y = judulBagian(f51, y + 12, "Ikrar belum diisi", "1")
-  y = habit(f51, y, "Ibadah pagi", "Kemarin dijalankan?", [["kurang", false], ["tambah", false]])
+  y = habit(f51, y, "Ibadah pagi", "Kemarin dijalankan?", [["tambah", false], ["kurang", false]])
   teks(f51, "Lewat dari kemarin tidak bisa diisi lagi.", TEPI_X, y + 8, { s: 12, c: ABU })
   tombol(f51, "Lanjut", TEPI_X, 736, ISI, true, "05-2")
 

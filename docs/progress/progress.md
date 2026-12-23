@@ -57,3 +57,4 @@
 - Masukan Ryal untuk layar Daftar: ceklis syarat password dihapus, ditambah konfirmasi password, dan syarat yang belum terpenuhi muncul sebagai popup di kolom password (02-2). Section A sekarang 8 gambar, total 43.
 - Section A disetujui Ryal.
 - Section F (Pendukung dan web) selesai dibuat: 13 gambar, termasuk versi web Hari Ini, Minggu, dan Detail Project. Semua section (45 gambar) sudah dibuat. Section F menunggu review Ryal.
+- Permintaan Ryal: tombol + dan - pada Ikrar di layar 04-1 dan 05-1 (section B) sekarang disusun atas bawah, sama seperti di layar Habit.

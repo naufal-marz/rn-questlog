@@ -62,7 +62,7 @@ Jika hari ini belum punya tugas, yang tampil adalah 04-2 (kosong).
   - Judul, dengan ikon daftar (buka lagi Rencanakan Hari Ini) dan ikon cari.
   - Kartu karakter: level, XP, Api semangat, Daily Quest. Dibuat ringkas supaya memotivasi tanpa mengalahkan tugas.
   - Fokus, Terlambat, Tugas lain, Habit hari ini, dan Selesai yang terlipat.
-- **Alur:** centang kotak untuk menyelesaikan, ketuk nama tugas untuk melihat detail, tekan + atau - pada habit.
+- **Alur:** centang kotak untuk menyelesaikan, ketuk nama tugas untuk melihat detail, tekan + atau - pada habit. Pada Ikrar, tombol + berada di atas tombol -, sama seperti di layar 14.
 - **Koneksi:**
   - Datang dari 05-3, atau dari tombol Lewati.
   - Tugas ke 22, tombol + ke 21, ikon daftar ke 05-1.
@@ -82,7 +82,7 @@ Jika hari ini belum punya tugas, yang tampil adalah 04-2 (kosong).
 
 - **Fungsi:** memastikan tugas kemarin tidak tercecer.
 - **Fokus:** tiga pilihan di setiap tugas: Hari ini, Pindah hari, atau Hapus.
-- **Isi:** tugas kemarin yang belum selesai, dan Ikrar kemarin yang belum diisi.
+- **Isi:** tugas kemarin yang belum selesai, dan Ikrar kemarin yang belum diisi, dengan tombol + di atas tombol -.
 - **Alur:** beri satu keputusan untuk tiap tugas, isi habit, lalu Lanjut.
 - **Koneksi:** terbuka sendiri saat aplikasi pertama dibuka hari itu. Lanjut ke 05-2, Lewati ke 04-1.
 - **Kondisi khusus:** langkah ini tidak muncul jika tidak ada sisa kemarin.

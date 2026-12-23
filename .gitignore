@@ -1,0 +1,8 @@
+# Mengabaikan semua file dengan ekstensi tertentu (gunakan tanda bintang *)
+*.log
+*.tmp
+
+# Mengabaikan seluruh isi folder (akhiri dengan tanda garis miring /)
+.idea/
+
+# Mengabaikan file spesifik

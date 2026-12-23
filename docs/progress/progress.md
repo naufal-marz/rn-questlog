@@ -1,0 +1,47 @@
+# Progress
+
+## 23 Desember 2026
+- Rencana awal disusun.
+- Keputusan Ryal: tenggat 6 Januari 2027; rilis pertama memuat to-do list, gamifikasi, dan habit tracker (dua terakhir versi dasar); wajib bisa offline dengan sinkronisasi otomatis; akun cukup username dan password; Git diurus Ryal.
+- Keputusan Ryal: notifikasi ditunda; pendaftaran memakai email kampus (menggantikan username).
+- Keputusan Ryal: sinkronisasi offline memakai PowerSync.
+- Keputusan Ryal: konfirmasi email Supabase dimatikan untuk rilis pertama.
+- Keputusan Ryal: wireframe ditahan; susun grandplan dulu, lalu rinci per tahap (termasuk fitur dan environment lokal).
+- Grandplan disusun, menunggu koreksi.
+- Keputusan Ryal: setelah wireframe (fokus UX dan alur) ada tahap desain UI dan mockup Hi-Fi.
+- Grandplan disetujui. Mulai tahap 2: diskusi fitur, dari to-do list.
+- Keputusan Ryal (fitur): sederhana seperti Microsoft To Do, fokus hari ini, tambah cepat seperti Todoist; Rencanakan Hari Ini, pertanyaan pemandu, dan Template Quest masuk aplikasi. Lihat ../rancangan-aplikasi/fitur.md.
+- Keputusan Ryal (gamifikasi): XP, level, Daily Quest, dan streak masuk rilis pertama; HP/hukuman ditunda; gelar diganti sistem job/class dengan path dan syarat naik kelas (rincian masih dibahas).
+- Keputusan Ryal (job): Scholar, Warrior, dan Monk disetujui; ditambah satu path sihir lagi (mungkin Druid). Syarat naik level dibahas nanti.
+- Keputusan Ryal: urusan job cukup dulu (empat job termasuk Druid; syarat nanti). Habit baik dan buruk dibedakan.
+- Keputusan Ryal (habit tracker): rancangan habit baik/buruk di fitur.md; boleh mengisi 1 hari ke belakang; habit berbasis jumlah ditunda.
+- Ryal menegaskan tujuan utama (docs/tujuan-utama.md). Fitur baru yang dibahas: planning mingguan, review mingguan, project dengan breakdown dan progress.
+- Ryal menyukai alur: rencana mingguan, harian, review mingguan, project, empat tab. Pemangkasan (termasuk menunda naik kelas) belum dijawab.
+- Keputusan Ryal: empat tab (Hari Ini, Rencana, Habit, Karakter); Project di dalam Rencana.
+- Keputusan Ryal: naik kelas job ditunda (diterapkan jika masih ada waktu). Tahap 2 selesai; lanjut tahap 3: environment lokal.
+- Tahap 3: data environment lokal dicatat (plan/environment.md). CI/CD di GitLab kampus masih dibahas.
+- Server Git kampus ternyata Gitea, bukan GitLab (catatan "GitLab" sebelumnya merujuk server ini). CI memakai Gitea Actions; runner belum dipastikan.
+- Keputusan Ryal: Git memakai GitHub (akun pribadi, email kampus), bukan Gitea kampus.
+- Keputusan Ryal: lingkungan dipisah menjadi lokal, staging, dan production (kode dan database masing-masing). Docker Desktop sudah ada.
+- Ryal menyetujui susunan lokal, staging, dan production (plan/environment.md). Wireframe belum dimulai.
+- Mulai rancangan layar: draf daftar layar (../rancangan-aplikasi/daftar-layar.md) dan alur pengguna (../rancangan-aplikasi/alur-pengguna.md) ditulis, menunggu persetujuan Ryal. Wireframe nanti berupa script yang dijalankan Ryal di Figma lewat Scripter.
+- Masukan Ryal untuk daftar layar: sub-tugas masuk rilis pertama; habit memakai tiga tipe (Baik +, Buruk -, Penting + dan -); perkenalan aplikasi sebelum login di Android; tugas punya dua tanggal; job boleh diganti. Dokumen layar, alur, dan fitur sudah disesuaikan (24 layar). Akibat tombol -, project dua tingkat, dan Tambah Cepat masih dibahas.
+- Keputusan Ryal: aturan streak tiga tipe habit disetujui; sanksi hanya streak putus, XP tidak berkurang; XP diberikan saat tugas utama selesai; versi ramping project dan Tambah Cepat dengan tombol dipakai. Daftar layar dan alur dikunci sebagai acuan wireframe. Rencana wireframe (../rancangan-aplikasi/rencana-wireframe.md) menunggu persetujuan.
+- Contoh gaya wireframe (sudah dihapus) dibuat atas permintaan Ryal, menunggu review sebelum Script 1 ditulis.
+- Keputusan Ryal: gaya wireframe disetujui. Wireframe dikerjakan per section, dan tiap script disertai penjelasan per layar. Pembagian section A sampai F (../rancangan-aplikasi/rencana-wireframe.md) menunggu persetujuan.
+- Keputusan Ryal: pembagian section wireframe disetujui dengan urutan B, C, D, E, A, F.
+- Script wireframe section B (7 gambar) dan penjelasannya ditulis di ../../wireframe/. Sudah diuji di simulasi, belum di Figma. Menunggu review Ryal.
+- 24 Desember 2026: script section B berhasil dijalankan Ryal di Figma (7 layar). Menunggu penilaian Ryal sebelum lanjut ke section C.
+- Keputusan Ryal: tata letak wireframe section B disetujui. Latar di belakang layar memakai #EFE7C7, dan penjelasan semua section digabung di ../../wireframe/penjelasan-wireframe.md.
+- Script wireframe section C (7 gambar) ditulis dan diuji di simulasi. Atas permintaan Ryal, judul section mulai C berupa kotak hitam dengan tulisan dan garis tepi #EFE7C7. Menunggu review Ryal.
+- Atas permintaan Ryal, semua file wireframe dipindah ke folder wireframe/ di root, script disimpan di wireframe/script-figma/, dan contoh gaya dihapus.
+- Masukan Ryal untuk layar 08: panah minggu diganti deretan hari dan tanggal yang bisa digeser, dengan tanggal hari ini dilingkari. Script section C sudah direvisi (8 gambar), menunggu review.
+- Keputusan Ryal: rilis pertama mendukung Bahasa Indonesia dan Inggris, mengikuti bahasa perangkat.
+- Keputusan Ryal: Template Quest dibagi dua, yaitu Paket Harian dan Paket Persiapan. Quest untuk hari ini ikut dihitung ke Daily Quest.
+- Masih dibahas: letak tombol tiap jenis paket, dan nama baru untuk tab Rencana. Wireframe belum diubah.
+- Keputusan Ryal: tab Rencana berganti nama menjadi Agenda (sama dalam Bahasa Indonesia dan Inggris). Script wireframe section B dan C serta dokumen sudah disesuaikan.
+- Keputusan Ryal: Paket Harian dibuka dari Hari Ini (tombol Ambil dari Papan Quest di 04-2) dan Paket Persiapan dari Minggu (tombol di 08). Script section B dan C sudah disesuaikan.
+- Keputusan Ryal: tab Agenda berganti nama lagi menjadi Weekly. Paket Persiapan tetap bernama sama dan ada di dalam tab Weekly.
+- Permintaan Ryal: script wireframe sekarang menimpa section lama di tempat yang sama, jadi tidak perlu menghapus atau menggeser. Berlaku untuk B, C, dan section berikutnya. Baru diuji di simulasi, belum di Figma asli.
+- Section B dan C sudah dijalankan Ryal di Figma dengan script yang menimpa di tempat.
+- Section D (Project) selesai dibuat: 6 gambar untuk layar 11, 12, dan 13. Menunggu review Ryal.

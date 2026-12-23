@@ -1,0 +1,118 @@
+# Rancangan Fitur
+
+Tahap 2 grandplan. Rancangan fitur selesai didiskusikan (23 Desember 2026); rincian tertentu menyusul. Prioritas mengikuti [tujuan utama](../tujuan-utama.md).
+
+## Sudah diputuskan (23 Desember 2026)
+
+**Arah**
+- Sederhana seperti Microsoft To Do, dengan fokus pada tugas hari ini.
+- Tambah tugas super cepat seperti Todoist.
+
+**Membantu pengguna menyusun rencana** (detailnya masih dibahas; semuanya diusulkan bisa jalan offline)
+1. **Rencanakan Hari Ini:** saat pertama dibuka tiap hari, tampil tugas kemarin yang belum selesai, yang tenggatnya dekat, dan habit hari itu. Pengguna mencentang yang mau dikerjakan.
+2. **Pertanyaan pemandu** saat daftar kosong, misalnya "Apa satu hal terpenting hari ini?"
+3. **Template Quest:** quest siap pakai untuk pengguna yang bingung atau tidak punya tugas. Rinciannya di bagian Template Quest.
+
+**Tugas** (keputusan Ryal, 23 Desember 2026)
+- Tugas punya dua tanggal: hari dikerjakan dan tenggat.
+- Tugas bisa punya sub-tugas (langkah kecil di dalam tugas), masuk rilis pertama.
+- XP hanya diberikan saat tugas utama selesai, bukan per sub-tugas.
+- Tambah Cepat: ketik judul, lalu pilih hari dan kategori lewat tombol. **Ditunda:** mengenali ketikan seperti "rapat besok".
+- Susunan project: project, milestone, tugas, lalu sub-tugas. Ada batang kemajuan, tanpa bagan jadwal. Review mingguan berupa daftar dan angka, tanpa grafik.
+
+**Pertama kali dibuka di Android:** ada perkenalan aplikasi sebelum layar masuk atau daftar.
+
+## Template Quest
+
+Disetujui Ryal, 24 Desember 2026. Idenya seperti mengambil quest dari papan guild di game RPG. Nuansa visualnya dibuat di tahap Desain UI.
+
+| Jenis | Untuk apa | Contoh | Hasilnya |
+| --- | --- | --- | --- |
+| Paket Harian | Hari tanpa tugas khusus | Quest Ringan: rapikan meja 10 menit, jalan kaki, baca 5 halaman | Masuk ke tugas hari ini |
+| Paket Persiapan | Persiapan beberapa hari | Minggu Ujian, Minggu Deadline, Bersih-bersih Akhir Pekan | Tersebar ke beberapa hari, dihitung dari tanggal mulai |
+
+- Quest boleh diambil satu per satu, tidak harus sepaket. Setelah diambil, quest menjadi tugas biasa yang bisa diubah atau dihapus.
+- Quest untuk hari ini ikut dihitung ke Daily Quest (selesaikan 3 tugas), memberi XP, dan menjaga Api semangat.
+- Quest Ringan bernilai XP mudah (10). Batas XP harian tetap berlaku.
+- Usulan: 4-5 paket di rilis pertama, tersimpan di aplikasi agar bisa dipakai offline.
+- Paket Harian dibuka dari Hari Ini, lewat tombol Papan Quest. Paket Persiapan dibuka dari tab Weekly, karena menyangkut beberapa hari (disetujui Ryal).
+
+## Bahasa
+
+Disetujui Ryal, 24 Desember 2026.
+
+- Rilis pertama mendukung Bahasa Indonesia dan Inggris, mengikuti bahasa perangkat.
+- Jika bahasa perangkat bukan keduanya, aplikasi memakai Bahasa Inggris.
+- Teks buatan pengguna, seperti nama tugas dan habit, tidak diterjemahkan.
+- Untuk pengerjaan: semua teks aplikasi disimpan di file bahasa sejak awal, tidak ditulis langsung di kode.
+- **Ditunda:** pilihan mengganti bahasa di dalam aplikasi.
+
+## Alur utama (disukai Ryal)
+
+- **Rencana Mingguan:** lihat sisa minggu lalu, pilih 1-3 fokus minggu ini, lalu sebar tugas ke hari-hari.
+- **Harian:** "Rencanakan Hari Ini" mengambil dari rencana minggu itu.
+- **Review Mingguan:** yang selesai, yang tertunda (jadwalkan ulang atau hapus), rekap habit, dan bonus XP.
+- **Project:** isi tujuan dan tenggat, dipandu memecah menjadi milestone lalu tugas kecil, dengan progress bar otomatis.
+- **Empat tab (disetujui):** Hari Ini, Weekly, Habit, Karakter.
+  - Project ada di dalam tab Weekly, sebagai pilihan `Minggu | Project`.
+  - Tugas project tetap muncul di Hari Ini dan rencana minggu, dengan label nama project.
+  - Habit dikelola di tab Habit (riwayat dan streak); centang harian juga bisa dari Hari Ini.
+
+## Gamifikasi RPG (rilis pertama)
+
+| Unsur | Aturan |
+| --- | --- |
+| XP | Sesuai kesulitan tugas: mudah 10, sedang 25, sulit 50. XP per hari dibatasi agar tidak dicurangi (angka batas belum ditentukan). |
+| Level | Naik seiring XP |
+| Daily Quest | Selesaikan 3 tugas, dapat bonus XP |
+| Streak (Api semangat) | Jumlah hari beruntun memenuhi Daily Quest |
+| Job/class | Seperti di Final Fantasy atau Bravely Default. Tiap job punya path, dan ada syarat untuk naik kelas. Menggantikan sistem gelar. |
+
+**Ditunda:** HP dan hukuman. Tugas telat hanya tidak dapat bonus.
+
+**Ditunda:** naik kelas job. Diterapkan di rilis pertama hanya jika masih ada waktu.
+
+## Job/class
+
+Job dipilih di level 5 dan boleh diganti (disetujui Ryal).
+
+| Job dasar | Kategori tugas | Naik kelas | Lanjutan (nanti) |
+| --- | --- | --- | --- |
+| Scholar | Kuliah/Belajar | Sage | Archmage |
+| Warrior | Kerja | Knight | Paladin |
+| Monk | Kesehatan & Diri | Ascetic | Grandmaster |
+| Druid | Hobi & Kreativitas (termasuk merawat rumah dan tanaman) | Elder Druid | Archdruid |
+
+Semua pengguna mulai sebagai Novice. Keempat kategori ini menjadi kategori bawaan; kategori buatan sendiri dipasangkan ke salah satu job.
+
+## Habit tracker
+
+Tiga tipe habit (keputusan Ryal, 23 Desember 2026; menggantikan rancangan "hari ini bersih" dan tombol "Kambuh"):
+
+| Tipe | Tombol | Kapan ditekan | Contoh |
+| --- | --- | --- | --- |
+| Habit Baik | + | Saat dilakukan | Membaca, olahraga |
+| Habit Buruk | - | Saat terlanjur dilakukan | Merokok, begadang |
+| Habit Penting | + dan - | + jika dijalankan, - jika tidak dilakukan | Minum obat, ibadah |
+
+Streak dan hadiah tiap tipe (disetujui Ryal, 23 Desember 2026):
+
+| Tipe | Streak bertambah | Streak putus | Hadiah |
+| --- | --- | --- | --- |
+| Habit Baik | Setiap hari dilakukan | Terlewat; kembali 0 tanpa peringatan atau sanksi | XP kecil |
+| Habit Penting | Setiap jadwal dipenuhi | Jadwal terlewat, atau tombol - ditekan | XP, ditambah bonus di streak ke-7 dan ke-30 |
+| Habit Buruk | Setiap hari tanpa tombol - | Tombol - ditekan | Bonus XP di hari bersih ke-7 dan ke-30 |
+
+- **Satu-satunya sanksi adalah streak putus.** XP tidak dikurangi sebagai hukuman.
+- Streak habit terpisah dari streak utama (Api semangat). Api semangat hanya bertambah jika Daily Quest selesai, dan habit tidak memengaruhinya.
+- Hari di luar jadwal tidak memutus streak.
+- Untuk Habit Buruk, bonus XP hanya menghitung hari saat aplikasi dibuka, supaya hari yang tidak tercatat tidak ikut diberi hadiah.
+- Saat streak putus, rekor terbaik tetap disimpan dan pesannya menyemangati.
+- Setiap habit masuk ke salah satu dari 4 job, dan habit hari ini muncul di "Rencanakan Hari Ini".
+- Kalau lupa mencatat, boleh mengisi maksimal 1 hari ke belakang. Streak baru dianggap putus setelah itu.
+- **Ditunda:** habit berbasis jumlah (misalnya minum 8 gelas).
+
+## Masih dibahas
+
+- Syarat naik level dan naik kelas (dibahas nanti).
+- Usulan yang belum dikonfirmasi: bonus XP 20% untuk tugas sesuai job; progres job lama tersimpan saat ganti job.

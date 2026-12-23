@@ -49,7 +49,7 @@ Masuk (1) <-> Daftar (2) -> Selamat Datang (3)
      |- Kategori (19)
      '- Akun dan Sinkronisasi (20)
 
-   Dari semua tab: tombol + -> Tambah Cepat (21)
+   Dari semua tab: tombol + -> Tambah Cepat (21), kecuali tab Habit -> Tambah Habit (15)
    Dari tugas mana pun: ketuk -> Detail Tugas (22)
 ```
 
@@ -57,9 +57,9 @@ Masuk (1) <-> Daftar (2) -> Selamat Datang (3)
 
 **Tujuan:** punya satu tugas untuk dikerjakan dalam waktu kurang dari 2 menit.
 
-1. Buka aplikasi yang baru dipasang. Perkenalan Aplikasi (24) menjelaskan manfaatnya dalam tiga halaman, dan bisa dilewati.
+1. Buka aplikasi yang baru dipasang. Perkenalan Aplikasi (24) menjelaskan manfaatnya dalam lima halaman, dan bisa dilewati.
 2. Pilih Daftar (2), atau Masuk (1) jika sudah punya akun.
-3. Isi nama karakter, email kampus, dan password.
+3. Isi nama karakter, email kampus, password, dan konfirmasi password.
 4. Selamat Datang (3): pilih Rencanakan hari ini atau Ambil dari Papan Quest.
 5. Tambah minimal satu tugas, lalu sampai di Hari Ini (4).
 
@@ -148,9 +148,9 @@ Yang tertunda sudah dibereskan di sini, jadi pertanyaan yang sama tidak muncul l
 
 1. Tab Habit (14), ketuk tambah, pilih tipe, isi formulir (15).
 2. Setiap hari, tekan tombolnya dari Hari Ini (4) atau Habit (14):
-   - **Habit Baik:** tekan **+** saat dilakukan. Dapat XP kecil. Jika terlewat, tidak ada peringatan atau sanksi.
-   - **Habit Buruk:** tekan **-** hanya saat terlanjur dilakukan. Jika tidak ditekan, hari itu dianggap bersih.
-   - **Habit Penting:** tekan **+** jika dijalankan, atau **-** jika tidak dilakukan.
+   - **Latihan:** tekan **+** saat dilakukan. Dapat XP kecil. Jika terlewat, tidak ada peringatan atau sanksi.
+   - **Godaan:** tekan **-** hanya saat terlanjur dilakukan. Jika tidak ditekan, hari itu dianggap bersih.
+   - **Ikrar:** tekan **+** jika dijalankan, atau **-** jika tidak dilakukan.
 3. Riwayat dan rekor terbaik terlihat di Detail Habit (16).
 
 **Setelah menekan -:** pesannya menyemangati dan rekor terbaik tetap tersimpan. Streak kembali 0, sedangkan XP tidak berkurang.

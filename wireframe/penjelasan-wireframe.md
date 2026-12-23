@@ -10,10 +10,10 @@ Urutan sesuai urutan pengerjaan.
 | --- | --- | --- | --- |
 | [B. Hari Ini dan tugas](#section-b-hari-ini-dan-tugas) | 4, 5, 21, 22 | [section-b-hari-ini.ts](script-figma/section-b-hari-ini.ts) | Tata letak disetujui Ryal, 24 Desember 2026 |
 | [C. Minggu](#section-c-minggu) | 8, 9, 10 | [section-c-minggu.ts](script-figma/section-c-minggu.ts) | Sudah dijalankan Ryal di Figma, 24 Desember 2026 |
-| [D. Project](#section-d-project) | 11, 12, 13 | [section-d-project.ts](script-figma/section-d-project.ts) | Menunggu review Ryal |
-| E. Habit dan Karakter | 14, 15, 17 | - | Belum dimulai |
-| A. Awal | 24, 1, 2 | - | Belum dimulai |
-| F. Pendukung dan web | 3, 6, 7, 16, 18, 19, 20, 23, web 4, 8, 13 | - | Belum dimulai |
+| [D. Project](#section-d-project) | 11, 12, 13 | [section-d-project.ts](script-figma/section-d-project.ts) | Disetujui Ryal, 24 Desember 2026 |
+| [E. Habit dan Karakter](#section-e-habit-dan-karakter) | 14, 15, 17 | [section-e-habit-karakter.ts](script-figma/section-e-habit-karakter.ts) | Disetujui Ryal, 24 Desember 2026 |
+| [A. Awal](#section-a-awal) | 24, 1, 2 | [section-a-awal.ts](script-figma/section-a-awal.ts) | Disetujui Ryal, 24 Desember 2026 |
+| [F. Pendukung dan web](#section-f-pendukung-dan-web) | 3, 6, 7, 16, 18, 19, 20, 23, web 4, 8, 13 | [section-f-pendukung-web.ts](script-figma/section-f-pendukung-web.ts) | Menunggu review Ryal |
 
 ## Cara menjalankan script
 
@@ -82,7 +82,7 @@ Jika hari ini belum punya tugas, yang tampil adalah 04-2 (kosong).
 
 - **Fungsi:** memastikan tugas kemarin tidak tercecer.
 - **Fokus:** tiga pilihan di setiap tugas: Hari ini, Pindah hari, atau Hapus.
-- **Isi:** tugas kemarin yang belum selesai, dan Habit Penting kemarin yang belum diisi.
+- **Isi:** tugas kemarin yang belum selesai, dan Ikrar kemarin yang belum diisi.
 - **Alur:** beri satu keputusan untuk tiap tugas, isi habit, lalu Lanjut.
 - **Koneksi:** terbuka sendiri saat aplikasi pertama dibuka hari itu. Lanjut ke 05-2, Lewati ke 04-1.
 - **Kondisi khusus:** langkah ini tidak muncul jika tidak ada sisa kemarin.
@@ -111,7 +111,7 @@ Jika hari ini belum punya tugas, yang tampil adalah 04-2 (kosong).
 - **Fokus:** isian judul. Keyboard langsung terbuka.
 - **Isi:** isian judul, tombol simpan, dan pilihan hari, kategori, kesulitan, serta project.
 - **Alur:** ketik judul, tekan simpan. Kotak tetap terbuka untuk tugas berikutnya.
-- **Koneksi:** dibuka dari tombol + di semua tab. Ketuk bagian redup untuk menutup dan kembali ke layar sebelumnya.
+- **Koneksi:** dibuka dari tombol + di semua tab, kecuali Habit. Ketuk bagian redup untuk menutup dan kembali ke layar sebelumnya.
 - **Kondisi khusus:** hanya judul yang wajib. Tombol simpan tidak aktif selama judul kosong. "Hari ini" terpilih otomatis jika dibuka dari Hari Ini.
 
 ### 22 Detail Tugas
@@ -322,7 +322,325 @@ Susunannya: project dipecah menjadi milestone (tahap besar), lalu tugas kecil, l
 
 ### Catatan section D
 
-- **Usulan, perlu persetujuan Ryal:** Kirim ke minggu ini hanya mengirim tugas yang belum punya hari dari milestone yang sedang berjalan. Tugasnya masuk ke Belum dijadwalkan di layar 08, lalu harinya dipilih di sana. Jumlahnya tertulis di tombol.
+- **Disetujui Ryal:** Kirim ke minggu ini hanya mengirim tugas yang belum punya hari dari milestone yang sedang berjalan. Tugasnya masuk ke Belum dijadwalkan di layar 08, lalu harinya dipilih di sana. Jumlahnya tertulis di tombol.
 - Isian Hasil akhir di 12-1 terpisah dari nama, supaya tujuannya tetap terlihat di 13.
 - Layar 13 menunjukkan project Skripsi setelah berjalan beberapa waktu, bukan sesaat setelah dibuat. Pada project baru, kemajuannya 0%.
 - Tombol menuju layar 14 dan 17 menunggu section E.
+
+---
+
+## Section E: Habit dan Karakter
+
+3 gambar untuk 3 layar. Layar awal: 14. Pratinjau: [section-e-pratinjau.png](section-e-pratinjau.png).
+
+### Gambaran alur
+
+```
+14 Habit -> 15 Tambah Habit -> kembali ke 14
+   |
+   '- ketuk satu habit -> 16 Detail Habit (section F)
+
+17 Karakter -> 04-1 Hari Ini (lewat Daily Quest)
+   |- 18 Pilih Job (section F)
+   |- 19 Kategori (section F)
+   '- 20 Akun dan Sinkronisasi (section F)
+```
+
+### 14 Habit
+
+- **Fungsi:** mencatat habit hari ini dan melihat apakah kebiasaan sedang terjaga.
+- **Fokus:** kartu ringkasan "Hari ini 1 dari 4 habit", lalu angka streak besar di setiap kartu.
+- **Isi:**
+  - Kartu ringkasan: lingkaran progres hari ini dan streak terpanjang.
+  - Deretan Senin sampai Minggu seperti layar 08. Centang kecil berarti semua habit hari itu tercapai.
+  - Tiga kelompok habit: Latihan (+), Ikrar (- dan +), dan Godaan (-), masing-masing dengan petunjuk singkat.
+  - Kartu tiap habit: ikon pilihan pengguna, nama, tanda tujuh hari terakhir, rekor, angka streak dengan lambang api, dan tombolnya. Pada Ikrar, tombol + berada di atas tombol -.
+- **Tanda tujuh hari:** hitam berarti tercapai, kosong berarti tidak atau belum diisi, dan - berarti tombol - ditekan. Paling kanan adalah hari ini.
+- **Alur:** tekan tombol sesuai kejadian hari ini. Tombol yang sudah ditekan menjadi hitam. Tekan sekali lagi untuk membatalkan.
+- **Koneksi:** kartu habit ke 16, tombol + di kanan bawah ke 15.
+- **Kondisi khusus:**
+  - Jika kemarin lupa diisi, tandanya putus-putus dan muncul "Isi kemarin" di kartunya.
+  - Godaan tidak dihitung di ringkasan, karena tidak ada yang harus dikerjakan.
+  - Saat belum ada habit, tampil beberapa contoh yang tinggal dipilih.
+
+### 15 Tambah Habit
+
+- **Fungsi:** membuat habit baru. Layar yang sama dipakai untuk mengubah habit.
+- **Fokus:** pilihan tipe, karena tipe menentukan tombol dan aturan streak-nya.
+- **Isi:** ikon dan nama, tiga tipe dengan satu kalimat penjelasan dan contoh tombolnya, kategori, dan jadwal.
+- **Alur:** tulis nama, pilih tipe dan kategori, atur jadwal jika perlu, lalu Simpan habit.
+- **Koneksi:** dibuka dari 14. Simpan habit ke 14. Tanda silang atau bagian redup untuk menutup.
+- **Kondisi khusus:** jadwal hanya tampil untuk Ikrar. Nama wajib diisi. Saat mengubah habit, judulnya menjadi "Ubah Habit".
+
+### 17 Karakter
+
+- **Fungsi:** menunjukkan perkembangan pengguna, dan menjadi pintu ke pengaturan.
+- **Fokus:** karakter dan batang XP, supaya terasa sudah dekat ke level berikutnya.
+- **Isi:**
+  - Gambar karakter, nama, level, job, dan XP.
+  - Api semangat (hari beruntun menyelesaikan Daily Quest) dan rekornya.
+  - Daily Quest hari ini, dengan tiga batang untuk tiga tugas.
+  - Menu Pilih Job, Kategori, serta Akun dan Sinkronisasi.
+- **Alur:** lihat perkembangan, lalu kembali mengerjakan tugas atau buka pengaturan.
+- **Koneksi:** Daily Quest ke 04-1, Pilih Job ke 18, Kategori ke 19, Akun dan Sinkronisasi ke 20, tombol + ke 21.
+- **Kondisi khusus:** sebelum level 5, job tertulis Novice dan Pilih Job menampilkan syaratnya. Saat offline, baris Akun menampilkan jumlah perubahan yang menunggu.
+
+### Catatan section E
+
+- Layar 14 direvisi atas persetujuan Ryal supaya tidak terasa datar. Tombol + di tab Habit sekarang menambah habit, bukan tugas.
+- Nama tiga tipe habit dipilih Ryal: Latihan, Ikrar, dan Godaan. Penjelasan singkat tiap nama ada di layar 15.
+- Isi kemarin di 14 muncul jika Rencanakan Hari Ini dilewati. Kalau sudah diisi di 05-1, tulisan ini tidak tampil.
+- Nama karakter, angka XP, dan rekor hanya contoh. Gambar karakter dibuat di tahap Desain UI.
+- Tombol menuju layar 16, 18, 19, dan 20 menunggu section F.
+
+---
+
+## Section A: Awal
+
+8 gambar untuk 3 layar. Layar awal: 24-1. Pratinjau: [section-a-pratinjau.png](section-a-pratinjau.png).
+
+### Gambaran alur
+
+```
+24-1 -> 24-2 -> 24-3 -> 24-4 -> 24-5 -> 02 Daftar -> 3 Selamat Datang (section F)
+                                  |        ^
+                                  |        | saling terhubung
+                                  |        v
+                                  '--> 01 Masuk  -> 04-1 Hari Ini
+```
+
+Perkenalan (24) hanya muncul sekali di Android. Di web, pengguna langsung ke 01.
+
+Kelima halaman perkenalan punya susunan yang sama: gambar, judul, satu kalimat, titik penanda halaman, Lewati, dan Lanjut. Lewati selalu menuju 24-5, karena pilihan Daftar atau Masuk ada di sana. Titik penanda bisa diketuk.
+
+### 24-1 Perkenalan: selesaikan yang penting
+
+- **Fungsi:** menjelaskan inti aplikasi, yaitu membantu pengguna menyelesaikan tugas.
+- **Fokus:** kartu hitam, satu tugas penting yang tersisa hari ini.
+- **Isi:** lingkaran progres 2/3, dua tugas yang sudah beres, dan satu tugas berikutnya.
+- **Alur:** geser gambar ke kiri atau ketuk Lanjut.
+- **Koneksi:** Lanjut dan geser ke 24-2.
+- **Kondisi khusus:** hanya muncul sekali. Setelah keluar akun, pengguna langsung ke 01.
+
+### 24-2 Perkenalan: rencanakan minggumu
+
+- **Fungsi:** menunjukkan bantuan bagi yang bingung harus mulai dari mana.
+- **Fokus:** kartu minggu dengan tugas yang sudah tersusun.
+- **Isi:** deretan hari dan tiga tugas.
+- **Alur:** geser gambar ke kiri atau ketuk Lanjut.
+- **Koneksi:** Lanjut dan geser ke 24-3.
+- **Kondisi khusus:** tidak ada.
+
+### 24-3 Perkenalan: pecah pekerjaan besar
+
+- **Fungsi:** memperkenalkan fitur Project tanpa istilah teknis.
+- **Fokus:** bagan dari satu pekerjaan besar menjadi bagian, lalu tugas yang bisa selesai hari ini.
+- **Isi:** satu project, tiga bagian, dan dua tugas kecil.
+- **Alur:** geser gambar ke kiri atau ketuk Lanjut.
+- **Koneksi:** Lanjut dan geser ke 24-4.
+- **Kondisi khusus:** tidak ada.
+
+### 24-4 Perkenalan: naik level
+
+- **Fungsi:** menunjukkan sisi permainan yang membuat pengguna tetap semangat.
+- **Fokus:** karakter di tengah dengan hadiah di sekelilingnya.
+- **Isi:** karakter, kenaikan level, XP, Api semangat, dan habit.
+- **Alur:** geser gambar ke kiri atau ketuk Lanjut.
+- **Koneksi:** Lanjut dan geser ke 24-5.
+- **Kondisi khusus:** tidak ada.
+
+### 24-5 Perkenalan: satu akun, di mana saja
+
+- **Fungsi:** menjelaskan alasan membuat akun: data tersinkron di Android dan web, dan data tiap pengguna terpisah.
+- **Fokus:** web dan HP yang menampilkan daftar tugas yang sama, dihubungkan lambang sinkron.
+- **Isi:** gambar web dan Android, dua contoh akun dengan gembok masing-masing, serta tombol Daftar dan Masuk.
+- **Alur:** pengguna baru memilih Daftar. Yang sudah punya akun memilih Masuk.
+- **Koneksi:** Daftar ke 02, Sudah punya akun? Masuk ke 01, geser ke kanan kembali ke 24-4.
+- **Kondisi khusus:** Lewati tidak tampil karena ini halaman terakhir.
+
+### 01 Masuk
+
+- **Fungsi:** membuka akun yang sudah ada.
+- **Fokus:** isian email dan password, lalu tombol Masuk.
+- **Isi:** logo dan nama aplikasi, email kampus, password dengan tombol lihat, tombol Masuk, info internet, dan tautan Daftar.
+- **Alur:** isi email dan password, lalu Masuk.
+- **Koneksi:** Masuk ke 04-1, Daftar ke 02.
+- **Kondisi khusus:**
+  - Jika salah, muncul pesan "Email atau password salah" di bawah isian password. Pesannya tidak menyebut mana yang salah, demi keamanan.
+  - Jika tidak ada internet, muncul penjelasan dan tombol Coba lagi.
+  - Belum ada "Lupa password", karena rilis pertama tidak mengirim email.
+
+### 02 Daftar
+
+- **Fungsi:** membuat akun sekaligus karakter pertama.
+- **Fokus:** kartu karakter di atas. Namanya ikut berubah saat pengguna mengetik, supaya mendaftar terasa seperti memulai permainan.
+- **Isi:** kartu karakter, nama karakter, email kampus, password, konfirmasi password, peringatan password, tombol Daftar, dan tautan Masuk.
+- **Alur:** isi empat kolom, baca peringatan, lalu Daftar.
+- **Koneksi:** Daftar ke 3, Masuk ke 01, panah kembali ke layar sebelumnya.
+- **Syarat password (keputusan Ryal):** minimal 8 karakter, serta wajib ada huruf dan angka. Syaratnya ditulis sebagai teks samar di dalam kolom password, jadi terbaca sebelum pengguna mengetik.
+- **Kondisi khusus:** jika password belum memenuhi syarat, muncul popup di 02-2. Jika kedua password berbeda, popup yang sama muncul di kolom konfirmasi dengan tulisan "Password belum sama." Jika email sudah terdaftar, muncul pesan dan tautan ke Masuk. Jika tidak ada internet, sama seperti di 01.
+
+### 02-2 Daftar: password belum memenuhi syarat
+
+- **Fungsi:** memberi tahu apa yang kurang, tepat di kolom yang bermasalah.
+- **Fokus:** popup hitam di bawah kolom password.
+- **Isi:** sama dengan 02, ditambah popup "Minimal 8 karakter, berisi huruf dan angka."
+- **Alur:** popup muncul saat pengguna pindah ke kolom lain atau menekan Daftar, bukan saat masih mengetik. Popup hilang saat password diperbaiki.
+- **Koneksi:** di Figma, ketuk kolom password di 02 untuk membuka popup. Ketuk popup atau kolomnya untuk kembali ke 02.
+- **Kondisi khusus:** akun tidak dibuat selama syarat belum terpenuhi. Isian lain tidak terhapus.
+
+### Catatan section A
+
+- Nama dan logo aplikasi belum ditentukan, jadi masih memakai tempat kosong.
+- Gambar di 24 memakai bentuk sederhana. Ilustrasinya dibuat di tahap Desain UI.
+- Halaman 24-1 dan 24-5 ditambahkan atas permintaan Ryal.
+- Di Figma, 24-2 sampai 24-4 hanya bisa digeser maju. Untuk mundur, ketuk titik penanda. Di aplikasi nanti, geser berfungsi dua arah.
+- Tombol Daftar di 02 menunggu layar 3 di section F.
+
+---
+
+## Section F: Pendukung dan web
+
+13 gambar: 10 layar HP di baris atas, dan 3 layar web di baris bawah. Layar awal: 03. Pratinjau: [section-f-pratinjau.png](section-f-pratinjau.png).
+
+Setelah section ini dijalankan, sambungan antar layar HP di section A sampai F sudah lengkap.
+
+### Gambaran alur
+
+```
+02 Daftar -> 03 Selamat Datang -> 05-2 Pilih tugas, 06 Papan Quest, atau 04-2 Hari Ini
+04-2 Hari Ini  -> 06 Papan Quest     -> 04-1
+08 Minggu      -> 06-2 Paket Persiapan -> 08-2
+04-1 Hari Ini  -> 07 Cari            -> 22 Detail Tugas
+14 Habit       -> 16 Detail Habit    -> 15 Ubah Habit
+17 Karakter    -> 18 Pilih Job, 19 Kategori, 20 Akun dan Sinkronisasi
+23 Naik Level  -> 18 Pilih Job
+
+Web: W04 Hari Ini <-> W08 Minggu <-> W13 Detail Project
+```
+
+### 03 Selamat Datang
+
+- **Fungsi:** menyambut pengguna baru dan mengajaknya membuat tugas pertama.
+- **Fokus:** karakter baru, lalu kartu hitam "Rencanakan hari ini".
+- **Isi:** karakter level 1, sapaan, dan dua pilihan untuk memulai.
+- **Alur:** pilih salah satu, atau Nanti saja.
+- **Koneksi:** Rencanakan hari ini ke 05-2, Ambil dari Papan Quest ke 06, Nanti saja ke 04-2.
+- **Kondisi khusus:** hanya muncul sekali setelah mendaftar. Langkah 05-1 dilewati karena belum ada sisa kemarin.
+
+### 06 Papan Quest: Paket Harian
+
+- **Fungsi:** memberi ide tugas saat hari terasa kosong.
+- **Fokus:** kartu quest yang ditempel di papan, seperti papan guild di game RPG.
+- **Isi:** pilihan paket, enam kartu quest dengan XP, dan ringkasan pilihan.
+- **Alur:** ketuk kartu yang mau diambil, lalu Ambil quest.
+- **Koneksi:** dibuka dari 04-2 dan 03. Ambil quest ke 04-1.
+- **Kondisi khusus:** tombolnya tidak aktif jika belum ada yang dipilih. Paketnya tersimpan di aplikasi, jadi bisa dipakai offline.
+
+### 06-2 Paket Persiapan
+
+- **Fungsi:** menyiapkan kegiatan besar selama beberapa hari, misalnya ujian.
+- **Fokus:** garis waktu yang menunjukkan quest tiap hari.
+- **Isi:** pilihan paket, tanggal mulai, dan lima quest di lima hari.
+- **Alur:** pilih paket, atur tanggal mulai, hapus centang yang tidak perlu, lalu Tambahkan quest.
+- **Koneksi:** dibuka dari 08. Tambahkan quest ke 08-2, karena contohnya untuk minggu depan.
+- **Kondisi khusus:** saat tanggal mulai diubah, semua hari ikut bergeser.
+
+### 07 Cari dan Filter
+
+- **Fungsi:** menemukan tugas tanpa membuka layar satu per satu.
+- **Fokus:** kotak pencarian yang langsung aktif.
+- **Isi:** kotak pencarian, empat filter, hasil yang belum dan sudah selesai, dan pencarian terakhir.
+- **Alur:** ketik sebagian nama tugas. Hasil muncul saat mengetik.
+- **Koneksi:** dibuka dari 04-1. Hasil ke 22.
+- **Kondisi khusus:** jika tidak ketemu, tampil pesan singkat dan tombol hapus filter. Filter yang aktif berwarna hitam dan menampilkan pilihannya, misalnya Kuliah.
+
+### 16 Detail Habit
+
+- **Fungsi:** melihat perjalanan satu habit selama sebulan.
+- **Fokus:** kartu hitam dengan angka streak.
+- **Isi:** streak, rekor, jarak ke bonus XP berikutnya, kalender bulan ini, isian kemarin, dan pesan penyemangat.
+- **Alur:** lihat riwayat, isi kemarin jika lupa, atau ubah habit.
+- **Koneksi:** dibuka dari 14. Ubah habit ke 15.
+- **Kondisi khusus:** jika tombol - ditekan, pesannya menyemangati dan rekor tetap tersimpan. Hapus selalu meminta konfirmasi.
+
+### 18 Pilih Job
+
+- **Fungsi:** memilih job sesuai kebiasaan pengguna.
+- **Fokus:** empat kartu besar. Yang dipilih berwarna hitam.
+- **Isi:** Scholar, Warrior, Monk, dan Druid dengan kategori tugasnya.
+- **Alur:** pilih satu kartu, lalu tekan tombol di bawah.
+- **Koneksi:** dibuka dari 17 dan 23. Jadi Scholar ke 17.
+- **Kondisi khusus:** gambar ini menunjukkan keadaan setelah level 5. Sebelum itu, kartunya redup dan tombolnya diganti tulisan "Terbuka di level 5".
+
+### 19 Kategori
+
+- **Fungsi:** mengatur kategori dan job yang dikembangkannya.
+- **Fokus:** empat kategori bawaan dengan ikon job-nya.
+- **Isi:** kategori bawaan, kategori buatan sendiri, dan tombol tambah.
+- **Alur:** tambah kategori, lalu pasangkan ke salah satu job.
+- **Koneksi:** dibuka dari 17 dan 22.
+- **Kondisi khusus:** kategori bawaan tidak bisa dihapus. Jika kategori buatan sendiri dihapus, tugasnya pindah ke kategori bawaan dengan job yang sama.
+
+### 20 Akun dan Sinkronisasi: tersimpan
+
+- **Fungsi:** memastikan data aman dan sama di semua perangkat.
+- **Fokus:** gambar Android dan web yang terhubung, dengan tulisan "Semua tersimpan".
+- **Isi:** nama dan email, status sinkronisasi, keterangan data pribadi, dan tombol Keluar.
+- **Alur:** cek status, atau keluar dari akun.
+- **Koneksi:** dibuka dari 17. Keluar ke 01. Di Figma, ketuk kartu status untuk melihat 20-2.
+- **Kondisi khusus:** saat data sedang dikirim, tulisannya menjadi "Menyinkronkan".
+
+### 20-2 Akun dan Sinkronisasi: offline
+
+- **Fungsi:** menenangkan pengguna bahwa perubahan tidak hilang saat tidak ada internet.
+- **Fokus:** "Offline, 3 perubahan menunggu".
+- **Isi:** tanda Offline di atas layar, garis yang terputus, dan daftar perubahan yang belum terkirim.
+- **Alur:** tidak perlu melakukan apa pun. Perubahan terkirim sendiri saat internet kembali.
+- **Koneksi:** ketuk kartu status untuk kembali ke 20.
+- **Kondisi khusus:** jika menekan Keluar saat masih ada yang menunggu, muncul peringatan dulu.
+
+### 23 Naik Level
+
+- **Fungsi:** merayakan kenaikan level.
+- **Fokus:** karakter dan tulisan "Naik level!"
+- **Isi:** level lama dan baru, hal baru yang terbuka, dan dua tombol.
+- **Alur:** muncul sendiri setelah menyelesaikan tugas yang membuat XP cukup.
+- **Koneksi:** Pilih job ke 18, Nanti saja ke 04-1.
+- **Kondisi khusus:** Pilih job hanya tampil saat mencapai level 5. Di level lain, tombolnya "Lanjut".
+
+### W04 Web: Hari Ini
+
+- **Fungsi:** sama dengan 04-1, dengan ruang yang lebih luas.
+- **Fokus:** daftar fokus di tengah dan detail tugas di kanan, terlihat bersamaan.
+- **Isi:** menu di kiri, kartu karakter, tugas, habit, dan panel Detail Tugas.
+- **Alur:** klik tugas di tengah, rinciannya muncul di panel kanan.
+- **Koneksi:** Weekly ke W08, label Skripsi dan baris Project ke W13.
+- **Kondisi khusus:** status sinkron selalu terlihat di kiri bawah.
+
+### W08 Web: Minggu
+
+- **Fungsi:** sama dengan 08, tetapi tujuh hari tampil berdampingan.
+- **Fokus:** kolom hari ini dengan garis tebal.
+- **Isi:** fokus minggu ini, tujuh kolom hari, dan tugas yang belum dijadwalkan.
+- **Alur:** tarik tugas ke hari lain untuk memindahkannya.
+- **Koneksi:** kolom hari ini ke W04, tugas Skripsi dan pilihan Project ke W13.
+- **Kondisi khusus:** jika tugas satu hari terlalu banyak, sisanya ditulis "+ 2 lainnya".
+
+### W13 Web: Detail Project
+
+- **Fungsi:** sama dengan 13, tetapi semua milestone terlihat sekaligus.
+- **Fokus:** kartu hitam Langkah berikutnya.
+- **Isi:** kemajuan, langkah berikutnya, dan empat kolom milestone.
+- **Alur:** kerjakan milestone dari kiri ke kanan.
+- **Koneksi:** Weekly dan Kirim ke minggu ini ke W08.
+- **Kondisi khusus:** jika milestone lebih dari empat, kolomnya bisa digeser ke samping.
+
+### Catatan section F
+
+- Layar 20-2 dan 06-2 adalah tambahan. 20-2 dibuat karena sinkronisasi menjadi nilai tambah untuk tugas kuliah.
+- Isi paket quest, nama paket "Teman Belajar" dan "Rapikan Rumah", serta pencarian terakhir adalah contoh usulan.
+- Layar 17 menunjukkan level 4, sedangkan 18 menunjukkan keadaan setelah level 5. Keduanya sengaja berbeda supaya pilihan job bisa terlihat.
+- 23 tidak punya tombol pembuka, karena di aplikasi muncul sendiri. Untuk mencobanya, mulai Present langsung dari 23.
+- Di web, Habit dan Karakter tidak digambar karena susunannya hampir sama dengan versi HP. Pilihan Project di W08 langsung menuju W13.
+- Tombol web yang tujuannya hanya digambar di HP, misalnya Tambah tugas dan Rencanakan Minggu, belum bisa diklik di gambar web.

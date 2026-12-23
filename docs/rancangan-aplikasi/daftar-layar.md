@@ -37,7 +37,7 @@ Perkenalan Aplikasi mendapat nomor 24 karena ditambahkan belakangan, supaya nomo
 ## Yang selalu ada
 
 - **Menu bawah** dengan empat tab: Hari Ini, Weekly, Habit, Karakter.
-- **Tombol +** di semua tab, membuka Tambah Cepat (21).
+- **Tombol +** di semua tab, membuka Tambah Cepat (21). Khusus di tab Habit, tombol ini membuka Tambah Habit (15).
 - **Tanda offline** kecil di atas, hanya muncul saat tidak ada koneksi. Aplikasi tetap bisa dipakai.
 
 ---
@@ -45,10 +45,12 @@ Perkenalan Aplikasi mendapat nomor 24 karena ditambahkan belakangan, supaya nomo
 ## Awal
 
 ### 24. Perkenalan Aplikasi
-Layar pertama setelah aplikasi dipasang di Android, sebelum Masuk atau Daftar. Berupa tiga halaman yang digeser, masing-masing satu gambar dan satu kalimat:
-1. **Rencanakan minggumu:** "Bingung mulai dari mana? Kami bantu susun rencananya."
-2. **Pecah pekerjaan besar:** "Ubah project besar jadi langkah kecil yang bisa selesai hari ini."
-3. **Naik level:** "Selesaikan tugas dan jaga kebiasaan, karaktermu ikut berkembang."
+Layar pertama setelah aplikasi dipasang di Android, sebelum Masuk atau Daftar. Berupa lima halaman yang digeser, masing-masing satu gambar dan satu kalimat:
+1. **Selesaikan yang penting:** "Catat tugasmu, pilih fokus hari ini, lalu bereskan satu per satu."
+2. **Rencanakan minggumu:** "Bingung mulai dari mana? Kami bantu susun rencananya."
+3. **Pecah pekerjaan besar:** "Ubah project besar jadi langkah kecil yang bisa selesai hari ini."
+4. **Naik level:** "Selesaikan tugas dan jaga kebiasaan, karaktermu ikut berkembang."
+5. **Satu akun, di mana saja:** "Data tersinkron di Android dan web. Tiap akun punya datanya sendiri."
 
 - Titik penanda halaman, tombol Lanjut, dan tombol Lewati.
 - Halaman terakhir berisi dua tombol: **Daftar** (2) dan **Sudah punya akun? Masuk** (1).
@@ -62,7 +64,8 @@ Layar pertama setelah aplikasi dipasang di Android, sebelum Masuk atau Daftar. B
 - Belum ada "Lupa password", karena rilis pertama tidak mengirim email.
 
 ### 2. Daftar
-- Nama karakter, email kampus, password.
+- Nama karakter, email kampus, password, dan konfirmasi password.
+- Password minimal 8 karakter, wajib ada huruf dan angka. Syaratnya tertulis samar di dalam kolom, dan muncul sebagai popup jika belum terpenuhi. Rinciannya di [fitur.md](fitur.md), bagian Akun dan data.
 - Peringatan singkat: simpan password baik-baik karena belum bisa dipulihkan.
 
 ### 3. Selamat Datang
@@ -88,7 +91,7 @@ Layar pembuka. Menjawab: "Apa yang harus aku kerjakan sekarang?" Urutan dari ata
 
 ### 5. Rencanakan Hari Ini
 Terbuka sendiri saat aplikasi pertama dibuka tiap hari. Tiga langkah:
-1. **Bereskan kemarin:** tugas yang belum selesai (kerjakan hari ini, pindah hari, atau hapus) dan Habit Penting kemarin yang belum diisi. Langkah ini dilewati jika tidak ada sisa.
+1. **Bereskan kemarin:** tugas yang belum selesai (kerjakan hari ini, pindah hari, atau hapus) dan Ikrar kemarin yang belum diisi. Langkah ini dilewati jika tidak ada sisa.
 2. **Pilih tugas hari ini:** dari rencana minggu ini dan yang tenggatnya dekat. Bisa menambah tugas baru.
 3. **Pilih fokus:** maksimal 3 tugas. Habit hari ini ditampilkan sebagai pengingat.
 
@@ -154,22 +157,24 @@ Tiga tipe habit, dibedakan dari tombolnya:
 
 | Tipe | Tombol | Kapan ditekan | Contoh |
 | --- | --- | --- | --- |
-| **Habit Baik** | **+** | Saat dilakukan | Membaca, olahraga |
-| **Habit Buruk** | **-** | Saat terlanjur dilakukan | Merokok, begadang |
-| **Habit Penting** | **+** dan **-** | **+** jika dijalankan, **-** jika tidak dilakukan | Minum obat, ibadah |
+| **Latihan** | **+** | Saat dilakukan | Membaca, olahraga |
+| **Godaan** | **-** | Saat terlanjur dilakukan | Merokok, begadang |
+| **Ikrar** | **+** dan **-** | **+** jika dijalankan, **-** jika tidak dilakukan | Minum obat, ibadah |
 
-- Tiap baris: nama, tombol sesuai tipe, streak, dan tanda 7 hari terakhir.
+- Kartu ringkasan hari ini, misalnya "1 dari 4 habit", dan streak terpanjang.
+- Deretan Senin sampai Minggu dengan tanda hari yang semua habitnya tercapai.
+- Kartu tiap habit: ikon, nama, tombol sesuai tipe, angka streak, dan tanda 7 hari terakhir.
 - Tombol - hanya memutus streak. XP tidak berkurang. Aturan lengkapnya ada di [fitur.md](fitur.md), bagian Habit tracker.
-- Habit Baik yang terlewat tidak memunculkan peringatan apa pun.
+- Latihan yang terlewat tidak memunculkan peringatan apa pun.
 - Salah tekan bisa dibatalkan dengan menekan tombol yang sama sekali lagi.
 - Jika kemarin lupa diisi, ada tombol "Isi kemarin" (maksimal 1 hari ke belakang).
-- Tombol tambah habit (15).
+- Tombol + untuk tambah habit (15).
 - **Saat kosong:** beberapa contoh habit yang tinggal dipilih.
 
 ### 15. Tambah/Ubah Habit
-- Tipe: Baik, Buruk, atau Penting, masing-masing dengan satu kalimat penjelasan.
-- Nama dan kategori (menentukan job-nya).
-- Jadwal (setiap hari atau hari tertentu) hanya untuk Habit Penting.
+- Tipe: Latihan, Ikrar, atau Godaan, masing-masing dengan satu kalimat penjelasan.
+- Ikon, nama, dan kategori (menentukan job-nya).
+- Jadwal (setiap hari atau hari tertentu) hanya untuk Ikrar.
 
 ### 16. Detail Habit
 - Streak sekarang dan rekor terbaik.
@@ -232,7 +237,7 @@ Wireframe utama dibuat untuk HP. Versi web cukup untuk layar 4, 8, dan 13, karen
 - Tugas punya dua tanggal: *hari dikerjakan* dan *tenggat*.
 - Job boleh diganti. Pemilihannya di level 5.
 - Sub-tugas masuk rilis pertama.
-- Habit memakai tiga tipe: Baik (+), Buruk (-), dan Penting (+ dan -). Ini menggantikan rancangan "hari ini bersih" dan tombol "Kambuh".
+- Habit memakai tiga tipe: Latihan (+), Godaan (-), dan Ikrar (+ dan -). Ini menggantikan rancangan "hari ini bersih" dan tombol "Kambuh".
 - Di Android, perkenalan aplikasi muncul sebelum Masuk atau Daftar.
 - Tombol - hanya memutus streak, tanpa mengurangi XP.
 - Sub-tugas tidak memberi XP sendiri. XP diberikan saat tugas utamanya selesai.

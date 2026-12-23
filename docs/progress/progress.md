@@ -45,3 +45,15 @@
 - Permintaan Ryal: script wireframe sekarang menimpa section lama di tempat yang sama, jadi tidak perlu menghapus atau menggeser. Berlaku untuk B, C, dan section berikutnya. Baru diuji di simulasi, belum di Figma asli.
 - Section B dan C sudah dijalankan Ryal di Figma dengan script yang menimpa di tempat.
 - Section D (Project) selesai dibuat: 6 gambar untuk layar 11, 12, dan 13. Menunggu review Ryal.
+- Keputusan Ryal: section D disetujui, termasuk aturan "Kirim ke minggu ini" (hanya tugas yang belum punya hari dari milestone yang sedang berjalan).
+- Section E (Habit dan Karakter) selesai dibuat: 3 gambar untuk layar 14, 15, dan 17. Menunggu review Ryal.
+- Keputusan Ryal: layar 14 Habit direvisi dengan kartu ringkasan, deretan Senin-Minggu, kartu tiap habit, dan tombol + untuk tambah habit. Nama tiga tipe habit masih dipilih.
+- Keputusan Ryal: nama tiga tipe habit menjadi Latihan (+), Ikrar (+ dan -), dan Godaan (-). Dalam Bahasa Inggris: Training, Vow, Temptation. Script section B, C, dan E sudah disesuaikan.
+- Masukan Ryal untuk kartu habit di layar 14: angka streak digeser ke kanan, tombol + dan - pada Ikrar disusun atas bawah.
+- Section E disetujui Ryal.
+- Section A (Awal) selesai dibuat: 5 gambar untuk layar 24, 1, dan 2. Menunggu review Ryal. Masih terbuka: nama dan logo aplikasi, serta panjang minimal password (usulan 8 karakter).
+- Keputusan Ryal: password minimal 8 karakter, wajib ada huruf dan angka. Simbol dan campuran huruf besar kecil boleh, tidak wajib.
+- Permintaan Ryal: perkenalan aplikasi menjadi lima halaman, dengan tambahan inti aplikasi (24-1) serta sinkronisasi dan data per akun (24-5). Section A sekarang 7 gambar, total 42.
+- Masukan Ryal untuk layar Daftar: ceklis syarat password dihapus, ditambah konfirmasi password, dan syarat yang belum terpenuhi muncul sebagai popup di kolom password (02-2). Section A sekarang 8 gambar, total 43.
+- Section A disetujui Ryal.
+- Section F (Pendukung dan web) selesai dibuat: 13 gambar, termasuk versi web Hari Ini, Minggu, dan Detail Project. Semua section (45 gambar) sudah dibuat. Section F menunggu review Ryal.

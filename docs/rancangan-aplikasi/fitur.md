@@ -22,6 +22,23 @@ Tahap 2 grandplan. Rancangan fitur selesai didiskusikan (23 Desember 2026); rinc
 
 **Pertama kali dibuka di Android:** ada perkenalan aplikasi sebelum layar masuk atau daftar.
 
+## Akun dan data
+
+Keputusan Ryal, 24 Desember 2026.
+
+**Password**
+- Minimal 8 karakter, dan wajib ada huruf dan angka.
+- Hurufnya boleh besar semua, kecil semua, atau campuran.
+- Simbol dan password yang lebih panjang boleh, tetapi tidak wajib.
+- Pengguna mengetik password dua kali. Keduanya harus sama.
+- Di layar Daftar, syaratnya tertulis samar di kolom password. Jika belum terpenuhi, muncul popup di kolom itu. Aturan simbol dan huruf besar kecil tidak ditampilkan.
+- Untuk pengerjaan: aturan ini diperiksa di aplikasi dan juga di Supabase, yang punya pengaturan [panjang minimal dan jenis karakter wajib](https://supabase.com/docs/guides/auth/password-security).
+
+**Sinkronisasi dan data per akun**
+- Data yang sama tampil di Android dan web selama memakai akun yang sama.
+- Tiap akun hanya bisa melihat dan mengubah datanya sendiri. Data antar pengguna tidak boleh tercampur.
+- Kedua hal ini menjadi nilai tambah untuk tugas kuliah, jadi perlu diuji dan ditunjukkan saat demo: satu akun di dua perangkat, lalu dua akun yang berbeda.
+
 ## Template Quest
 
 Disetujui Ryal, 24 Desember 2026. Idenya seperti mengambil quest dari papan guild di game RPG. Nuansa visualnya dibuat di tahap Desain UI.
@@ -53,6 +70,7 @@ Disetujui Ryal, 24 Desember 2026.
 - **Harian:** "Rencanakan Hari Ini" mengambil dari rencana minggu itu.
 - **Review Mingguan:** yang selesai, yang tertunda (jadwalkan ulang atau hapus), rekap habit, dan bonus XP.
 - **Project:** isi tujuan dan tenggat, dipandu memecah menjadi milestone lalu tugas kecil, dengan progress bar otomatis.
+  - **Kirim ke minggu ini** hanya mengirim tugas yang belum punya hari dari milestone yang sedang berjalan. Tugasnya masuk ke Belum dijadwalkan, lalu harinya dipilih di layar Minggu (disetujui Ryal, 24 Desember 2026).
 - **Empat tab (disetujui):** Hari Ini, Weekly, Habit, Karakter.
   - Project ada di dalam tab Weekly, sebagai pilihan `Minggu | Project`.
   - Tugas project tetap muncul di Hari Ini dan rencana minggu, dengan label nama project.
@@ -91,22 +109,30 @@ Tiga tipe habit (keputusan Ryal, 23 Desember 2026; menggantikan rancangan "hari 
 
 | Tipe | Tombol | Kapan ditekan | Contoh |
 | --- | --- | --- | --- |
-| Habit Baik | + | Saat dilakukan | Membaca, olahraga |
-| Habit Buruk | - | Saat terlanjur dilakukan | Merokok, begadang |
-| Habit Penting | + dan - | + jika dijalankan, - jika tidak dilakukan | Minum obat, ibadah |
+| Latihan | + | Saat dilakukan | Membaca, olahraga |
+| Godaan | - | Saat terlanjur dilakukan | Merokok, begadang |
+| Ikrar | + dan - | + jika dijalankan, - jika tidak dilakukan | Minum obat, ibadah |
+
+Nama tipe dipilih Ryal, 24 Desember 2026 (menggantikan Habit Baik, Penting, dan Buruk):
+
+| Indonesia | Inggris | Penjelasan untuk pengguna |
+| --- | --- | --- |
+| Latihan | Training | Kebiasaan yang ingin diperbanyak |
+| Ikrar | Vow | Janji yang ditepati sesuai jadwal |
+| Godaan | Temptation | Kebiasaan yang ingin dikurangi |
 
 Streak dan hadiah tiap tipe (disetujui Ryal, 23 Desember 2026):
 
 | Tipe | Streak bertambah | Streak putus | Hadiah |
 | --- | --- | --- | --- |
-| Habit Baik | Setiap hari dilakukan | Terlewat; kembali 0 tanpa peringatan atau sanksi | XP kecil |
-| Habit Penting | Setiap jadwal dipenuhi | Jadwal terlewat, atau tombol - ditekan | XP, ditambah bonus di streak ke-7 dan ke-30 |
-| Habit Buruk | Setiap hari tanpa tombol - | Tombol - ditekan | Bonus XP di hari bersih ke-7 dan ke-30 |
+| Latihan | Setiap hari dilakukan | Terlewat; kembali 0 tanpa peringatan atau sanksi | XP kecil |
+| Ikrar | Setiap jadwal dipenuhi | Jadwal terlewat, atau tombol - ditekan | XP, ditambah bonus di streak ke-7 dan ke-30 |
+| Godaan | Setiap hari tanpa tombol - | Tombol - ditekan | Bonus XP di hari bersih ke-7 dan ke-30 |
 
 - **Satu-satunya sanksi adalah streak putus.** XP tidak dikurangi sebagai hukuman.
 - Streak habit terpisah dari streak utama (Api semangat). Api semangat hanya bertambah jika Daily Quest selesai, dan habit tidak memengaruhinya.
 - Hari di luar jadwal tidak memutus streak.
-- Untuk Habit Buruk, bonus XP hanya menghitung hari saat aplikasi dibuka, supaya hari yang tidak tercatat tidak ikut diberi hadiah.
+- Untuk Godaan, bonus XP hanya menghitung hari saat aplikasi dibuka, supaya hari yang tidak tercatat tidak ikut diberi hadiah.
 - Saat streak putus, rekor terbaik tetap disimpan dan pesannya menyemangati.
 - Setiap habit masuk ke salah satu dari 4 job, dan habit hari ini muncul di "Rencanakan Hari Ini".
 - Kalau lupa mencatat, boleh mengisi maksimal 1 hari ke belakang. Streak baru dianggap putus setelah itu.

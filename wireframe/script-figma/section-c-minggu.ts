@@ -453,9 +453,9 @@
   const f103 = layar("10-3 Review Minggu: rekap habit")
   y = kepalaPanduan(f103, "Review Minggu", 3, 3, "Bagaimana habitmu?", "Rekap tujuh hari terakhir.", "08")
   const rekap: [string, [string, string][]][] = [
-    ["Habit Baik", [["Membaca", "5 kali"], ["Olahraga", "2 kali"]]],
-    ["Habit Penting", [["Minum obat", "7 dari 7 hari"], ["Ibadah pagi", "6 dari 7 hari"]]],
-    ["Habit Buruk", [["Begadang", "1 kali"]]],
+    ["Latihan", [["Membaca", "5 kali"], ["Olahraga", "2 kali"]]],
+    ["Ikrar", [["Minum obat", "7 dari 7 hari"], ["Ibadah pagi", "6 dari 7 hari"]]],
+    ["Godaan", [["Begadang", "1 kali"]]],
   ]
   for (const [tipe, isi] of rekap) {
     y = judulBagian(f103, y, tipe)

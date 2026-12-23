@@ -20,14 +20,14 @@ Script menambah section baru di halaman yang sedang dibuka. Kalau section yang s
 
 | Section | Layar | Gambar | Alasan dikelompokkan |
 | --- | --- | --- | --- |
-| A. Awal | 24 Perkenalan (3 halaman), 1 Masuk, 2 Daftar | 5 | Kesan pertama, dari pasang aplikasi sampai punya akun |
+| A. Awal | 24 Perkenalan (5 halaman), 1 Masuk, 2 Daftar (biasa dan password belum sesuai) | 8 | Kesan pertama, dari pasang aplikasi sampai punya akun |
 | B. Hari Ini dan tugas | 4 Hari Ini (terisi dan kosong), 5 Rencanakan Hari Ini (3 langkah), 21 Tambah Cepat, 22 Detail Tugas | 7 | Inti pemakaian harian |
 | C. Minggu | 8 Minggu (minggu ini dan minggu depan), 9 Rencanakan Minggu (3 langkah), 10 Review Minggu (3 langkah) | 8 | Satu putaran: rencana, jalani, review |
 | D. Project | 11 Project, 12 Buat Project (4 langkah), 13 Detail Project | 6 | Memecah pekerjaan besar |
 | E. Habit dan Karakter | 14 Habit, 15 Tambah/Ubah Habit, 17 Karakter | 3 | Kebiasaan dan motivasi |
-| F. Pendukung dan web | 3, 6, 7, 16, 18, 19, 20, 23, dan versi web layar 4, 8, 13 | 11 | Pelengkap setelah alur utama disetujui |
+| F. Pendukung dan web | 3, 6, 7, 16, 18, 19, 20, 23, dan versi web layar 4, 8, 13 | 13 | Pelengkap setelah alur utama disetujui |
 
-Total 40 gambar: 29 layar inti (A sampai E) dan 11 pelengkap (F).
+Total 45 gambar: 32 layar inti (A sampai E) dan 13 pelengkap (F).
 
 ## Penjelasan tiap layar
 

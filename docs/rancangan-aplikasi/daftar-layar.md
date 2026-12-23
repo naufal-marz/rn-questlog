@@ -12,12 +12,12 @@ Ada **24 layar**. Nomornya dipakai terus sampai wireframe, jadi saat memberi mas
 | --- | --- |
 | Awal | 24 Perkenalan Aplikasi, 1 Masuk, 2 Daftar, 3 Selamat Datang |
 | Tab Hari Ini | **4 Hari Ini**, 5 Rencanakan Hari Ini, 6 Template Quest, 7 Cari dan Filter |
-| Tab Weekly | **8 Minggu**, 9 Rencanakan Minggu, 10 Review Minggu, **11 Project**, 12 Buat Project, 13 Detail Project |
+| Tab Weekly | **8 Minggu**, 9 Rencanakan Minggu, 10 Review Minggu, **11 Questline**, 12 Buat Questline, 13 Detail Questline |
 | Tab Habit | **14 Habit**, 15 Tambah/Ubah Habit, 16 Detail Habit |
 | Tab Karakter | **17 Karakter**, 18 Pilih Job, 19 Kategori, 20 Akun dan Sinkronisasi |
 | Dipakai di semua tab | 21 Tambah Cepat, 22 Detail Tugas, 23 Naik Level |
 
-Yang dicetak tebal adalah layar yang langsung terlihat saat sebuah tab dibuka. Layar 8 dan 11 berada di tab yang sama, dipilih lewat tombol `Minggu | Project`.
+Yang dicetak tebal adalah layar yang langsung terlihat saat sebuah tab dibuka. Layar 8 dan 11 berada di tab yang sama, dipilih lewat tombol `Minggu | Questline`.
 
 Perkenalan Aplikasi mendapat nomor 24 karena ditambahkan belakangan, supaya nomor layar lain tidak bergeser. Urutan tampilnya tetap paling awal.
 
@@ -85,7 +85,7 @@ Layar pembuka. Menjawab: "Apa yang harus aku kerjakan sekarang?" Urutan dari ata
 6. **Selesai**, terlipat.
 
 - Di pojok atas ada ikon cari (7) dan ikon daftar untuk membuka lagi Rencanakan Hari Ini (5).
-- Tugas dari project diberi label nama project.
+- Tugas dari questline diberi label nama questline.
 - Tugas yang punya sub-tugas menampilkan hitungan, misalnya "2/5".
 - **Saat kosong:** "Apa satu hal terpenting hari ini?" dengan tombol Rencanakan Hari Ini dan Ambil dari Papan Quest.
 
@@ -103,14 +103,14 @@ Terbuka sendiri saat aplikasi pertama dibuka tiap hari. Tiga langkah:
 
 ### 7. Cari dan Filter
 - Kotak pencarian nama tugas.
-- Filter: status, kategori, prioritas, project.
+- Filter: status, kategori, prioritas, questline.
 - **Saat tidak ketemu:** pesan singkat dan tombol hapus filter.
 
 ## Tab Weekly
 
 ### 8. Minggu
 Menjawab: "Bagaimana mingguku?"
-- Pilihan `Minggu | Project` di atas, dan tombol Paket Persiapan (6) di pojok kanan.
+- Pilihan `Minggu | Questline` di atas, dan tombol Paket Persiapan (6) di pojok kanan.
 - Deretan hari dan tanggal Senin sampai Minggu, dengan tanggal hari ini dilingkari. Digeser ke kiri atau kanan untuk pindah minggu; daftar hari di bawahnya ikut berganti.
 - **1-3 fokus minggu ini** beserta kemajuannya.
 - Daftar hari Senin sampai Minggu dengan tugasnya.
@@ -121,7 +121,7 @@ Menjawab: "Bagaimana mingguku?"
 ### 9. Rencanakan Minggu
 Tiga langkah:
 1. **Sisa minggu lalu:** bawa ke minggu ini, simpan ke "Belum dijadwalkan", atau hapus. Dilewati jika Review Minggu sudah membereskannya.
-2. **Pilih 1-3 fokus:** "Apa yang harus beres minggu ini?" Fokus bisa berupa tugas atau project.
+2. **Pilih 1-3 fokus:** "Apa yang harus beres minggu ini?" Fokus bisa berupa tugas atau questline.
 3. **Sebar ke hari:** pilih hari untuk setiap tugas. Jumlah tugas per hari terlihat agar tidak menumpuk.
 
 ### 10. Review Minggu
@@ -130,22 +130,22 @@ Tiga langkah, tanpa grafik:
 2. **Yang tertunda:** jadwalkan ulang, simpan ke "Belum dijadwalkan", atau hapus.
 3. **Rekap habit** menurut tipenya, misalnya "Membaca 5 kali", "Begadang 1 kali", "Minum obat 6 dari 7 hari". Ditutup dengan bonus XP dan tombol **Rencanakan minggu depan** (9).
 
-### 11. Project
-- Pilihan `Minggu | Project` di atas. Tab Weekly mengingat pilihan terakhir.
-- Kartu tiap project: nama, tenggat, batang kemajuan, dan langkah berikutnya.
-- Project selesai dilipat di bawah.
-- **Saat kosong:** contoh singkat dan tombol Buat Project.
+### 11. Questline
+- Pilihan `Minggu | Questline` di atas. Tab Weekly mengingat pilihan terakhir.
+- Kartu tiap questline: nama, tenggat, batang kemajuan, dan langkah berikutnya.
+- Questline selesai dilipat di bawah.
+- **Saat kosong:** contoh singkat dan tombol Buat Questline.
 
-### 12. Buat Project
+### 12. Buat Questline
 Empat langkah, membantu memecah pekerjaan besar:
-1. **Tujuan:** "Apa hasil akhirnya?" Isi nama project, kategori, dan bentuknya: Bertahap atau Daftar.
+1. **Tujuan:** "Apa hasil akhirnya?" Isi nama questline, kategori, dan bentuknya: Bertahap atau Daftar.
 2. **Tenggat:** boleh dikosongkan.
 3. **Milestone** (tahap besar): "Apa saja 2-5 bagian besarnya?"
 4. **Tugas kecil** untuk milestone pertama: "Apa langkah pertama yang bisa selesai dalam 1 hari?" Milestone lain boleh diisi nanti.
 
-Untuk bentuk **Daftar**, langkah 3 berisi kelompok bebas, misalnya nama mata kuliah, dan langkah 4 mengisi tugas beserta tenggatnya. Aturan kedua bentuk ada di [fitur.md](fitur.md), bagian Bentuk project.
+Untuk bentuk **Daftar**, langkah 3 berisi kelompok bebas, misalnya nama mata kuliah, dan langkah 4 mengisi tugas beserta tenggatnya. Aturan kedua bentuk ada di [fitur.md](fitur.md), bagian Bentuk questline.
 
-### 13. Detail Project
+### 13. Detail Questline
 - Tujuan, tenggat, dan batang kemajuan (tugas selesai dibagi semua tugas).
 - **Langkah berikutnya** ditonjolkan.
 - Daftar milestone yang bisa dibuka-tutup, berisi tugas yang bisa dicentang. Sub-tugas dibuka lewat Detail Tugas (22).
@@ -210,12 +210,12 @@ Tiga tipe habit, dibedakan dari tombolnya:
 
 ### 21. Tambah Cepat
 - Satu kotak nama tugas, keyboard langsung terbuka.
-- Tombol pilihan cepat: hari, kategori, kesulitan, project. Semuanya boleh dilewati.
+- Tombol pilihan cepat: hari, kategori, kesulitan, questline. Semuanya boleh dilewati.
 - Setelah disimpan, kotak tetap terbuka agar bisa menulis tugas berikutnya.
 - Hari terisi otomatis sesuai tempat dibuka: dari Hari Ini berarti hari ini, dari Weekly berarti belum dijadwalkan.
 
 ### 22. Detail Tugas
-- Nama, catatan, hari dikerjakan, tenggat, prioritas, kesulitan (mudah 10, sedang 25, sulit 50 XP), kategori, project.
+- Nama, catatan, hari dikerjakan, tenggat, prioritas, kesulitan (mudah 10, sedang 25, sulit 50 XP), kategori, questline.
 - **Sub-tugas:** daftar langkah kecil di dalam tugas. Bisa ditambah, dicentang, diubah urutannya, dan dihapus.
 - Jika semua sub-tugas selesai, aplikasi menawarkan untuk menandai tugasnya selesai.
 - Tombol selesai dan hapus. Setelah dihapus, ada pilihan "Urungkan" beberapa detik.
@@ -244,7 +244,7 @@ Wireframe utama dibuat untuk HP. Versi web cukup untuk layar 4, 8, dan 13, karen
 - Di Android, perkenalan aplikasi muncul sebelum Masuk atau Daftar.
 - Tombol - hanya memutus streak, tanpa mengurangi XP.
 - Sub-tugas tidak memberi XP sendiri. XP diberikan saat tugas utamanya selesai.
-- Susunan project: project, milestone, tugas, lalu sub-tugas. Ada batang kemajuan, tanpa bagan jadwal. Review mingguan berupa daftar dan angka, tanpa grafik.
+- Susunan questline: questline, milestone, tugas, lalu sub-tugas. Ada batang kemajuan, tanpa bagan jadwal. Review mingguan berupa daftar dan angka, tanpa grafik.
 - Tambah Cepat: ketik judul, lalu pilih hari dan kategori lewat tombol. Mengenali ketikan seperti "rapat besok" ditunda.
 
 ## Anggapan yang dipakai
@@ -252,5 +252,5 @@ Wireframe utama dibuat untuk HP. Versi web cukup untuk layar 4, 8, dan 13, karen
 Hal kecil yang belum dibahas khusus. Ryal boleh mengoreksinya kapan saja.
 
 - Sub-tugas hanya satu tingkat; sub-tugas tidak bisa punya sub-tugas lagi.
-- Kemajuan project dihitung dari tugas, bukan dari sub-tugas.
+- Kemajuan questline dihitung dari tugas, bukan dari sub-tugas.
 - Setiap habit dicatat sekali sehari, karena habit berbasis jumlah ditunda.

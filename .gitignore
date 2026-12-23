@@ -4,5 +4,6 @@
 
 # Mengabaikan seluruh isi folder (akhiri dengan tanda garis miring /)
 .idea/
+.eksplorasi-desain-ui/
 
 # Mengabaikan file spesifik

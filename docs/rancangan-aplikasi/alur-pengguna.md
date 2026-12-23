@@ -14,7 +14,7 @@ Setiap hari      Rencanakan Hari Ini (5) -> kerjakan di Hari Ini (4) -> dapat XP
 Akhir minggu     Review Minggu (10) -> kembali ke Rencanakan Minggu (9)
 ```
 
-Project mengisi rencana minggu dengan tugas-tugas kecil. Habit muncul di Hari Ini setiap harinya.
+Questline mengisi rencana minggu dengan tugas-tugas kecil. Habit muncul di Hari Ini setiap harinya.
 
 ## Peta navigasi
 
@@ -36,9 +36,9 @@ Masuk (1) <-> Daftar (2) -> Selamat Datang (3)
      |    |- Template Quest: Paket Persiapan (6)
      |    |- Rencanakan Minggu (9)
      |    '- Review Minggu (10)
-     '- Project (11)
-          |- Buat Project (12)
-          '- Detail Project (13)
+     '- Questline (11)
+          |- Buat Questline (12)
+          '- Detail Questline (13)
 
    HABIT (14)
      |- Tambah/Ubah Habit (15)
@@ -128,21 +128,21 @@ Yang tertunda sudah dibereskan di sini, jadi pertanyaan yang sama tidak muncul l
 
 **Kalau minggu lalu terlewat:** review masih bisa diisi sampai hari Senin. Tidak ada hukuman.
 
-## Alur 7: Memecah project
+## Alur 7: Memecah questline
 
 **Tujuan:** mengubah pekerjaan besar menjadi langkah kecil yang jelas.
 
-1. Tab Weekly, pilih Project (11), ketuk Buat Project (12).
+1. Tab Weekly, pilih Questline (11), ketuk Buat Questline (12).
 2. Isi tujuan dan tenggat.
 3. Tulis 2-5 milestone.
 4. Tulis tugas kecil untuk milestone pertama.
-5. Sampai di Detail Project (13), ketuk **Kirim ke minggu ini**.
-6. Tugasnya muncul di Minggu (8) dan Hari Ini (4) dengan label nama project.
-7. Setiap tugas selesai, batang kemajuan project bertambah.
+5. Sampai di Detail Questline (13), ketuk **Kirim ke minggu ini**.
+6. Tugasnya muncul di Minggu (8) dan Hari Ini (4) dengan label nama questline.
+7. Setiap tugas selesai, batang kemajuan questline bertambah.
 
 **Kalau satu milestone selesai:** aplikasi mengajak mengisi tugas untuk milestone berikutnya.
 
-**Kalau semua tugas selesai:** aplikasi bertanya apakah project sudah selesai atau masih ada yang kurang.
+**Kalau semua tugas selesai:** aplikasi bertanya apakah questline sudah selesai atau masih ada yang kurang.
 
 ## Alur 8: Menjalankan habit
 

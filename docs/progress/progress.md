@@ -61,3 +61,5 @@
 - Mulai tahap 6 (arsitektur dan database). Keputusan Ryal: XP, level, dan streak dihitung di aplikasi, dan XP disimpan sebagai riwayat. Lihat ../rancangan-aplikasi/arsitektur.md.
 - Keputusan Ryal: project punya dua bentuk, Bertahap (milestone) dan Daftar (kelompok bebas, misalnya per mata kuliah). Lihat ../rancangan-aplikasi/fitur.md. Wireframe layar 12-1 dan 13 belum disesuaikan.
 - Tahap 6: susunan 10 tabel database dicatat di ../rancangan-aplikasi/arsitektur.md. Keputusan Ryal: fokus tidak memakai tabel sendiri. Nama fitur Project sedang dicari penggantinya.
+- Keputusan Ryal: fitur Project berganti nama menjadi Questline, di layar maupun di database (tabel `questlines`). Dokumen di docs/rancangan-aplikasi sudah disesuaikan; wireframe belum.
+- Keputusan Ryal: saat questline dihapus, tugasnya ikut terhapus setelah konfirmasi, tetapi XP yang sudah didapat tetap ada. Topik tabel database selesai; lanjut ke keamanan data per akun.

@@ -18,7 +18,7 @@ Tahap 2 grandplan. Rancangan fitur selesai didiskusikan (23 Desember 2026); rinc
 - Tugas bisa punya sub-tugas (langkah kecil di dalam tugas), masuk rilis pertama.
 - XP hanya diberikan saat tugas utama selesai, bukan per sub-tugas.
 - Tambah Cepat: ketik judul, lalu pilih hari dan kategori lewat tombol. **Ditunda:** mengenali ketikan seperti "rapat besok".
-- Susunan project: project, milestone, tugas, lalu sub-tugas. Ada batang kemajuan, tanpa bagan jadwal. Review mingguan berupa daftar dan angka, tanpa grafik.
+- Susunan questline: questline, milestone, tugas, lalu sub-tugas. Ada batang kemajuan, tanpa bagan jadwal. Review mingguan berupa daftar dan angka, tanpa grafik.
 
 **Pertama kali dibuka di Android:** ada perkenalan aplikasi sebelum layar masuk atau daftar.
 
@@ -54,7 +54,9 @@ Disetujui Ryal, 24 Desember 2026. Idenya seperti mengambil quest dari papan guil
 - Usulan: 4-5 paket di rilis pertama, tersimpan di aplikasi agar bisa dipakai offline.
 - Paket Harian dibuka dari Hari Ini, lewat tombol Papan Quest. Paket Persiapan dibuka dari tab Weekly, karena menyangkut beberapa hari (disetujui Ryal).
 
-## Bentuk project
+## Bentuk questline
+
+Nama fitur ini sebelumnya Project, lalu diganti menjadi **Questline** (sama dalam Bahasa Indonesia dan Inggris). Questline adalah kumpulan tugas dengan satu tujuan, sedangkan Quest adalah satu tugas siap ambil.
 
 Disetujui Ryal, 24 Desember 2026. Idenya dari kebiasaan mencatat tugas kuliah dan tenggatnya di grup WhatsApp.
 
@@ -63,10 +65,10 @@ Disetujui Ryal, 24 Desember 2026. Idenya dari kebiasaan mencatat tugas kuliah da
 | Bertahap | Milestone berurutan, lalu tugas kecil | Skripsi |
 | Daftar | Kelompok bebas tanpa urutan, lalu tugas | UAS Semester 5, dikelompokkan per mata kuliah |
 
-- Bentuknya dipilih saat membuat project.
+- Bentuknya dipilih saat membuat questline.
 - Pada bentuk Daftar, tugas yang selesai tetap terlihat dan tercoret, supaya enak di-screenshot untuk dibagikan. Fitur berbagi di dalam aplikasi tidak dibuat.
-- Tugas baru di dalam project otomatis mengikuti kategori project-nya, dan bisa diubah per tugas. Jadi filter Kuliah di layar Cari menampilkan semua tugas kuliah, baik di dalam maupun di luar project.
-- Tab Weekly mengingat pilihan terakhir (`Minggu` atau `Project`), supaya daftar tugas cepat dibuka saat musim ujian.
+- Tugas baru di dalam questline otomatis mengikuti kategori questline-nya, dan bisa diubah per tugas. Jadi filter Kuliah di layar Cari menampilkan semua tugas kuliah, baik di dalam maupun di luar questline.
+- Tab Weekly mengingat pilihan terakhir (`Minggu` atau `Questline`), supaya daftar tugas cepat dibuka saat musim ujian.
 
 ## Bahasa
 
@@ -83,11 +85,11 @@ Disetujui Ryal, 24 Desember 2026.
 - **Rencana Mingguan:** lihat sisa minggu lalu, pilih 1-3 fokus minggu ini, lalu sebar tugas ke hari-hari.
 - **Harian:** "Rencanakan Hari Ini" mengambil dari rencana minggu itu.
 - **Review Mingguan:** yang selesai, yang tertunda (jadwalkan ulang atau hapus), rekap habit, dan bonus XP.
-- **Project:** isi tujuan dan tenggat, dipandu memecah menjadi milestone lalu tugas kecil, dengan progress bar otomatis.
+- **Questline:** isi tujuan dan tenggat, dipandu memecah menjadi milestone lalu tugas kecil, dengan progress bar otomatis.
   - **Kirim ke minggu ini** hanya mengirim tugas yang belum punya hari dari milestone yang sedang berjalan. Tugasnya masuk ke Belum dijadwalkan, lalu harinya dipilih di layar Minggu (disetujui Ryal, 24 Desember 2026).
 - **Empat tab (disetujui):** Hari Ini, Weekly, Habit, Karakter.
-  - Project ada di dalam tab Weekly, sebagai pilihan `Minggu | Project`.
-  - Tugas project tetap muncul di Hari Ini dan rencana minggu, dengan label nama project.
+  - Questline ada di dalam tab Weekly, sebagai pilihan `Minggu | Questline`.
+  - Tugas questline tetap muncul di Hari Ini dan rencana minggu, dengan label nama questline.
   - Habit dikelola di tab Habit (riwayat dan streak); centang harian juga bisa dari Hari Ini.
 
 ## Gamifikasi RPG (rilis pertama)

@@ -11,8 +11,8 @@ Urutan sesuai urutan pengerjaan.
 | [B. Hari Ini dan tugas](#section-b-hari-ini-dan-tugas) | 4, 5, 21, 22 | [section-b-hari-ini.ts](script-figma/section-b-hari-ini.ts) | Revisi disetujui Ryal, 24 Desember 2026 |
 | [C. Minggu](#section-c-minggu) | 8, 9, 10 | [section-c-minggu.ts](script-figma/section-c-minggu.ts) | Revisi disetujui Ryal, 24 Desember 2026 |
 | [D. Questline](#section-d-questline) | 11, 12, 13 | [section-d-questline.ts](script-figma/section-d-questline.ts) | Revisi disetujui Ryal, 24 Desember 2026 |
-| [E. Habit dan Karakter](#section-e-habit-dan-karakter) | 14, 15, 17 | [section-e-habit-karakter.ts](script-figma/section-e-habit-karakter.ts) | Direvisi 24 Desember 2026, menunggu review Ryal |
-| [A. Awal](#section-a-awal) | 24, 1, 2 | [section-a-awal.ts](script-figma/section-a-awal.ts) | Disetujui Ryal, 24 Desember 2026 |
+| [E. Habit dan Karakter](#section-e-habit-dan-karakter) | 14, 15, 17 | [section-e-habit-karakter.ts](script-figma/section-e-habit-karakter.ts) | Revisi disetujui Ryal, 24 Desember 2026 |
+| [A. Awal](#section-a-awal) | 24, 1, 2 | [section-a-awal.ts](script-figma/section-a-awal.ts) | Direvisi 24 Desember 2026, menunggu review Ryal |
 | [F. Pendukung dan web](#section-f-pendukung-dan-web) | 3, 6, 7, 16, 18, 19, 20, 23, web 4, 8, 13 | [section-f-pendukung-web.ts](script-figma/section-f-pendukung-web.ts) | Menunggu review Ryal |
 
 ## Cara menjalankan script
@@ -525,9 +525,9 @@ Kelima halaman perkenalan punya susunan yang sama: gambar, judul, satu kalimat, 
 
 ### 24-3 Perkenalan: pecah pekerjaan besar
 
-- **Fungsi:** memperkenalkan fitur Project tanpa istilah teknis.
+- **Fungsi:** memperkenalkan fitur Questline tanpa memakai istilahnya. Kalimatnya tetap memakai kata "project besar", karena pengguna baru belum mengenal istilah Questline.
 - **Fokus:** bagan dari satu pekerjaan besar menjadi bagian, lalu tugas yang bisa selesai hari ini.
-- **Isi:** satu project, tiga bagian, dan dua tugas kecil.
+- **Isi:** satu project besar, tiga bagian, dan dua tugas kecil.
 - **Alur:** geser gambar ke kiri atau ketuk Lanjut.
 - **Koneksi:** Lanjut dan geser ke 24-4.
 - **Kondisi khusus:** tidak ada.
@@ -536,7 +536,7 @@ Kelima halaman perkenalan punya susunan yang sama: gambar, judul, satu kalimat, 
 
 - **Fungsi:** menunjukkan sisi permainan yang membuat pengguna tetap semangat.
 - **Fokus:** karakter di tengah dengan hadiah di sekelilingnya.
-- **Isi:** karakter, kenaikan level, XP, Api semangat, dan habit.
+- **Isi:** karakter, kenaikan level, XP (380 dari 400, hampir naik dari level 4 ke 5), Api semangat, dan habit.
 - **Alur:** geser gambar ke kiri atau ketuk Lanjut.
 - **Koneksi:** Lanjut dan geser ke 24-5.
 - **Kondisi khusus:** tidak ada.
@@ -554,7 +554,7 @@ Kelima halaman perkenalan punya susunan yang sama: gambar, judul, satu kalimat, 
 
 - **Fungsi:** membuka akun yang sudah ada.
 - **Fokus:** isian email dan password, lalu tombol Masuk.
-- **Isi:** logo dan nama aplikasi, email kampus, password dengan tombol lihat, tombol Masuk, info internet, dan tautan Daftar.
+- **Isi:** logo dan nama aplikasi (RN Quest Log), email kampus, password dengan tombol lihat, tombol Masuk, info internet, dan tautan Daftar.
 - **Alur:** isi email dan password, lalu Masuk.
 - **Koneksi:** Masuk ke 04-1, Daftar ke 02.
 - **Kondisi khusus:**
@@ -583,7 +583,7 @@ Kelima halaman perkenalan punya susunan yang sama: gambar, judul, satu kalimat, 
 
 ### Catatan section A
 
-- Nama dan logo aplikasi belum ditentukan, jadi masih memakai tempat kosong.
+- Nama aplikasi sudah final: RN Quest Log. Logonya belum dibuat, jadi masih memakai tempat kosong.
 - Gambar di 24 memakai bentuk sederhana. Ilustrasinya dibuat di tahap Desain UI.
 - Halaman 24-1 dan 24-5 ditambahkan atas permintaan Ryal.
 - Di Figma, 24-2 sampai 24-4 hanya bisa digeser maju. Untuk mundur, ketuk titik penanda. Di aplikasi nanti, geser berfungsi dua arah.

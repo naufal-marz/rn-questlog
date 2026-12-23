@@ -25,6 +25,7 @@ Semua tabel juga punya kolom ini, jadi tidak ditulis ulang di bawah:
 | --- | --- | --- |
 | `character_name` | Nama karakter | Ya |
 | `class` | `novice`, `scholar`, `warrior`, `monk`, atau `druid`. Awalnya `novice` | Ya |
+| `seen_hints` | Petunjuk pertama kali yang sudah dilihat: `questline`, `habit`, `daily_quest`, `class`. Dikosongkan saat pengguna memilih Petunjuk di Pengaturan, sehingga semuanya muncul lagi | Tidak |
 
 Email dan password disimpan Supabase di tempat terpisah, bukan di tabel ini.
 

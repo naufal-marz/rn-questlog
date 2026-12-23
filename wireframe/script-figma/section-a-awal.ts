@@ -5,6 +5,7 @@
 
 (async () => { let bersihkan = () => {}; try {
   const NAMA_SECTION = "A. Awal"
+  const NAMA_LAMA: string[] = [] // nama section di versi sebelumnya
   const LAYAR_AWAL = "24-1"
   const WARNA_LATAR = "#EFE7C7" // latar di belakang layar
   const WARNA_LAYAR = "#FFFFFF" // isi layar HP
@@ -91,6 +92,16 @@
     surat: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M4 7l8 6 8-6"/>',
     gembok: '<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
     info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.1"/>',
+    pedang: '<path d="M20 4l-1 5-9 9-4-4 9-9zM5 13l6 6M8 16l-4 4"/>',
+    daun: '<path d="M6 18C4 10 9 5 20 4c0 11-5 16-14 14zM4 21c1-5 4-8 9-11"/>',
+    hati: '<path d="M12 20C6 16 3.5 12.5 3.5 9A4.500 4.500 0 0 1 12 7a4.500 4.500 0 0 1 8.500 2c0 3.500-2.500 7-8.500 11z"/>',
+    putus: '<path d="M7 18h10a4 4 0 0 0 .8-7.900A6 6 0 0 0 8.200 7.400M6.500 9.500A4.300 4.300 0 0 0 7 18M4 4l16 16"/>',
+    jalan: '<circle cx="13" cy="4.500" r="1.800"/><path d="M13 8l-2 6 3 3v4M11 14l-3 7M13 9l3 3h2M12 9l-4 2v3"/>',
+    meja: '<path d="M3 9h18M5 9v10M19 9v10M13 9v5h6"/>',
+    ide: '<path d="M9 18h6M10 21h4M8.500 14.500a6 6 0 1 1 7 0c-.5.5-.5 1.500-.5 3.500H9c0-2 0-3-.5-3.500z"/>',
+    baju: '<path d="M8 4L3 7l2 4 2-1v10h10V10l2 1 2-4-5-3c-1 2-7 2-8 0z"/>',
+    tahap: '<circle cx="5" cy="12" r="2.500"/><circle cx="19" cy="12" r="2.500"/><path d="M7.500 12h9"/>',
+    map: '<path d="M3 7a2 2 0 0 1 2-2h4l2 2.500h8a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
     geser: '<path d="M6 9h12M6 15h12"/>',
     kirim: '<path d="M12 19V5M6 11l6-6 6 6"/>',
   }
@@ -321,7 +332,7 @@
   const naik = kotak(p3.g, 104, 190, 120, 34, { fill: HITAM, r: 17, nama: "Level" })
   teks(naik, "Level 4 → 5", 0, 8, { s: 13, lh: 18, b: true, c: PUTIH, w: 120, rata: "CENTER" })
   teks(p3.g, "Novice", 34, 262, { s: 14, lh: 20, b: true })
-  teks(p3.g, "190 / 200 XP", 174, 264, { s: 12, c: ABU, w: 120, rata: "RIGHT" })
+  teks(p3.g, "380 / 400 XP", 174, 264, { s: 12, c: ABU, w: 120, rata: "RIGHT" })
   const bx = kotak(p3.g, 34, 290, 260, 12, { fill: SEDANG, r: 6, nama: "Batang XP" })
   kotak(bx, 0, 0, 247, 12, { fill: HITAM, r: 6, nama: "XP terisi" })
   tombol(p3.f, "Lanjut", TEPI_X, 736, ISI, true, "24-5")
@@ -373,7 +384,7 @@
   const f1 = layar("01 Masuk")
   const logo = kotak(f1, 148, 80, 64, 64, { fill: HITAM, r: 18, nama: "Tempat logo" })
   ikon(logo, "centang", 14, 14, 36, PUTIH, 2.5)
-  teks(f1, "Nama Aplikasi", TEPI_X, 154, { s: 14, lh: 20, m: true, c: ABU, w: ISI, rata: "CENTER" })
+  teks(f1, "RN Quest Log", TEPI_X, 154, { s: 14, lh: 20, m: true, c: ABU, w: ISI, rata: "CENTER" })
   teks(f1, "Selamat datang kembali", TEPI_X, 192, { s: 24, lh: 32, b: true, w: ISI, rata: "CENTER" })
   teks(f1, "Masuk untuk melanjutkan perjalananmu.", TEPI_X, 228, { s: 14, lh: 20, c: ABU, w: ISI, rata: "CENTER" })
   let y = isian(f1, 280, "Email kampus", "surat", "arka@contoh.ac.id")
@@ -432,7 +443,9 @@
   const layarLama = (s: SectionNode, no: string) => s.children.find(c => c.type === "FRAME" && nomor(c) === no && c.findAll(x => x.getPluginData(KUNCI) !== "").length > 0) as FrameNode | undefined
   const adaLayar = (s: SectionNode) => daftarLayar.some(f => !!layarLama(s, nomor(f)))
   const dipilih = figma.currentPage.selection.filter(n => n.type === "SECTION" && n !== section) as SectionNode[]
-  const senama = hal.children.filter(n => n.type === "SECTION" && n !== section && n.name === NAMA_SECTION) as SectionNode[]
+  // Nama lama tetap dikenali, supaya penggantian nama tidak membuat section ganda
+  const dikenal = (nama: string) => nama === NAMA_SECTION || NAMA_LAMA.indexOf(nama) >= 0
+  const senama = hal.children.filter(n => n.type === "SECTION" && n !== section && dikenal(n.name)) as SectionNode[]
   const calonLama = [...dipilih, ...senama].filter(adaLayar)
   const lama = calonLama[0]
   let catatan = "section baru dibuat"
@@ -462,6 +475,22 @@
     else {
       let kanan = Math.max(...letak.map(f => f.x)) + LEBAR + 80
       for (const { baru } of ditambah) { baru.x = kanan; baru.y = atas; kanan += LEBAR + 80 }
+    }
+    if (dikenal(lama.name)) lama.name = NAMA_SECTION
+    // Kotak judul ikut diganti kalau tulisannya masih nama lama
+    const judulLama = lama.children.find(c => c.type === "FRAME" && c.name === "Judul section") as FrameNode | undefined
+    if (judulLama) {
+      const tulisanLama = judulLama.children.find(c => c.type === "TEXT") as TextNode | undefined
+      if (tulisanLama && NAMA_LAMA.indexOf(tulisanLama.characters) >= 0) {
+        for (const n of judulLama.children.slice()) n.remove()
+        judulLama.resize(judul.width, judul.height)
+        for (const n of judul.children.slice()) {
+          const x = n.x, y = n.y
+          judulLama.appendChild(n)
+          n.x = x
+          n.y = y
+        }
+      }
     }
     section = lama
     sementara.remove()
@@ -508,14 +537,16 @@
     return { jadi, menunggu: Array.from(menunggu).sort() }
   }
 
-  const perluLebar = Math.max(80 + daftarLayar.length * (LEBAR + 80), ...daftarLayar.map(f => f.x + LEBAR + 80)), perluTinggi = Math.max(TINGGI + 310, ...daftarLayar.map(f => f.y + TINGGI + 80))
+  const perluLebar = Math.max(...daftarLayar.map(f => f.x + f.width + 80)), perluTinggi = Math.max(TINGGI + 310, ...daftarLayar.map(f => f.y + TINGGI + 80))
   if (!lama) section.resizeWithoutConstraints(perluLebar, perluTinggi)
-  else section.resizeWithoutConstraints(Math.max(section.width, ...daftarLayar.map(f => f.x + LEBAR + 80)), Math.max(section.height, ...daftarLayar.map(f => f.y + TINGGI + 80)))
+  else section.resizeWithoutConstraints(Math.max(section.width, ...daftarLayar.map(f => f.x + f.width + 80)), Math.max(section.height, ...daftarLayar.map(f => f.y + TINGGI + 80)))
   const hasil = await sambungkan()
   try {
     const awal = daftarLayar.find(f => f.name.startsWith(LAYAR_AWAL))
     const titik: any[] = (hal as any).flowStartingPoints
-    if (awal && !titik.some(t => t.nodeId === awal.id)) (hal as any).flowStartingPoints = [...titik, { nodeId: awal.id, name: NAMA_SECTION }]
+    const rapi = titik.map(t => ({ nodeId: t.nodeId, name: dikenal(t.name) ? NAMA_SECTION : t.name }))
+    if (awal && !rapi.some(t => t.nodeId === awal.id)) rapi.push({ nodeId: awal.id, name: NAMA_SECTION })
+    if (awal) (hal as any).flowStartingPoints = rapi
   } catch (e) { /* tidak penting: titik mulai bisa dipilih manual */ }
   hal.selection = [section]
   figma.viewport.scrollAndZoomIntoView([section])

@@ -90,7 +90,7 @@ Disetujui Ryal, 24 Desember 2026. Idenya seperti tutorial di video game: petunju
 | Class | Membuka Pilih Class | "Class memberi bonus XP 20% untuk tugas yang kategorinya sesuai. Boleh diganti kapan saja." |
 
 - Hanya satu petunjuk yang tampil dalam satu waktu.
-- **Perlu dibahas:** supaya tidak berulang di perangkat lain, database perlu mencatat petunjuk yang sudah dilihat, misalnya satu kolom baru di tabel `profiles`. Kolom ini belum ada di [database.md](database.md).
+- Petunjuk yang sudah dilihat dicatat di kolom `seen_hints` pada tabel `profiles`, supaya tidak berulang di perangkat lain. Rinciannya ada di [database.md](database.md).
 
 ## Bahasa
 

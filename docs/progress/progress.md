@@ -82,3 +82,4 @@
 - Revisi section B disetujui Ryal. Section C sudah direvisi: istilah Questline di 08, 08-2, dan 09-2, serta angka Daily Quest di 10-1 menjadi 4. Tetap 8 gambar. Menunggu review Ryal.
 - Keputusan Ryal: aplikasi memakai petunjuk pertama kali seperti tutorial di game, muncul sekali saat fitur pertama kali disentuh. Aturannya di ../rancangan-aplikasi/fitur.md. Perlu dibahas: kolom database untuk mencatat petunjuk yang sudah dilihat.
 - Revisi section C disetujui Ryal. Section E sudah direvisi: angka XP dan istilah Class, bagian Pengaturan di layar 17, serta gambar baru 14-2 (petunjuk habit) dan 17-2 (Tampilan). Sekarang 5 gambar, total 52. Menunggu review Ryal.
+- Revisi section E disetujui Ryal, termasuk kolom `seen_hints` di tabel `profiles` untuk mencatat petunjuk yang sudah dilihat (../rancangan-aplikasi/database.md). Section A sudah direvisi: nama RN Quest Log di layar 01 dan 380 / 400 XP di 24-4. Jumlahnya tetap 8 gambar. Menunggu review Ryal.

@@ -96,28 +96,51 @@ Disetujui Ryal, 24 Desember 2026.
 
 | Unsur | Aturan |
 | --- | --- |
-| XP | Sesuai kesulitan tugas: mudah 10, sedang 25, sulit 50. XP per hari dibatasi agar tidak dicurangi (angka batas belum ditentukan). |
+| XP | Sesuai kesulitan tugas: mudah 10, sedang 25, sulit 50. XP dari tugas dan habit dibatasi 200 per hari. |
 | Level | Naik seiring XP |
 | Daily Quest | Selesaikan 3 tugas, dapat bonus XP |
 | Streak (Api semangat) | Jumlah hari beruntun memenuhi Daily Quest |
-| Job/class | Seperti di Final Fantasy atau Bravely Default. Tiap job punya path, dan ada syarat untuk naik kelas. Menggantikan sistem gelar. |
+| Class | Seperti di Final Fantasy atau Bravely Default. Tiap class punya path, dan ada syarat untuk naik kelas. Menggantikan sistem gelar. |
 
 **Ditunda:** HP dan hukuman. Tugas telat hanya tidak dapat bonus.
 
-**Ditunda:** naik kelas job. Diterapkan di rilis pertama hanya jika masih ada waktu.
+**Ditunda:** kenaikan class (misalnya Scholar menjadi Sage). Diterapkan di rilis pertama hanya jika masih ada waktu.
 
-## Job/class
+### Angka XP dan level (disetujui Ryal, 24 Desember 2026)
 
-Job dipilih di level 5 dan boleh diganti (disetujui Ryal).
+| Sumber | XP |
+| --- | --- |
+| Tugas mudah, sedang, sulit | 10, 25, 50 |
+| Daily Quest selesai | 30 |
+| Habit (tombol +) | 5 |
+| Bonus streak habit hari ke-7 dan ke-30 | 50 dan 200 |
+| Review Minggu | 50 |
 
-| Job dasar | Kategori tugas | Naik kelas | Lanjutan (nanti) |
+- **Bonus class** 20% untuk tugas yang kategorinya sesuai class pengguna, menjadi 12, 30, atau 60 XP. Novice tidak mendapat bonus ini.
+- **Batas harian** 200 XP berlaku untuk tugas dan habit. Bonus tidak terkena batas. Setelah batas tercapai, tugas tetap tercatat selesai dan dihitung ke Daily Quest, dengan XP 0.
+- **Naik level:** level 1 ke 2 butuh 50 XP. Setelah itu 100 dikali level saat ini, misalnya level 4 ke 5 butuh 400 XP.
+
+| Level | Total XP | Perkiraan waktu, dengan 145 XP per hari |
+| --- | --- | --- |
+| 2 | 50 | Hari pertama |
+| 3 | 250 | Hari ke-2 |
+| 4 | 550 | Hari ke-4 |
+| 5, memilih class | 950 | Hari ke-7 |
+| 10 | 4.450 | Sekitar 1 bulan |
+| 20 | 18.950 | Sekitar 4 bulan |
+
+## Class
+
+Class dipilih di level 5 dan boleh diganti (disetujui Ryal).
+
+| Class dasar | Kategori tugas | Naik kelas | Lanjutan (nanti) |
 | --- | --- | --- | --- |
 | Scholar | Kuliah/Belajar | Sage | Archmage |
 | Warrior | Kerja | Knight | Paladin |
 | Monk | Kesehatan & Diri | Ascetic | Grandmaster |
 | Druid | Hobi & Kreativitas (termasuk merawat rumah dan tanaman) | Elder Druid | Archdruid |
 
-Semua pengguna mulai sebagai Novice. Keempat kategori ini menjadi kategori bawaan; kategori buatan sendiri dipasangkan ke salah satu job.
+Semua pengguna mulai sebagai Novice. Keempat kategori ini menjadi kategori bawaan; kategori buatan sendiri dipasangkan ke salah satu class.
 
 ## Habit tracker
 
@@ -150,11 +173,11 @@ Streak dan hadiah tiap tipe (disetujui Ryal, 23 Desember 2026):
 - Hari di luar jadwal tidak memutus streak.
 - Untuk Godaan, bonus XP hanya menghitung hari saat aplikasi dibuka, supaya hari yang tidak tercatat tidak ikut diberi hadiah.
 - Saat streak putus, rekor terbaik tetap disimpan dan pesannya menyemangati.
-- Setiap habit masuk ke salah satu dari 4 job, dan habit hari ini muncul di "Rencanakan Hari Ini".
+- Setiap habit masuk ke salah satu dari 4 class, dan habit hari ini muncul di "Rencanakan Hari Ini".
 - Kalau lupa mencatat, boleh mengisi maksimal 1 hari ke belakang. Streak baru dianggap putus setelah itu.
 - **Ditunda:** habit berbasis jumlah (misalnya minum 8 gelas).
 
 ## Masih dibahas
 
-- Syarat naik level dan naik kelas (dibahas nanti).
-- Usulan yang belum dikonfirmasi: bonus XP 20% untuk tugas sesuai job; progres job lama tersimpan saat ganti job.
+- Syarat kenaikan class (dibahas nanti).
+- Progres class lama saat ganti class (dibahas bersama kenaikan class).

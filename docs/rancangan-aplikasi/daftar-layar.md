@@ -14,7 +14,7 @@ Ada **24 layar**. Nomornya dipakai terus sampai wireframe, jadi saat memberi mas
 | Tab Hari Ini | **4 Hari Ini**, 5 Rencanakan Hari Ini, 6 Template Quest, 7 Cari dan Filter |
 | Tab Weekly | **8 Minggu**, 9 Rencanakan Minggu, 10 Review Minggu, **11 Questline**, 12 Buat Questline, 13 Detail Questline |
 | Tab Habit | **14 Habit**, 15 Tambah/Ubah Habit, 16 Detail Habit |
-| Tab Karakter | **17 Karakter**, 18 Pilih Job, 19 Kategori, 20 Akun dan Sinkronisasi |
+| Tab Karakter | **17 Karakter**, 18 Pilih Class, 19 Kategori, 20 Akun dan Sinkronisasi |
 | Dipakai di semua tab | 21 Tambah Cepat, 22 Detail Tugas, 23 Naik Level |
 
 Yang dicetak tebal adalah layar yang langsung terlihat saat sebuah tab dibuka. Layar 8 dan 11 berada di tab yang sama, dipilih lewat tombol `Minggu | Questline`.
@@ -151,6 +151,7 @@ Untuk bentuk **Daftar**, langkah 3 berisi kelompok bebas, misalnya nama mata kul
 - Daftar milestone yang bisa dibuka-tutup, berisi tugas yang bisa dicentang. Sub-tugas dibuka lewat Detail Tugas (22).
 - Tombol tambah milestone, tambah tugas, dan **kirim ke minggu ini**.
 - Menu: ubah, tandai selesai, hapus.
+- Menghapus milestone atau kelompok juga menghapus tugas di dalamnya, setelah popup peringatan.
 - **Bentuk Daftar:** tugas tampil per kelompok beserta tenggatnya. Yang selesai tetap terlihat dan tercoret. Tidak ada Langkah berikutnya.
 
 ## Tab Habit
@@ -176,7 +177,7 @@ Tiga tipe habit, dibedakan dari tombolnya:
 
 ### 15. Tambah/Ubah Habit
 - Tipe: Latihan, Ikrar, atau Godaan, masing-masing dengan satu kalimat penjelasan.
-- Ikon, nama, dan kategori (menentukan job-nya).
+- Ikon, nama, dan kategori (menentukan class-nya).
 - Jadwal (setiap hari atau hari tertentu) hanya untuk Ikrar.
 
 ### 16. Detail Habit
@@ -188,18 +189,18 @@ Tiga tipe habit, dibedakan dari tombolnya:
 ## Tab Karakter
 
 ### 17. Karakter
-- Gambar karakter, nama, job, level, batang XP.
+- Gambar karakter, nama, class, level, batang XP.
 - Api semangat sekarang dan rekornya.
 - Daily Quest hari ini.
-- Menu ke Pilih Job (18), Kategori (19), serta Akun dan Sinkronisasi (20).
+- Menu ke Pilih Class (18), Kategori (19), serta Akun dan Sinkronisasi (20).
 
-### 18. Pilih Job
+### 18. Pilih Class
 - Empat kartu: Scholar, Warrior, Monk, Druid, dengan kategori tugas masing-masing.
 - Selama belum waktunya memilih, tampil "Novice" dan syaratnya. Lihat pertanyaan nomor 3 di bawah.
 
 ### 19. Kategori
 - Empat kategori bawaan dan kategori buatan sendiri.
-- Tambah, ubah, atau hapus kategori buatan sendiri, lalu pasangkan ke salah satu job.
+- Tambah, ubah, atau hapus kategori buatan sendiri, lalu pasangkan ke salah satu class.
 
 ### 20. Akun dan Sinkronisasi
 - Nama dan email.
@@ -210,7 +211,7 @@ Tiga tipe habit, dibedakan dari tombolnya:
 
 ### 21. Tambah Cepat
 - Satu kotak nama tugas, keyboard langsung terbuka.
-- Tombol pilihan cepat: hari, kategori, kesulitan, questline. Semuanya boleh dilewati.
+- Tombol pilihan cepat: hari, tenggat, kategori, kesulitan, questline. Semuanya boleh dilewati.
 - Setelah disimpan, kotak tetap terbuka agar bisa menulis tugas berikutnya.
 - Hari terisi otomatis sesuai tempat dibuka: dari Hari Ini berarti hari ini, dari Weekly berarti belum dijadwalkan.
 
@@ -238,7 +239,7 @@ Wireframe utama dibuat untuk HP. Versi web cukup untuk layar 4, 8, dan 13, karen
 ## Keputusan Ryal (23 Desember 2026)
 
 - Tugas punya dua tanggal: *hari dikerjakan* dan *tenggat*.
-- Job boleh diganti. Pemilihannya di level 5.
+- Class boleh diganti. Pemilihannya di level 5.
 - Sub-tugas masuk rilis pertama.
 - Habit memakai tiga tipe: Latihan (+), Godaan (-), dan Ikrar (+ dan -). Ini menggantikan rancangan "hari ini bersih" dan tombol "Kambuh".
 - Di Android, perkenalan aplikasi muncul sebelum Masuk atau Daftar.

@@ -1,6 +1,11 @@
 # Arsitektur Aplikasi
 
-Tahap 6 grandplan. Status: **sedang didiskusikan**. Dokumen ini hanya berisi hal yang sudah disetujui Ryal, dan bertambah setiap satu topik selesai.
+Tahap 6 grandplan. Status: **desain final, ditetapkan Ryal, 24 Desember 2026.**
+
+Topik lain ada di dokumen terpisah:
+- Topik 5, environment, CI/CD, dan aturan rilis: [environment.md](../plan/environment.md)
+- Topik 6, uji sinkronisasi: [uji-sinkronisasi.md](../pengujian/uji-sinkronisasi.md)
+- Topik 7, pengujian aplikasi: [pengujian-aplikasi.md](../pengujian/pengujian-aplikasi.md)
 
 ## 1. Alur data dan perhitungan XP
 
@@ -28,12 +33,12 @@ Layar Flutter <-> SQLite di perangkat (HP atau browser)
 
 ## 2. Tabel database
 
-Disetujui Ryal, 24 Desember 2026. Ada 10 tabel. Rincian tipe data tiap kolom ditulis setelah semua topik selesai.
+Disetujui Ryal, 24 Desember 2026. Ada 10 tabel. Rincian kolomnya ada di [database.md](database.md).
 
 | Bagian | Tabel | Isinya |
 | --- | --- | --- |
-| Akun | `profiles` | Nama karakter dan job |
-| | `categories` | 4 kategori bawaan dan buatan sendiri, masing-masing dengan job-nya |
+| Akun | `profiles` | Nama karakter dan class |
+| | `categories` | 4 kategori bawaan dan buatan sendiri, masing-masing dengan class-nya |
 | Tugas | `questlines` | Nama, tujuan, tenggat, bentuk (Bertahap atau Daftar), fokus minggu |
 | | `questline_sections` | Milestone, atau kelompok seperti mata kuliah |
 | | `tasks` | Judul, catatan, hari dikerjakan, tenggat, prioritas, kesulitan, waktu selesai, fokus hari dan minggu |
@@ -62,6 +67,7 @@ Tanda panah berarti "menunjuk ke". Questline dan kelompok boleh kosong, jadi tug
 
 **Saat questline dihapus** (disetujui Ryal, 24 Desember 2026):
 - Aplikasi meminta konfirmasi, lalu questline dan semua tugas di dalamnya ikut terhapus.
+- Menghapus satu milestone atau kelompok juga menghapus tugas di dalamnya, setelah popup peringatan.
 - XP yang sudah didapat tetap ada, walau questline-nya belum selesai. Level tidak turun.
 - Ini berbeda dengan membatalkan centang, yang memang menarik kembali XP-nya.
 
@@ -120,7 +126,7 @@ Rilis pertama tidak memanggil API luar dan tidak menyediakan API untuk sistem la
 - Perubahan tampil tanpa menunggu internet.
 - Setiap fitur diuji untuk hal ini sebelum dilaporkan selesai.
 
-**Tarik ke bawah untuk refresh.** Pengguna bisa memaksa sinkronisasi dengan menarik layar ke bawah lalu melepasnya. Rincian berikut masih usulan:
+**Tarik ke bawah untuk refresh.** Pengguna bisa memaksa sinkronisasi dengan menarik layar ke bawah lalu melepasnya.
 - Berlaku di layar utama keempat tab, serta daftar dan detail questline.
 - Saat offline, muncul pesan singkat bahwa data tetap tersimpan di perangkat.
 - Di web ada tombol refresh di dekat status sinkron.

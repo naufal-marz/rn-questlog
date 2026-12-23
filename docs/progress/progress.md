@@ -70,3 +70,9 @@
 - Keputusan Ryal: nama aplikasi adalah RN Quest Log. Environment dan CI/CD menjadi topik 5 arsitektur, uji sinkronisasi topik 6, dan pengujian aplikasi topik 7.
 - Keputusan Ryal: jika PowerSync di web tidak lulus dalam satu hari pengujian, versi web dibuat online saja. Rincian uji sinkronisasi ditulis di ../pengujian/uji-sinkronisasi.md, menunggu review.
 - Keputusan Ryal: rencana uji sinkronisasi ditetapkan (../pengujian/uji-sinkronisasi.md). Rencana pengujian aplikasi ditulis di ../pengujian/pengujian-aplikasi.md, menunggu review.
+- Keputusan Ryal: rencana pengujian aplikasi dan jadwalnya ditetapkan. Rincian kolom database ditulis di ../rancangan-aplikasi/database.md, menunggu review.
+- Keputusan Ryal: kolom `job` di database menjadi `class`; menghapus milestone atau kelompok ikut menghapus tugasnya, setelah popup peringatan.
+- Keputusan Ryal: istilah Job berganti menjadi Class di layar maupun database. Dokumen rancangan sudah disesuaikan; wireframe belum. Angka XP dan level sedang diseimbangkan ulang.
+- Keputusan Ryal: angka XP, level, dan batas harian ditetapkan (../rancangan-aplikasi/fitur.md). Tahap 6 selesai; berikutnya tahap 7, Fondasi.
+- Keputusan Ryal: tugas yang sesuai class mendapat bonus XP 20%.
+- Keputusan Ryal: Tambah Cepat mendapat tombol Tenggat. Rancangan arsitektur dan database ditetapkan sebagai desain final. Revisi wireframe dikerjakan di thread wireframe.

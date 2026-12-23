@@ -1,6 +1,6 @@
 # Pengujian Aplikasi
 
-Topik 7 tahap arsitektur. Status: **usulan, menunggu review Ryal.** Sinkronisasi punya dokumen sendiri: [uji-sinkronisasi.md](uji-sinkronisasi.md).
+Topik 7 tahap arsitektur. Status: **ditetapkan Ryal, 24 Desember 2026.** Target waktu buka boleh disesuaikan setelah diukur. Sinkronisasi punya dokumen sendiri: [uji-sinkronisasi.md](uji-sinkronisasi.md).
 
 ## Tujuan
 
@@ -44,7 +44,8 @@ Memastikan aplikasi benar, cepat, aman, dan mudah dipakai sebelum dirilis, denga
 | --- | --- | --- |
 | Setiap pull request | Tes otomatis | Boleh digabung atau tidak |
 | Setiap fitur selesai | Uji fitur di lokal | Boleh naik ke staging atau tidak |
+| Sekitar 2 Jan, setelah to-do list selesai | Teman mulai mencoba di staging | Masalah yang perlu diperbaiki lebih awal |
 | Tahap 10 (target 4 Jan) | Semua parameter di staging | Boleh naik ke production atau tidak |
-| Setelah rilis | Cek singkat di production: masuk, tambah tugas, sinkron | Tetap dipakai atau dikembalikan ke versi sebelumnya |
+| Setelah rilis (target 5 Jan) | Cek singkat di production: masuk, tambah tugas, sinkron | Tetap dipakai atau dikembalikan ke versi sebelumnya |
 
 **Aturan akhir:** aplikasi boleh rilis jika tidak ada bug kritis atau berat, dan parameter tes otomatis, fungsi, tampilan langsung berubah, dan keamanan lolos semua. Parameter lain yang meleset boleh rilis atas keputusan Ryal, dengan catatan.

@@ -45,7 +45,7 @@ Masuk (1) <-> Daftar (2) -> Selamat Datang (3)
      '- Detail Habit (16)
 
    KARAKTER (17)
-     |- Pilih Job (18)
+     |- Pilih Class (18)
      |- Kategori (19)
      '- Akun dan Sinkronisasi (20)
 

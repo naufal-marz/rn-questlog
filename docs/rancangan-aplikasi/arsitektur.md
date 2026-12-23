@@ -64,3 +64,29 @@ Tanda panah berarti "menunjuk ke". Questline dan kelompok boleh kosong, jadi tug
 - Aplikasi meminta konfirmasi, lalu questline dan semua tugas di dalamnya ikut terhapus.
 - XP yang sudah didapat tetap ada, walau questline-nya belum selesai. Level tidak turun.
 - Ini berbeda dengan membatalkan centang, yang memang menarik kembali XP-nya.
+
+## 3. Keamanan data per akun
+
+Disetujui Ryal, 24 Desember 2026.
+
+| Tempat | Penjaganya | Cara kerjanya |
+| --- | --- | --- |
+| Saat mengirim ke server | RLS Supabase (aturan akses per baris) | Server menolak perubahan pada baris yang bukan milik akun yang sedang masuk |
+| Saat mengunduh ke perangkat | Aturan sinkronisasi PowerSync | Perangkat hanya menerima baris milik akun itu |
+| Di perangkat yang dipakai bergantian | Aplikasi | Saat Keluar, database di perangkat dikosongkan |
+
+RLS [tidak berlaku saat PowerSync mengunduh data](https://docs.powersync.com/integrations/supabase/rls-and-sync-streams), jadi dua penjaga pertama harus dipasang dua-duanya.
+
+- Tugas tidak bisa dimasukkan ke questline milik akun lain.
+- Kunci rahasia server tidak disimpan di aplikasi atau GitHub. Aplikasi hanya memakai kunci publik.
+
+**Saat menekan Keluar:**
+- Semua perubahan sudah terkirim: langsung keluar, **tanpa peringatan**.
+- Masih ada perubahan yang belum terkirim: muncul peringatan berisi jumlahnya, dengan pilihan Batal (tombol utama) atau Tetap keluar dan buang perubahan.
+
+**Pembuktian saat demo:**
+1. Akun A di HP dan web: tugas yang ditambah di HP muncul di web.
+2. Akun B di perangkat lain: tidak ada data A yang terlihat.
+3. Lewat SQL di Supabase: akun B mencoba membaca dan mengubah tugas A, hasilnya kosong atau ditolak. Ini dijadikan tes otomatis.
+
+**Wajib diuji juga:** Keluar saat semua sudah tersinkron (tanpa peringatan), dan Keluar saat masih ada perubahan tertunda (ada peringatan).

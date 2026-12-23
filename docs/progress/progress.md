@@ -63,3 +63,4 @@
 - Tahap 6: susunan 10 tabel database dicatat di ../rancangan-aplikasi/arsitektur.md. Keputusan Ryal: fokus tidak memakai tabel sendiri. Nama fitur Project sedang dicari penggantinya.
 - Keputusan Ryal: fitur Project berganti nama menjadi Questline, di layar maupun di database (tabel `questlines`). Dokumen di docs/rancangan-aplikasi sudah disesuaikan; wireframe belum.
 - Keputusan Ryal: saat questline dihapus, tugasnya ikut terhapus setelah konfirmasi, tetapi XP yang sudah didapat tetap ada. Topik tabel database selesai; lanjut ke keamanan data per akun.
+- Keputusan Ryal: pengamanan data di tiga tempat dan cara pembuktiannya saat demo disetujui. Peringatan saat Keluar hanya muncul jika ada perubahan yang belum terkirim. Lanjut ke struktur kode Flutter.

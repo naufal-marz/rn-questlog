@@ -1,10 +1,11 @@
-// Wireframe section B. Hari Ini dan tugas (7 gambar)
+// Wireframe section B. Hari Ini dan tugas (8 gambar)
 // Cara pakai: di Scripter tekan + (script baru), tempel seluruh isi file ini, lalu tekan Run.
 // Kalau section ini sudah ada di halaman yang dibuka, isi setiap layarnya ditimpa di tempat yang sama.
 // Perubahan yang kamu buat sendiri DI DALAM layar ikut tertimpa. Yang ada di luar layar tidak disentuh.
 
 (async () => { let bersihkan = () => {}; try {
   const NAMA_SECTION = "B. Hari Ini dan tugas"
+  const NAMA_LAMA: string[] = [] // nama section di versi sebelumnya
   const LAYAR_AWAL = "05-1"
   const WARNA_LATAR = "#EFE7C7" // latar di belakang layar
   const WARNA_LAYAR = "#FFFFFF" // isi layar HP
@@ -13,6 +14,7 @@
   const HITAM = "#1F1F1F", ABU = "#6B6B6B", GARIS = "#E4E4E4", TEPI = "#BDBDBD", MUDA = "#F2F2F2", SEDANG = "#D6D6D6", PUTIH = "#FFFFFF"
   const LEBAR = 360, TINGGI = 800, TEPI_X = 16, ISI = 328
   const KUNCI = "wireframe-tujuan"
+  const KUNCI_GERAK = "wireframe-gerak"
 
   type Induk = FrameNode | SectionNode
   type Gaya = { fill?: string, opacity?: number, stroke?: string, tebal?: number, putus?: boolean, r?: number, nama?: string }
@@ -211,8 +213,8 @@
   section.y = bawah ? bawah + 200 : 0
 
   // ---------- 4. Layar ----------
-  function kartuKarakter(f: FrameNode, level: string, xp: string, isi: number, streak: string, quest: string) {
-    const k = kotak(f, TEPI_X, 96, ISI, 72, { fill: MUDA, r: 12, nama: "Kartu karakter" })
+  function kartuKarakter(f: FrameNode, level: string, xp: string, isi: number, streak: string, quest: string, turun = 0) {
+    const k = kotak(f, TEPI_X, 96 + turun, ISI, 72, { fill: MUDA, r: 12, nama: "Kartu karakter" })
     const a = kotak(k, 12, 14, 44, 44, { fill: SEDANG, r: 22, nama: "Gambar karakter" })
     ikon(a, "orang", 11, 11, 22)
     teks(k, level, 68, 10, { s: 13, b: true })
@@ -239,7 +241,7 @@
     teks(r, nama, 34, 5, { s: 14, m: !o.selesai, c: o.selesai ? ABU : HITAM, coret: o.selesai })
     teks(r, ket, 34, 25, { s: 12, c: ABU })
     if (o.label) {
-      const k = kotak(r, 200, 14, 40, 20, { stroke: ABU, r: 10, nama: "Label project" })
+      const k = kotak(r, 200, 14, 40, 20, { stroke: ABU, r: 10, nama: "Label questline" })
       const t = teks(k, o.label, 8, 2, { s: 11, lh: 16 })
       k.resize(Math.ceil(t.width) + 16, 20)
       k.x = ISI - k.width
@@ -262,10 +264,11 @@
     return y + tinggi
   }
 
-  function isiHariIni(f: FrameNode) {
+  // "turun" menggeser isi ke bawah, dipakai saat layar ditarik untuk refresh
+  function isiHariIni(f: FrameNode, turun = 0) {
     kepalaHariIni(f)
-    kartuKarakter(f, "Lv 4 Novice", "120 / 200 XP", 0.6, "5 hari", "Daily Quest 2/3")
-    let y = judulBagian(f, 176, "Fokus", "1 dari 3 selesai")
+    kartuKarakter(f, "Lv 4 Novice", "120 / 400 XP", 0.3, "5 hari", "Daily Quest 2/3", turun)
+    let y = judulBagian(f, 176 + turun, "Fokus", "1 dari 3 selesai")
     y = tugas(f, y, "Tulis latar belakang", "Sub-tugas 2/5 · tenggat Jum", { label: "Skripsi" })
     y = tugas(f, y, "Kirim laporan mingguan", "Kerja · sedang, 25 XP")
     y = tugas(f, y, "Bayar tagihan internet", "Selesai · +10 XP", { selesai: true })
@@ -284,13 +287,15 @@
   // 04-1 Hari Ini, terisi
   const f41 = layar("04-1 Hari Ini: terisi")
   isiHariIni(f41)
+  // Menarik judul ke bawah menuju 04-3
+  ke(kotak(f41, 0, 30, 270, 62, { nama: "Area tarik ke bawah" }), "04-3").setPluginData(KUNCI_GERAK, "BOTTOM")
   tombolTambah(f41)
   menuBawah(f41, 0)
 
   // 04-2 Hari Ini, kosong
   const f42 = layar("04-2 Hari Ini: kosong")
   kepalaHariIni(f42)
-  kartuKarakter(f42, "Lv 1 Novice", "0 / 100 XP", 0, "0 hari", "Daily Quest 0/3")
+  kartuKarakter(f42, "Lv 1 Novice", "0 / 50 XP", 0, "0 hari", "Daily Quest 0/3")
   const g = kotak(f42, 132, 220, 96, 96, { stroke: TEPI, tebal: 1.5, putus: true, r: 48, nama: "Tempat ilustrasi" })
   ikon(g, "matahari", 30, 30, 36, ABU)
   teks(f42, "Apa satu hal terpenting\nhari ini?", TEPI_X, 336, { s: 20, lh: 28, b: true, w: ISI, rata: "CENTER" })
@@ -301,6 +306,16 @@
   tombol(f42, "Ambil dari Papan Quest", TEPI_X, 554, ISI, false, "06")
   tombolTambah(f42)
   menuBawah(f42, 0)
+
+  // 04-3 Hari Ini, sedang ditarik ke bawah untuk refresh
+  const f43 = layar("04-3 Hari Ini: tarik untuk refresh")
+  isiHariIni(f43, 60)
+  const segar = ke(kotak(f43, TEPI_X, 98, ISI, 46, { nama: "Sedang menyinkronkan (ketuk untuk selesai)" }), "04-1")
+  const bulat = kotak(segar, 88, 5, 36, 36, { fill: PUTIH, stroke: TEPI, tebal: 1.5, r: 18, nama: "Lingkaran putar" })
+  ikon(bulat, "ulang", 8, 8, 20, HITAM, 2)
+  teks(segar, "Menyinkronkan...", 134, 13, { s: 13, lh: 20, m: true })
+  tombolTambah(f43)
+  menuBawah(f43, 0)
 
   // 05-1 Rencanakan Hari Ini: bereskan kemarin
   const f51 = layar("05-1 Rencanakan Hari Ini: bereskan kemarin")
@@ -384,7 +399,7 @@
 
   // 21 Tambah Cepat
   const f21 = layar("21 Tambah Cepat")
-  const l21 = lembar(f21, 276)
+  const l21 = lembar(f21, 234)
   const input = kotak(l21, TEPI_X, 24, 272, 48, { stroke: HITAM, tebal: 1.75, r: 12, nama: "Isian judul tugas" })
   const ketik = teks(input, "Pesan tiket kereta", 14, 14, { s: 14, lh: 20, m: true })
   kotak(input, 16 + Math.ceil(ketik.width), 14, 1.5, 20, { fill: HITAM, nama: "Kursor" })
@@ -392,15 +407,16 @@
   ikon(kirim, "kirim", 13, 13, 22, PUTIH, 2)
   const pilihan: [string, string[], number][] = [
     ["Hari", ["Hari ini", "Besok", "Pilih tanggal"], 0],
+    ["Tenggat", ["Tanpa tenggat", "Pilih tanggal"], 0],
     ["Kategori", ["Kuliah", "Kerja", "Diri", "Hobi"], 2],
     ["Kesulitan", ["Mudah", "Sedang", "Sulit"], 0],
-    ["Project", ["Tanpa project", "Pilih"], 0],
+    ["Questline", ["Tanpa questline", "Pilih"], 0],
   ]
   pilihan.forEach(([label, isi, aktif], i) => {
     teks(l21, label, TEPI_X, 91 + i * 42, { s: 12, c: ABU })
     barisPil(l21, isi, 88, 84 + i * 42, aktif)
   })
-  teks(l21, "Hanya judul yang wajib. Kotak tetap terbuka setelah simpan.", TEPI_X, 254, { s: 11, c: ABU })
+  teks(l21, "Hanya judul yang wajib. Kotak tetap terbuka setelah simpan.", TEPI_X, 296, { s: 11, c: ABU })
   const kb = kotak(f21, 0, 562, LEBAR, 238, { fill: SEDANG, nama: "Keyboard HP" })
   for (const [i, n] of [10, 9, 7].entries()) {
     const mulai = (LEBAR - (n * 34 - 5)) / 2
@@ -433,7 +449,7 @@
   y += 42
   const rincian: [string, string, string][] = [
     ["Hari dikerjakan", "Rab, 23 Des", ""], ["Tenggat", "Jum, 25 Des", ""], ["Prioritas", "Tinggi", ""],
-    ["Kesulitan", "Sulit · 50 XP", ""], ["Kategori", "Kuliah", "19"], ["Project", "Skripsi · Bab 1", "13"], ["Catatan", "Pakai format kampus", ""],
+    ["Kesulitan", "Sulit · 50 XP", ""], ["Kategori", "Kuliah", "19"], ["Questline", "Skripsi · Bab 1", "13"], ["Catatan", "Pakai format kampus", ""],
   ]
   kotak(l22, TEPI_X, y, ISI, 1, { fill: GARIS, nama: "Garis" })
   for (const [label, nilai, tujuan] of rincian) {
@@ -452,7 +468,9 @@
   const layarLama = (s: SectionNode, no: string) => s.children.find(c => c.type === "FRAME" && nomor(c) === no && c.findAll(x => x.getPluginData(KUNCI) !== "").length > 0) as FrameNode | undefined
   const adaLayar = (s: SectionNode) => daftarLayar.some(f => !!layarLama(s, nomor(f)))
   const dipilih = figma.currentPage.selection.filter(n => n.type === "SECTION" && n !== section) as SectionNode[]
-  const senama = hal.children.filter(n => n.type === "SECTION" && n !== section && n.name === NAMA_SECTION) as SectionNode[]
+  // Nama lama tetap dikenali, supaya penggantian nama tidak membuat section ganda
+  const dikenal = (nama: string) => nama === NAMA_SECTION || NAMA_LAMA.indexOf(nama) >= 0
+  const senama = hal.children.filter(n => n.type === "SECTION" && n !== section && dikenal(n.name)) as SectionNode[]
   const calonLama = [...dipilih, ...senama].filter(adaLayar)
   const lama = calonLama[0]
   let catatan = "section baru dibuat"
@@ -483,6 +501,7 @@
       let kanan = Math.max(...letak.map(f => f.x)) + LEBAR + 80
       for (const { baru } of ditambah) { baru.x = kanan; baru.y = atas; kanan += LEBAR + 80 }
     }
+    if (dikenal(lama.name)) lama.name = NAMA_SECTION
     section = lama
     sementara.remove()
     catatan = "section lama ditimpa di tempat"
@@ -510,24 +529,34 @@
         const aksi: any = target
           ? { type: "NODE", destinationId: target.id, navigation: "NAVIGATE", transition: null, preserveScrollPosition: false }
           : { type: "BACK" }
-        const reaksi: any = [{ action: aksi, actions: [aksi], trigger: { type: "ON_CLICK" } }]
-        const node: any = n
-        if (node.setReactionsAsync) await node.setReactionsAsync(reaksi)
-        else node.reactions = reaksi
+        const pasang = async (a: any, pemicu: string) => {
+          const reaksi: any = [{ action: a, actions: [a], trigger: { type: pemicu } }]
+          const node: any = n
+          if (node.setReactionsAsync) await node.setReactionsAsync(reaksi)
+          else node.reactions = reaksi
+        }
+        const arah = n.getPluginData(KUNCI_GERAK)
+        try {
+          if (!arah) throw "klik"
+          // Geser (drag) ke kiri atau kanan
+          await pasang({ ...aksi, transition: { type: "PUSH", direction: arah, matchLayers: false, duration: 0.3, easing: { type: "EASE_OUT" } } }, "ON_DRAG")
+        } catch (e) { await pasang(aksi, "ON_CLICK") }
         jadi++
       }
     }
     return { jadi, menunggu: Array.from(menunggu).sort() }
   }
 
-  const perluLebar = Math.max(80 + daftarLayar.length * (LEBAR + 80), ...daftarLayar.map(f => f.x + LEBAR + 80)), perluTinggi = Math.max(TINGGI + 180, ...daftarLayar.map(f => f.y + TINGGI + 80))
+  const perluLebar = Math.max(...daftarLayar.map(f => f.x + f.width + 80)), perluTinggi = Math.max(TINGGI + 180, ...daftarLayar.map(f => f.y + TINGGI + 80))
   if (!lama) section.resizeWithoutConstraints(perluLebar, perluTinggi)
-  else section.resizeWithoutConstraints(Math.max(section.width, ...daftarLayar.map(f => f.x + LEBAR + 80)), Math.max(section.height, ...daftarLayar.map(f => f.y + TINGGI + 80)))
+  else section.resizeWithoutConstraints(Math.max(section.width, ...daftarLayar.map(f => f.x + f.width + 80)), Math.max(section.height, ...daftarLayar.map(f => f.y + TINGGI + 80)))
   const hasil = await sambungkan()
   try {
     const awal = daftarLayar.find(f => f.name.startsWith(LAYAR_AWAL))
     const titik: any[] = (hal as any).flowStartingPoints
-    if (awal && !titik.some(t => t.nodeId === awal.id)) (hal as any).flowStartingPoints = [...titik, { nodeId: awal.id, name: NAMA_SECTION }]
+    const rapi = titik.map(t => ({ nodeId: t.nodeId, name: dikenal(t.name) ? NAMA_SECTION : t.name }))
+    if (awal && !rapi.some(t => t.nodeId === awal.id)) rapi.push({ nodeId: awal.id, name: NAMA_SECTION })
+    if (awal) (hal as any).flowStartingPoints = rapi
   } catch (e) { /* tidak penting: titik mulai bisa dipilih manual */ }
   hal.selection = [section]
   figma.viewport.scrollAndZoomIntoView([section])

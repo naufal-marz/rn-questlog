@@ -77,3 +77,4 @@
 - Keputusan Ryal: tugas yang sesuai class mendapat bonus XP 20%.
 - Keputusan Ryal: Tambah Cepat mendapat tombol Tenggat. Rancangan arsitektur dan database ditetapkan sebagai desain final. Revisi wireframe dikerjakan di thread wireframe.
 - Revisi wireframe dimulai (urutan D, B, C, E, A, F), daftar perubahannya disetujui Ryal. Section D sudah direvisi: istilah Questline, dua bentuk (Bertahap dan Daftar), dan popup hapus. Sekarang 10 gambar, total 49. Menunggu review Ryal.
+- Revisi section D disetujui Ryal. Section B sudah direvisi: angka XP baru, tombol Tenggat di Tambah Cepat, istilah Questline, dan gambar baru 04-3 (tarik ke bawah untuk refresh). Sekarang 8 gambar, total 50. Menunggu review Ryal.

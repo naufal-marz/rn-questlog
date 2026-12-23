@@ -8,9 +8,9 @@ Urutan sesuai urutan pengerjaan.
 
 | Section | Layar | Script | Status |
 | --- | --- | --- | --- |
-| [B. Hari Ini dan tugas](#section-b-hari-ini-dan-tugas) | 4, 5, 21, 22 | [section-b-hari-ini.ts](script-figma/section-b-hari-ini.ts) | Tata letak disetujui Ryal, 24 Desember 2026 |
+| [B. Hari Ini dan tugas](#section-b-hari-ini-dan-tugas) | 4, 5, 21, 22 | [section-b-hari-ini.ts](script-figma/section-b-hari-ini.ts) | Direvisi 24 Desember 2026, menunggu review Ryal |
 | [C. Minggu](#section-c-minggu) | 8, 9, 10 | [section-c-minggu.ts](script-figma/section-c-minggu.ts) | Sudah dijalankan Ryal di Figma, 24 Desember 2026 |
-| [D. Questline](#section-d-questline) | 11, 12, 13 | [section-d-questline.ts](script-figma/section-d-questline.ts) | Direvisi 24 Desember 2026, menunggu review Ryal |
+| [D. Questline](#section-d-questline) | 11, 12, 13 | [section-d-questline.ts](script-figma/section-d-questline.ts) | Revisi disetujui Ryal, 24 Desember 2026 |
 | [E. Habit dan Karakter](#section-e-habit-dan-karakter) | 14, 15, 17 | [section-e-habit-karakter.ts](script-figma/section-e-habit-karakter.ts) | Disetujui Ryal, 24 Desember 2026 |
 | [A. Awal](#section-a-awal) | 24, 1, 2 | [section-a-awal.ts](script-figma/section-a-awal.ts) | Disetujui Ryal, 24 Desember 2026 |
 | [F. Pendukung dan web](#section-f-pendukung-dan-web) | 3, 6, 7, 16, 18, 19, 20, 23, web 4, 8, 13 | [section-f-pendukung-web.ts](script-figma/section-f-pendukung-web.ts) | Menunggu review Ryal |
@@ -37,7 +37,7 @@ Hal yang berlaku untuk semua section:
 
 ## Section B: Hari Ini dan tugas
 
-7 gambar untuk 4 layar. Layar awal: 05-1. Pratinjau: [section-b-pratinjau.png](section-b-pratinjau.png).
+8 gambar untuk 4 layar. Layar awal: 05-1. Pratinjau: [section-b-pratinjau.png](section-b-pratinjau.png).
 
 ### Gambaran alur
 
@@ -66,7 +66,8 @@ Jika hari ini belum punya tugas, yang tampil adalah 04-2 (kosong).
 - **Koneksi:**
   - Datang dari 05-3, atau dari tombol Lewati.
   - Tugas ke 22, tombol + ke 21, ikon daftar ke 05-1.
-  - Label "Skripsi" ke 13 Detail Project, kartu karakter ke 17, ikon cari ke 7, "Lihat semua" ke 14.
+  - Tarik judul "Hari Ini" ke bawah ke 04-3.
+  - Label "Skripsi" ke 13 Detail Questline, kartu karakter ke 17, ikon cari ke 7, "Lihat semua" ke 14.
 - **Kondisi khusus:** bagian Terlambat hilang jika tidak ada tugas telat. Jika isinya lebih panjang dari layar, daftar bisa digulir, sedangkan menu bawah dan tombol + tetap di tempat.
 
 ### 04-2 Hari Ini: kosong
@@ -77,6 +78,19 @@ Jika hari ini belum punya tugas, yang tampil adalah 04-2 (kosong).
 - **Alur:** pilih salah satu dari tiga jalan: tulis satu tugas, dipandu langkah demi langkah, atau ambil quest ringan untuk hari ini.
 - **Koneksi:** isian ke 21, Rencanakan Hari Ini ke 05-1, Ambil dari Papan Quest ke 6 (Paket Harian).
 - **Kondisi khusus:** contoh ini memakai pengguna baru (level 1, 0 XP).
+
+### 04-3 Hari Ini: tarik untuk refresh
+
+- **Fungsi:** memaksa sinkronisasi, misalnya setelah mengubah tugas di web.
+- **Fokus:** tanda "Menyinkronkan..." yang muncul di antara judul dan kartu karakter.
+- **Isi:** sama dengan 04-1, tetapi isinya turun karena sedang ditarik.
+- **Alur:** tarik layar ke bawah, lalu lepas. Setelah selesai, isinya naik kembali dan data terbaru tampil.
+- **Koneksi:** dibuka dari 04-1. Di prototype, ketuk "Menyinkronkan..." untuk kembali ke 04-1.
+- **Kondisi khusus:**
+  - Berlaku di layar utama keempat tab (04, 08, 14, 17), serta daftar dan detail questline (11, 13, 13-2). Hanya layar ini yang digambar.
+  - Saat offline, muncul pesan singkat di bawah layar: "Kamu sedang offline. Data tetap tersimpan di perangkat."
+  - Di web, gerakan ini diganti tombol refresh di dekat status sinkron.
+  - Perubahan sehari-hari tetap terkirim sendiri, jadi pengguna tidak wajib menarik layar.
 
 ### 05-1 Rencanakan Hari Ini: bereskan kemarin
 
@@ -109,22 +123,23 @@ Jika hari ini belum punya tugas, yang tampil adalah 04-2 (kosong).
 
 - **Fungsi:** mencatat tugas dalam beberapa detik sebelum lupa.
 - **Fokus:** isian judul. Keyboard langsung terbuka.
-- **Isi:** isian judul, tombol simpan, dan pilihan hari, kategori, kesulitan, serta project.
+- **Isi:** isian judul, tombol simpan, dan pilihan hari, tenggat, kategori, kesulitan, serta questline.
 - **Alur:** ketik judul, tekan simpan. Kotak tetap terbuka untuk tugas berikutnya.
 - **Koneksi:** dibuka dari tombol + di semua tab, kecuali Habit. Ketuk bagian redup untuk menutup dan kembali ke layar sebelumnya.
-- **Kondisi khusus:** hanya judul yang wajib. Tombol simpan tidak aktif selama judul kosong. "Hari ini" terpilih otomatis jika dibuka dari Hari Ini.
+- **Kondisi khusus:** hanya judul yang wajib. Tombol simpan tidak aktif selama judul kosong. "Hari ini" terpilih otomatis jika dibuka dari Hari Ini. Tenggat awalnya kosong, dan berbeda dari hari dikerjakan.
 
 ### 22 Detail Tugas
 
 - **Fungsi:** melengkapi tugas dan memecahnya menjadi langkah kecil.
 - **Fokus:** judul dan daftar sub-tugas.
-- **Isi:** judul, sub-tugas dengan batang kemajuan, lalu hari dikerjakan, tenggat, prioritas, kesulitan, kategori, project, dan catatan.
+- **Isi:** judul, sub-tugas dengan batang kemajuan, lalu hari dikerjakan, tenggat, prioritas, kesulitan, kategori, questline, dan catatan.
 - **Alur:** centang sub-tugas satu per satu, geser untuk mengubah urutan, ketuk rincian untuk mengubahnya. XP diberikan saat tugas utamanya ditandai selesai.
-- **Koneksi:** dibuka dari tugas mana pun. Project ke 13, Kategori ke 19, Tandai selesai ke 04-1, tanda silang kembali ke layar sebelumnya.
+- **Koneksi:** dibuka dari tugas mana pun. Questline ke 13, Kategori ke 19, Tandai selesai ke 04-1, tanda silang kembali ke layar sebelumnya.
 - **Kondisi khusus:** jika semua sub-tugas selesai, aplikasi menawarkan untuk menandai tugasnya selesai. Setelah menghapus tugas, ada pilihan Urungkan beberapa detik.
 
 ### Catatan section B
 
+- Angka XP mengikuti [fitur.md](../docs/rancangan-aplikasi/fitur.md): level 1 ke 2 butuh 50 XP, dan level 4 ke 5 butuh 400 XP.
 - Tombol menuju layar 6, 7, 13, 14, 17, dan 19 menunggu section lain. Tab Weekly (layar 8) tersambung setelah section C dijalankan.
 - Ikon daftar di 04 adalah tambahan baru, supaya Rencanakan Hari Ini bisa dibuka lagi setelah dilewati.
 

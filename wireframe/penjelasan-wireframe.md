@@ -8,9 +8,9 @@ Urutan sesuai urutan pengerjaan.
 
 | Section | Layar | Script | Status |
 | --- | --- | --- | --- |
-| [B. Hari Ini dan tugas](#section-b-hari-ini-dan-tugas) | 4, 5, 21, 22 | [section-b-hari-ini.ts](script-figma/section-b-hari-ini.ts) | Revisi disetujui Ryal, 24 Desember 2026 |
+| [B. Hari Ini dan tugas](#section-b-hari-ini-dan-tugas) | 4, 5, 21, 22 | [section-b-hari-ini.ts](script-figma/section-b-hari-ini.ts) | Revisi disetujui Ryal, 24 Desember 2026. Gambar petunjuk 04-4 menunggu review |
 | [C. Minggu](#section-c-minggu) | 8, 9, 10 | [section-c-minggu.ts](script-figma/section-c-minggu.ts) | Revisi disetujui Ryal, 24 Desember 2026 |
-| [D. Questline](#section-d-questline) | 11, 12, 13 | [section-d-questline.ts](script-figma/section-d-questline.ts) | Revisi disetujui Ryal, 24 Desember 2026 |
+| [D. Questline](#section-d-questline) | 11, 12, 13 | [section-d-questline.ts](script-figma/section-d-questline.ts) | Revisi disetujui Ryal, 24 Desember 2026. Gambar petunjuk 11-2 menunggu review |
 | [E. Habit dan Karakter](#section-e-habit-dan-karakter) | 14, 15, 17 | [section-e-habit-karakter.ts](script-figma/section-e-habit-karakter.ts) | Revisi disetujui Ryal, 24 Desember 2026 |
 | [A. Awal](#section-a-awal) | 24, 1, 2 | [section-a-awal.ts](script-figma/section-a-awal.ts) | Direvisi 24 Desember 2026, menunggu review Ryal |
 | [F. Pendukung dan web](#section-f-pendukung-dan-web) | 3, 6, 7, 16, 18, 19, 20, 23, web 4, 8, 13 | [section-f-pendukung-web.ts](script-figma/section-f-pendukung-web.ts) | Menunggu review Ryal |
@@ -22,6 +22,8 @@ Urutan sesuai urutan pengerjaan.
 3. Hapus isi yang ada, jika ada. Salin seluruh isi file script dari folder `script-figma/`, tempel, lalu tekan **Run** (ikon segitiga).
 4. Tunggu pesan "... layar jadi". Kalau section itu belum ada, hasilnya menjadi section baru di bawah yang lain. Kalau sudah ada, isinya ditimpa di tempat yang sama.
 5. Untuk mencoba alurnya, pilih layar awal section itu, lalu tekan **Present**.
+
+Untuk menjalankan section B dan D sekaligus, pakai [section-b-dan-d.ts](script-figma/section-b-dan-d.ts). Isinya sama dengan kedua script itu, hanya dijadikan satu.
 
 Hal yang berlaku untuk semua section:
 
@@ -37,7 +39,7 @@ Hal yang berlaku untuk semua section:
 
 ## Section B: Hari Ini dan tugas
 
-8 gambar untuk 4 layar. Layar awal: 05-1. Pratinjau: [section-b-pratinjau.png](section-b-pratinjau.png).
+9 gambar untuk 4 layar. Layar awal: 05-1. Pratinjau: [section-b-pratinjau.png](section-b-pratinjau.png).
 
 ### Gambaran alur
 
@@ -91,6 +93,15 @@ Jika hari ini belum punya tugas, yang tampil adalah 04-2 (kosong).
   - Saat offline, muncul pesan singkat di bawah layar: "Kamu sedang offline. Data tetap tersimpan di perangkat."
   - Di web, gerakan ini diganti tombol refresh di dekat status sinkron.
   - Perubahan sehari-hari tetap terkirim sendiri, jadi pengguna tidak wajib menarik layar.
+
+### 04-4 Petunjuk: Daily Quest
+
+- **Fungsi:** menjelaskan Daily Quest tepat setelah pengguna merasakan tugas pertamanya selesai.
+- **Fokus:** kotak putih dengan panah ke kartu karakter yang disorot, karena angka Daily Quest ada di kartu itu.
+- **Isi:** satu kalimat penjelasan, tiga langkah menuju hadiah (satu sudah selesai), bonus 30 XP dan Api semangat, serta tombol Mengerti.
+- **Alur:** baca, lalu ketuk Mengerti. Mengetuk bagian redup juga menutupnya.
+- **Koneksi:** Mengerti ke 04-1. Di aplikasi, petunjuk ini muncul sendiri. Di prototype, pilih layar ini lalu tekan Present.
+- **Kondisi khusus:** hanya muncul sekali per akun, setelah satu tugas selesai untuk pertama kali. Karena itu, latarnya menunjukkan pengguna baru: level 1, 25 / 50 XP, dan Daily Quest 1/3.
 
 ### 05-1 Rencanakan Hari Ini: bereskan kemarin
 
@@ -255,7 +266,7 @@ Setelah review, pengguna langsung ke 09-2. Langkah 09-1 dilewati karena sisa min
 
 ## Section D: Questline
 
-10 gambar untuk 3 layar. Layar awal: 11. Pratinjau: [section-d-pratinjau.png](section-d-pratinjau.png).
+11 gambar untuk 3 layar. Layar awal: 11. Pratinjau: [section-d-pratinjau.png](section-d-pratinjau.png).
 
 Questline punya dua bentuk:
 
@@ -296,6 +307,15 @@ Langkah 12-2 sama untuk kedua bentuk, jadi hanya digambar sekali. Di prototype, 
 - **Alur:** lihat kemajuan, lalu buka satu questline atau buat yang baru.
 - **Koneksi:** kartu Skripsi dan Laporan akhir tahun ke 13, kartu UAS Semester 5 ke 13-2, Buat Questline ke 12-1, Minggu ke 08, tombol + ke 21.
 - **Kondisi khusus:** saat belum ada questline, tampil contoh singkat dan tombol Buat Questline. Kartu diurutkan dari tenggat terdekat, dan yang tanpa tenggat di bawah.
+
+### 11-2 Petunjuk: Questline
+
+- **Fungsi:** menjelaskan apa itu questline dan dua bentuknya, sebelum pengguna membuat yang pertama.
+- **Fokus:** kotak putih dengan panah ke pilihan Questline yang disorot.
+- **Isi:** satu kalimat penjelasan, dua kartu kecil bergambar (Bertahap dan Daftar), dan tombol Mengerti. Gambarnya sama dengan kartu pilihan di 12-1, supaya langsung dikenali nanti.
+- **Alur:** baca, lalu ketuk Mengerti. Mengetuk bagian redup juga menutupnya.
+- **Koneksi:** Mengerti ke 11. Di aplikasi, petunjuk ini muncul sendiri. Di prototype, pilih layar ini lalu tekan Present.
+- **Kondisi khusus:** hanya muncul sekali per akun, saat subtab Questline pertama kali dibuka. Karena itu, latarnya menunjukkan daftar yang masih kosong.
 
 ### 12-1 Buat Questline: tujuan
 

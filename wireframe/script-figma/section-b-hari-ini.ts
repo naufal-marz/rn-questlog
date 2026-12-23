@@ -1,4 +1,4 @@
-// Wireframe section B. Hari Ini dan tugas (8 gambar)
+// Wireframe section B. Hari Ini dan tugas (9 gambar)
 // Cara pakai: di Scripter tekan + (script baru), tempel seluruh isi file ini, lalu tekan Run.
 // Kalau section ini sudah ada di halaman yang dibuka, isi setiap layarnya ditimpa di tempat yang sama.
 // Perubahan yang kamu buat sendiri DI DALAM layar ikut tertimpa. Yang ada di luar layar tidak disentuh.
@@ -71,6 +71,7 @@
     matahari: '<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/>',
     kalender: '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/>',
     ulang: '<path d="M5 11a7 7 0 0 1 12-4l2 2M19 5v4h-4M19 13a7 7 0 0 1-12 4l-2-2M5 19v-4h4"/>',
+    ide: '<path d="M9 18h6M10 21h4M8.500 14.500a6 6 0 1 1 7 0c-.5.5-.5 1.500-.5 3.500H9c0-2 0-3-.5-3.500z"/>',
     orang: '<circle cx="12" cy="8" r="4"/><path d="M4 20c1-4 4-6 8-6s7 2 8 6"/>',
     cari: '<circle cx="11" cy="11" r="6"/><path d="M16 16l4 4"/>',
     rencana: '<path d="M4 7l2 2 3-4M4 16l2 2 3-4M13 7h7M13 16h7"/>',
@@ -316,6 +317,57 @@
   teks(segar, "Menyinkronkan...", 134, 13, { s: 13, lh: 20, m: true })
   tombolTambah(f43)
   menuBawah(f43, 0)
+
+  // Kotak petunjuk pertama kali: ikon lampu, judul, kalimat, dan panah ke atas menuju bagian yang disorot
+  function kotakPetunjuk(f: FrameNode, y: number, t: number, panahX: number, judul: string, kalimat: string, tujuan: string) {
+    const panah = figma.createNodeFromSvg(`<svg xmlns="http://www.w3.org/2000/svg" width="28" height="14" viewBox="0 0 28 14"><path d="M0 14h28L14 0z" fill="${PUTIH}"/></svg>`)
+    panah.name = "Panah"
+    f.appendChild(panah)
+    panah.x = panahX - 14
+    panah.y = y - 13
+    const k = kotak(f, TEPI_X, y, ISI, t, { fill: PUTIH, r: 20, nama: "Kotak petunjuk" })
+    const lampu = kotak(k, 16, 16, 36, 36, { fill: MUDA, r: 18, nama: "Tempat ikon" })
+    ikon(lampu, "ide", 8, 8, 20)
+    teks(k, judul, 62, 22, { s: 16, lh: 24, b: true })
+    teks(k, kalimat, 16, 62, { s: 13, lh: 19, c: ABU, w: 296 })
+    tombol(k, "Mengerti", 16, t - 64, 296, true, tujuan)
+    return k
+  }
+  // Latar di balik petunjuk: tidak bisa diketuk, diredupkan. Mengetuk bagian redup menutup petunjuk.
+  function redupkan(f: FrameNode, tujuan: string) {
+    for (const n of f.findAll(x => x.getPluginData(KUNCI) !== "")) n.setPluginData(KUNCI, "")
+    ke(kotak(f, 0, 0, LEBAR, TINGGI, { fill: "#000000", opacity: 0.6, nama: "Latar redup (ketuk untuk lewati)" }), tujuan)
+  }
+
+  // 04-4 Petunjuk pertama kali: muncul setelah tugas pertama selesai, jadi Daily Quest baru 1/3
+  const f44 = layar("04-4 Petunjuk: Daily Quest")
+  kepalaHariIni(f44)
+  const kartuBaru = () => kartuKarakter(f44, "Lv 1 Novice", "25 / 50 XP", 0.5, "0 hari", "Daily Quest 1/3")
+  kartuBaru()
+  let y44 = judulBagian(f44, 176, "Fokus")
+  y44 = tugas(f44, y44, "Kirim laporan mingguan", "Selesai · +25 XP", { selesai: true })
+  y44 = tugas(f44, y44, "Tulis latar belakang", "Kuliah · tenggat Jum")
+  y44 = tugas(f44, y44, "Bayar tagihan internet", "Diri · mudah, 10 XP")
+  tombolTambah(f44)
+  menuBawah(f44, 0)
+  redupkan(f44, "04-1")
+  // Kartu karakter tetap terang, dengan tepi putih di sekelilingnya
+  kotak(f44, 8, 88, 344, 88, { fill: PUTIH, r: 18, nama: "Sorotan" })
+  kartuBaru()
+  for (const n of f44.findAll(x => x.getPluginData(KUNCI) === "17")) n.setPluginData(KUNCI, "")
+  const p44 = kotakPetunjuk(f44, 218, 292, 292, "Daily Quest", "Selesaikan 3 tugas hari ini untuk bonus 30 XP dan menjaga Api semangat.", "04-1")
+  // Tiga langkah menuju hadiah: satu sudah selesai
+  const jalur = kotak(p44, 16, 114, 296, 100, { fill: MUDA, r: 14, nama: "Kemajuan Daily Quest" })
+  kotak(jalur, 40, 35, 206, 2, { fill: TEPI, nama: "Garis" })
+  for (let i = 0; i < 3; i++) {
+    const n = kotak(jalur, 22 + i * 66, 20, 32, 32, { fill: i ? PUTIH : HITAM, stroke: HITAM, tebal: 1.75, r: 16, nama: "Tugas ke-" + (i + 1) })
+    if (i) teks(n, String(i + 1), 0, 6, { s: 13, lh: 20, b: true, w: 32, rata: "CENTER" })
+    else ikon(n, "centang", 7, 7, 18, PUTIH, 3)
+  }
+  teks(jalur, "1 dari 3 tugas", 22, 66, { s: 12, c: ABU })
+  const hadiah = kotak(jalur, 228, 14, 44, 44, { fill: PUTIH, stroke: HITAM, tebal: 1.75, r: 22, nama: "Hadiah" })
+  ikon(hadiah, "api", 11, 11, 22)
+  teks(jalur, "+30 XP", 210, 65, { s: 13, b: true, w: 80, rata: "CENTER" })
 
   // 05-1 Rencanakan Hari Ini: bereskan kemarin
   const f51 = layar("05-1 Rencanakan Hari Ini: bereskan kemarin")

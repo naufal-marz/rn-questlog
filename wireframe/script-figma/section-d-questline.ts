@@ -1,4 +1,4 @@
-// Wireframe section D. Questline (10 gambar)
+// Wireframe section D. Questline (11 gambar)
 // Cara pakai: di Scripter tekan + (script baru), tempel seluruh isi file ini, lalu tekan Run.
 // Kalau section ini sudah ada di halaman yang dibuka, isi setiap layarnya ditimpa di tempat yang sama.
 // Perubahan yang kamu buat sendiri DI DALAM layar ikut tertimpa. Yang ada di luar layar tidak disentuh.
@@ -265,17 +265,40 @@
     return y + h
   }
 
-  // 11 Questline
-  const f11 = layar("11 Questline")
-  teks(f11, "Weekly", TEPI_X, 38, { s: 24, b: true })
-  const buat = ke(pil(f11, "Buat Questline", 0, 40), "12-1")
-  buat.x = LEBAR - TEPI_X - buat.width
-  const seg = kotak(f11, TEPI_X, 82, ISI, 38, { fill: MUDA, r: 10, nama: "Pilihan Minggu | Questline" })
-  const segA = ke(kotak(seg, 3, 3, 160, 32, { r: 8, nama: "Minggu" }), "08")
-  teks(segA, "Minggu", 0, 7, { s: 13, lh: 18, m: true, c: ABU, w: 160, rata: "CENTER" })
-  const segB = kotak(seg, 165, 3, 160, 32, { fill: HITAM, r: 8, nama: "Questline (aktif)" })
-  teks(segB, "Questline", 0, 7, { s: 13, lh: 18, b: true, c: PUTIH, w: 160, rata: "CENTER" })
+  // Kotak petunjuk pertama kali: ikon lampu, judul, kalimat, dan panah ke atas menuju bagian yang disorot
+  function kotakPetunjuk(f: FrameNode, y: number, t: number, panahX: number, judul: string, kalimat: string, tujuan: string) {
+    const panah = figma.createNodeFromSvg(`<svg xmlns="http://www.w3.org/2000/svg" width="28" height="14" viewBox="0 0 28 14"><path d="M0 14h28L14 0z" fill="${PUTIH}"/></svg>`)
+    panah.name = "Panah"
+    f.appendChild(panah)
+    panah.x = panahX - 14
+    panah.y = y - 13
+    const k = kotak(f, TEPI_X, y, ISI, t, { fill: PUTIH, r: 20, nama: "Kotak petunjuk" })
+    const lampu = kotak(k, 16, 16, 36, 36, { fill: MUDA, r: 18, nama: "Tempat ikon" })
+    ikon(lampu, "ide", 8, 8, 20)
+    teks(k, judul, 62, 22, { s: 16, lh: 24, b: true })
+    teks(k, kalimat, 16, 62, { s: 13, lh: 19, c: ABU, w: 296 })
+    tombol(k, "Mengerti", 16, t - 64, 296, true, tujuan)
+    return k
+  }
+  // Latar di balik petunjuk: tidak bisa diketuk, diredupkan. Mengetuk bagian redup menutup petunjuk.
+  function redupkan(f: FrameNode, tujuan: string) {
+    for (const n of f.findAll(x => x.getPluginData(KUNCI) !== "")) n.setPluginData(KUNCI, "")
+    ke(kotak(f, 0, 0, LEBAR, TINGGI, { fill: "#000000", opacity: 0.6, nama: "Latar redup (ketuk untuk lewati)" }), tujuan)
+  }
 
+  // 11 Questline
+  function kepalaQuestline(f: FrameNode) {
+    teks(f, "Weekly", TEPI_X, 38, { s: 24, b: true })
+    const buat = ke(pil(f, "Buat Questline", 0, 40), "12-1")
+    buat.x = LEBAR - TEPI_X - buat.width
+    const seg = kotak(f, TEPI_X, 82, ISI, 38, { fill: MUDA, r: 10, nama: "Pilihan Minggu | Questline" })
+    const segA = ke(kotak(seg, 3, 3, 160, 32, { r: 8, nama: "Minggu" }), "08")
+    teks(segA, "Minggu", 0, 7, { s: 13, lh: 18, m: true, c: ABU, w: 160, rata: "CENTER" })
+    const segB = kotak(seg, 165, 3, 160, 32, { fill: HITAM, r: 8, nama: "Questline (aktif)" })
+    teks(segB, "Questline", 0, 7, { s: 13, lh: 18, b: true, c: PUTIH, w: 160, rata: "CENTER" })
+  }
+  const f11 = layar("11 Questline")
+  kepalaQuestline(f11)
   y = judulBagian(f11, 134, "Sedang berjalan", "3")
   // Bentuk Bertahap menonjolkan langkah berikutnya, bentuk Daftar menonjolkan tenggat terdekat
   const daftar: [string, string, "Bertahap" | "Daftar", number, number, string, string][] = [
@@ -305,6 +328,38 @@
   teks(lipat, "Selesai (1)", 18, 2, { s: 14, b: true })
   tombolTambah(f11)
   menuBawah(f11, 1)
+
+  // 11-2 Petunjuk pertama kali: muncul saat subtab Questline pertama kali dibuka, jadi latarnya masih kosong
+  const f112 = layar("11-2 Petunjuk: Questline")
+  kepalaQuestline(f112)
+  const kosong = kotak(f112, TEPI_X, 136, ISI, 150, { stroke: TEPI, tebal: 1.5, putus: true, r: 14, nama: "Belum ada questline" })
+  teks(kosong, "Belum ada questline", 0, 54, { s: 14, lh: 20, b: true, w: ISI, rata: "CENTER" })
+  teks(kosong, "Punya pekerjaan besar? Pecah di sini.", 0, 76, { s: 12, c: ABU, w: ISI, rata: "CENTER" })
+  tombolTambah(f112)
+  menuBawah(f112, 1)
+  redupkan(f112, "11")
+  // Subtab Questline tetap terang, dengan tepi putih di sekelilingnya
+  kotak(f112, 173, 77, 176, 48, { fill: PUTIH, r: 14, nama: "Sorotan" })
+  const sorot = kotak(f112, 181, 85, 160, 32, { fill: HITAM, r: 8, nama: "Subtab yang disorot" })
+  teks(sorot, "Questline", 0, 7, { s: 13, lh: 18, b: true, c: PUTIH, w: 160, rata: "CENTER" })
+  const p112 = kotakPetunjuk(f112, 146, 330, 261, "Questline", "Kumpulan tugas untuk satu tujuan. Ada dua bentuk yang bisa kamu pilih:", "11")
+  const pilihan: [string, string][] = [["Bertahap", "Untuk tahap berurutan"], ["Daftar", "Untuk kelompok bebas"]]
+  pilihan.forEach(([nama, ket], i) => {
+    const k = kotak(p112, 16 + i * 152, 114, 144, 138, { fill: MUDA, r: 14, nama: "Bentuk " + nama })
+    if (i === 0) {
+      kotak(k, 27, 34, 88, 2, { fill: HITAM, nama: "Garis tahap" })
+      for (let t = 0; t < 3; t++) {
+        const n = kotak(k, 14 + t * 38, 22, 26, 26, { fill: t ? PUTIH : HITAM, stroke: HITAM, tebal: 1.75, r: 13, nama: "Tahap " + (t + 1) })
+        teks(n, String(t + 1), 0, 4, { s: 12, lh: 18, b: true, c: t ? HITAM : PUTIH, w: 26, rata: "CENTER" })
+      }
+    } else for (let t = 0; t < 3; t++) {
+      const c = kotak(k, 14, 15 + t * 19, 14, 14, { fill: t < 2 ? HITAM : PUTIH, stroke: HITAM, tebal: 1.5, r: 4, nama: "Centang" })
+      if (t < 2) ikon(c, "centang", 2, 2, 10, PUTIH, 3)
+      kotak(k, 36, 19 + t * 19, [74, 56, 66][t], 5, { fill: SEDANG, r: 2.5, nama: "Tugas" })
+    }
+    teks(k, nama, 14, 76, { s: 14, lh: 20, b: true })
+    teks(k, ket, 14, 97, { s: 12, lh: 17, c: ABU, w: 120 })
+  })
 
   // 12-1 Buat Questline: tujuan
   const f121 = layar("12-1 Buat Questline: tujuan")

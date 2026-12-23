@@ -76,3 +76,4 @@
 - Keputusan Ryal: angka XP, level, dan batas harian ditetapkan (../rancangan-aplikasi/fitur.md). Tahap 6 selesai; berikutnya tahap 7, Fondasi.
 - Keputusan Ryal: tugas yang sesuai class mendapat bonus XP 20%.
 - Keputusan Ryal: Tambah Cepat mendapat tombol Tenggat. Rancangan arsitektur dan database ditetapkan sebagai desain final. Revisi wireframe dikerjakan di thread wireframe.
+- Revisi wireframe dimulai (urutan D, B, C, E, A, F), daftar perubahannya disetujui Ryal. Section D sudah direvisi: istilah Questline, dua bentuk (Bertahap dan Daftar), dan popup hapus. Sekarang 10 gambar, total 49. Menunggu review Ryal.

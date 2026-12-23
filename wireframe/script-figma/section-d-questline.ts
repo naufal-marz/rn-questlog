@@ -1,10 +1,11 @@
-// Wireframe section D. Project (6 gambar)
+// Wireframe section D. Questline (10 gambar)
 // Cara pakai: di Scripter tekan + (script baru), tempel seluruh isi file ini, lalu tekan Run.
 // Kalau section ini sudah ada di halaman yang dibuka, isi setiap layarnya ditimpa di tempat yang sama.
 // Perubahan yang kamu buat sendiri DI DALAM layar ikut tertimpa. Yang ada di luar layar tidak disentuh.
 
 (async () => { let bersihkan = () => {}; try {
-  const NAMA_SECTION = "D. Project"
+  const NAMA_SECTION = "D. Questline"
+  const NAMA_LAMA: string[] = ["D. Project"] // nama section di versi sebelumnya
   const LAYAR_AWAL = "11"
   const WARNA_LATAR = "#EFE7C7" // latar di belakang layar
   const WARNA_LAYAR = "#FFFFFF" // isi layar HP
@@ -83,6 +84,24 @@
     tutup: '<path d="M6 6l12 12M18 6L6 18"/>',
     hapus: '<path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13M10 11v5M14 11v5"/>',
     titik: '<circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/>',
+    buku: '<path d="M12 7c-2-1.5-5-2-8-2v13c3 0 6 .5 8 2 2-1.5 5-2 8-2V5c-3 0-6 .5-8 2zM12 7v13"/>',
+    barbel: '<path d="M7 7v10M17 7v10M4 9.5v5M20 9.5v5M7 12h10"/>',
+    pil: '<rect x="3" y="8" width="18" height="8" rx="4"/><path d="M12 8v8"/>',
+    bulan: '<path d="M19 14.5A8 8 0 0 1 9.5 5 8 8 0 1 0 19 14.5z"/>',
+    mata: '<path d="M2.5 12C5 7.5 8.5 5.5 12 5.5s7 2 9.5 6.5c-2.5 4.5-6 6.5-9.5 6.5S5 16.5 2.5 12z"/><circle cx="12" cy="12" r="3"/>',
+    surat: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M4 7l8 6 8-6"/>',
+    gembok: '<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+    info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.1"/>',
+    pedang: '<path d="M20 4l-1 5-9 9-4-4 9-9zM5 13l6 6M8 16l-4 4"/>',
+    daun: '<path d="M6 18C4 10 9 5 20 4c0 11-5 16-14 14zM4 21c1-5 4-8 9-11"/>',
+    hati: '<path d="M12 20C6 16 3.5 12.5 3.5 9A4.500 4.500 0 0 1 12 7a4.500 4.500 0 0 1 8.500 2c0 3.500-2.500 7-8.500 11z"/>',
+    putus: '<path d="M7 18h10a4 4 0 0 0 .8-7.900A6 6 0 0 0 8.200 7.400M6.500 9.500A4.300 4.300 0 0 0 7 18M4 4l16 16"/>',
+    jalan: '<circle cx="13" cy="4.500" r="1.800"/><path d="M13 8l-2 6 3 3v4M11 14l-3 7M13 9l3 3h2M12 9l-4 2v3"/>',
+    meja: '<path d="M3 9h18M5 9v10M19 9v10M13 9v5h6"/>',
+    ide: '<path d="M9 18h6M10 21h4M8.500 14.500a6 6 0 1 1 7 0c-.5.5-.5 1.500-.5 3.500H9c0-2 0-3-.5-3.500z"/>',
+    baju: '<path d="M8 4L3 7l2 4 2-1v10h10V10l2 1 2-4-5-3c-1 2-7 2-8 0z"/>',
+    tahap: '<circle cx="5" cy="12" r="2.500"/><circle cx="19" cy="12" r="2.500"/><path d="M7.500 12h9"/>',
+    map: '<path d="M3 7a2 2 0 0 1 2-2h4l2 2.500h8a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
     geser: '<path d="M6 9h12M6 15h12"/>',
     kirim: '<path d="M12 19V5M6 11l6-6 6 6"/>',
   }
@@ -133,10 +152,10 @@
     })
   }
 
-  function tombolTambah(f: FrameNode) {
-    const b = kotak(f, 290, 668, 54, 54, { fill: HITAM, r: 16, nama: "Tombol tambah cepat" })
+  function tombolTambah(f: FrameNode, nama = "Tombol tambah cepat", tujuan = "21") {
+    const b = kotak(f, 290, 668, 54, 54, { fill: HITAM, r: 16, nama })
     ikon(b, "tambah", 14, 14, 26, PUTIH, 2)
-    ke(b, "21")
+    ke(b, tujuan)
   }
 
   function judulBagian(f: Induk, y: number, kiri: string, kanan = "", tujuan = "") {
@@ -246,60 +265,86 @@
     return y + h
   }
 
-  // 11 Project
-  const f11 = layar("11 Project")
+  // 11 Questline
+  const f11 = layar("11 Questline")
   teks(f11, "Weekly", TEPI_X, 38, { s: 24, b: true })
-  const buat = ke(pil(f11, "Buat Project", 0, 40), "12-1")
+  const buat = ke(pil(f11, "Buat Questline", 0, 40), "12-1")
   buat.x = LEBAR - TEPI_X - buat.width
-  const seg = kotak(f11, TEPI_X, 82, ISI, 38, { fill: MUDA, r: 10, nama: "Pilihan Minggu | Project" })
+  const seg = kotak(f11, TEPI_X, 82, ISI, 38, { fill: MUDA, r: 10, nama: "Pilihan Minggu | Questline" })
   const segA = ke(kotak(seg, 3, 3, 160, 32, { r: 8, nama: "Minggu" }), "08")
   teks(segA, "Minggu", 0, 7, { s: 13, lh: 18, m: true, c: ABU, w: 160, rata: "CENTER" })
-  const segB = kotak(seg, 165, 3, 160, 32, { fill: HITAM, r: 8, nama: "Project (aktif)" })
-  teks(segB, "Project", 0, 7, { s: 13, lh: 18, b: true, c: PUTIH, w: 160, rata: "CENTER" })
+  const segB = kotak(seg, 165, 3, 160, 32, { fill: HITAM, r: 8, nama: "Questline (aktif)" })
+  teks(segB, "Questline", 0, 7, { s: 13, lh: 18, b: true, c: PUTIH, w: 160, rata: "CENTER" })
 
   y = judulBagian(f11, 134, "Sedang berjalan", "3")
-  const project: [string, string, number, number, string][] = [
-    ["Laporan akhir tahun", "Kerja · tenggat Kam, 31 Des", 1, 4, "Kumpulkan data penjualan"],
-    ["Skripsi", "Kuliah · tenggat 30 Jun 2027", 3, 11, "Tulis latar belakang"],
-    ["Website portofolio", "Hobi · tanpa tenggat", 2, 5, "Pilih 3 karya terbaik"],
+  // Bentuk Bertahap menonjolkan langkah berikutnya, bentuk Daftar menonjolkan tenggat terdekat
+  const daftar: [string, string, "Bertahap" | "Daftar", number, number, string, string][] = [
+    ["Laporan akhir tahun", "Kerja · tenggat Kam, 31 Des", "Bertahap", 1, 4, "Kumpulkan data penjualan", "13"],
+    ["UAS Semester 5", "Kuliah · tenggat Jum, 8 Jan", "Daftar", 6, 9, "Presentasi database, 28 Des", "13-2"],
+    ["Skripsi", "Kuliah · tenggat 30 Jun 2027", "Bertahap", 3, 11, "Tulis latar belakang", "13"],
   ]
-  for (const [nama, ket, beres, semua, lanjut] of project) {
-    const k = ke(kotak(f11, TEPI_X, y + 4, ISI, 132, { stroke: TEPI, r: 12, nama: "Project: " + nama }), "13")
+  for (const [nama, ket, bentuk, beres, semua, lanjut, tujuan] of daftar) {
+    const k = ke(kotak(f11, TEPI_X, y + 4, ISI, 132, { stroke: TEPI, r: 12, nama: "Questline: " + nama }), tujuan)
     teks(k, nama, 14, 12, { s: 15, lh: 20, b: true })
     teks(k, ket, 14, 34, { s: 12, c: ABU })
-    ikon(k, "lanjut", 296, 14, 18, ABU)
+    const l = kotak(k, 200, 13, 40, 22, { stroke: ABU, r: 11, nama: "Bentuk: " + bentuk })
+    ikon(l, bentuk === "Daftar" ? "rencana" : "tahap", 7, 4, 14, HITAM, 2)
+    const lt = teks(l, bentuk, 25, 3, { s: 11, lh: 16, m: true })
+    l.resize(Math.ceil(lt.width) + 34, 22)
+    l.x = ISI - 14 - l.width
     batang(k, 14, 62, 300, beres / semua)
     teks(k, `${beres} dari ${semua} tugas`, 14, 74, { s: 12, c: ABU })
     teks(k, Math.round(beres / semua * 100) + "%", 214, 74, { s: 12, m: true, w: 100, rata: "RIGHT" })
-    const n = kotak(k, 8, 96, 312, 28, { fill: MUDA, r: 8, nama: "Langkah berikutnya" })
-    teks(n, "Berikutnya:", 8, 5, { s: 12, lh: 18, c: ABU })
-    teks(n, lanjut, 78, 5, { s: 12, lh: 18, m: true })
+    const n = kotak(k, 8, 96, 312, 28, { fill: MUDA, r: 8, nama: bentuk === "Daftar" ? "Tenggat terdekat" : "Langkah berikutnya" })
+    const awalan = teks(n, bentuk === "Daftar" ? "Tenggat dekat:" : "Berikutnya:", 8, 5, { s: 12, lh: 18, c: ABU })
+    teks(n, lanjut, 14 + Math.ceil(awalan.width), 5, { s: 12, lh: 18, m: true })
     y += 144
   }
-  const lipat = kotak(f11, TEPI_X, y + 12, 200, 24, { nama: "Project selesai (terlipat)" })
+  const lipat = kotak(f11, TEPI_X, y + 12, 200, 24, { nama: "Questline selesai (terlipat)" })
   ikon(lipat, "lanjut", -2, 3, 16)
   teks(lipat, "Selesai (1)", 18, 2, { s: 14, b: true })
   tombolTambah(f11)
   menuBawah(f11, 1)
 
-  // 12-1 Buat Project: tujuan
-  const f121 = layar("12-1 Buat Project: tujuan")
-  y = kepalaPanduan(f121, "Buat Project", 1, 4, "Apa hasil akhirnya?", "Tulis seperti sudah selesai, supaya arahnya jelas.", "11", "Batal")
-  y = isian(f121, y + 4, "Nama project", "Skripsi", false)
+  // 12-1 Buat Questline: tujuan
+  const f121 = layar("12-1 Buat Questline: tujuan")
+  y = kepalaPanduan(f121, "Buat Questline", 1, 4, "Apa hasil akhirnya?", "Tulis seperti sudah selesai, supaya arahnya jelas.", "11", "Batal")
+  y = isian(f121, y + 4, "Nama questline", "Skripsi", false)
   y = isian(f121, y, "Hasil akhir", "Lulus sidang skripsi", true)
   teks(f121, "Kategori", TEPI_X, y, { s: 12, c: ABU })
   barisPil(f121, ["Kuliah", "Kerja", "Diri", "Hobi"], TEPI_X, y + 22, 0, 36)
-  y = judulBagian(f121, y + 82, "Contoh hasil akhir")
-  for (const c of ["Presentasi klien disetujui", "Website portofolio sudah online", "Sudah pindah ke kos baru"]) {
-    const r = baris(f121, y, 36, "Contoh: " + c)
-    teks(r, c, 0, 8, { s: 13, lh: 18, c: ABU })
-    y += 36
-  }
+  // Pilihan bentuk: dua kartu dengan gambar kecil. Di prototype, kartu Daftar langsung menuju 12-3b.
+  y = judulBagian(f121, y + 76, "Bentuk", "Pilih satu") + 4
+  const bentuk: [string, string, string][] = [["Bertahap", "Berurutan, seperti bab demi bab skripsi.", ""], ["Daftar", "Tanpa urutan, seperti tugas per mata kuliah.", "12-3b"]]
+  bentuk.forEach(([nama, ket, tujuan], i) => {
+    const aktif = i === 0
+    const k = kotak(f121, TEPI_X + i * 168, y, 160, 152, { fill: aktif ? MUDA : PUTIH, stroke: aktif ? HITAM : TEPI, tebal: aktif ? 2 : 1.5, r: 16, nama: "Bentuk " + nama })
+    if (tujuan) ke(k, tujuan)
+    if (aktif) {
+      kotak(k, 25, 32, 88, 2, { fill: HITAM, nama: "Garis tahap" })
+      for (let t = 0; t < 3; t++) {
+        const n = kotak(k, 14 + t * 38, 20, 26, 26, { fill: t === 0 ? HITAM : PUTIH, stroke: HITAM, tebal: 1.75, r: 13, nama: "Tahap " + (t + 1) })
+        teks(n, String(t + 1), 0, 4, { s: 12, lh: 18, b: true, c: t === 0 ? PUTIH : HITAM, w: 26, rata: "CENTER" })
+      }
+      const c = kotak(k, 130, 12, 20, 20, { fill: HITAM, r: 10, nama: "Dipilih" })
+      ikon(c, "centang", 3, 3, 14, PUTIH, 3)
+    } else for (let t = 0; t < 3; t++) {
+      const c = kotak(k, 14, 13 + t * 19, 14, 14, { fill: t < 2 ? HITAM : PUTIH, stroke: HITAM, tebal: 1.5, r: 4, nama: "Centang" })
+      if (t < 2) ikon(c, "centang", 2, 2, 10, PUTIH, 3)
+      kotak(k, 36, 17 + t * 19, [74, 56, 66][t], 5, { fill: SEDANG, r: 2.5, nama: "Tugas" })
+    }
+    teks(k, nama, 14, 78, { s: 15, lh: 20, b: true })
+    teks(k, ket, 14, 102, { s: 12, c: ABU, w: 134 })
+  })
+  y += 168
+  const saran = kotak(f121, TEPI_X, y, ISI, 40, { fill: MUDA, r: 12, nama: "Contoh hasil akhir" })
+  ikon(saran, "ide", 12, 10, 20)
+  teks(saran, "Contoh hasil akhir: semua UAS terkumpul", 42, 11, { s: 12, lh: 18, c: ABU })
   tombol(f121, "Lanjut", TEPI_X, 736, ISI, true, "12-2")
 
-  // 12-2 Buat Project: tenggat
-  const f122 = layar("12-2 Buat Project: tenggat")
-  y = kepalaPanduan(f122, "Buat Project", 2, 4, "Kapan harus selesai?", "Boleh dikosongkan kalau belum tahu.", "11", "Batal")
+  // 12-2 Buat Questline: tenggat
+  const f122 = layar("12-2 Buat Questline: tenggat")
+  y = kepalaPanduan(f122, "Buat Questline", 2, 4, "Kapan harus selesai?", "Boleh dikosongkan kalau belum tahu.", "11", "Batal")
   barisPil(f122, ["Tanpa tenggat", "Pilih tanggal"], TEPI_X, y + 4, 1, 36)
   const kal = kotak(f122, TEPI_X, y + 56, ISI, 300, { stroke: TEPI, r: 12, nama: "Kalender" })
   ikon(kal, "kembali", 12, 13, 18)
@@ -318,9 +363,9 @@
   teks(ringkas, "27 minggu lagi", 48, 31, { s: 12, c: ABU })
   duaTombol(f122, "Kembali", "12-1", "Lanjut", "12-3")
 
-  // 12-3 Buat Project: milestone
-  const f123 = layar("12-3 Buat Project: milestone")
-  y = kepalaPanduan(f123, "Buat Project", 3, 4, "Apa saja bagian besarnya?", "Tulis 2 sampai 5 milestone, urut dari yang pertama.", "11", "Batal")
+  // 12-3 Buat Questline: milestone
+  const f123 = layar("12-3 Buat Questline: milestone")
+  y = kepalaPanduan(f123, "Buat Questline", 3, 4, "Apa saja bagian besarnya?", "Tulis 2 sampai 5 milestone, urut dari yang pertama.", "11", "Batal")
   y = judulBagian(f123, y, "Milestone", "4 dari 5")
   ;["Bab 1", "Bab 2", "Bab 3", "Sidang"].forEach((nama, i) => {
     const k = kotak(f123, TEPI_X, y + 4, ISI, 52, { stroke: TEPI, r: 12, nama: "Milestone: " + nama })
@@ -337,9 +382,9 @@
   teks(tips, "Tahap besar yang hasilnya bisa dilihat, misalnya satu bab yang sudah dikumpulkan.", 14, 32, { s: 12, c: ABU, w: 300 })
   duaTombol(f123, "Kembali", "12-2", "Lanjut", "12-4")
 
-  // 12-4 Buat Project: tugas kecil
-  const f124 = layar("12-4 Buat Project: tugas kecil")
-  y = kepalaPanduan(f124, "Buat Project", 4, 4, "Apa langkah pertamanya?", "Tulis tugas kecil yang bisa selesai dalam 1 hari.", "11", "Batal")
+  // 12-4 Buat Questline: tugas kecil
+  const f124 = layar("12-4 Buat Questline: tugas kecil")
+  y = kepalaPanduan(f124, "Buat Questline", 4, 4, "Apa langkah pertamanya?", "Tulis tugas kecil yang bisa selesai dalam 1 hari.", "11", "Batal")
   y = judulBagian(f124, y, "1. Bab 1", "5 tugas")
   const langkah: [string, string][] = [
     ["Tentukan judul", "Mudah"],
@@ -364,12 +409,58 @@
     ikon(r, "lanjut", 310, 11, 18, ABU)
     y += 40
   })
-  duaTombol(f124, "Kembali", "12-3", "Buat project", "13")
+  duaTombol(f124, "Kembali", "12-3", "Buat questline", "13")
 
-  // 13 Detail Project
-  const f13 = layar("13 Detail Project")
+  // 12-3b Buat Questline, bentuk Daftar: kelompok
+  const f123b = layar("12-3b Buat Questline: kelompok (bentuk Daftar)")
+  y = kepalaPanduan(f123b, "Buat Questline", 3, 4, "Mau dikelompokkan apa?", "Urutannya bebas, jadi boleh dikerjakan dari mana saja.", "11", "Batal")
+  y = judulBagian(f123b, y, "Kelompok", "3 kelompok")
+  for (const nama of ["Basis Data", "Pemrograman Mobile", "Statistika"]) {
+    const k = kotak(f123b, TEPI_X, y + 4, ISI, 52, { stroke: TEPI, r: 12, nama: "Kelompok: " + nama })
+    const n = kotak(k, 10, 10, 32, 32, { fill: MUDA, r: 10, nama: "Tempat ikon" })
+    ikon(n, "map", 7, 7, 18)
+    teks(k, nama, 54, 16, { s: 14, lh: 20, m: true })
+    ikon(k, "tutup", 258, 17, 18, ABU)
+    ikon(k, "geser", 294, 16, 20, ABU)
+    y += 60
+  }
+  y = tambahPutus(f123b, y + 4, "Tulis kelompok lain", 48)
+  const tipsB = kotak(f123b, TEPI_X, y + 20, ISI, 78, { fill: MUDA, r: 12, nama: "Contoh kelompok" })
+  teks(tipsB, "Contoh kelompok", 14, 12, { s: 13, lh: 18, b: true })
+  teks(tipsB, "Mata kuliah saat musim UAS, atau nama ruangan saat bersih-bersih rumah.", 14, 32, { s: 12, c: ABU, w: 300 })
+  duaTombol(f123b, "Kembali", "12-1", "Lanjut", "12-4b")
+
+  // 12-4b Buat Questline, bentuk Daftar: tugas dan tenggat
+  const f124b = layar("12-4b Buat Questline: tugas dan tenggat (bentuk Daftar)")
+  y = kepalaPanduan(f124b, "Buat Questline", 4, 4, "Apa saja tugasnya?", "Tulis tugas dan tenggatnya, satu kelompok demi satu.", "11", "Batal")
+  y = judulBagian(f124b, y, "Basis Data", "4 tugas") + 4
+  for (const [nama, tenggat] of [["Rancang ERD", "Sen, 14 Des"], ["Normalisasi tabel", "Jum, 18 Des"], ["Laporan praktikum", "Sel, 22 Des"], ["Presentasi database", ""]]) {
+    const k = kotak(f124b, TEPI_X, y, ISI, 48, { stroke: tenggat ? TEPI : HITAM, tebal: tenggat ? 1 : 1.75, r: 12, nama: "Tugas: " + nama })
+    teks(k, nama, 12, 14, { s: 14, lh: 20, m: true })
+    const p = kotak(k, 0, 9, 40, 30, { fill: tenggat ? MUDA : PUTIH, stroke: tenggat ? undefined : ABU, putus: !tenggat, r: 8, nama: tenggat ? "Tenggat " + tenggat : "Pilih tenggat" })
+    ikon(p, "kalender", 8, 7, 16, tenggat ? HITAM : ABU)
+    const pt = teks(p, tenggat || "Tenggat", 29, 6, { s: 12, lh: 18, m: true, c: tenggat ? HITAM : ABU })
+    p.resize(Math.ceil(pt.width) + 38, 30)
+    p.x = 292 - p.width
+    ikon(k, "tutup", 300, 15, 18, ABU)
+    y += 54
+  }
+  y = tambahPutus(f124b, y + 2, "Tulis tugas berikutnya", 48)
+  y = judulBagian(f124b, y + 20, "Kelompok lain", "Boleh diisi nanti")
+  for (const [nama, ket] of [["Pemrograman Mobile", "3 tugas"], ["Statistika", "2 tugas"]]) {
+    const r = baris(f124b, y, 44, "Kelompok: " + nama)
+    ikon(r, "map", 0, 12, 18, ABU)
+    teks(r, nama, 28, 12, { s: 14, lh: 20 })
+    teks(r, ket, 190, 13, { s: 12, c: ABU, w: 110, rata: "RIGHT" })
+    ikon(r, "lanjut", 310, 13, 18, ABU)
+    y += 44
+  }
+  duaTombol(f124b, "Kembali", "12-3b", "Buat questline", "13-2")
+
+  // 13 Detail Questline
+  const f13 = layar("13 Detail Questline")
   ke(ikon(f13, "kembali", TEPI_X - 4, 34, 24), "11")
-  teks(f13, "Detail Project", 80, 36, { s: 15, b: true, w: 200, rata: "CENTER" })
+  teks(f13, "Detail Questline", 80, 36, { s: 15, b: true, w: 200, rata: "CENTER" })
   ikon(f13, "titik", 322, 35, 22, HITAM, 2.5)
   teks(f13, "Skripsi", TEPI_X, 68, { s: 22, lh: 30, b: true })
   teks(f13, "Kuliah · tenggat Rab, 30 Jun 2027", TEPI_X, 98, { s: 12, c: ABU })
@@ -421,13 +512,67 @@
   milestone("Sidang", "Belum ada tugas", false)
   tambahPutus(f13, y + 12, "Tambah milestone", 40)
 
+  // 13-2 Detail Questline, bentuk Daftar. Semua tugas terlihat dalam satu layar supaya enak di-screenshot.
+  const KELOMPOK: [string, [string, string, boolean][]][] = [
+    ["Basis Data", [["Rancang ERD", "Sen, 14 Des", true], ["Normalisasi tabel", "Jum, 18 Des", true], ["Laporan praktikum", "Sel, 22 Des", true], ["Presentasi database", "Sen, 28 Des", false]]],
+    ["Pemrograman Mobile", [["Rancang wireframe", "Rab, 16 Des", true], ["Buat prototype", "Sen, 21 Des", true], ["Demo aplikasi", "Rab, 6 Jan", false]]],
+    ["Statistika", [["Latihan soal bab 5", "Kam, 17 Des", true], ["Rangkuman materi", "Jum, 8 Jan", false]]],
+  ]
+  function isiDaftar(f: FrameNode) {
+    ke(ikon(f, "kembali", TEPI_X - 4, 34, 24), "11")
+    teks(f, "Detail Questline", 80, 36, { s: 15, b: true, w: 200, rata: "CENTER" })
+    ikon(f, "titik", 322, 35, 22, HITAM, 2.5)
+    const kp = kotak(f, TEPI_X, 72, ISI, 104, { fill: HITAM, r: 16, nama: "Kartu kemajuan" })
+    teks(kp, "UAS Semester 5", 16, 14, { s: 18, lh: 24, b: true, c: PUTIH })
+    teks(kp, "Kuliah · tenggat Jum, 8 Jan 2027", 16, 40, { s: 12, c: SEDANG })
+    teks(kp, "6", 208, 14, { s: 36, lh: 42, b: true, c: PUTIH, w: 56, rata: "RIGHT" })
+    teks(kp, "dari 9", 262, 31, { s: 14, lh: 20, c: SEDANG, w: 50, rata: "RIGHT" })
+    const b = kotak(kp, 16, 78, 296, 8, { fill: ABU, r: 4, nama: "Batang kemajuan" })
+    kotak(b, 0, 0, 296 * 6 / 9, 8, { fill: PUTIH, r: 4, nama: "Kemajuan" })
+    let y = 188
+    for (const [nama, isi] of KELOMPOK) {
+      const beres = isi.filter(t => t[2]).length
+      const k = kotak(f, TEPI_X, y, ISI, 50 + isi.length * 32, { stroke: TEPI, tebal: 1.5, r: 14, nama: "Kelompok: " + nama })
+      teks(k, nama, 14, 12, { s: 15, lh: 20, b: true })
+      teks(k, `${beres} dari ${isi.length}`, 170, 13, { s: 12, lh: 18, m: true, c: ABU, w: 80, rata: "RIGHT" })
+      ke(ikon(k, "tambah", 262, 13, 18), "21")
+      const menu = ikon(k, "titik", 295, 12, 20, HITAM, 2.5)
+      if (nama === "Basis Data") ke(menu, "13-3")
+      isi.forEach(([tugas, tenggat, selesai], i) => {
+        const r = ke(kotak(k, 14, 42 + i * 32, 300, 32, { nama: "Tugas: " + tugas }), "22")
+        kotakCentang(r, 0, 6, selesai, 20)
+        teks(r, tugas, 30, 6, { s: 14, lh: 20, m: !selesai, c: selesai ? ABU : HITAM, coret: selesai })
+        teks(r, tenggat, 200, 7, { s: 12, lh: 18, m: !selesai, c: selesai ? ABU : HITAM, w: 100, rata: "RIGHT", coret: selesai })
+      })
+      y += 60 + isi.length * 32
+    }
+    tambahPutus(f, y + 2, "Tambah kelompok", 44)
+  }
+  const f132 = layar("13-2 Detail Questline: bentuk Daftar")
+  isiDaftar(f132)
+
+  // 13-3 Popup hapus kelompok
+  const f133 = layar("13-3 Popup hapus kelompok")
+  isiDaftar(f133)
+  for (const n of f133.findAll(x => x.getPluginData(KUNCI) !== "")) n.setPluginData(KUNCI, "") // latar tidak bisa diketuk
+  ke(kotak(f133, 0, 0, LEBAR, TINGGI, { fill: "#000000", opacity: 0.55, nama: "Latar redup (ketuk untuk batal)" }), "13-2")
+  const pop = kotak(f133, 28, 226, 304, 322, { fill: PUTIH, r: 24, nama: "Popup hapus" })
+  const lk = kotak(pop, 124, 24, 56, 56, { fill: MUDA, r: 28, nama: "Tempat ikon" })
+  ikon(lk, "hapus", 15, 15, 26)
+  teks(pop, "Hapus Basis Data\nbeserta 4 tugas di dalamnya?", 20, 94, { s: 17, lh: 24, b: true, w: 264, rata: "CENTER" })
+  teks(pop, "XP yang sudah kamu dapat tetap ada, dan level tidak turun.", 24, 150, { s: 13, lh: 19, c: ABU, w: 256, rata: "CENTER" })
+  tombol(pop, "Batal", 20, 204, 264, true, "13-2")
+  tombol(pop, "Hapus 4 tugas", 20, 258, 264, false, "13-2")
+
   // ---------- 5. Timpa section lama, kalau ada ----------
   // Bingkai layar lama dipertahankan (letak dan tautannya tetap), hanya isinya yang diganti.
   const nomor = (n: SceneNode) => n.name.split(" ")[0]
   const layarLama = (s: SectionNode, no: string) => s.children.find(c => c.type === "FRAME" && nomor(c) === no && c.findAll(x => x.getPluginData(KUNCI) !== "").length > 0) as FrameNode | undefined
   const adaLayar = (s: SectionNode) => daftarLayar.some(f => !!layarLama(s, nomor(f)))
   const dipilih = figma.currentPage.selection.filter(n => n.type === "SECTION" && n !== section) as SectionNode[]
-  const senama = hal.children.filter(n => n.type === "SECTION" && n !== section && n.name === NAMA_SECTION) as SectionNode[]
+  // Nama lama tetap dikenali, supaya penggantian nama tidak membuat section ganda
+  const dikenal = (nama: string) => nama === NAMA_SECTION || NAMA_LAMA.indexOf(nama) >= 0
+  const senama = hal.children.filter(n => n.type === "SECTION" && n !== section && dikenal(n.name)) as SectionNode[]
   const calonLama = [...dipilih, ...senama].filter(adaLayar)
   const lama = calonLama[0]
   let catatan = "section baru dibuat"
@@ -457,6 +602,22 @@
     else {
       let kanan = Math.max(...letak.map(f => f.x)) + LEBAR + 80
       for (const { baru } of ditambah) { baru.x = kanan; baru.y = atas; kanan += LEBAR + 80 }
+    }
+    if (dikenal(lama.name)) lama.name = NAMA_SECTION
+    // Kotak judul ikut diganti kalau tulisannya masih nama lama
+    const judulLama = lama.children.find(c => c.type === "FRAME" && c.name === "Judul section") as FrameNode | undefined
+    if (judulLama) {
+      const tulisanLama = judulLama.children.find(c => c.type === "TEXT") as TextNode | undefined
+      if (tulisanLama && NAMA_LAMA.indexOf(tulisanLama.characters) >= 0) {
+        for (const n of judulLama.children.slice()) n.remove()
+        judulLama.resize(judul.width, judul.height)
+        for (const n of judul.children.slice()) {
+          const x = n.x, y = n.y
+          judulLama.appendChild(n)
+          n.x = x
+          n.y = y
+        }
+      }
     }
     section = lama
     sementara.remove()
@@ -503,14 +664,16 @@
     return { jadi, menunggu: Array.from(menunggu).sort() }
   }
 
-  const perluLebar = Math.max(80 + daftarLayar.length * (LEBAR + 80), ...daftarLayar.map(f => f.x + LEBAR + 80)), perluTinggi = Math.max(TINGGI + 310, ...daftarLayar.map(f => f.y + TINGGI + 80))
+  const perluLebar = Math.max(...daftarLayar.map(f => f.x + f.width + 80)), perluTinggi = Math.max(TINGGI + 310, ...daftarLayar.map(f => f.y + TINGGI + 80))
   if (!lama) section.resizeWithoutConstraints(perluLebar, perluTinggi)
-  else section.resizeWithoutConstraints(Math.max(section.width, ...daftarLayar.map(f => f.x + LEBAR + 80)), Math.max(section.height, ...daftarLayar.map(f => f.y + TINGGI + 80)))
+  else section.resizeWithoutConstraints(Math.max(section.width, ...daftarLayar.map(f => f.x + f.width + 80)), Math.max(section.height, ...daftarLayar.map(f => f.y + TINGGI + 80)))
   const hasil = await sambungkan()
   try {
     const awal = daftarLayar.find(f => f.name.startsWith(LAYAR_AWAL))
     const titik: any[] = (hal as any).flowStartingPoints
-    if (awal && !titik.some(t => t.nodeId === awal.id)) (hal as any).flowStartingPoints = [...titik, { nodeId: awal.id, name: NAMA_SECTION }]
+    const rapi = titik.map(t => ({ nodeId: t.nodeId, name: dikenal(t.name) ? NAMA_SECTION : t.name }))
+    if (awal && !rapi.some(t => t.nodeId === awal.id)) rapi.push({ nodeId: awal.id, name: NAMA_SECTION })
+    if (awal) (hal as any).flowStartingPoints = rapi
   } catch (e) { /* tidak penting: titik mulai bisa dipilih manual */ }
   hal.selection = [section]
   figma.viewport.scrollAndZoomIntoView([section])

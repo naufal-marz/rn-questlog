@@ -10,7 +10,7 @@ Urutan sesuai urutan pengerjaan.
 | --- | --- | --- | --- |
 | [B. Hari Ini dan tugas](#section-b-hari-ini-dan-tugas) | 4, 5, 21, 22 | [section-b-hari-ini.ts](script-figma/section-b-hari-ini.ts) | Tata letak disetujui Ryal, 24 Desember 2026 |
 | [C. Minggu](#section-c-minggu) | 8, 9, 10 | [section-c-minggu.ts](script-figma/section-c-minggu.ts) | Sudah dijalankan Ryal di Figma, 24 Desember 2026 |
-| [D. Project](#section-d-project) | 11, 12, 13 | [section-d-project.ts](script-figma/section-d-project.ts) | Disetujui Ryal, 24 Desember 2026 |
+| [D. Questline](#section-d-questline) | 11, 12, 13 | [section-d-questline.ts](script-figma/section-d-questline.ts) | Direvisi 24 Desember 2026, menunggu review Ryal |
 | [E. Habit dan Karakter](#section-e-habit-dan-karakter) | 14, 15, 17 | [section-e-habit-karakter.ts](script-figma/section-e-habit-karakter.ts) | Disetujui Ryal, 24 Desember 2026 |
 | [A. Awal](#section-a-awal) | 24, 1, 2 | [section-a-awal.ts](script-figma/section-a-awal.ts) | Disetujui Ryal, 24 Desember 2026 |
 | [F. Pendukung dan web](#section-f-pendukung-dan-web) | 3, 6, 7, 16, 18, 19, 20, 23, web 4, 8, 13 | [section-f-pendukung-web.ts](script-figma/section-f-pendukung-web.ts) | Menunggu review Ryal |
@@ -27,7 +27,7 @@ Hal yang berlaku untuk semua section:
 
 - Saat menimpa, letak section dan letak setiap layar tidak berubah. Hanya isi layarnya yang diganti, jadi versi lama tidak perlu dihapus dulu.
 - Perubahan yang dibuat sendiri **di dalam** layar ikut tertimpa. Catatan atau gambar di luar layar tidak disentuh.
-- Section lama dikenali dari namanya. Kalau namanya sudah diganti, atau ada dua section bernama sama, klik dulu section yang ingin ditimpa sebelum menekan Run.
+- Section lama dikenali dari namanya, termasuk nama dari versi sebelumnya. Misalnya, script "D. Questline" menimpa section "D. Project" lalu mengganti namanya. Kalau namanya sudah kamu ganti sendiri, atau ada dua section bernama sama, klik dulu section yang ingin ditimpa sebelum menekan Run.
 - Jalankan semua section di halaman yang sama. Tombol menuju layar di section lain tersambung sendiri setelah section itu dibuat.
 - Wireframe hanya memindahkan layar. Mencentang tugas atau memilih tombol pilihan belum mengubah gambar.
 - Warna latar di belakang layar adalah `#EFE7C7`, sama dengan warna workspace Figma Ryal. Warnanya bisa diganti di baris `WARNA_LATAR` pada awal script.
@@ -236,78 +236,107 @@ Setelah review, pengguna langsung ke 09-2. Langkah 09-1 dilewati karena sisa min
 
 ---
 
-## Section D: Project
+## Section D: Questline
 
-6 gambar untuk 3 layar. Layar awal: 11. Pratinjau: [section-d-pratinjau.png](section-d-pratinjau.png).
+10 gambar untuk 3 layar. Layar awal: 11. Pratinjau: [section-d-pratinjau.png](section-d-pratinjau.png).
+
+Questline punya dua bentuk:
+
+| Bentuk | Cocok untuk | Contoh di gambar |
+| --- | --- | --- |
+| Bertahap | Pekerjaan yang harus berurutan | Skripsi: Bab 1, lalu Bab 2, dan seterusnya |
+| Daftar | Kumpulan tugas tanpa urutan | UAS Semester 5: tugas dikelompokkan per mata kuliah |
 
 ### Gambaran alur
 
 ```
-08 Minggu <-> 11 Project -> 12-1 Tujuan
-                  |         12-2 Tenggat
-                  |         12-3 Milestone
-                  |         12-4 Tugas kecil
-                  v              |
-              13 Detail Project <-
+08 Minggu <-> 11 Questline -> 12-1 Tujuan dan bentuk
+                                 |
+              Bertahap <---------+---------> Daftar
+                  |                             |
+             12-2 Tenggat                 (12-2 Tenggat)
+             12-3 Milestone               12-3b Kelompok
+             12-4 Tugas kecil             12-4b Tugas dan tenggat
+                  |                             |
+             13 Detail Questline          13-2 Detail Questline
+                  |                             |
+             Kirim ke minggu ini          13-3 Popup hapus kelompok
                   |
-                  v
-              Kirim ke minggu ini -> 08 Minggu
+             08 Minggu
 ```
 
-Susunannya: project dipecah menjadi milestone (tahap besar), lalu tugas kecil, lalu sub-tugas jika perlu.
+Langkah 12-2 sama untuk kedua bentuk, jadi hanya digambar sekali. Di prototype, mengetuk kartu Daftar di 12-1 langsung menuju 12-3b.
 
-### 11 Project
+### 11 Questline
 
 - **Fungsi:** melihat semua pekerjaan besar dan kemajuannya.
-- **Fokus:** batang kemajuan dan baris "Berikutnya" di setiap kartu, supaya pengguna langsung tahu langkah selanjutnya.
+- **Fokus:** batang kemajuan, dan baris abu-abu di bawah kartu yang menunjukkan apa yang perlu diperhatikan.
 - **Isi:**
-  - Tombol Buat Project di kanan atas, di tempat yang sama dengan Paket Persiapan di layar 08.
-  - Pilihan `Minggu | Project`.
-  - Kartu tiap project: nama, kategori, tenggat, batang kemajuan, dan langkah berikutnya.
-  - Project selesai, dilipat di bawah.
-- **Alur:** lihat kemajuan, lalu buka satu project atau buat yang baru.
-- **Koneksi:** kartu ke 13, Buat Project ke 12-1, Minggu ke 08, tombol + ke 21.
-- **Kondisi khusus:** saat belum ada project, tampil contoh singkat dan tombol Buat Project. Kartu diurutkan dari tenggat terdekat, dan yang tanpa tenggat di bawah.
+  - Tombol Buat Questline di kanan atas, di tempat yang sama dengan Paket Persiapan di layar 08.
+  - Pilihan `Minggu | Questline`.
+  - Kartu tiap questline: nama, bentuk, kategori, tenggat, dan batang kemajuan. Bentuk Bertahap menampilkan langkah berikutnya, sedangkan bentuk Daftar menampilkan tenggat terdekat.
+  - Questline selesai, dilipat di bawah.
+- **Alur:** lihat kemajuan, lalu buka satu questline atau buat yang baru.
+- **Koneksi:** kartu Skripsi dan Laporan akhir tahun ke 13, kartu UAS Semester 5 ke 13-2, Buat Questline ke 12-1, Minggu ke 08, tombol + ke 21.
+- **Kondisi khusus:** saat belum ada questline, tampil contoh singkat dan tombol Buat Questline. Kartu diurutkan dari tenggat terdekat, dan yang tanpa tenggat di bawah.
 
-### 12-1 Buat Project: tujuan
+### 12-1 Buat Questline: tujuan
 
-- **Fungsi:** menetapkan hasil akhir sebelum memikirkan caranya.
+- **Fungsi:** menetapkan hasil akhir dan memilih bentuk sebelum memikirkan caranya.
 - **Fokus:** pertanyaan "Apa hasil akhirnya?"
-- **Isi:** nama project, hasil akhir, kategori, dan tiga contoh hasil akhir untuk yang bingung.
-- **Alur:** isi nama dan hasil akhir, pilih kategori, lalu Lanjut.
-- **Koneksi:** Lanjut ke 12-2, Batal ke 11.
+- **Isi:** nama questline, hasil akhir, kategori, dua kartu bentuk dengan gambar kecil, dan satu contoh hasil akhir untuk yang bingung.
+- **Alur:** isi nama dan hasil akhir, pilih kategori dan bentuk, lalu Lanjut.
+- **Koneksi:** Lanjut ke 12-2, kartu Daftar ke 12-3b (khusus prototype), Batal ke 11.
 - **Kondisi khusus:** nama wajib diisi. Hasil akhir boleh kosong. Jika sudah ada isian, Batal bertanya dulu sebelum membuangnya.
 
-### 12-2 Buat Project: tenggat
+### 12-2 Buat Questline: tenggat
 
-- **Fungsi:** memberi batas waktu pada project.
+- **Fungsi:** memberi batas waktu pada questline.
 - **Fokus:** kalender, dengan tanggal terpilih di dalam lingkaran hitam.
 - **Isi:** pilihan Tanpa tenggat atau Pilih tanggal, kalender, dan sisa waktu dalam minggu.
 - **Alur:** pilih tanggal atau Tanpa tenggat, lalu Lanjut.
 - **Koneksi:** Lanjut ke 12-3, Kembali ke 12-1, Batal ke 11.
 - **Kondisi khusus:** jika Tanpa tenggat dipilih, kalender disembunyikan. Tanggal yang sudah lewat tidak bisa dipilih.
 
-### 12-3 Buat Project: milestone
+### 12-3 Buat Questline: milestone
 
-- **Fungsi:** memecah project menjadi 2 sampai 5 tahap besar.
+- **Fungsi:** memecah questline menjadi 2 sampai 5 tahap besar.
 - **Fokus:** daftar bernomor, karena urutannya menjadi urutan pengerjaan.
 - **Isi:** milestone dengan tombol hapus dan pegangan geser, isian milestone baru, dan penjelasan singkat arti milestone.
 - **Alur:** tulis tahap besar, geser jika urutannya salah, lalu Lanjut.
 - **Koneksi:** Lanjut ke 12-4, Kembali ke 12-2, Batal ke 11.
 - **Kondisi khusus:** Lanjut baru aktif setelah ada 2 milestone. Isian baru hilang setelah ada 5.
 
-### 12-4 Buat Project: tugas kecil
+### 12-4 Buat Questline: tugas kecil
 
 - **Fungsi:** membuat langkah pertama yang cukup kecil untuk langsung dikerjakan.
 - **Fokus:** tugas untuk milestone pertama saja, supaya pengguna tidak harus merencanakan semuanya sekarang.
 - **Isi:** daftar tugas dengan tingkat kesulitan (menentukan XP), isian tugas baru, dan milestone lain yang boleh diisi nanti.
-- **Alur:** tulis tugas, ketuk kesulitan untuk mengubahnya, lalu Buat project.
-- **Koneksi:** Buat project ke 13, Kembali ke 12-3, Batal ke 11.
+- **Alur:** tulis tugas, ketuk kesulitan untuk mengubahnya, lalu Buat questline.
+- **Koneksi:** Buat questline ke 13, Kembali ke 12-3, Batal ke 11.
 - **Kondisi khusus:** tugas baru otomatis berkesulitan Mudah. Tugas belum punya hari sampai dikirim ke minggu ini.
 
-### 13 Detail Project
+### 12-3b Buat Questline: kelompok (bentuk Daftar)
 
-- **Fungsi:** menjalankan project, dari melihat kemajuan sampai mengerjakan langkah berikutnya.
+- **Fungsi:** membuat kelompok untuk menata tugas, misalnya nama mata kuliah.
+- **Fokus:** daftar kelompok dengan ikon folder, bukan nomor, karena tidak ada urutan pengerjaan.
+- **Isi:** kelompok dengan tombol hapus dan pegangan geser, isian kelompok baru, dan contoh kelompok.
+- **Alur:** tulis nama kelompok, lalu Lanjut.
+- **Koneksi:** Lanjut ke 12-4b, Kembali ke 12-1, Batal ke 11.
+- **Kondisi khusus:** pegangan geser hanya mengatur urutan tampil. Lanjut baru aktif setelah ada 1 kelompok.
+
+### 12-4b Buat Questline: tugas dan tenggat (bentuk Daftar)
+
+- **Fungsi:** mencatat tugas beserta tenggatnya, seperti daftar tugas di grup WhatsApp.
+- **Fokus:** tugas di kelompok pertama, dengan tenggat di sebelah namanya.
+- **Isi:** daftar tugas, tombol tenggat, isian tugas baru, dan kelompok lain beserta jumlah tugasnya.
+- **Alur:** tulis tugas, ketuk Tenggat untuk memilih tanggal, buka kelompok lain, lalu Buat questline.
+- **Koneksi:** Buat questline ke 13-2, Kembali ke 12-3b, Batal ke 11.
+- **Kondisi khusus:** tenggat boleh kosong. Tugas baru otomatis berkesulitan Mudah dan mengikuti kategori questline. Kesulitan bisa diubah di Detail Tugas.
+
+### 13 Detail Questline
+
+- **Fungsi:** menjalankan questline, dari melihat kemajuan sampai mengerjakan langkah berikutnya.
 - **Fokus:** kartu "Langkah berikutnya", yaitu tugas pertama yang belum selesai.
 - **Isi:**
   - Nama, kategori, tenggat, dan hasil akhir.
@@ -317,15 +346,38 @@ Susunannya: project dipecah menjadi milestone (tahap besar), lalu tugas kecil, l
   - Milestone yang bisa dibuka-tutup beserta tugasnya, tombol tambah tugas, dan tombol tambah milestone.
   - Menu tiga titik: ubah, tandai selesai, hapus.
 - **Alur:** kerjakan langkah berikutnya, atau kirim tugas ke minggu ini supaya muncul di Weekly dan Hari Ini.
-- **Koneksi:** tugas ke 22, Kirim ke minggu ini ke 08, Tambah tugas ke 21, panah kembali ke 11. Label Skripsi di 04-1 dan baris Project di 22 juga menuju ke sini.
-- **Kondisi khusus:** jika satu milestone selesai, aplikasi mengajak mengisi tugas milestone berikutnya. Jika semua tugas selesai, aplikasi bertanya apakah project sudah selesai.
+- **Koneksi:** tugas ke 22, Kirim ke minggu ini ke 08, Tambah tugas ke 21, panah kembali ke 11. Label Skripsi di 04-1 dan baris Questline di 22 juga menuju ke sini.
+- **Kondisi khusus:** jika satu milestone selesai, aplikasi mengajak mengisi tugas milestone berikutnya. Jika semua tugas selesai, aplikasi bertanya apakah questline sudah selesai.
+
+### 13-2 Detail Questline: bentuk Daftar
+
+- **Fungsi:** melihat semua tugas, yang selesai dan yang belum, dalam satu layar.
+- **Fokus:** angka besar "6 dari 9" di kartu hitam.
+- **Isi:**
+  - Kartu kemajuan: nama, kategori, tenggat, jumlah selesai, dan batangnya.
+  - Satu kartu per kelompok: jumlah selesai, tombol tambah tugas, dan menu tiga titik.
+  - Tugas dengan tenggatnya. Yang selesai tetap terlihat dan tercoret.
+  - Tombol Tambah kelompok.
+- **Alur:** centang tugas, atau screenshot layarnya untuk dibagikan ke grup WhatsApp.
+- **Koneksi:** tugas ke 22, tombol + di kartu ke 21, tiga titik di Basis Data ke 13-3, panah kembali ke 11.
+- **Kondisi khusus:** tidak ada Langkah berikutnya dan Kirim ke minggu ini, karena bentuk ini tidak punya milestone yang sedang berjalan. Hari mengerjakan dipilih di Detail Tugas atau Rencanakan Minggu.
+
+### 13-3 Popup hapus kelompok
+
+- **Fungsi:** mencegah tugas terhapus tanpa sengaja.
+- **Fokus:** jumlah tugas yang ikut terhapus.
+- **Isi:** pertanyaan, penjelasan bahwa XP dan level tetap, tombol Batal, dan tombol Hapus.
+- **Alur:** baca jumlahnya, lalu pilih Batal atau Hapus.
+- **Koneksi:** semua tombol kembali ke 13-2.
+- **Kondisi khusus:** popup yang sama dipakai untuk menghapus questline, milestone, dan kelompok. Nama dan jumlah tugasnya menyesuaikan.
 
 ### Catatan section D
 
 - **Disetujui Ryal:** Kirim ke minggu ini hanya mengirim tugas yang belum punya hari dari milestone yang sedang berjalan. Tugasnya masuk ke Belum dijadwalkan di layar 08, lalu harinya dipilih di sana. Jumlahnya tertulis di tombol.
 - Isian Hasil akhir di 12-1 terpisah dari nama, supaya tujuannya tetap terlihat di 13.
-- Layar 13 menunjukkan project Skripsi setelah berjalan beberapa waktu, bukan sesaat setelah dibuat. Pada project baru, kemajuannya 0%.
-- Tombol menuju layar 14 dan 17 menunggu section E.
+- Layar 13 menunjukkan questline Skripsi setelah berjalan beberapa waktu, bukan sesaat setelah dibuat. Pada questline baru, kemajuannya 0%.
+- Tiga titik di 13-2 aslinya membuka menu kecil berisi ubah nama dan hapus. Di prototype, menu itu dilewati dan langsung menuju popup 13-3.
+- Tarik ke bawah untuk refresh berlaku di 11, 13, dan 13-2. Contoh gambarnya ada di section B.
 
 ---
 

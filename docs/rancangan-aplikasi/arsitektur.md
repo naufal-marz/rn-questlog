@@ -90,3 +90,37 @@ RLS [tidak berlaku saat PowerSync mengunduh data](https://docs.powersync.com/int
 3. Lewat SQL di Supabase: akun B mencoba membaca dan mengubah tugas A, hasilnya kosong atau ditolak. Ini dijadikan tes otomatis.
 
 **Wajib diuji juga:** Keluar saat semua sudah tersinkron (tanpa peringatan), dan Keluar saat masih ada perubahan tertunda (ada peringatan).
+
+## 4. Struktur kode Flutter
+
+Disetujui Ryal, 24 Desember 2026. Kode dikelompokkan per fitur, supaya satu fitur bisa dikerjakan per thread.
+
+```
+lib/
+  core/       tema, bahasa, navigasi, database, sinkronisasi
+  features/   akun, tugas, minggu, questline, habit, karakter
+  game/       aturan XP, level, dan streak
+```
+
+Alurnya selalu: Layar -> Pengelola data -> Database. Layar tidak menyentuh database langsung. Aturan game dipisah dari tampilan supaya mudah diuji.
+
+| Kebutuhan | Pilihan |
+| --- | --- |
+| Pengelola data (*state management*) | Riverpod |
+| Navigasi | go_router |
+| Bahasa | Fitur bawaan Flutter |
+
+Rilis pertama tidak memanggil API luar dan tidak menyediakan API untuk sistem lain.
+
+### Aturan wajib dari Ryal
+
+**Tampilan langsung berubah.** Setelah pengguna mengubah sesuatu, semua layar yang menampilkannya langsung ikut berubah, tanpa refresh atau pindah halaman.
+- Layar selalu memantau database di perangkat, dan tidak menyimpan salinan data sendiri.
+- Tulisan status dan tombolnya dibaca dari data yang sama, jadi tidak mungkin berbeda.
+- Perubahan tampil tanpa menunggu internet.
+- Setiap fitur diuji untuk hal ini sebelum dilaporkan selesai.
+
+**Tarik ke bawah untuk refresh.** Pengguna bisa memaksa sinkronisasi dengan menarik layar ke bawah lalu melepasnya. Rincian berikut masih usulan:
+- Berlaku di layar utama keempat tab, serta daftar dan detail questline.
+- Saat offline, muncul pesan singkat bahwa data tetap tersimpan di perangkat.
+- Di web ada tombol refresh di dekat status sinkron.

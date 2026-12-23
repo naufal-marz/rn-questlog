@@ -64,3 +64,4 @@
 - Keputusan Ryal: fitur Project berganti nama menjadi Questline, di layar maupun di database (tabel `questlines`). Dokumen di docs/rancangan-aplikasi sudah disesuaikan; wireframe belum.
 - Keputusan Ryal: saat questline dihapus, tugasnya ikut terhapus setelah konfirmasi, tetapi XP yang sudah didapat tetap ada. Topik tabel database selesai; lanjut ke keamanan data per akun.
 - Keputusan Ryal: pengamanan data di tiga tempat dan cara pembuktiannya saat demo disetujui. Peringatan saat Keluar hanya muncul jika ada perubahan yang belum terkirim. Lanjut ke struktur kode Flutter.
+- Keputusan Ryal: struktur kode Flutter disetujui (per fitur, Riverpod, go_router); rilis pertama tanpa API luar. Dua aturan wajib: tampilan langsung berubah tanpa refresh, dan ada gestur tarik ke bawah untuk refresh. Lanjut ke rencana uji sinkronisasi.

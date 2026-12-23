@@ -8,12 +8,12 @@ Urutan sesuai urutan pengerjaan.
 
 | Section | Layar | Script | Status |
 | --- | --- | --- | --- |
-| [B. Hari Ini dan tugas](#section-b-hari-ini-dan-tugas) | 4, 5, 21, 22 | [section-b-hari-ini.ts](script-figma/section-b-hari-ini.ts) | Revisi disetujui Ryal, 24 Desember 2026. Gambar petunjuk 04-4 menunggu review |
+| [B. Hari Ini dan tugas](#section-b-hari-ini-dan-tugas) | 4, 5, 21, 22 | [section-b-hari-ini.ts](script-figma/section-b-hari-ini.ts) | Revisi disetujui Ryal, 24 Desember 2026 |
 | [C. Minggu](#section-c-minggu) | 8, 9, 10 | [section-c-minggu.ts](script-figma/section-c-minggu.ts) | Revisi disetujui Ryal, 24 Desember 2026 |
-| [D. Questline](#section-d-questline) | 11, 12, 13 | [section-d-questline.ts](script-figma/section-d-questline.ts) | Revisi disetujui Ryal, 24 Desember 2026. Gambar petunjuk 11-2 menunggu review |
+| [D. Questline](#section-d-questline) | 11, 12, 13 | [section-d-questline.ts](script-figma/section-d-questline.ts) | Revisi disetujui Ryal, 24 Desember 2026 |
 | [E. Habit dan Karakter](#section-e-habit-dan-karakter) | 14, 15, 17 | [section-e-habit-karakter.ts](script-figma/section-e-habit-karakter.ts) | Revisi disetujui Ryal, 24 Desember 2026 |
-| [A. Awal](#section-a-awal) | 24, 1, 2 | [section-a-awal.ts](script-figma/section-a-awal.ts) | Direvisi 24 Desember 2026, menunggu review Ryal |
-| [F. Pendukung dan web](#section-f-pendukung-dan-web) | 3, 6, 7, 16, 18, 19, 20, 23, web 4, 8, 13 | [section-f-pendukung-web.ts](script-figma/section-f-pendukung-web.ts) | Menunggu review Ryal |
+| [A. Awal](#section-a-awal) | 24, 1, 2 | [section-a-awal.ts](script-figma/section-a-awal.ts) | Revisi disetujui Ryal, 24 Desember 2026 |
+| [F. Pendukung dan web](#section-f-pendukung-dan-web) | 3, 6, 7, 16, 18, 19, 20, 23, web 4, 8, 13 | [section-f-pendukung-web.ts](script-figma/section-f-pendukung-web.ts) | Direvisi 24 Desember 2026, menunggu review Ryal |
 
 ## Cara menjalankan script
 
@@ -613,7 +613,7 @@ Kelima halaman perkenalan punya susunan yang sama: gambar, judul, satu kalimat, 
 
 ## Section F: Pendukung dan web
 
-13 gambar: 10 layar HP di baris atas, dan 3 layar web di baris bawah. Layar awal: 03. Pratinjau: [section-f-pratinjau.png](section-f-pratinjau.png).
+16 gambar: 12 layar HP di baris atas, dan 4 layar web di baris bawah. Layar awal: 03. Pratinjau: [section-f-pratinjau.png](section-f-pratinjau.png).
 
 Setelah section ini dijalankan, sambungan antar layar HP di section A sampai F sudah lengkap.
 
@@ -625,10 +625,11 @@ Setelah section ini dijalankan, sambungan antar layar HP di section A sampai F s
 08 Minggu      -> 06-2 Paket Persiapan -> 08-2
 04-1 Hari Ini  -> 07 Cari            -> 22 Detail Tugas
 14 Habit       -> 16 Detail Habit    -> 15 Ubah Habit
-17 Karakter    -> 18 Pilih Job, 19 Kategori, 20 Akun dan Sinkronisasi
-23 Naik Level  -> 18 Pilih Job
+17 Karakter    -> 18 Pilih Class, 19 Kategori, 20 Akun dan Sinkronisasi
+20 Akun        -> Keluar -> 01 Masuk (lewat popup 20-3 kalau ada yang belum tersimpan)
+23 Naik Level  -> 18 Pilih Class
 
-Web: W04 Hari Ini <-> W08 Minggu <-> W13 Detail Project
+Web: W04 Hari Ini <-> W08 Minggu <-> W13 Detail Questline <-> W13-2 bentuk Daftar
 ```
 
 ### 03 Selamat Datang
@@ -674,25 +675,34 @@ Web: W04 Hari Ini <-> W08 Minggu <-> W13 Detail Project
 - **Isi:** streak, rekor, jarak ke bonus XP berikutnya, kalender bulan ini, isian kemarin, dan pesan penyemangat.
 - **Alur:** lihat riwayat, isi kemarin jika lupa, atau ubah habit.
 - **Koneksi:** dibuka dari 14. Ubah habit ke 15.
-- **Kondisi khusus:** jika tombol - ditekan, pesannya menyemangati dan rekor tetap tersimpan. Hapus selalu meminta konfirmasi.
+- **Kondisi khusus:** tombol + dan - disusun atas bawah seperti di 14. Jika tombol - ditekan, pesannya menyemangati dan rekor tetap tersimpan. Hapus selalu meminta konfirmasi.
 
-### 18 Pilih Job
+### 18 Pilih Class
 
-- **Fungsi:** memilih job sesuai kebiasaan pengguna.
+- **Fungsi:** memilih class sesuai kebiasaan pengguna.
 - **Fokus:** empat kartu besar. Yang dipilih berwarna hitam.
-- **Isi:** Scholar, Warrior, Monk, dan Druid dengan kategori tugasnya.
-- **Alur:** pilih satu kartu, lalu tekan tombol di bawah.
+- **Isi:** Scholar, Warrior, Monk, dan Druid dengan kategori tugasnya, lalu kartu keuntungan: bonus XP 20% untuk tugas yang kategorinya sesuai.
+- **Alur:** pilih satu kartu, lalu tekan tombol di bawah. Kategori di kartu keuntungan mengikuti class yang dipilih.
 - **Koneksi:** dibuka dari 17 dan 23. Jadi Scholar ke 17.
 - **Kondisi khusus:** gambar ini menunjukkan keadaan setelah level 5. Sebelum itu, kartunya redup dan tombolnya diganti tulisan "Terbuka di level 5".
 
+### 18-2 Petunjuk: Class
+
+- **Fungsi:** menjelaskan keuntungan class sebelum pengguna memilih.
+- **Fokus:** kotak putih dengan panah ke kartu keuntungan yang disorot.
+- **Isi:** satu kalimat penjelasan, contoh hitungan (tugas Kuliah yang sulit, dari 50 menjadi 60 XP), dan tombol Mengerti.
+- **Alur:** baca, lalu ketuk Mengerti. Mengetuk bagian redup juga menutupnya.
+- **Koneksi:** Mengerti ke 18. Di aplikasi, petunjuk ini muncul sendiri. Di prototype, pilih layar ini lalu tekan Present.
+- **Kondisi khusus:** hanya muncul sekali per akun, saat Pilih Class pertama kali dibuka.
+
 ### 19 Kategori
 
-- **Fungsi:** mengatur kategori dan job yang dikembangkannya.
-- **Fokus:** empat kategori bawaan dengan ikon job-nya.
+- **Fungsi:** mengatur kategori dan class pasangannya, yang menentukan tugas mana yang mendapat bonus XP.
+- **Fokus:** empat kategori bawaan dengan ikon class-nya.
 - **Isi:** kategori bawaan, kategori buatan sendiri, dan tombol tambah.
-- **Alur:** tambah kategori, lalu pasangkan ke salah satu job.
+- **Alur:** tambah kategori, lalu pasangkan ke salah satu class.
 - **Koneksi:** dibuka dari 17 dan 22.
-- **Kondisi khusus:** kategori bawaan tidak bisa dihapus. Jika kategori buatan sendiri dihapus, tugasnya pindah ke kategori bawaan dengan job yang sama.
+- **Kondisi khusus:** kategori bawaan tidak bisa dihapus. Jika kategori buatan sendiri dihapus, tugasnya pindah ke kategori bawaan dengan class yang sama.
 
 ### 20 Akun dan Sinkronisasi: tersimpan
 
@@ -700,7 +710,7 @@ Web: W04 Hari Ini <-> W08 Minggu <-> W13 Detail Project
 - **Fokus:** gambar Android dan web yang terhubung, dengan tulisan "Semua tersimpan".
 - **Isi:** nama dan email, status sinkronisasi, keterangan data pribadi, dan tombol Keluar.
 - **Alur:** cek status, atau keluar dari akun.
-- **Koneksi:** dibuka dari 17. Keluar ke 01. Di Figma, ketuk kartu status untuk melihat 20-2.
+- **Koneksi:** dibuka dari 17. Keluar langsung ke 01, karena semua sudah tersimpan. Di Figma, ketuk kartu status untuk melihat 20-2.
 - **Kondisi khusus:** saat data sedang dikirim, tulisannya menjadi "Menyinkronkan".
 
 ### 20-2 Akun dan Sinkronisasi: offline
@@ -709,8 +719,17 @@ Web: W04 Hari Ini <-> W08 Minggu <-> W13 Detail Project
 - **Fokus:** "Offline, 3 perubahan menunggu".
 - **Isi:** tanda Offline di atas layar, garis yang terputus, dan daftar perubahan yang belum terkirim.
 - **Alur:** tidak perlu melakukan apa pun. Perubahan terkirim sendiri saat internet kembali.
-- **Koneksi:** ketuk kartu status untuk kembali ke 20.
-- **Kondisi khusus:** jika menekan Keluar saat masih ada yang menunggu, muncul peringatan dulu.
+- **Koneksi:** ketuk kartu status untuk kembali ke 20. Keluar ke 20-3.
+- **Kondisi khusus:** tanda Offline hilang sendiri saat internet kembali.
+
+### 20-3 Popup Keluar: perubahan belum tersimpan
+
+- **Fungsi:** mencegah perubahan hilang tanpa sengaja saat keluar dari akun.
+- **Fokus:** kalimat "3 perubahan belum tersimpan di server".
+- **Isi:** akibatnya kalau tetap keluar, tombol utama Batal, dan pilihan "Tetap keluar dan buang perubahan".
+- **Alur:** pilih Batal, sambungkan internet, lalu keluar setelah semua tersimpan.
+- **Koneksi:** dibuka dari Keluar di 20-2. Batal ke 20-2, Tetap keluar ke 01.
+- **Kondisi khusus:** hanya muncul kalau masih ada perubahan yang belum terkirim. Kalau semua sudah tersimpan, seperti di 20, Keluar langsung ke 01 tanpa popup.
 
 ### 23 Naik Level
 
@@ -718,8 +737,8 @@ Web: W04 Hari Ini <-> W08 Minggu <-> W13 Detail Project
 - **Fokus:** karakter dan tulisan "Naik level!"
 - **Isi:** level lama dan baru, hal baru yang terbuka, dan dua tombol.
 - **Alur:** muncul sendiri setelah menyelesaikan tugas yang membuat XP cukup.
-- **Koneksi:** Pilih job ke 18, Nanti saja ke 04-1.
-- **Kondisi khusus:** Pilih job hanya tampil saat mencapai level 5. Di level lain, tombolnya "Lanjut".
+- **Koneksi:** Pilih Class ke 18, Nanti saja ke 04-1.
+- **Kondisi khusus:** Pilih Class hanya tampil saat mencapai level 5. Di level lain, tombolnya "Lanjut".
 
 ### W04 Web: Hari Ini
 
@@ -727,8 +746,8 @@ Web: W04 Hari Ini <-> W08 Minggu <-> W13 Detail Project
 - **Fokus:** daftar fokus di tengah dan detail tugas di kanan, terlihat bersamaan.
 - **Isi:** menu di kiri, kartu karakter, tugas, habit, dan panel Detail Tugas.
 - **Alur:** klik tugas di tengah, rinciannya muncul di panel kanan.
-- **Koneksi:** Weekly ke W08, label Skripsi dan baris Project ke W13.
-- **Kondisi khusus:** status sinkron selalu terlihat di kiri bawah.
+- **Koneksi:** Weekly ke W08, label Skripsi dan baris Questline ke W13.
+- **Kondisi khusus:** status sinkron selalu terlihat di kiri bawah. Tombol refresh di sebelahnya menggantikan gerakan tarik ke bawah di HP, dan ada di semua layar web.
 
 ### W08 Web: Minggu
 
@@ -736,23 +755,32 @@ Web: W04 Hari Ini <-> W08 Minggu <-> W13 Detail Project
 - **Fokus:** kolom hari ini dengan garis tebal.
 - **Isi:** fokus minggu ini, tujuh kolom hari, dan tugas yang belum dijadwalkan.
 - **Alur:** tarik tugas ke hari lain untuk memindahkannya.
-- **Koneksi:** kolom hari ini ke W04, tugas Skripsi dan pilihan Project ke W13.
+- **Koneksi:** kolom hari ini ke W04, tugas Skripsi dan pilihan Questline ke W13.
 - **Kondisi khusus:** jika tugas satu hari terlalu banyak, sisanya ditulis "+ 2 lainnya".
 
-### W13 Web: Detail Project
+### W13 Web: Detail Questline
 
 - **Fungsi:** sama dengan 13, tetapi semua milestone terlihat sekaligus.
 - **Fokus:** kartu hitam Langkah berikutnya.
 - **Isi:** kemajuan, langkah berikutnya, dan empat kolom milestone.
 - **Alur:** kerjakan milestone dari kiri ke kanan.
-- **Koneksi:** Weekly dan Kirim ke minggu ini ke W08.
+- **Koneksi:** Weekly dan Kirim ke minggu ini ke W08. Di Figma, ketuk kartu kemajuan untuk melihat W13-2.
 - **Kondisi khusus:** jika milestone lebih dari empat, kolomnya bisa digeser ke samping.
+
+### W13-2 Web: Detail Questline bentuk Daftar
+
+- **Fungsi:** sama dengan 13-2. Semua tugas kuliah dan tenggatnya terlihat dalam satu layar, jadi mudah di-screenshot.
+- **Fokus:** angka besar 6 dari 9, lalu satu kolom untuk tiap mata kuliah.
+- **Isi:** kemajuan, tenggat terdekat, dan tiga kolom kelompok. Tugas selesai tetap tampil dengan tulisan dicoret.
+- **Alur:** centang tugas, atau tambah tugas dan kelompok.
+- **Koneksi:** Weekly ke W08. Di Figma, ketuk kartu kemajuan untuk membandingkannya dengan W13.
+- **Kondisi khusus:** tidak ada tombol Kirim ke minggu ini, sama dengan versi HP. Jika kelompoknya banyak, kolomnya bisa digeser ke samping.
 
 ### Catatan section F
 
 - Layar 20-2 dan 06-2 adalah tambahan. 20-2 dibuat karena sinkronisasi menjadi nilai tambah untuk tugas kuliah.
 - Isi paket quest, nama paket "Teman Belajar" dan "Rapikan Rumah", serta pencarian terakhir adalah contoh usulan.
-- Layar 17 menunjukkan level 4, sedangkan 18 menunjukkan keadaan setelah level 5. Keduanya sengaja berbeda supaya pilihan job bisa terlihat.
+- Layar 17 menunjukkan level 4, sedangkan 18 menunjukkan keadaan setelah level 5. Keduanya sengaja berbeda supaya pilihan class bisa terlihat.
 - 23 tidak punya tombol pembuka, karena di aplikasi muncul sendiri. Untuk mencobanya, mulai Present langsung dari 23.
-- Di web, Habit dan Karakter tidak digambar karena susunannya hampir sama dengan versi HP. Pilihan Project di W08 langsung menuju W13.
+- Di web, Habit dan Karakter tidak digambar karena susunannya hampir sama dengan versi HP. Daftar questline versi web juga tidak digambar, jadi pilihan Questline di W08 langsung menuju W13.
 - Tombol web yang tujuannya hanya digambar di HP, misalnya Tambah tugas dan Rencanakan Minggu, belum bisa diklik di gambar web.

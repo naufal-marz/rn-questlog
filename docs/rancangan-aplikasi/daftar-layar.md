@@ -199,6 +199,7 @@ Tiga tipe habit, dibedakan dari tombolnya:
 
 ### 18. Pilih Class
 - Empat kartu: Scholar, Warrior, Monk, Druid, dengan kategori tugas masing-masing.
+- Keuntungannya ditulis jelas: bonus XP 20% untuk tugas yang kategorinya sesuai.
 - Selama belum waktunya memilih, tampil "Novice" dan syaratnya. Lihat pertanyaan nomor 3 di bawah.
 
 ### 19. Kategori
@@ -208,7 +209,7 @@ Tiga tipe habit, dibedakan dari tombolnya:
 ### 20. Akun dan Sinkronisasi
 - Nama dan email.
 - Status: "Semua tersimpan", "Menyinkronkan", atau "Offline, 3 perubahan menunggu".
-- Tombol Keluar. Jika masih ada perubahan yang menunggu, muncul peringatan dulu.
+- Tombol Keluar. Jika semua sudah tersimpan, langsung keluar. Jika masih ada perubahan yang menunggu, muncul popup "3 perubahan belum tersimpan di server" dengan tombol utama Batal dan pilihan "Tetap keluar dan buang perubahan".
 
 ## Dipakai di semua tab
 

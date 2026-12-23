@@ -1,6 +1,8 @@
 # Calon Tema UI
 
-Dokumen ini mencatat tema tampilan yang disukai dan disimpan sebagai calon. Tema final belum dipilih.
+**Tema final sudah dipilih: Relik Kuno** (24 Desember 2026). Rinciannya ada di [tema-ui.md](tema-ui.md).
+
+Dokumen ini menyimpan tema lain yang pernah disukai, sebagai arsip atau bahan jika kelak ada pilihan tema tambahan.
 
 ## Gaya dasar yang dipakai semua tema
 
@@ -30,6 +32,6 @@ Tugas terlambat dan streak api memakai oranye tua `#A8601C`, supaya tidak tertuk
 ![Hari Ini, tema Pejuang](../../.eksplorasi-desain-ui/warrior-hari-ini.png)
 ![Karakter, tema Pejuang](../../.eksplorasi-desain-ui/warrior-karakter.png)
 
-## Masih dieksplorasi
+## Tidak dilanjutkan
 
-Tema Hutan, Samudra, dan Tempa Kurcaci sudah digambar dan menunggu penilaian. Ketiganya belum menjadi calon.
+Tema Hutan, Samudra, dan Tempa Kurcaci sudah digambar, tetapi tidak dilanjutkan karena Relik Kuno terpilih.

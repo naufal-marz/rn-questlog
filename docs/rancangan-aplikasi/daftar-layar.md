@@ -193,6 +193,7 @@ Tiga tipe habit, dibedakan dari tombolnya:
 - Api semangat sekarang dan rekornya.
 - Daily Quest hari ini.
 - Menu ke Pilih Class (18), Kategori (19), serta Akun dan Sinkronisasi (20).
+- Menu **Tampilan**: lembar bawah kecil untuk memilih tema Ikuti perangkat, Terang, atau Gelap. Rinciannya ada di [tema-ui.md](tema-ui.md).
 
 ### 18. Pilih Class
 - Empat kartu: Scholar, Warrior, Monk, Druid, dengan kategori tugas masing-masing.

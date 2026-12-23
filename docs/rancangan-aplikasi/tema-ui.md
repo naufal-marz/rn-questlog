@@ -1,0 +1,118 @@
+# Tema UI: Relik Kuno
+
+Status: **ditetapkan Ryal** (24 Desember 2026) sebagai tema utama, untuk versi terang dan gelap.
+
+Dokumen ini menjelaskan tampilan aplikasi: warna, huruf, bentuk, dan cara berganti tema. Isi tiap layar ada di [daftar-layar.md](daftar-layar.md). Tema lain yang pernah dipertimbangkan ada di [calon-tema-ui.md](calon-tema-ui.md).
+
+## Gambaran singkat
+
+Aplikasi terasa seperti peninggalan kuno yang masih menyala: latar bermotif pusaran, bingkai emas antik, dan garis bercahaya. Suasananya terinspirasi seri The Legend of Zelda, dengan lambang yang digambar sendiri.
+
+- **Tema terang:** gading dan biru.
+- **Tema gelap:** arang kehijauan yang lembut dan hijau giok.
+- Bentuk dan tata letak kedua tema sama persis. Yang berbeda hanya warnanya.
+
+| Terang | Gelap |
+| --- | --- |
+| ![Hari Ini terang](../../.eksplorasi-desain-ui/relik-v5-terang-hari-ini.png) | ![Hari Ini gelap](../../.eksplorasi-desain-ui/relik-v5-gelap-hari-ini.png) |
+| ![Karakter terang](../../.eksplorasi-desain-ui/relik-v4-terang-karakter.png) | ![Karakter gelap](../../.eksplorasi-desain-ui/relik-v5-gelap-karakter.png) |
+
+Folder `.eksplorasi-desain-ui` tidak ikut ke GitHub, jadi gambar hanya terlihat di komputer Ryal. Angka XP di gambar hanya contoh; aturan yang berlaku ada di [fitur.md](fitur.md).
+
+## Prinsip
+
+- Bersih dan mudah dibaca. Hiasan ada di header, bingkai, dan latar, bukan di sela-sela tugas.
+- Datar: tanpa kesan 3D dan tanpa bayangan tebal.
+- Warna aksen (biru atau giok) menandai hal yang aktif, bisa ditekan, atau sudah selesai.
+- Merah hanya untuk hal yang terlambat dan ikon Api semangat.
+
+## Warna
+
+| Kegunaan | Terang | Gelap |
+| --- | --- | --- |
+| Latar | `#F6F3EB` | `#2A312F` |
+| Motif pusaran di latar | `#EEEADF` | `#323A37` |
+| Panel dan menu bawah | `#FFFEFA` | `#353D3A` |
+| Teks utama | `#363B40` | `#F0ECE1` |
+| Teks kedua | `#6C6F75` | `#BBBCB1` |
+| Garis emas | `#B79C5E` | `#AE945F` |
+| Judul emas | `#866A30` | `#DFC78F` |
+| Garis emas pucat | `#E6DBBF` | `#5A594B` |
+| Garis pemisah | `#E9E3D4` | `#48514D` |
+| Aksen utama | `#3A78A6` | `#62CBAE` |
+| Aksen muda (inti cahaya) | `#7DBCDF` | `#A9EAD7` |
+| Sinar di sekeliling aksen | `#DCEDF6` | `#2B5148` |
+| Merah (terlambat) | `#B2493F` | `#F59A86` |
+| Header, sapuan utama | `#457C9E` | `#2F6154` |
+| Header, sapuan muda | `#6B9DB9` | `#4B8674` |
+| Header, sapuan tua | `#356A8B` | `#234C42` |
+| Header, tepi pucat | `#A9CADB` | `#3D6257` |
+| Judul di header | `#FFFDF5` | `#F6F2E6` |
+
+Ikon di atas tombol beraksen memakai warna panel: putih gading di tema terang, arang di tema gelap.
+
+## Huruf
+
+- **Cinzel** untuk judul layar, nama bagian, nama class, dan angka level.
+- **Roboto Condensed** untuk semua teks lain.
+
+## Bentuk komponen
+
+| Komponen | Bentuk |
+| --- | --- |
+| Header | Tipis, sapuan cat air dengan tepi bawah tidak rata, dua garis emas, dan motif pusaran samar |
+| Panel | Kotak dengan garis tipis dan ukiran gulungan emas di empat sudut |
+| Bingkai level | Segi delapan dengan garis emas dan corak segitiga di setiap sisi. Garis XP menyala mengikuti sisinya. Isinya lambang class dan angka level |
+| Garis penghubung | Garis beraksen dengan sinar tipis, menghubungkan bingkai level dengan angka di sekitarnya |
+| Tombol + dan - (Ikrar) | Satu lempeng segi delapan memanjang: + di atas berwarna penuh, - di bawah. Ada permata kecil di sambungannya |
+| Tombol habit tunggal | Segi delapan kecil |
+| Tombol tambah | Lingkaran di tengah menu bawah |
+| Menu bawah | Warna panel, bukan warna header. Tab aktif ditandai garis dan titik menyala |
+
+Lempeng + dan - digabung supaya kartu habit tidak bertambah tinggi. Area sentuh tiap bagiannya dibuat lebih besar daripada gambarnya, agar tidak salah tekan.
+
+Ilustrasi karakter belum dibuat. Untuk saat ini class ditunjukkan dengan lambang, misalnya tunas untuk Novice.
+
+## Ganti tema
+
+### Transisi (ditetapkan Ryal)
+
+Perpindahan antara terang dan gelap harus halus, tidak boleh langsung patah. Semua warna berubah bersamaan secara bertahap.
+
+Usulan rinciannya, bisa disesuaikan saat dicoba:
+- Lama perubahan sekitar 400 milidetik, pelan di awal dan akhir.
+- Posisi layar, isian yang sedang diketik, dan panel yang terbuka tidak berubah.
+- Jika pengguna mematikan animasi di perangkatnya, tema berganti tanpa animasi.
+
+Untuk pengerjaan: Flutter sudah bisa menganimasikan pergantian tema lewat `themeAnimationDuration` dan `themeAnimationCurve` di `MaterialApp`. Warna khusus Relik Kuno perlu disimpan sebagai `ThemeExtension` dengan fungsi `lerp` (pencampur dua warna), supaya ikut berubah bertahap. Warna tidak boleh ditulis langsung di tiap layar, karena akan berganti mendadak.
+
+### Cara mengganti (dipilih Ryal)
+
+Lewat baris **Tampilan** di bagian Pengaturan pada layar Karakter (17). Baris ini membuka lembar bawah dengan tiga pilihan:
+
+| Pilihan | Artinya |
+| --- | --- |
+| Ikuti perangkat | Mengikuti mode terang atau gelap di HP atau browser. Ini pilihan awal |
+| Terang | Selalu biru |
+| Gelap | Selalu hijau giok |
+
+- Tema langsung berubah saat pilihan diketuk, tanpa tombol Simpan, sehingga transisinya terlihat.
+- Pilihan disimpan per perangkat, bukan per akun. Jadi HP bisa gelap sementara web tetap terang, dan tidak perlu kolom baru di database.
+
+## Easter egg
+
+Penghormatan kecil untuk Tingle dari seri The Legend of Zelda. Ide dan gambarnya disukai Ryal.
+
+| Easter egg | Yang terlihat | Gambar |
+| --- | --- | --- |
+| Siluet hijau | Sosok berkepala runcing dan berhidung merah lembut mengintip dari balik menu bawah | [Terang](../../.eksplorasi-desain-ui/relik-v5-easter-egg-siluet-2.png), [gelap](../../.eksplorasi-desain-ui/relik-v5-gelap-siluet.png) |
+| Balon Peta Tersesat | Balon merah pembawa gulungan peta melayang di header Hari Ini. Jika diketuk, muncul kartu cerita dan gelar "Sahabat Peta" | [Terang](../../.eksplorasi-desain-ui/relik-v5-easter-egg.png), [gelap](../../.eksplorasi-desain-ui/relik-v5-gelap-balon.png) |
+
+Usulan aturannya:
+- Muncul sesekali saja. Contoh untuk balon: peluang 1 dari 30 setiap aplikasi dibuka.
+- Siluet bersembunyi lagi setelah beberapa detik atau saat disentuh.
+- Tidak pernah menutupi tugas atau tombol. Siluet hanya muncul jika area di atas menu bawah kosong.
+- Tidak memberi XP, supaya XP tetap berasal dari menyelesaikan tugas.
+- Dikerjakan paling akhir, setelah fitur inti selesai.
+
+Tingle adalah karakter milik Nintendo. Sebelum aplikasi dirilis ke publik di luar tugas kuliah, bentuk siluetnya perlu ditinjau lagi.

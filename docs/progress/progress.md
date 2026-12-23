@@ -78,3 +78,5 @@
 - Keputusan Ryal: Tambah Cepat mendapat tombol Tenggat. Rancangan arsitektur dan database ditetapkan sebagai desain final. Revisi wireframe dikerjakan di thread wireframe.
 - Revisi wireframe dimulai (urutan D, B, C, E, A, F), daftar perubahannya disetujui Ryal. Section D sudah direvisi: istilah Questline, dua bentuk (Bertahap dan Daftar), dan popup hapus. Sekarang 10 gambar, total 49. Menunggu review Ryal.
 - Revisi section D disetujui Ryal. Section B sudah direvisi: angka XP baru, tombol Tenggat di Tambah Cepat, istilah Questline, dan gambar baru 04-3 (tarik ke bawah untuk refresh). Sekarang 8 gambar, total 50. Menunggu review Ryal.
+- Keputusan Ryal: tema aplikasi adalah Relik Kuno, terang (biru) dan gelap (hijau giok). Pergantian tema harus memakai transisi halus. Dua easter egg penghormatan untuk Tingle disimpan untuk dikerjakan paling akhir. Lihat ../rancangan-aplikasi/tema-ui.md. Tema diganti lewat menu Tampilan di layar Karakter (ikuti perangkat, terang, atau gelap).
+- Revisi section B disetujui Ryal. Section C sudah direvisi: istilah Questline di 08, 08-2, dan 09-2, serta angka Daily Quest di 10-1 menjadi 4. Tetap 8 gambar. Menunggu review Ryal.

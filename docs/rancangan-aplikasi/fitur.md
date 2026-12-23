@@ -80,6 +80,15 @@ Disetujui Ryal, 24 Desember 2026.
 - Untuk pengerjaan: semua teks aplikasi disimpan di file bahasa sejak awal, tidak ditulis langsung di kode.
 - **Ditunda:** pilihan mengganti bahasa di dalam aplikasi.
 
+## Tema terang dan gelap
+
+Ditetapkan Ryal, 24 Desember 2026. Rinciannya ada di [tema-ui.md](tema-ui.md).
+
+- Aplikasi memakai tema Relik Kuno, dengan versi terang (biru) dan gelap (hijau giok).
+- Perpindahan tema harus halus, tidak boleh langsung patah.
+- Tema diganti lewat menu Tampilan di layar Karakter: Ikuti perangkat (pilihan awal), Terang, atau Gelap. Pilihannya disimpan per perangkat.
+- Ada dua easter egg, yaitu siluet hijau dan Balon Peta Tersesat. Dikerjakan paling akhir dan tidak memberi XP.
+
 ## Alur utama (disukai Ryal)
 
 - **Rencana Mingguan:** lihat sisa minggu lalu, pilih 1-3 fokus minggu ini, lalu sebar tugas ke hari-hari.

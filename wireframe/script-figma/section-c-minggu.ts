@@ -5,6 +5,7 @@
 
 (async () => { let bersihkan = () => {}; try {
   const NAMA_SECTION = "C. Minggu"
+  const NAMA_LAMA: string[] = [] // nama section di versi sebelumnya
   const LAYAR_AWAL = "08"
   const WARNA_LATAR = "#EFE7C7" // latar di belakang layar
   const WARNA_LAYAR = "#FFFFFF" // isi layar HP
@@ -82,6 +83,25 @@
     api: '<path d="M12 3c1 4 6 6 6 11a6 6 0 0 1-12 0c0-2 1-4 2-5 1 2 2 2 2 2 0-3 1-6 2-8z"/>',
     tutup: '<path d="M6 6l12 12M18 6L6 18"/>',
     hapus: '<path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13M10 11v5M14 11v5"/>',
+    titik: '<circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/>',
+    buku: '<path d="M12 7c-2-1.5-5-2-8-2v13c3 0 6 .5 8 2 2-1.5 5-2 8-2V5c-3 0-6 .5-8 2zM12 7v13"/>',
+    barbel: '<path d="M7 7v10M17 7v10M4 9.5v5M20 9.5v5M7 12h10"/>',
+    pil: '<rect x="3" y="8" width="18" height="8" rx="4"/><path d="M12 8v8"/>',
+    bulan: '<path d="M19 14.5A8 8 0 0 1 9.5 5 8 8 0 1 0 19 14.5z"/>',
+    mata: '<path d="M2.5 12C5 7.5 8.5 5.5 12 5.5s7 2 9.5 6.5c-2.5 4.5-6 6.5-9.5 6.5S5 16.5 2.5 12z"/><circle cx="12" cy="12" r="3"/>',
+    surat: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M4 7l8 6 8-6"/>',
+    gembok: '<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+    info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.1"/>',
+    pedang: '<path d="M20 4l-1 5-9 9-4-4 9-9zM5 13l6 6M8 16l-4 4"/>',
+    daun: '<path d="M6 18C4 10 9 5 20 4c0 11-5 16-14 14zM4 21c1-5 4-8 9-11"/>',
+    hati: '<path d="M12 20C6 16 3.5 12.5 3.5 9A4.500 4.500 0 0 1 12 7a4.500 4.500 0 0 1 8.500 2c0 3.500-2.500 7-8.500 11z"/>',
+    putus: '<path d="M7 18h10a4 4 0 0 0 .8-7.900A6 6 0 0 0 8.200 7.400M6.500 9.500A4.300 4.300 0 0 0 7 18M4 4l16 16"/>',
+    jalan: '<circle cx="13" cy="4.500" r="1.800"/><path d="M13 8l-2 6 3 3v4M11 14l-3 7M13 9l3 3h2M12 9l-4 2v3"/>',
+    meja: '<path d="M3 9h18M5 9v10M19 9v10M13 9v5h6"/>',
+    ide: '<path d="M9 18h6M10 21h4M8.500 14.500a6 6 0 1 1 7 0c-.5.5-.5 1.500-.5 3.500H9c0-2 0-3-.5-3.500z"/>',
+    baju: '<path d="M8 4L3 7l2 4 2-1v10h10V10l2 1 2-4-5-3c-1 2-7 2-8 0z"/>',
+    tahap: '<circle cx="5" cy="12" r="2.500"/><circle cx="19" cy="12" r="2.500"/><path d="M7.500 12h9"/>',
+    map: '<path d="M3 7a2 2 0 0 1 2-2h4l2 2.500h8a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
     geser: '<path d="M6 9h12M6 15h12"/>',
     kirim: '<path d="M12 19V5M6 11l6-6 6 6"/>',
   }
@@ -132,10 +152,10 @@
     })
   }
 
-  function tombolTambah(f: FrameNode) {
-    const b = kotak(f, 290, 668, 54, 54, { fill: HITAM, r: 16, nama: "Tombol tambah cepat" })
+  function tombolTambah(f: FrameNode, nama = "Tombol tambah cepat", tujuan = "21") {
+    const b = kotak(f, 290, 668, 54, 54, { fill: HITAM, r: 16, nama })
     ikon(b, "tambah", 14, 14, 26, PUTIH, 2)
-    ke(b, "21")
+    ke(b, tujuan)
   }
 
   function judulBagian(f: Induk, y: number, kiri: string, kanan = "", tujuan = "") {
@@ -187,10 +207,10 @@
     ikon(k, tanda, 9, 9, 18, aktif ? PUTIH : HITAM, 2)
   }
 
-  function kepalaPanduan(f: FrameNode, judul: string, langkah: number, total: number, tanya: string, bantu: string, tujuanLewati: string) {
+  function kepalaPanduan(f: FrameNode, judul: string, langkah: number, total: number, tanya: string, bantu: string, tujuanLewati: string, labelLewati = "Lewati") {
     ke(ikon(f, "kembali", TEPI_X - 4, 40, 24), "<")
     teks(f, judul, 80, 42, { s: 15, b: true, w: 200, rata: "CENTER" })
-    ke(teks(f, "Lewati", 284, 44, { s: 12, c: ABU, w: 60, rata: "RIGHT" }), tujuanLewati)
+    ke(teks(f, labelLewati, 284, 44, { s: 12, c: ABU, w: 60, rata: "RIGHT" }), tujuanLewati)
     const w = (ISI - 6 * (total - 1)) / total
     for (let i = 0; i < total; i++) kotak(f, TEPI_X + i * (w + 6), 78, w, 4, { fill: i < langkah ? HITAM : SEDANG, r: 2, nama: "Langkah " + (i + 1) })
     teks(f, `Langkah ${langkah} dari ${total}`, TEPI_X, 98, { s: 12, c: ABU })
@@ -246,11 +266,11 @@
     teks(f, "Weekly", TEPI_X, 38, { s: 24, b: true })
     const paket = ke(pil(f, "Paket Persiapan", 0, 40), "06-2")
     paket.x = LEBAR - TEPI_X - paket.width
-    const seg = kotak(f, TEPI_X, 82, ISI, 38, { fill: MUDA, r: 10, nama: "Pilihan Minggu | Project" })
+    const seg = kotak(f, TEPI_X, 82, ISI, 38, { fill: MUDA, r: 10, nama: "Pilihan Minggu | Questline" })
     const segA = kotak(seg, 3, 3, 160, 32, { fill: HITAM, r: 8, nama: "Minggu (aktif)" })
     teks(segA, "Minggu", 0, 7, { s: 13, lh: 18, b: true, c: PUTIH, w: 160, rata: "CENTER" })
-    const segB = ke(kotak(seg, 165, 3, 160, 32, { r: 8, nama: "Project" }), "11")
-    teks(segB, "Project", 0, 7, { s: 13, lh: 18, m: true, c: ABU, w: 160, rata: "CENTER" })
+    const segB = ke(kotak(seg, 165, 3, 160, 32, { r: 8, nama: "Questline" }), "11")
+    teks(segB, "Questline", 0, 7, { s: 13, lh: 18, m: true, c: ABU, w: 160, rata: "CENTER" })
 
     teks(f, bulan, TEPI_X, 132, { s: 14, lh: 20, b: true })
     const t = teks(f, kanan, 194, 134, { s: 12, lh: 17, c: ABU, w: 150, rata: "RIGHT", garis: digeserKe === "08" })
@@ -354,7 +374,7 @@
 
   // 09-2 Rencanakan Minggu: pilih fokus
   const f92 = layar("09-2 Rencanakan Minggu: pilih fokus")
-  y = kepalaPanduan(f92, "Rencanakan Minggu", 2, 3, "Apa yang harus beres?", "Pilih 1 sampai 3 fokus. Boleh tugas, boleh project.", "08")
+  y = kepalaPanduan(f92, "Rencanakan Minggu", 2, 3, "Apa yang harus beres?", "Pilih 1 sampai 3 fokus. Boleh tugas, boleh questline.", "08")
   function calonFokus(y: number, nama: string, ket: string, no: number) {
     const r = kotak(f92, TEPI_X, y + 4, ISI, 52, { fill: no ? MUDA : PUTIH, stroke: no ? HITAM : GARIS, tebal: no ? 1.5 : 1, r: 12, nama: "Calon fokus: " + nama })
     teks(r, nama, 12, 7, { s: 14, m: true })
@@ -363,7 +383,7 @@
     if (no) teks(n, String(no), 0, 4, { s: 13, lh: 18, b: true, c: PUTIH, w: 26, rata: "CENTER" })
     return y + 58
   }
-  y = judulBagian(f92, y, "Project", "3 dari 3 dipilih")
+  y = judulBagian(f92, y, "Questline", "3 dari 3 dipilih")
   y = calonFokus(y, "Skripsi: Bab 2", "0 dari 6 tugas · tenggat 15 Jan", 1)
   y = judulBagian(f92, y + 14, "Tugas")
   y = calonFokus(y, "Presentasi klien", "Kerja · tenggat Rab, 30 Des", 2)
@@ -413,7 +433,7 @@
   // 10-1 Review Minggu: yang selesai
   const f101 = layar("10-1 Review Minggu: yang selesai")
   y = kepalaPanduan(f101, "Review Minggu", 1, 3, "Ini yang sudah kamu bereskan", "Minggu 21 – 27 Desember. Kerja bagus!", "08")
-  const angka: [string, string][] = [["14", "tugas selesai"], ["320", "XP didapat"], ["5", "Daily Quest"]]
+  const angka: [string, string][] = [["14", "tugas selesai"], ["320", "XP didapat"], ["4", "Daily Quest"]]
   angka.forEach(([n, ket], i) => {
     const k = kotak(f101, TEPI_X + i * 112, y + 2, 104, 76, { fill: MUDA, r: 12, nama: "Angka: " + ket })
     teks(k, n, 0, 12, { s: 24, lh: 30, b: true, w: 104, rata: "CENTER" })
@@ -480,7 +500,9 @@
   const layarLama = (s: SectionNode, no: string) => s.children.find(c => c.type === "FRAME" && nomor(c) === no && c.findAll(x => x.getPluginData(KUNCI) !== "").length > 0) as FrameNode | undefined
   const adaLayar = (s: SectionNode) => daftarLayar.some(f => !!layarLama(s, nomor(f)))
   const dipilih = figma.currentPage.selection.filter(n => n.type === "SECTION" && n !== section) as SectionNode[]
-  const senama = hal.children.filter(n => n.type === "SECTION" && n !== section && n.name === NAMA_SECTION) as SectionNode[]
+  // Nama lama tetap dikenali, supaya penggantian nama tidak membuat section ganda
+  const dikenal = (nama: string) => nama === NAMA_SECTION || NAMA_LAMA.indexOf(nama) >= 0
+  const senama = hal.children.filter(n => n.type === "SECTION" && n !== section && dikenal(n.name)) as SectionNode[]
   const calonLama = [...dipilih, ...senama].filter(adaLayar)
   const lama = calonLama[0]
   let catatan = "section baru dibuat"
@@ -510,6 +532,22 @@
     else {
       let kanan = Math.max(...letak.map(f => f.x)) + LEBAR + 80
       for (const { baru } of ditambah) { baru.x = kanan; baru.y = atas; kanan += LEBAR + 80 }
+    }
+    if (dikenal(lama.name)) lama.name = NAMA_SECTION
+    // Kotak judul ikut diganti kalau tulisannya masih nama lama
+    const judulLama = lama.children.find(c => c.type === "FRAME" && c.name === "Judul section") as FrameNode | undefined
+    if (judulLama) {
+      const tulisanLama = judulLama.children.find(c => c.type === "TEXT") as TextNode | undefined
+      if (tulisanLama && NAMA_LAMA.indexOf(tulisanLama.characters) >= 0) {
+        for (const n of judulLama.children.slice()) n.remove()
+        judulLama.resize(judul.width, judul.height)
+        for (const n of judul.children.slice()) {
+          const x = n.x, y = n.y
+          judulLama.appendChild(n)
+          n.x = x
+          n.y = y
+        }
+      }
     }
     section = lama
     sementara.remove()
@@ -556,14 +594,16 @@
     return { jadi, menunggu: Array.from(menunggu).sort() }
   }
 
-  const perluLebar = Math.max(80 + daftarLayar.length * (LEBAR + 80), ...daftarLayar.map(f => f.x + LEBAR + 80)), perluTinggi = Math.max(TINGGI + 310, ...daftarLayar.map(f => f.y + TINGGI + 80))
+  const perluLebar = Math.max(...daftarLayar.map(f => f.x + f.width + 80)), perluTinggi = Math.max(TINGGI + 310, ...daftarLayar.map(f => f.y + TINGGI + 80))
   if (!lama) section.resizeWithoutConstraints(perluLebar, perluTinggi)
-  else section.resizeWithoutConstraints(Math.max(section.width, ...daftarLayar.map(f => f.x + LEBAR + 80)), Math.max(section.height, ...daftarLayar.map(f => f.y + TINGGI + 80)))
+  else section.resizeWithoutConstraints(Math.max(section.width, ...daftarLayar.map(f => f.x + f.width + 80)), Math.max(section.height, ...daftarLayar.map(f => f.y + TINGGI + 80)))
   const hasil = await sambungkan()
   try {
     const awal = daftarLayar.find(f => f.name.startsWith(LAYAR_AWAL))
     const titik: any[] = (hal as any).flowStartingPoints
-    if (awal && !titik.some(t => t.nodeId === awal.id)) (hal as any).flowStartingPoints = [...titik, { nodeId: awal.id, name: NAMA_SECTION }]
+    const rapi = titik.map(t => ({ nodeId: t.nodeId, name: dikenal(t.name) ? NAMA_SECTION : t.name }))
+    if (awal && !rapi.some(t => t.nodeId === awal.id)) rapi.push({ nodeId: awal.id, name: NAMA_SECTION })
+    if (awal) (hal as any).flowStartingPoints = rapi
   } catch (e) { /* tidak penting: titik mulai bisa dipilih manual */ }
   hal.selection = [section]
   figma.viewport.scrollAndZoomIntoView([section])

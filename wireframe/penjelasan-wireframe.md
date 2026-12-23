@@ -8,8 +8,8 @@ Urutan sesuai urutan pengerjaan.
 
 | Section | Layar | Script | Status |
 | --- | --- | --- | --- |
-| [B. Hari Ini dan tugas](#section-b-hari-ini-dan-tugas) | 4, 5, 21, 22 | [section-b-hari-ini.ts](script-figma/section-b-hari-ini.ts) | Direvisi 24 Desember 2026, menunggu review Ryal |
-| [C. Minggu](#section-c-minggu) | 8, 9, 10 | [section-c-minggu.ts](script-figma/section-c-minggu.ts) | Sudah dijalankan Ryal di Figma, 24 Desember 2026 |
+| [B. Hari Ini dan tugas](#section-b-hari-ini-dan-tugas) | 4, 5, 21, 22 | [section-b-hari-ini.ts](script-figma/section-b-hari-ini.ts) | Revisi disetujui Ryal, 24 Desember 2026 |
+| [C. Minggu](#section-c-minggu) | 8, 9, 10 | [section-c-minggu.ts](script-figma/section-c-minggu.ts) | Direvisi 24 Desember 2026, menunggu review Ryal |
 | [D. Questline](#section-d-questline) | 11, 12, 13 | [section-d-questline.ts](script-figma/section-d-questline.ts) | Revisi disetujui Ryal, 24 Desember 2026 |
 | [E. Habit dan Karakter](#section-e-habit-dan-karakter) | 14, 15, 17 | [section-e-habit-karakter.ts](script-figma/section-e-habit-karakter.ts) | Disetujui Ryal, 24 Desember 2026 |
 | [A. Awal](#section-a-awal) | 24, 1, 2 | [section-a-awal.ts](script-figma/section-a-awal.ts) | Disetujui Ryal, 24 Desember 2026 |
@@ -169,15 +169,15 @@ Setelah review, pengguna langsung ke 09-2. Langkah 09-1 dilewati karena sisa min
 - **Fokus:** deretan hari dan tanggal. Tanggal hari ini berada dalam lingkaran.
 - **Isi:**
   - Tombol Paket Persiapan di kanan atas, untuk paket beberapa hari seperti Minggu Ujian.
-  - Pilihan `Minggu | Project`.
+  - Pilihan `Minggu | Questline`.
   - Bulan, dan deretan hari Senin sampai Minggu dengan tanggalnya.
   - Fokus minggu ini beserta kemajuannya.
   - Tombol Rencanakan Minggu dan Review Minggu.
   - Tujuh hari dengan ringkasan tugas. Hari yang sudah lewat dibuat redup.
   - Belum dijadwalkan: tugas yang belum punya hari.
 - **Alur:** lihat kondisi minggu, lalu buka hari ini atau mulai merencanakan. Geser deretan tanggal ke kiri untuk minggu berikutnya, atau ke kanan untuk minggu sebelumnya. Bulan, fokus, dan daftar hari di bawahnya ikut berganti.
-- **Koneksi:** geser tanggal ke 08-2, Rencanakan Minggu ke 09-1, Review Minggu ke 10-1, hari ini ke 04-1, Project ke 11, Paket Persiapan ke 6, tugas ke 22, tombol + ke 21.
-- **Kondisi khusus:** tombol hitam (yang ditonjolkan) menyesuaikan waktu. Mulai Sabtu, yang hitam adalah Review Minggu. Untuk minggu yang belum direncanakan, lihat 08-2.
+- **Koneksi:** geser tanggal ke 08-2, Rencanakan Minggu ke 09-1, Review Minggu ke 10-1, hari ini ke 04-1, Questline ke 11, Paket Persiapan ke 6, tugas ke 22, tombol + ke 21.
+- **Kondisi khusus:** tombol hitam (yang ditonjolkan) menyesuaikan waktu. Mulai Sabtu, yang hitam adalah Review Minggu. Untuk minggu yang belum direncanakan, lihat 08-2. Tab Weekly mengingat pilihan terakhir: jika terakhir membuka Questline, tab ini langsung menampilkan layar 11. Ini memudahkan pengguna membuka daftar tugas saat musim ujian.
 
 ### 08-2 Minggu: digeser ke minggu depan
 
@@ -201,10 +201,10 @@ Setelah review, pengguna langsung ke 09-2. Langkah 09-1 dilewati karena sisa min
 
 - **Fungsi:** menentukan hal yang harus beres minggu ini.
 - **Fokus:** nomor 1, 2, 3 pada pilihan. Caranya sama dengan memilih fokus harian (05-3), supaya pengguna tidak perlu belajar lagi.
-- **Isi:** project yang sedang berjalan, tugas yang bisa dipilih, dan tombol Tulis tugas baru.
+- **Isi:** questline yang sedang berjalan, tugas yang bisa dipilih, dan tombol Tulis tugas baru.
 - **Alur:** pilih 1 sampai 3, lalu Lanjut.
 - **Koneksi:** Tulis tugas baru ke 21, Kembali ke 09-1, Lanjut ke 09-3.
-- **Kondisi khusus:** jika belum punya project, kelompok Project tidak tampil.
+- **Kondisi khusus:** jika belum punya questline, kelompok Questline tidak tampil.
 
 ### 09-3 Rencanakan Minggu: sebar ke hari
 
@@ -244,6 +244,8 @@ Setelah review, pengguna langsung ke 09-2. Langkah 09-1 dilewati karena sisa min
 
 ### Catatan section C
 
+- Di 10-1, 14 tugas selesai menghasilkan paling banyak 4 Daily Quest, karena satu Daily Quest butuh 3 tugas dalam sehari.
+- Tarik ke bawah untuk refresh juga berlaku di 08. Contoh gambarnya ada di 04-3.
 - Deretan tanggal di 08 mengikuti usulan Ryal. Warna lingkaran hari ini ditentukan di tahap Desain UI.
 - Bonus 50 XP di 10-3 hanya contoh. Angkanya belum diputuskan.
 - Contoh isinya memakai tanggal berbeda: 08 pada Rabu 23 Desember, 10 pada akhir minggu itu, dan 09 untuk minggu berikutnya.

@@ -39,6 +39,7 @@ Perkenalan Aplikasi mendapat nomor 24 karena ditambahkan belakangan, supaya nomo
 - **Menu bawah** dengan empat tab: Hari Ini, Weekly, Habit, Karakter.
 - **Tombol +** di semua tab, membuka Tambah Cepat (21). Khusus di tab Habit, tombol ini membuka Tambah Habit (15).
 - **Tanda offline** kecil di atas, hanya muncul saat tidak ada koneksi. Aplikasi tetap bisa dipakai.
+- **Petunjuk pertama kali:** kotak kecil yang muncul sekali saat pengguna pertama kali menyentuh Questline, Habit, Daily Quest, atau Pilih Class. Aturannya ada di [fitur.md](fitur.md), bagian Petunjuk pertama kali.
 
 ---
 
@@ -194,6 +195,7 @@ Tiga tipe habit, dibedakan dari tombolnya:
 - Daily Quest hari ini.
 - Menu ke Pilih Class (18), Kategori (19), serta Akun dan Sinkronisasi (20).
 - Menu **Tampilan**: lembar bawah kecil untuk memilih tema Ikuti perangkat, Terang, atau Gelap. Rinciannya ada di [tema-ui.md](tema-ui.md).
+- Menu **Petunjuk**: membuat semua petunjuk pertama kali muncul lagi.
 
 ### 18. Pilih Class
 - Empat kartu: Scholar, Warrior, Monk, Druid, dengan kategori tugas masing-masing.

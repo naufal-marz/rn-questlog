@@ -70,6 +70,28 @@ Disetujui Ryal, 24 Desember 2026. Idenya dari kebiasaan mencatat tugas kuliah da
 - Tugas baru di dalam questline otomatis mengikuti kategori questline-nya, dan bisa diubah per tugas. Jadi filter Kuliah di layar Cari menampilkan semua tugas kuliah, baik di dalam maupun di luar questline.
 - Tab Weekly mengingat pilihan terakhir (`Minggu` atau `Questline`), supaya daftar tugas cepat dibuka saat musim ujian.
 
+## Petunjuk pertama kali
+
+Disetujui Ryal, 24 Desember 2026. Idenya seperti tutorial di video game: petunjuk singkat muncul tepat saat pengguna pertama kali menyentuh suatu fitur, bukan dijelaskan semua di awal.
+
+**Aturannya**
+- Bentuknya kotak petunjuk sederhana. Layar meredup, bagian yang dijelaskan disorot, lalu muncul 1-2 kalimat dan tombol **Mengerti**. Tidak ada tutorial berlangkah-langkah atau maskot.
+- Bisa dilewati dengan mengetuk bagian yang redup.
+- Hanya muncul sekali per akun, jadi tidak berulang di perangkat lain.
+- Bisa diulang lewat baris **Petunjuk** di Pengaturan, layar Karakter (17).
+
+**Petunjuk di rilis pertama** (isi dan waktu munculnya masih usulan)
+
+| Petunjuk | Muncul saat pertama kali | Isi |
+| --- | --- | --- |
+| Questline | Membuka subtab Questline | "Questline: kumpulan tugas untuk satu tujuan. Pilih Bertahap untuk tahap berurutan, atau Daftar untuk kelompok bebas." |
+| Tiga jenis habit | Membuka tab Habit | "Jenisnya menentukan tombol yang kamu tekan," lalu Latihan, Ikrar, dan Godaan beserta tombolnya |
+| Daily Quest | Menyelesaikan satu tugas | "Selesaikan 3 tugas hari ini untuk bonus 30 XP dan menjaga Api semangat." |
+| Class | Membuka Pilih Class | "Class memberi bonus XP 20% untuk tugas yang kategorinya sesuai. Boleh diganti kapan saja." |
+
+- Hanya satu petunjuk yang tampil dalam satu waktu.
+- **Perlu dibahas:** supaya tidak berulang di perangkat lain, database perlu mencatat petunjuk yang sudah dilihat, misalnya satu kolom baru di tabel `profiles`. Kolom ini belum ada di [database.md](database.md).
+
 ## Bahasa
 
 Disetujui Ryal, 24 Desember 2026.

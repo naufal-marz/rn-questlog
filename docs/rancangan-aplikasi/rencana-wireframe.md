@@ -24,10 +24,10 @@ Script menambah section baru di halaman yang sedang dibuka. Kalau section yang s
 | B. Hari Ini dan tugas | 4 Hari Ini (terisi, kosong, dan tarik untuk refresh), 5 Rencanakan Hari Ini (3 langkah), 21 Tambah Cepat, 22 Detail Tugas | 8 | Inti pemakaian harian |
 | C. Minggu | 8 Minggu (minggu ini dan minggu depan), 9 Rencanakan Minggu (3 langkah), 10 Review Minggu (3 langkah) | 8 | Satu putaran: rencana, jalani, review |
 | D. Questline | 11 Questline, 12 Buat Questline (4 langkah, ditambah versi Daftar untuk langkah 3 dan 4), 13 Detail Questline (Bertahap, Daftar, dan popup hapus) | 10 | Memecah pekerjaan besar |
-| E. Habit dan Karakter | 14 Habit, 15 Tambah/Ubah Habit, 17 Karakter | 3 | Kebiasaan dan motivasi |
+| E. Habit dan Karakter | 14 Habit (dan petunjuk pertama kali), 15 Tambah/Ubah Habit, 17 Karakter (dan Tampilan) | 5 | Kebiasaan dan motivasi |
 | F. Pendukung dan web | 3, 6, 7, 16, 18, 19, 20, 23, dan versi web layar 4, 8, 13 | 13 | Pelengkap setelah alur utama disetujui |
 
-Total 50 gambar: 37 layar inti (A sampai E) dan 13 pelengkap (F).
+Total 52 gambar: 39 layar inti (A sampai E) dan 13 pelengkap (F).
 
 ## Penjelasan tiap layar
 

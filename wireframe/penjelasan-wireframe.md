@@ -9,9 +9,9 @@ Urutan sesuai urutan pengerjaan.
 | Section | Layar | Script | Status |
 | --- | --- | --- | --- |
 | [B. Hari Ini dan tugas](#section-b-hari-ini-dan-tugas) | 4, 5, 21, 22 | [section-b-hari-ini.ts](script-figma/section-b-hari-ini.ts) | Revisi disetujui Ryal, 24 Desember 2026 |
-| [C. Minggu](#section-c-minggu) | 8, 9, 10 | [section-c-minggu.ts](script-figma/section-c-minggu.ts) | Direvisi 24 Desember 2026, menunggu review Ryal |
+| [C. Minggu](#section-c-minggu) | 8, 9, 10 | [section-c-minggu.ts](script-figma/section-c-minggu.ts) | Revisi disetujui Ryal, 24 Desember 2026 |
 | [D. Questline](#section-d-questline) | 11, 12, 13 | [section-d-questline.ts](script-figma/section-d-questline.ts) | Revisi disetujui Ryal, 24 Desember 2026 |
-| [E. Habit dan Karakter](#section-e-habit-dan-karakter) | 14, 15, 17 | [section-e-habit-karakter.ts](script-figma/section-e-habit-karakter.ts) | Disetujui Ryal, 24 Desember 2026 |
+| [E. Habit dan Karakter](#section-e-habit-dan-karakter) | 14, 15, 17 | [section-e-habit-karakter.ts](script-figma/section-e-habit-karakter.ts) | Direvisi 24 Desember 2026, menunggu review Ryal |
 | [A. Awal](#section-a-awal) | 24, 1, 2 | [section-a-awal.ts](script-figma/section-a-awal.ts) | Disetujui Ryal, 24 Desember 2026 |
 | [F. Pendukung dan web](#section-f-pendukung-dan-web) | 3, 6, 7, 16, 18, 19, 20, 23, web 4, 8, 13 | [section-f-pendukung-web.ts](script-figma/section-f-pendukung-web.ts) | Menunggu review Ryal |
 
@@ -400,7 +400,7 @@ Langkah 12-2 sama untuk kedua bentuk, jadi hanya digambar sekali. Di prototype, 
 
 ## Section E: Habit dan Karakter
 
-3 gambar untuk 3 layar. Layar awal: 14. Pratinjau: [section-e-pratinjau.png](section-e-pratinjau.png).
+5 gambar untuk 3 layar. Layar awal: 14. Pratinjau: [section-e-pratinjau.png](section-e-pratinjau.png).
 
 ### Gambaran alur
 
@@ -410,8 +410,10 @@ Langkah 12-2 sama untuk kedua bentuk, jadi hanya digambar sekali. Di prototype, 
    '- ketuk satu habit -> 16 Detail Habit (section F)
 
 17 Karakter -> 04-1 Hari Ini (lewat Daily Quest)
-   |- 18 Pilih Job (section F)
+   |- 18 Pilih Class (section F)
    |- 19 Kategori (section F)
+   |- 17-2 Tampilan
+   |- 14-2 Petunjuk (di aplikasi muncul sendiri)
    '- 20 Akun dan Sinkronisasi (section F)
 ```
 
@@ -432,6 +434,15 @@ Langkah 12-2 sama untuk kedua bentuk, jadi hanya digambar sekali. Di prototype, 
   - Godaan tidak dihitung di ringkasan, karena tidak ada yang harus dikerjakan.
   - Saat belum ada habit, tampil beberapa contoh yang tinggal dipilih.
 
+### 14-2 Petunjuk: tiga jenis habit
+
+- **Fungsi:** menjelaskan Latihan, Ikrar, dan Godaan tepat saat dibutuhkan, seperti tutorial di game.
+- **Fokus:** kotak putih dengan panah ke tombol + yang disorot. Bagian lain diredupkan.
+- **Isi:** satu kalimat penjelasan, tiga jenis habit beserta tombolnya, dan tombol Mengerti.
+- **Alur:** baca, lalu ketuk Mengerti. Mengetuk bagian redup juga menutupnya.
+- **Koneksi:** Mengerti ke 14. Di prototype, layar ini dibuka dari baris Petunjuk di 17.
+- **Kondisi khusus:** hanya muncul sekali per akun, saat tab Habit pertama kali dibuka. Karena itu, latarnya menunjukkan tab Habit yang masih kosong, dengan tiga contoh habit yang tinggal dipilih.
+
 ### 15 Tambah Habit
 
 - **Fungsi:** membuat habit baru. Layar yang sama dipakai untuk mengubah habit.
@@ -446,16 +457,28 @@ Langkah 12-2 sama untuk kedua bentuk, jadi hanya digambar sekali. Di prototype, 
 - **Fungsi:** menunjukkan perkembangan pengguna, dan menjadi pintu ke pengaturan.
 - **Fokus:** karakter dan batang XP, supaya terasa sudah dekat ke level berikutnya.
 - **Isi:**
-  - Gambar karakter, nama, level, job, dan XP.
+  - Gambar karakter, nama, level, class, dan XP.
   - Api semangat (hari beruntun menyelesaikan Daily Quest) dan rekornya.
   - Daily Quest hari ini, dengan tiga batang untuk tiga tugas.
-  - Menu Pilih Job, Kategori, serta Akun dan Sinkronisasi.
+  - Pengaturan: Pilih Class, Kategori, Tampilan, Petunjuk, serta Akun dan Sinkronisasi.
 - **Alur:** lihat perkembangan, lalu kembali mengerjakan tugas atau buka pengaturan.
-- **Koneksi:** Daily Quest ke 04-1, Pilih Job ke 18, Kategori ke 19, Akun dan Sinkronisasi ke 20, tombol + ke 21.
-- **Kondisi khusus:** sebelum level 5, job tertulis Novice dan Pilih Job menampilkan syaratnya. Saat offline, baris Akun menampilkan jumlah perubahan yang menunggu.
+- **Koneksi:** Daily Quest ke 04-1, Pilih Class ke 18, Kategori ke 19, Tampilan ke 17-2, Petunjuk ke 14-2, Akun dan Sinkronisasi ke 20, tombol + ke 21.
+- **Kondisi khusus:** sebelum level 5, class tertulis Novice dan Pilih Class menampilkan syaratnya. Saat offline, baris Akun menampilkan jumlah perubahan yang menunggu.
+
+### 17-2 Tampilan: pilih tema
+
+- **Fungsi:** mengganti tema terang atau gelap.
+- **Fokus:** tiga kartu bergambar HP kecil, sehingga pilihannya terlihat tanpa dibaca.
+- **Isi:** Ikuti perangkat (pilihan awal), Terang, dan Gelap.
+- **Alur:** ketuk salah satu. Tema langsung berubah dengan halus, tanpa tombol Simpan.
+- **Koneksi:** dibuka dari baris Tampilan di 17. Tanda silang dan bagian redup kembali ke 17.
+- **Kondisi khusus:** pilihan disimpan per perangkat, jadi HP dan web boleh berbeda. Rinciannya di [tema-ui.md](../docs/rancangan-aplikasi/tema-ui.md).
 
 ### Catatan section E
 
+- Di 17, daftar menu diberi judul Pengaturan dan ditambah dua baris: Tampilan dan Petunjuk. Baris Petunjuk membuat semua petunjuk pertama kali muncul lagi.
+- Aturan petunjuk pertama kali ada di [fitur.md](../docs/rancangan-aplikasi/fitur.md), bagian Petunjuk pertama kali. Gambar untuk Questline, Daily Quest, dan Class menyusul.
+- Tarik ke bawah untuk refresh juga berlaku di 14 dan 17. Contoh gambarnya ada di 04-3.
 - Layar 14 direvisi atas persetujuan Ryal supaya tidak terasa datar. Tombol + di tab Habit sekarang menambah habit, bukan tugas.
 - Nama tiga tipe habit dipilih Ryal: Latihan, Ikrar, dan Godaan. Penjelasan singkat tiap nama ada di layar 15.
 - Isi kemarin di 14 muncul jika Rencanakan Hari Ini dilewati. Kalau sudah diisi di 05-1, tulisan ini tidak tampil.

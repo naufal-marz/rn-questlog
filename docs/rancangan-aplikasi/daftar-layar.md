@@ -131,17 +131,19 @@ Tiga langkah, tanpa grafik:
 3. **Rekap habit** menurut tipenya, misalnya "Membaca 5 kali", "Begadang 1 kali", "Minum obat 6 dari 7 hari". Ditutup dengan bonus XP dan tombol **Rencanakan minggu depan** (9).
 
 ### 11. Project
-- Pilihan `Minggu | Project` di atas.
+- Pilihan `Minggu | Project` di atas. Tab Weekly mengingat pilihan terakhir.
 - Kartu tiap project: nama, tenggat, batang kemajuan, dan langkah berikutnya.
 - Project selesai dilipat di bawah.
 - **Saat kosong:** contoh singkat dan tombol Buat Project.
 
 ### 12. Buat Project
 Empat langkah, membantu memecah pekerjaan besar:
-1. **Tujuan:** "Apa hasil akhirnya?" Isi nama project dan kategori.
+1. **Tujuan:** "Apa hasil akhirnya?" Isi nama project, kategori, dan bentuknya: Bertahap atau Daftar.
 2. **Tenggat:** boleh dikosongkan.
 3. **Milestone** (tahap besar): "Apa saja 2-5 bagian besarnya?"
 4. **Tugas kecil** untuk milestone pertama: "Apa langkah pertama yang bisa selesai dalam 1 hari?" Milestone lain boleh diisi nanti.
+
+Untuk bentuk **Daftar**, langkah 3 berisi kelompok bebas, misalnya nama mata kuliah, dan langkah 4 mengisi tugas beserta tenggatnya. Aturan kedua bentuk ada di [fitur.md](fitur.md), bagian Bentuk project.
 
 ### 13. Detail Project
 - Tujuan, tenggat, dan batang kemajuan (tugas selesai dibagi semua tugas).
@@ -149,6 +151,7 @@ Empat langkah, membantu memecah pekerjaan besar:
 - Daftar milestone yang bisa dibuka-tutup, berisi tugas yang bisa dicentang. Sub-tugas dibuka lewat Detail Tugas (22).
 - Tombol tambah milestone, tambah tugas, dan **kirim ke minggu ini**.
 - Menu: ubah, tandai selesai, hapus.
+- **Bentuk Daftar:** tugas tampil per kelompok beserta tenggatnya. Yang selesai tetap terlihat dan tercoret. Tidak ada Langkah berikutnya.
 
 ## Tab Habit
 

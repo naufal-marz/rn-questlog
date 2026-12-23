@@ -58,3 +58,6 @@
 - Section A disetujui Ryal.
 - Section F (Pendukung dan web) selesai dibuat: 13 gambar, termasuk versi web Hari Ini, Minggu, dan Detail Project. Semua section (45 gambar) sudah dibuat. Section F menunggu review Ryal.
 - Permintaan Ryal: tombol + dan - pada Ikrar di layar 04-1 dan 05-1 (section B) sekarang disusun atas bawah, sama seperti di layar Habit.
+- Mulai tahap 6 (arsitektur dan database). Keputusan Ryal: XP, level, dan streak dihitung di aplikasi, dan XP disimpan sebagai riwayat. Lihat ../rancangan-aplikasi/arsitektur.md.
+- Keputusan Ryal: project punya dua bentuk, Bertahap (milestone) dan Daftar (kelompok bebas, misalnya per mata kuliah). Lihat ../rancangan-aplikasi/fitur.md. Wireframe layar 12-1 dan 13 belum disesuaikan.
+- Tahap 6: susunan 10 tabel database dicatat di ../rancangan-aplikasi/arsitektur.md. Keputusan Ryal: fokus tidak memakai tabel sendiri. Nama fitur Project sedang dicari penggantinya.

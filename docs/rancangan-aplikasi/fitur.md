@@ -54,6 +54,20 @@ Disetujui Ryal, 24 Desember 2026. Idenya seperti mengambil quest dari papan guil
 - Usulan: 4-5 paket di rilis pertama, tersimpan di aplikasi agar bisa dipakai offline.
 - Paket Harian dibuka dari Hari Ini, lewat tombol Papan Quest. Paket Persiapan dibuka dari tab Weekly, karena menyangkut beberapa hari (disetujui Ryal).
 
+## Bentuk project
+
+Disetujui Ryal, 24 Desember 2026. Idenya dari kebiasaan mencatat tugas kuliah dan tenggatnya di grup WhatsApp.
+
+| Bentuk | Isinya | Contoh |
+| --- | --- | --- |
+| Bertahap | Milestone berurutan, lalu tugas kecil | Skripsi |
+| Daftar | Kelompok bebas tanpa urutan, lalu tugas | UAS Semester 5, dikelompokkan per mata kuliah |
+
+- Bentuknya dipilih saat membuat project.
+- Pada bentuk Daftar, tugas yang selesai tetap terlihat dan tercoret, supaya enak di-screenshot untuk dibagikan. Fitur berbagi di dalam aplikasi tidak dibuat.
+- Tugas baru di dalam project otomatis mengikuti kategori project-nya, dan bisa diubah per tugas. Jadi filter Kuliah di layar Cari menampilkan semua tugas kuliah, baik di dalam maupun di luar project.
+- Tab Weekly mengingat pilihan terakhir (`Minggu` atau `Project`), supaya daftar tugas cepat dibuka saat musim ujian.
+
 ## Bahasa
 
 Disetujui Ryal, 24 Desember 2026.

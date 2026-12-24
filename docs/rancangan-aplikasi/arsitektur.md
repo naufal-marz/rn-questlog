@@ -130,3 +130,4 @@ Rilis pertama tidak memanggil API luar dan tidak menyediakan API untuk sistem la
 - Berlaku di layar utama keempat tab, serta daftar dan detail questline.
 - Saat offline, muncul pesan singkat bahwa data tetap tersimpan di perangkat.
 - Di web ada tombol refresh di dekat status sinkron.
+- Gerakan dan tampilannya dijelaskan di [tema-ui.md](tema-ui.md), bagian Tarik ke bawah untuk menyinkronkan.

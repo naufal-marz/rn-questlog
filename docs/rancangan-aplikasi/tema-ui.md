@@ -62,17 +62,46 @@ Ikon di atas tombol beraksen memakai warna panel: putih gading di tema terang, a
 | --- | --- |
 | Header | Tipis, sapuan cat air dengan tepi bawah tidak rata, dua garis emas, dan motif pusaran samar |
 | Panel | Kotak dengan garis tipis dan ukiran gulungan emas di empat sudut |
+| Panel Fokus | Lebih menonjol dari panel lain: bingkai emas ganda bersudut potong, sinar biru di sekelilingnya, corak segitiga relik, dan papan nama biru berisi "Fokus" serta jumlah yang selesai. Tulisan dan kotak centangnya lebih besar. Hanya dipakai untuk Fokus di Hari Ini |
 | Bingkai level | Segi delapan dengan garis emas dan corak segitiga di setiap sisi. Garis XP menyala mengikuti sisinya. Isinya lambang class dan angka level |
 | Garis penghubung | Garis beraksen dengan sinar tipis, menghubungkan bingkai level dengan angka di sekitarnya |
 | Tombol + dan - (Ikrar) | Satu lempeng segi delapan memanjang: + di atas berwarna penuh, - di bawah. Ada permata kecil di sambungannya |
 | Tombol habit tunggal | Segi delapan kecil |
 | Keadaan tombol habit | Terisi biru berarti sudah ditekan hari ini. Terang dengan garis emas berarti belum |
 | Tombol tambah | Lingkaran di tengah menu bawah |
+| Tombol Lewati | Bingkai tipis bersudut potong tanpa warna isi, di kanan header. Terlihat bisa ditekan, tetapi tidak menyaingi tombol Lanjut |
 | Menu bawah | Warna panel, bukan warna header. Tab aktif ditandai garis dan titik menyala |
 
 Lempeng + dan - digabung supaya kartu habit tidak bertambah tinggi. Area sentuh tiap bagiannya dibuat lebih besar daripada gambarnya, agar tidak salah tekan.
 
 Ilustrasi karakter belum dibuat. Untuk saat ini class ditunjukkan dengan lambang, misalnya tunas untuk Novice.
+
+## Tarik ke bawah untuk menyinkronkan
+
+Ditetapkan Ryal, 24 Desember 2026. Contoh gambarnya: [04-3](../../mockup-hi-fi/section-b/04-3-hari-ini-tarik-refresh.png). Berlaku di semua layar yang bisa ditarik; daftarnya ada di [penjelasan-wireframe.md](../../wireframe/penjelasan-wireframe.md), bagian 04-3. Untuk letak penandanya, ikuti dokumen ini, karena di wireframe penandanya masih di bawah judul.
+
+**Yang harus terlihat**
+1. Saat layar ditarik, seluruh isinya ikut turun sedikit mengikuti jari: judul, kartu karakter, dan semua panel.
+2. Header cat air biru ikut bertambah tinggi, seolah catnya memanjang. Tidak boleh ada celah kosong di atas header.
+3. Ikon dan tulisan "Menyinkronkan..." masuk dari luar layar bagian atas, lalu berhenti di dalam header, di atas judul.
+4. Setelah selesai, penanda keluar lagi ke atas. Header dan isi layar kembali ke tempat semula dengan halus.
+
+Menu bawah, tombol tambah, dan jam di baris status tidak ikut bergerak.
+
+**Usulan ukurannya**, bisa disesuaikan saat dicoba di HP:
+
+| Hal | Nilai awal |
+| --- | --- |
+| Jarak turun saat menyinkronkan | 48 dp (satuan ukuran layar di Android), sama dengan tambahan tinggi header |
+| Batas mulai menyinkronkan | Ditarik minimal 72 dp, lalu dilepas. Jika kurang, layar kembali tanpa menyinkronkan |
+| Rasa tarikan | Makin jauh ditarik makin berat |
+| Ikon | Berputar selama proses berjalan |
+| Lama tampil | Minimal 0,6 detik, supaya tidak berkedip |
+| Gerak kembali | Sekitar 0,3 detik, melambat di akhir |
+
+Saat offline, layar langsung kembali dan muncul pesan singkat bahwa data tetap tersimpan di perangkat. Jika animasi dimatikan di perangkat, penanda langsung tampil tanpa bergeser.
+
+Untuk pengerjaan: `RefreshIndicator` bawaan Flutter tidak cocok karena penandanya melayang di atas isi layar, dan isinya tidak ikut turun. Buat satu komponen sendiri yang dipakai semua layar, dengan satu nilai jarak tarikan yang mengatur posisi isi, tinggi header, dan posisi penanda sekaligus.
 
 ## Ganti tema
 

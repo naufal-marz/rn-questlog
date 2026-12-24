@@ -6,4 +6,28 @@
 .idea/
 .eksplorasi-desain-ui/
 
-# Mengabaikan file spesifik
+# File rahasia: kunci, password, dan sertifikat. Jangan pernah dihapus dari daftar ini
+.env
+.env.*
+!.env.example
+*.jks
+*.keystore
+key.properties
+*.pem
+service-account*.json
+
+# Paket alat perintah (Supabase dan PowerSync), dipasang ulang dengan "npm ci"
+node_modules/
+
+# Hasil build dan file sementara Flutter dan Android
+build/
+.dart_tool/
+.flutter-plugins-dependencies
+coverage/
+*.iml
+local.properties
+.gradle/
+
+# File sementara Supabase
+supabase/.temp/
+supabase/.branches/

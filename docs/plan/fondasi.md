@@ -1,6 +1,6 @@
 # Rencana Tahap 7: Fondasi
 
-Status: **menunggu persetujuan Ryal** (disusun 24 Desember 2026). Belum ada kode yang ditulis.
+Status: **disetujui Ryal, 24 Desember 2026**, termasuk ID aplikasi `com.rnquestlog.app`. Dikerjakan satu langkah demi satu langkah.
 
 Branch kerja: `build-fondasi`. Target di [grandplan.md](grandplan.md): 30 Desember.
 
@@ -97,6 +97,15 @@ Setiap langkah ditutup dengan laporan singkat dan cara mencobanya. Ryal yang com
 - Uji online di HP asli dan web.
 
 **Selesai jika:** tugas yang dibuat di HP asli muncul di web staging, dan sebaliknya.
+
+## Catatan hasil
+
+### Langkah 1: Persiapan (selesai dikerjakan, 24 Desember)
+
+- `.gitignore` ditambah. Sudah dicek: file rahasia dan folder sementara diabaikan, sedangkan `package.json` dan `pubspec.lock` tetap ikut Git.
+- Supabase CLI 3.8.0 dan PowerSync CLI 0.10.7 terpasang di proyek dan bisa dijalankan.
+- Setelah mengambil repo di komputer lain, jalankan `npm ci` untuk memasang alat yang sama.
+- `npm audit` melaporkan 32 peringatan. Yang tingkatnya tinggi ada di dalam alat bawaan PowerSync CLI, bukan di aplikasi yang dipakai pengguna.
 
 ## Risiko
 

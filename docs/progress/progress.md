@@ -87,3 +87,5 @@
 - Revisi section A serta petunjuk 04-4 dan 11-2 disetujui Ryal. Section F sudah direvisi: istilah Questline dan Class, keuntungan class, tombol refresh di web, serta gambar baru 18-2 (petunjuk Class), 20-3 (popup Keluar), dan W13-2 (questline bentuk Daftar di web). Sekarang total 57 gambar. Menunggu review Ryal.
 - Tahap 4 (wireframe) selesai. Ryal sudah menjalankan dan mengetes semua section di Figma, total 57 gambar.
 - Tahap 7 (Fondasi) dimulai di branch build-fondasi. Rencana rincinya ditulis di ../plan/fondasi.md, menunggu persetujuan Ryal. Belum ada kode.
+- Keputusan Ryal: saat layar ditarik, seluruh isi turun sedikit, header biru meninggi, dan "Menyinkronkan..." masuk dari atas layar. Panel Fokus dibuat paling menonjol di Hari Ini. Lihat ../rancangan-aplikasi/tema-ui.md. Mockup hi-fi section B (../../mockup-hi-fi/section-b) menunggu review.
+- Ryal menyetujui rencana Fondasi dan ID aplikasi com.rnquestlog.app. Langkah 1 selesai dikerjakan: .gitignore dilengkapi, Supabase CLI dan PowerSync CLI dipasang di proyek. Menunggu commit Ryal.

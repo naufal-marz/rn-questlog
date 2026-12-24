@@ -55,7 +55,10 @@ Layar pertama setelah aplikasi dipasang di Android, sebelum Masuk atau Daftar. B
 4. **Naik level:** "Selesaikan tugas dan jaga kebiasaan, karaktermu ikut berkembang."
 5. **Satu akun, di mana saja:** "Data tersinkron di Android dan web. Tiap akun punya datanya sendiri."
 
-- Titik penanda halaman, tombol Lanjut, dan tombol Lewati.
+- Baris bawah berisi tombol kiri, lima titik penanda halaman, dan tombol kanan. Halaman juga bisa digeser dengan jari.
+- Tombol kiri redup di halaman pertama, tombol kanan redup di halaman terakhir.
+- Tombol Lewati di kanan atas, kecuali di halaman terakhir.
+- Isi halaman punya animasi masuk dan keluar. Rinciannya di [tema-ui.md](tema-ui.md), bagian Animasi Perkenalan.
 - Halaman terakhir berisi dua tombol: **Daftar** (2) dan **Sudah punya akun? Masuk** (1).
 - Hanya muncul sekali. Setelah keluar akun, pengguna langsung ke Masuk (1).
 - Di web tidak ditampilkan; pengguna langsung ke Masuk (1).

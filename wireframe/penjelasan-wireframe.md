@@ -616,6 +616,10 @@ Perkenalan (24) hanya muncul sekali di Android. Di web, pengguna langsung ke 01.
 
 Kelima halaman perkenalan punya susunan yang sama: gambar, judul, satu kalimat, titik penanda halaman, Lewati, dan Lanjut. Lewati selalu menuju 24-5, karena pilihan Daftar atau Masuk ada di sana. Titik penanda bisa diketuk.
 
+**Di mockup:** tombol Lanjut tidak ada lagi. Baris bawah berisi tombol kiri, lima titik penanda, dan tombol kanan, jadi "Lanjut" di penjelasan 24-1 sampai 24-4 berarti tombol kanan. Tombol kiri kembali ke halaman sebelumnya. Di 24-5, tombol Daftar dan Masuk berada di atas baris itu.
+
+Animasi: [terang](../mockup-hi-fi/section-a/24-animasi-perkenalan.gif), [gelap](../mockup-hi-fi/section-a/gelap/24-animasi-perkenalan-gelap.gif). Rinciannya di [tema-ui.md](../docs/rancangan-aplikasi/tema-ui.md), bagian Animasi Perkenalan.
+
 ### 24-1 Perkenalan: selesaikan yang penting
 
 Mockup: [terang](../mockup-hi-fi/section-a/24-1-selesaikan-yang-penting.png), [gelap](../mockup-hi-fi/section-a/gelap/24-1-selesaikan-yang-penting-gelap.png)

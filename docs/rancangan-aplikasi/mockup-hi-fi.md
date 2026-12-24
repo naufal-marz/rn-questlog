@@ -8,7 +8,7 @@ Status: semua layar HP sudah digambar pada 24 Desember 2026, dan disetujui Ryal 
 
 | Folder | Isi | Layar HP |
 |---|---|---|
-| `section-a` | Perkenalan, Masuk, Daftar | 8 |
+| `section-a` | Perkenalan (dengan animasi GIF), Masuk, Daftar | 8 |
 | `section-b` | Hari Ini, Rencanakan Hari Ini, Tambah Cepat, Detail Tugas | 9 |
 | `section-c` | Weekly, Rencanakan Minggu, Review Minggu | 8 |
 | `section-d` | Questline | 11 |
@@ -34,6 +34,7 @@ Status: semua layar HP sudah digambar pada 24 Desember 2026, dan disetujui Ryal 
 | 13-2 Bentuk Daftar | Kemajuan ditampilkan sebagai tulisan, garis, dan persen, bukan angka besar | Sama dengan layar 13 |
 | 17 Karakter | Kartu angka mengelilingi lingkaran level, ditambah jumlah tugas selesai, XP ke level berikutnya, dan baris Tentang Aplikasi. Karakter ditunjukkan dengan lambang class | Mengikuti tema yang sudah disetujui |
 | Semua tab | Tombol + ada di tengah menu bawah | Mengikuti tema yang sudah disetujui |
+| 24-1 sampai 24-5 Perkenalan | Tombol Lanjut diganti baris bawah: tombol kiri, lima titik, tombol kanan. Ada animasi masuk dan keluar | Permintaan Ryal |
 | 17-3 Tentang Aplikasi | Layar baru, tidak ada di wireframe | Permintaan Ryal |
 | 02-2 Daftar | Popup password berwarna merah | Merah menandai isian yang perlu diperbaiki |
 | 02 Daftar | Tidak memakai logo | Tempatnya dipakai kartu karakter dan empat isian |

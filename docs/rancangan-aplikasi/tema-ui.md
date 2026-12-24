@@ -133,6 +133,38 @@ Lewat baris **Tampilan** di bagian Pengaturan pada layar Karakter (17). Baris in
 - Tema langsung berubah saat pilihan diketuk, tanpa tombol Simpan, sehingga transisinya terlihat.
 - Pilihan disimpan per perangkat, bukan per akun. Jadi HP bisa gelap sementara web tetap terang, dan tidak perlu kolom baru di database.
 
+## Animasi Perkenalan
+
+Disetujui Ryal, 24 Desember 2026. Contohnya: [terang](../../mockup-hi-fi/section-a/24-animasi-perkenalan.gif), [gelap](../../mockup-hi-fi/section-a/gelap/24-animasi-perkenalan-gelap.gif). Di GIF, halaman berganti sendiri dan lingkaran samar menandai ketukan jari. Di aplikasi, halaman hanya berganti jika pengguna menekan tombol, mengetuk titik, atau menggeser layar.
+
+- **Masuk:** gambar, judul, dan kalimat muncul berurutan, memudar sambil naik sedikit.
+- **Keluar:** semua isi memudar sambil bergeser ke kiri, lalu halaman berikutnya masuk.
+- **Tetap diam:** header, tombol kiri dan kanan. Titik aktif meluncur ke posisi berikutnya.
+- **Setelah Daftar atau Masuk ditekan:** isi memudar, lalu layar tujuan muncul perlahan.
+
+| Halaman | Gerakan khasnya |
+| --- | --- |
+| 24-1 | Lingkaran 2/3 terisi, lalu tugas muncul satu per satu |
+| 24-2 | Tanggal hari ini muncul membesar, lalu tugas masuk dari kanan |
+| 24-3 | Garis tergambar dari Skripsi ke tiap bab, lalu ke tugas |
+| 24-4 | Bingkai level membesar, garis menyambung ke empat angka, lalu garis XP terisi |
+| 24-5 | Web masuk dari kiri, Android dari kanan, lalu ikon sinkron berputar |
+
+Nilai awal, bisa disesuaikan saat dicoba di HP:
+
+| Hal | Nilai |
+| --- | --- |
+| Lama satu bagian masuk | 0,42 detik, cepat di awal dan melambat di akhir |
+| Jeda antar bagian | 0,065 detik |
+| Lama garis tergambar atau terisi | 0,55 sampai 0,8 detik |
+| Animasi keluar | 0,28 detik, bergeser 36 dp |
+| Titik aktif meluncur | 0,45 detik |
+
+Usulan tambahan yang belum ada di GIF:
+- Saat mundur, arah geser keluarnya dibalik ke kanan.
+- Tombol tetap bisa ditekan selama animasi berjalan, jadi pengguna tidak perlu menunggu.
+- Jika animasi dimatikan di perangkat, halaman langsung berganti tanpa gerak.
+
 ## Supaya tetap ringan
 
 Aturan untuk pengerjaan, supaya hiasan tidak memperlambat aplikasi:

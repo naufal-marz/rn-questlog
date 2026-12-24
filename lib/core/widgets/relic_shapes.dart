@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 
 /// Kotak bersudut potong, bentuk dasar tombol dan bingkai Relik Kuno.
@@ -51,3 +53,10 @@ final _scroll = Path()
   ..quadraticBezierTo(1, 42, 8, 42)
   ..quadraticBezierTo(14, 42, 14, 36)
   ..quadraticBezierTo(14, 31, 9.5, 31);
+
+/// Segi delapan dengan sisi datar di atas. [radius] diukur sampai sudutnya.
+Path octagon(Offset center, double radius) => Path()
+  ..addPolygon([
+    for (var i = 0; i < 8; i++)
+      center + Offset.fromDirection(math.pi / 8 + i * math.pi / 4, radius),
+  ], true);

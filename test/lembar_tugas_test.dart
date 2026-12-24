@@ -81,6 +81,10 @@ void main() {
       expect(task.dueDate, isNull);
       expect(task.categoryId, isNull);
       expect(find.text('"Pesan tiket" ditambahkan.'), findsOneWidget);
+      expect(
+        tester.widget<Text>(find.text('"Pesan tiket" ditambahkan.')).textAlign,
+        TextAlign.center,
+      );
       expect(tester.widget<TextField>(title).controller!.text, isEmpty);
       expect(tester.widget<TextField>(title).focusNode!.hasFocus, isTrue);
     });
@@ -147,6 +151,11 @@ void main() {
 
   group('Detail Tugas', () {
     Finder field(String text) => find.widgetWithText(TextField, text);
+    // Baris di Hari Ini juga punya tombol hapus.
+    final deleteInSheet = find.descendant(
+      of: find.byType(BottomSheet),
+      matching: find.byTooltip('Hapus tugas'),
+    );
 
     testWidgets('judul dan sub-tugas bisa diubah di tempatnya', (tester) async {
       final id = tasks.seed('Skripsi', subtasks: ['Cari jurnal']);
@@ -241,7 +250,8 @@ void main() {
       expect(find.text('Semua sub-tugas selesai'), findsOneWidget);
       await tap(tester, find.widgetWithText(FilledButton, 'Tandai selesai'));
       expect(tasks.all.single.isDone, isTrue);
-      expect(find.text('Batalkan selesai'), findsOneWidget);
+      // Lembarnya tetap terbuka, sama seperti lewat lingkaran centang.
+      expect(find.text('Detail tugas'), findsOneWidget);
     });
 
     testWidgets('sub-tugas bisa digeser urutannya', (tester) async {
@@ -261,12 +271,16 @@ void main() {
       expect([for (final s in tasks.stepsOf(id)) s.title], ['b', 'a', 'c']);
     });
 
-    testWidgets('Tandai selesai menutup lembar', (tester) async {
+    testWidgets('Simpan menyimpan ketikan terakhir lalu menutup lembar', (
+      tester,
+    ) async {
       tasks.seed('Skripsi');
       await open(tester);
       await tap(tester, find.text('Skripsi'));
-      await tap(tester, find.text('Tandai selesai'));
-      expect(tasks.all.single.isDone, isTrue);
+      await tester.enterText(field('Skripsi'), 'Tulis skripsi');
+      await tap(tester, find.text('Simpan'));
+      expect(tasks.all.single.title, 'Tulis skripsi');
+      expect(tasks.all.single.isDone, isFalse);
       expect(find.text('Detail tugas'), findsNothing);
     });
 
@@ -274,7 +288,7 @@ void main() {
       tasks.seed('Skripsi', subtasks: ['Cari jurnal']);
       await open(tester);
       await tap(tester, find.text('Skripsi'));
-      await tester.tap(find.byTooltip('Hapus tugas'));
+      await tester.tap(deleteInSheet);
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 60));
       // Isinya tidak mendadak kosong selama lembar menutup.
@@ -282,6 +296,7 @@ void main() {
       expect(find.text('Detail tugas'), findsOneWidget);
       expect(find.text('Cari jurnal'), findsOneWidget);
       await tester.pumpAndSettle();
+      expect(tasks.all, isEmpty);
       expect(find.text('Detail tugas'), findsNothing);
       await tap(tester, find.text('Urungkan'));
       expect(tasks.all.single.title, 'Skripsi');
@@ -293,7 +308,7 @@ void main() {
       tasks.seed('Skripsi');
       await open(tester);
       await tap(tester, find.text('Skripsi'));
-      await tap(tester, find.byTooltip('Hapus tugas'));
+      await tap(tester, deleteInSheet);
       await tester.pump(const Duration(seconds: 4));
       expect(find.text('Urungkan'), findsOneWidget);
       await tester.pump(const Duration(seconds: 2));
@@ -328,6 +343,7 @@ void main() {
     expect(tester.takeException(), isNull);
     await tester.binding.handlePopRoute();
     await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(find.textContaining('Tulis latar'), 100);
     await tap(tester, find.textContaining('Tulis latar'));
     expect(tester.takeException(), isNull);
   });

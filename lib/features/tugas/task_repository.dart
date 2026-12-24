@@ -14,6 +14,9 @@ class DeletedTask {
   final List<Map<String, Object?>> _subtasks;
 }
 
+/// Paling banyak tugas yang bisa menjadi fokus dalam satu hari.
+const maxFocus = 3;
+
 /// Membaca dan mengubah tugas di database perangkat. Tidak pernah menunggu
 /// internet; pengiriman ke server diurus PowerSync.
 class TaskRepository {
@@ -23,7 +26,13 @@ class TaskRepository {
   final String _userId;
 
   Stream<List<Task>> watchAll() => _db
-      .watch('SELECT * FROM tasks ORDER BY created_at, id')
+      .watch(
+        'SELECT t.*, s.done AS subtasks_done, s.total AS subtasks_total '
+        'FROM tasks t LEFT JOIN ('
+        'SELECT task_id, count(*) AS total, count(completed_at) AS done '
+        'FROM subtasks GROUP BY task_id'
+        ') s ON s.task_id = t.id ORDER BY t.created_at, t.id',
+      )
       .map((rows) => [for (final row in rows) Task.fromRow(row)]);
 
   /// `null` kalau tugasnya sudah dihapus, misalnya dari perangkat lain.
@@ -86,20 +95,48 @@ class TaskRepository {
   Future<void> setCategory(String id, String? categoryId) =>
       _set(id, 'category_id', categoryId);
 
+  /// Menjadikan [ids] fokus di hari [day], sesuai urutannya. Fokus lain di
+  /// hari itu dilepas.
+  Future<void> setFocus(DateTime day, List<String> ids) {
+    if (ids.length > maxFocus) {
+      throw ArgumentError.value(ids, 'ids', 'paling banyak $maxFocus');
+    }
+    final date = _date(day);
+    return _db.writeTransaction((tx) async {
+      await tx.execute(
+        'UPDATE tasks SET focus_date = NULL, focus_order = NULL '
+        'WHERE focus_date = ? '
+        'AND id NOT IN (${List.filled(ids.length, '?').join(', ')})',
+        [date, ...ids],
+      );
+      for (final (index, id) in ids.indexed) {
+        await tx.execute(
+          'UPDATE tasks SET focus_date = ?, focus_order = ? '
+          'WHERE id = ? AND (focus_date IS NOT ? OR focus_order IS NOT ?)',
+          [date, index + 1, id, date, index + 1],
+        );
+      }
+    });
+  }
+
   /// Memindahkan tugas ke hari yang lebih akhir dihitung sebagai jadwal ulang.
-  /// Angkanya ditampilkan di Review Minggu.
+  /// Angkanya ditampilkan di Review Minggu. Tugas yang dipindah dari hari
+  /// fokusnya tidak lagi menjadi fokus.
   Future<void> setPlannedDate(String id, DateTime? day) =>
       _db.writeTransaction((tx) async {
         final row = await tx.getOptional(
-          'SELECT planned_date, planned_week FROM tasks WHERE id = ?',
+          'SELECT planned_date, focus_date FROM tasks WHERE id = ?',
           [id],
         );
         if (row == null) return;
         final old = parseIsoDate(row['planned_date']);
+        final focus = row['focus_date'];
+        final unfocus = focus != null && focus != _date(day);
         final later = old != null && day != null && day.isAfter(old);
         await tx.execute(
           'UPDATE tasks SET planned_date = ?, planned_week = NULL'
-          '${later ? ', reschedule_count = reschedule_count + 1' : ''} '
+          '${later ? ', reschedule_count = reschedule_count + 1' : ''}'
+          '${unfocus ? ', focus_date = NULL, focus_order = NULL' : ''} '
           'WHERE id = ?',
           [_date(day), id],
         );

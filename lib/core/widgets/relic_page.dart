@@ -21,6 +21,7 @@ class RelicPage extends ConsumerStatefulWidget {
     this.subtitle,
     this.leading,
     this.trailing,
+    this.footer,
   });
 
   final String title;
@@ -28,6 +29,9 @@ class RelicPage extends ConsumerStatefulWidget {
   final Widget? leading;
   final Widget? trailing;
   final List<Widget> slivers;
+
+  /// Tetap di bawah layar, misalnya tombol simpan.
+  final Widget? footer;
 
   /// Lebar isi dibatasi supaya tetap nyaman dibaca di web.
   static const maxWidth = 640.0;
@@ -78,12 +82,13 @@ class _RelicPageState extends ConsumerState<RelicPage> {
       AsyncData(:final value) => value,
       _ => null,
     };
-    final offline = sync != null && !sync.online;
+    final offline = sync?.offline ?? false;
     final side = (MediaQuery.sizeOf(context).width - RelicPage.maxWidth) / 2;
 
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: SystemUiOverlayStyle.light,
       child: Scaffold(
+        bottomNavigationBar: widget.footer,
         body: Stack(
           children: [
             const Positioned.fill(child: RelicBackground()),

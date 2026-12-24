@@ -226,6 +226,7 @@ class _QuickAddState extends ConsumerState<_QuickAdd> {
               final title? => l10n.taskAdded(title),
               null => l10n.quickAddHint,
             },
+            textAlign: TextAlign.center,
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
             style: TextStyle(

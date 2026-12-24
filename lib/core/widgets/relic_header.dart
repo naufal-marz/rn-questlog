@@ -45,14 +45,6 @@ class RelicHeader extends StatelessWidget {
     final c = context.relic;
     final top = MediaQuery.paddingOf(context).top;
     final height = heightOf(context) + pull;
-    final wide = MediaQuery.sizeOf(context).width >= 700 ? '-lebar' : '';
-
-    Widget wash(String theme) => Image.asset(
-      'assets/images/header$wide-$theme.webp',
-      fit: BoxFit.fill,
-      gaplessPlayback: true,
-      excludeFromSemantics: true,
-    );
 
     return SizedBox(
       height: height,
@@ -61,21 +53,7 @@ class RelicHeader extends StatelessWidget {
         child: Stack(
           fit: StackFit.expand,
           children: [
-            if (c.darkness < 1) wash('terang'),
-            if (c.darkness > 0)
-              Opacity(opacity: c.darkness, child: wash('gelap')),
-            Padding(
-              padding: const EdgeInsets.only(bottom: 34),
-              child: DecoratedBox(
-                decoration: BoxDecoration(
-                  image: relicMotif(
-                    Colors.white.withValues(alpha: 0.07),
-                    alignment: Alignment.bottomLeft,
-                  ),
-                ),
-              ),
-            ),
-            CustomPaint(painter: _GoldLines(c.gold, c.headerGold)),
+            const RelicWash(),
             if (pull > 0)
               Positioned(
                 left: 16,
@@ -138,6 +116,44 @@ class RelicHeader extends StatelessWidget {
 
   Widget? _centered(Widget? child) =>
       child == null ? null : Center(widthFactor: 1, child: child);
+}
+
+/// Cat air, motif, dan dua garis emas di latar header. Mengisi ruang yang ada.
+class RelicWash extends StatelessWidget {
+  const RelicWash({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.relic;
+    final wide = MediaQuery.sizeOf(context).width >= 700 ? '-lebar' : '';
+
+    Widget wash(String theme) => Image.asset(
+      'assets/images/header$wide-$theme.webp',
+      fit: BoxFit.fill,
+      gaplessPlayback: true,
+      excludeFromSemantics: true,
+    );
+
+    return Stack(
+      fit: StackFit.expand,
+      children: [
+        if (c.darkness < 1) wash('terang'),
+        if (c.darkness > 0) Opacity(opacity: c.darkness, child: wash('gelap')),
+        Padding(
+          padding: const EdgeInsets.only(bottom: 34),
+          child: DecoratedBox(
+            decoration: BoxDecoration(
+              image: relicMotif(
+                Colors.white.withValues(alpha: 0.07),
+                alignment: Alignment.bottomLeft,
+              ),
+            ),
+          ),
+        ),
+        CustomPaint(painter: _GoldLines(c.gold, c.headerGold)),
+      ],
+    );
+  }
 }
 
 /// Tombol bulat di kiri atau kanan header.

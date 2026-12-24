@@ -134,23 +134,10 @@ class AppLocalizationsId extends AppLocalizations {
   String get deleteTask => 'Hapus tugas';
 
   @override
-  String get noTasks => 'Belum ada tugas. Ketuk + untuk menambah.';
-
-  @override
-  String get loadingTasks => 'Memuat tugasmu...';
-
-  @override
-  String get loadFailed =>
-      'Datamu tidak bisa dibuka. Tutup aplikasi, lalu buka lagi.';
-
-  @override
   String get refresh => 'Muat ulang';
 
   @override
   String get syncSaved => 'Semua tersimpan';
-
-  @override
-  String get tasksTitle => 'Tugas';
 
   @override
   String get accountTitle => 'Akun';
@@ -293,7 +280,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get markDone => 'Tandai selesai';
 
   @override
-  String get markUndone => 'Batalkan selesai';
+  String get save => 'Simpan';
 
   @override
   String get allStepsDoneTitle => 'Semua sub-tugas selesai';
@@ -322,4 +309,93 @@ class AppLocalizationsId extends AppLocalizations {
   String taskDeleted(String title) {
     return '\"$title\" dihapus.';
   }
+
+  @override
+  String get loading => 'Memuat';
+
+  @override
+  String get loadingButton => 'Sedang memuat';
+
+  @override
+  String get loadFailedTitle => 'Belum bisa dimuat';
+
+  @override
+  String get loadFailedBody =>
+      'Periksa internetmu, lalu coba lagi. Data di perangkat ini tetap aman.';
+
+  @override
+  String get back => 'Kembali';
+
+  @override
+  String get focusTitle => 'Fokus';
+
+  @override
+  String get focusEmpty => 'Pilih sampai 3 tugas yang paling penting hari ini.';
+
+  @override
+  String get pickFocus => 'Pilih fokus';
+
+  @override
+  String get focusQuestion => 'Mana 3 yang paling penting?';
+
+  @override
+  String get focusSubtitle => 'Fokus tampil paling atas di Hari Ini.';
+
+  @override
+  String focusPicked(int count, int max) {
+    return '$count dari $max dipilih';
+  }
+
+  @override
+  String get todayTasksTitle => 'Tugas hari ini';
+
+  @override
+  String get noTasksToday => 'Belum ada tugas untuk hari ini.';
+
+  @override
+  String get startToday => 'Mulai hari ini';
+
+  @override
+  String get overdueTitle => 'Terlambat';
+
+  @override
+  String get otherTasksTitle => 'Tugas lain';
+
+  @override
+  String doneCount(int count) {
+    return 'Selesai ($count)';
+  }
+
+  @override
+  String get emptyTodayTitle => 'Apa satu hal terpenting hari ini?';
+
+  @override
+  String get emptyTodayHint => 'Tulis satu tugas...';
+
+  @override
+  String get allDoneTitle => 'Semua tugas hari ini selesai';
+
+  @override
+  String subtaskCount(int done, int total) {
+    return 'Sub-tugas $done/$total';
+  }
+
+  @override
+  String dueDay(String day) {
+    return 'tenggat $day';
+  }
+
+  @override
+  String plannedDay(String day) {
+    return 'rencana $day';
+  }
+
+  @override
+  String get dayTodayInline => 'hari ini';
+
+  @override
+  String get dayTomorrowInline => 'besok';
+
+  @override
+  String get dayYesterdayInline => 'kemarin';
 }

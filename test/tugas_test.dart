@@ -208,4 +208,94 @@ void main() {
     expect(await sync.pendingCount(), 0);
     expect(await db.getAll('SELECT * FROM tasks'), isEmpty);
   });
+
+  group('fokus', () {
+    final day = DateTime(2026, 12, 24);
+
+    Future<List<String>> addAll(List<String> titles) async {
+      for (final title in titles) {
+        await tasks.add(title, plannedDate: day);
+      }
+      return [
+        for (final task in await tasks.watchAll().first)
+          if (titles.contains(task.title)) task.id,
+      ];
+    }
+
+    Future<Map<String, int?>> focus() async => {
+      for (final task in await tasks.watchAll().first)
+        if (task.focusDate == day) task.title: task.focusOrder,
+    };
+
+    test('mengikuti urutan pilihan, dan yang lama dilepas', () async {
+      final [a, b, c, d] = await addAll(['A', 'B', 'C', 'D']);
+      await tasks.setFocus(day, [c, a, b]);
+      expect(await focus(), {'C': 1, 'A': 2, 'B': 3});
+      await tasks.setFocus(day, [d, a]);
+      expect(await focus(), {'D': 1, 'A': 2});
+      await tasks.setFocus(day, []);
+      expect(await focus(), isEmpty);
+    });
+
+    test('lebih dari tiga ditolak', () async {
+      final ids = await addAll(['A', 'B', 'C', 'D']);
+      expect(() => tasks.setFocus(day, ids), throwsArgumentError);
+      expect(await focus(), isEmpty);
+    });
+
+    test('fokus yang tidak berubah tidak dikirim ulang', () async {
+      final [a, b] = await addAll(['A', 'B']);
+      await tasks.setFocus(day, [a]);
+      await (await db.getCrudBatch())!.complete();
+      await tasks.setFocus(day, [a, b]);
+      expect((await db.getCrudBatch())!.crud.single.id, b);
+    });
+
+    test('dipindah ke hari lain: bukan fokus lagi', () async {
+      final [a, b] = await addAll(['A', 'B']);
+      await tasks.setFocus(day, [a, b]);
+      await tasks.setPlannedDate(a, DateTime(2026, 12, 25));
+      await tasks.setPlannedDate(b, day);
+      expect(await focus(), {'B': 2});
+    });
+  });
+
+  test('daftar tugas membawa hitungan sub-tugasnya', () async {
+    await tasks.add('Skripsi');
+    final id = (await tasks.watchAll().first).single.id;
+    await tasks.addSubtask(id, 'Bab 1');
+    await tasks.addSubtask(id, 'Bab 2');
+    final step = (await tasks.watchSubtasks(id).first).first;
+
+    // Dicentang di Detail Tugas, dan daftarnya ikut berubah.
+    final counts = tasks.watchAll().map(
+      (all) => (all.single.subtasksDone, all.single.subtasksTotal),
+    );
+    final seen = expectLater(counts, emitsInOrder([(0, 2), (1, 2)]));
+    await Future<void>.delayed(const Duration(milliseconds: 100));
+    await tasks.setSubtaskDone(step.id, done: true);
+    await seen;
+  });
+
+  test('baru tersambung: "menyambung" dulu, baru offline', () async {
+    final sync = SyncService(
+      db,
+      offlineAfter: const Duration(milliseconds: 300),
+    );
+    final states = sync.watchState().map((s) => (s.connecting, s.offline));
+    await expectLater(states, emitsThrough((true, false)));
+    await Future<void>.delayed(const Duration(milliseconds: 300));
+    expect((await sync.watchState().first).offline, isTrue);
+  });
+
+  test('kabar offline datang sendiri setelah batas waktunya', () async {
+    final sync = SyncService(
+      db,
+      offlineAfter: const Duration(milliseconds: 200),
+    );
+    await expectLater(
+      sync.watchState().map((state) => state.offline),
+      emitsInOrder([false, emitsThrough(true)]),
+    );
+  });
 }

@@ -22,15 +22,16 @@ class RelicProgressLine extends StatelessWidget {
         curve: Curves.easeInOut,
         builder: (_, t, _) => CustomPaint(
           size: const Size(double.infinity, 14),
-          painter: _LinePainter(c, t),
+          painter: RelicLinePainter(c, t),
         ),
       ),
     );
   }
 }
 
-class _LinePainter extends CustomPainter {
-  _LinePainter(this.colors, this.t);
+/// Dipakai juga oleh garis di layar loading.
+class RelicLinePainter extends CustomPainter {
+  RelicLinePainter(this.colors, this.t);
 
   final RelicColors colors;
   final double t;
@@ -59,5 +60,6 @@ class _LinePainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_LinePainter old) => old.t != t || old.colors != colors;
+  bool shouldRepaint(RelicLinePainter old) =>
+      old.t != t || old.colors != colors;
 }

@@ -40,12 +40,8 @@
   "taskTitleLabel": "Task name",
   "cancel": "Cancel",
   "deleteTask": "Delete task",
-  "noTasks": "No tasks yet. Tap + to add one.",
-  "loadingTasks": "Loading your tasks...",
-  "loadFailed": "Your data couldn't be opened. Close the app and open it again.",
   "refresh": "Refresh",
   "syncSaved": "All saved",
-  "tasksTitle": "Tasks",
   "accountTitle": "Account",
   "syncing": "Syncing...",
   "offline": "Offline",
@@ -114,7 +110,7 @@
   "notesHint": "Write a note",
   "noNotes": "None",
   "markDone": "Mark as done",
-  "markUndone": "Mark as not done",
+  "save": "Save",
   "allStepsDoneTitle": "All subtasks are done",
   "allStepsDoneBody": "Mark this task as done too?",
   "notYet": "Not yet",
@@ -136,5 +132,72 @@
         "type": "String"
       }
     }
-  }
+  },
+  "loading": "Loading",
+  "loadingButton": "Loading",
+  "loadFailedTitle": "Can't load yet",
+  "loadFailedBody": "Check your internet, then try again. The data on this device is safe.",
+  "back": "Back",
+  "focusTitle": "Focus",
+  "focusEmpty": "Pick up to 3 of today's most important tasks.",
+  "pickFocus": "Pick focus",
+  "focusQuestion": "Which 3 matter most?",
+  "focusSubtitle": "Your focus shows at the top of Today.",
+  "focusPicked": "{count} of {max} picked",
+  "@focusPicked": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "todayTasksTitle": "Today's tasks",
+  "noTasksToday": "No tasks for today yet.",
+  "startToday": "Start the day",
+  "overdueTitle": "Overdue",
+  "otherTasksTitle": "Other tasks",
+  "doneCount": "Done ({count})",
+  "@doneCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "emptyTodayTitle": "What is the one most important thing today?",
+  "emptyTodayHint": "Write one task...",
+  "allDoneTitle": "All done for today",
+  "subtaskCount": "Subtasks {done}/{total}",
+  "@subtaskCount": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "dueDay": "due {day}",
+  "@dueDay": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "plannedDay": "planned {day}",
+  "@plannedDay": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "dayTodayInline": "today",
+  "dayTomorrowInline": "tomorrow",
+  "dayYesterdayInline": "yesterday"
 }

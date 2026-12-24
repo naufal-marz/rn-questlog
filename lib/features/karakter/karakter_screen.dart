@@ -25,7 +25,7 @@ class KarakterScreen extends ConsumerWidget {
       _ => null,
     };
     // Di web dan saat offline, RelicPage sudah menampilkan statusnya di atas.
-    final showStatus = !kIsWeb && (sync == null || sync.online);
+    final showStatus = !kIsWeb && !(sync?.offline ?? false);
 
     return RelicPage(
       title: l10n.tabCharacter,

@@ -9,6 +9,7 @@ import '../../features/habit/habit_screen.dart';
 import '../../features/karakter/karakter_screen.dart';
 import '../../features/minggu/minggu_screen.dart';
 import '../../features/tugas/hari_ini_screen.dart';
+import '../../features/tugas/pilih_fokus_screen.dart';
 import 'app_shell.dart';
 import 'page_transitions.dart';
 
@@ -56,6 +57,15 @@ final routerProvider = Provider<GoRouter>((ref) {
           context,
           state,
           const DaftarScreen(),
+          entrance: PageEntrance.right,
+        ),
+      ),
+      GoRoute(
+        path: '/fokus',
+        pageBuilder: (context, state) => motionPage(
+          context,
+          state,
+          const PilihFokusScreen(),
           entrance: PageEntrance.right,
         ),
       ),

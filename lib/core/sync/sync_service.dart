@@ -18,25 +18,47 @@ class SyncState {
     required this.online,
     required this.pending,
     required this.loaded,
+    this.connecting = false,
+    this.progress,
   });
 
   final bool online;
+
+  /// Sambungan belum ada, tetapi belum cukup lama untuk disebut offline.
+  final bool connecting;
+
+  bool get offline => !online && !connecting;
 
   /// Jumlah perubahan yang belum sampai di server.
   final int pending;
 
   /// Apakah data akun ini sudah pernah terunduh ke perangkat.
   final bool loaded;
+
+  /// Bagian data yang sudah terunduh, 0 sampai 1. Kosong kalau tidak ada
+  /// unduhan yang berjalan.
+  final double? progress;
 }
 
 /// Mengurus database di perangkat dan sinkronisasinya.
 class SyncService {
-  SyncService(this.db, {this.connector});
+  SyncService(
+    this.db, {
+    this.connector,
+    this.offlineAfter = const Duration(seconds: 5),
+  });
 
   final PowerSyncDatabase db;
 
   /// Kosong saat tes, supaya tidak menyentuh jaringan.
   final ConnectRequest? connector;
+
+  /// Sambungan yang putus lebih singkat dari ini belum disebut offline.
+  final Duration offlineAfter;
+
+  /// Sejak kapan tidak tersambung. Database baru dibuka dalam keadaan belum
+  /// tersambung.
+  DateTime? _disconnectedAt = DateTime.now();
 
   Future<void> connect() async {
     if (connector case final connector?) {
@@ -51,15 +73,31 @@ class SyncService {
   Stream<SyncState> watchState() {
     late final StreamController<SyncState> controller;
     final subscriptions = <StreamSubscription<Object?>>[];
+    Timer? becomesOffline;
     var pending = 0;
 
-    void send() => controller.add(
-      SyncState(
-        online: db.currentStatus.connected,
-        pending: pending,
-        loaded: db.currentStatus.hasSynced ?? false,
-      ),
-    );
+    void send() {
+      final status = db.currentStatus;
+      becomesOffline?.cancel();
+      var connecting = false;
+      if (status.connected) {
+        _disconnectedAt = null;
+      } else {
+        final now = DateTime.now();
+        final left = offlineAfter - now.difference(_disconnectedAt ??= now);
+        connecting = left > Duration.zero;
+        if (connecting) becomesOffline = Timer(left, send);
+      }
+      controller.add(
+        SyncState(
+          online: status.connected,
+          connecting: connecting,
+          pending: pending,
+          loaded: status.hasSynced ?? false,
+          progress: status.downloadProgress?.downloadedFraction,
+        ),
+      );
+    }
 
     controller = StreamController(
       onListen: () {
@@ -72,7 +110,10 @@ class SyncService {
             }),
           );
       },
-      onCancel: () => Future.wait([for (final s in subscriptions) s.cancel()]),
+      onCancel: () async {
+        becomesOffline?.cancel();
+        await Future.wait([for (final s in subscriptions) s.cancel()]);
+      },
     );
     return controller.stream;
   }
@@ -121,8 +162,9 @@ class SyncService {
 }
 
 /// Satu kali masuk. Masuk lagi ke akun yang sama tetap dihitung sesi baru,
-/// supaya sinkronisasinya dibuka ulang.
-typedef Session = ({String userId, int number});
+/// supaya sinkronisasinya dibuka ulang. `restored` berarti pengguna sudah masuk
+/// sejak aplikasi dibuka.
+typedef Session = ({String userId, int number, bool restored});
 
 /// Sesi yang sedang berjalan, atau `null` kalau belum masuk.
 ///
@@ -137,7 +179,7 @@ class SessionNotifier extends Notifier<Session?> {
     final auth = ref.watch(authRepositoryProvider);
     final subscription = auth.changes.listen((_) => _update(auth.userId));
     ref.onDispose(subscription.cancel);
-    return _start(auth.userId);
+    return _start(auth.userId, restored: true);
   }
 
   void _update(String? userId) {
@@ -145,8 +187,9 @@ class SessionNotifier extends Notifier<Session?> {
     if (userId != state?.userId) state = _start(userId);
   }
 
-  Session? _start(String? userId) =>
-      userId == null ? null : (userId: userId, number: ++_number);
+  Session? _start(String? userId, {bool restored = false}) => userId == null
+      ? null
+      : (userId: userId, number: ++_number, restored: restored);
 }
 
 final sessionProvider = NotifierProvider<SessionNotifier, Session?>(

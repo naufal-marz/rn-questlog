@@ -1,6 +1,6 @@
 # Rencana Tahap 8: To-Do List
 
-Status: **langkah 8.1 selesai. Langkah 8.2 selesai dibuat dan sudah di-commit.** Berikutnya loading, lalu 8.3. Susunan langkah disetujui Ryal, 24 Desember 2026. Branch kerja: `build-todo-list`.
+Status: **langkah 8.1 dan 8.2 selesai. Loading dan langkah 8.3 selesai dibuat, menunggu tinjauan Ryal.** Berikutnya 8.4. Susunan langkah disetujui Ryal, 24 Desember 2026. Branch kerja: `build-todo-list`.
 
 Target di [grandplan.md](grandplan.md): selesai 1 Januari 2027. Fondasi sudah selesai, jadi tahap ini bisa dimulai lebih awal.
 
@@ -17,6 +17,7 @@ Pengguna bisa mencatat tugas, merencanakan hari dan minggu, serta memecah pekerj
 | Kartu karakter di Hari Ini | Tahap 9 |
 | Karakter, menu Tampilan (tema), Akun dan Sinkronisasi | Tahap 9 (usulan) |
 | Perkenalan aplikasi (dengan animasi), Selamat Datang, petunjuk pertama kali, Tentang Aplikasi, splash screen, ikon aplikasi | Tahap 10 |
+| Halaman home web, dan alamat versi web di aplikasi Android ([daftar-layar.md](../rancangan-aplikasi/daftar-layar.md)) | Tahap 10 (usulan) |
 | Tampilan Masuk dan Daftar disamakan dengan mockup (sekarang masih polos) | Tahap 10 |
 
 Kesulitan tugas (mudah, sedang, sulit) sudah disimpan sejak tahap ini, sehingga tahap 9 tinggal menghitung XP-nya.
@@ -57,7 +58,7 @@ Lembar bawah tetap muncul dari bawah seperti di mockup.
 
 ## Loading (permintaan Ryal, 24 Desember 2026)
 
-Status: **desainnya final (Ryal, 24 Desember 2026).** Rincian kodenya di [loading.md](loading.md), menunggu persetujuan Ryal.
+Status: **desainnya final (Ryal, 24 Desember 2026).** Kodenya selesai dibuat bersama 8.3. Rincian dan hasil ujinya di [loading.md](loading.md).
 
 **Alasannya:** di beberapa HP atau web, halaman mungkin butuh waktu lama untuk tampil. Pengguna perlu tahu bahwa aplikasi sedang bekerja, bukan macet.
 
@@ -68,12 +69,6 @@ Status: **desainnya final (Ryal, 24 Desember 2026).** Rincian kodenya di [loadin
 | Dalam tombol | Tulisan "Sedang memuat" dengan titik yang bergerak |
 
 Gambar, ukuran, gerak, dan aturan lengkapnya (termasuk tampilan gagal memuat) ada di [tema-ui.md](../rancangan-aplikasi/tema-ui.md), bagian Loading.
-
-**Keadaan sekarang:** hanya ada tulisan "Memuat tugas" di Hari Ini dan tanda sinkron di header.
-
-**Ikut dibereskan bersama fitur ini:** sesaat setelah Masuk sempat tertulis "Offline", padahal aplikasi baru menyambung.
-
-Waktu pengerjaan yang diusulkan: sebelum 8.3, supaya layar-layar berikutnya langsung memakainya.
 
 ## Hubungan dengan mockup hi-fi
 
@@ -110,5 +105,6 @@ Jika mockup nanti diubah setelah kodenya jadi, yang diubah hanya tampilannya. Da
 - [8.1 Komponen dasar](todo-list-8-1.md) (selesai)
 - [8.2 Tambah dan detail tugas](todo-list-8-2.md)
 - [Loading](loading.md)
+- [8.3 Hari Ini](todo-list-8-3.md)
 
 Semua commit, push, dan merge tetap dikerjakan Ryal.

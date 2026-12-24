@@ -40,12 +40,8 @@
   "taskTitleLabel": "Nama tugas",
   "cancel": "Batal",
   "deleteTask": "Hapus tugas",
-  "noTasks": "Belum ada tugas. Ketuk + untuk menambah.",
-  "loadingTasks": "Memuat tugasmu...",
-  "loadFailed": "Datamu tidak bisa dibuka. Tutup aplikasi, lalu buka lagi.",
   "refresh": "Muat ulang",
   "syncSaved": "Semua tersimpan",
-  "tasksTitle": "Tugas",
   "accountTitle": "Akun",
   "syncing": "Menyinkronkan...",
   "offline": "Offline",
@@ -114,7 +110,7 @@
   "notesHint": "Tulis catatan",
   "noNotes": "Belum ada",
   "markDone": "Tandai selesai",
-  "markUndone": "Batalkan selesai",
+  "save": "Simpan",
   "allStepsDoneTitle": "Semua sub-tugas selesai",
   "allStepsDoneBody": "Tandai tugas ini selesai juga?",
   "notYet": "Nanti saja",
@@ -136,5 +132,72 @@
         "type": "String"
       }
     }
-  }
+  },
+  "loading": "Memuat",
+  "loadingButton": "Sedang memuat",
+  "loadFailedTitle": "Belum bisa dimuat",
+  "loadFailedBody": "Periksa internetmu, lalu coba lagi. Data di perangkat ini tetap aman.",
+  "back": "Kembali",
+  "focusTitle": "Fokus",
+  "focusEmpty": "Pilih sampai 3 tugas yang paling penting hari ini.",
+  "pickFocus": "Pilih fokus",
+  "focusQuestion": "Mana 3 yang paling penting?",
+  "focusSubtitle": "Fokus tampil paling atas di Hari Ini.",
+  "focusPicked": "{count} dari {max} dipilih",
+  "@focusPicked": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "todayTasksTitle": "Tugas hari ini",
+  "noTasksToday": "Belum ada tugas untuk hari ini.",
+  "startToday": "Mulai hari ini",
+  "overdueTitle": "Terlambat",
+  "otherTasksTitle": "Tugas lain",
+  "doneCount": "Selesai ({count})",
+  "@doneCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "emptyTodayTitle": "Apa satu hal terpenting hari ini?",
+  "emptyTodayHint": "Tulis satu tugas...",
+  "allDoneTitle": "Semua tugas hari ini selesai",
+  "subtaskCount": "Sub-tugas {done}/{total}",
+  "@subtaskCount": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "dueDay": "tenggat {day}",
+  "@dueDay": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "plannedDay": "rencana {day}",
+  "@plannedDay": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "dayTodayInline": "hari ini",
+  "dayTomorrowInline": "besok",
+  "dayYesterdayInline": "kemarin"
 }

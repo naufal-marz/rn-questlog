@@ -15,6 +15,7 @@ import '../../core/widgets/relic_panel.dart';
 import '../../core/widgets/relic_progress_line.dart';
 import '../../core/widgets/relic_sheet.dart';
 import '../kategori/category_repository.dart';
+import 'delete_task.dart';
 import 'subtask.dart';
 import 'task.dart';
 import 'task_labels.dart';
@@ -26,7 +27,7 @@ Future<void> showTaskDetailSheet(BuildContext context, String taskId) {
   return showRelicSheet<void>(
     context,
     builder: (_) => _TaskDetail(taskId: taskId, messenger: messenger),
-    footer: (_) => _DoneButton(taskId: taskId),
+    footer: (_) => const _SaveButton(),
   );
 }
 
@@ -77,27 +78,12 @@ class _TaskDetailState extends ConsumerState<_TaskDetail> {
     final repository = await ref.read(taskRepositoryProvider.future);
     if (!mounted) return;
     _close();
-    ChangeTimer.start();
-    final deleted = await repository.delete(task.id);
-    if (deleted == null) return;
-    messenger
-      ..hideCurrentSnackBar()
-      ..showSnackBar(
-        SnackBar(
-          duration: const Duration(seconds: 5),
-          // Pesan yang punya tombol tidak hilang sendiri kecuali diminta.
-          persist: false,
-          content: Text(
-            l10n.taskDeleted(task.title),
-            maxLines: 2,
-            overflow: TextOverflow.ellipsis,
-          ),
-          action: SnackBarAction(
-            label: l10n.undo,
-            onPressed: () => repository.restore(deleted),
-          ),
-        ),
-      );
+    await deleteTaskWithUndo(
+      task,
+      repository: repository,
+      messenger: messenger,
+      l10n: l10n,
+    );
   }
 
   Future<void> _pickPlannedDate(Task task) async {
@@ -313,26 +299,18 @@ class _TaskDetailState extends ConsumerState<_TaskDetail> {
   }
 }
 
-/// Tombol besar di bawah lembar. Menandai selesai sekaligus menutup lembar.
-class _DoneButton extends ConsumerWidget {
-  const _DoneButton({required this.taskId});
-
-  final String taskId;
+/// Tombol besar di bawah lembar. Perubahannya sudah tersimpan satu per satu,
+/// jadi tombol ini hanya menutup lembar. Ketikan terakhir ikut tersimpan.
+class _SaveButton extends StatelessWidget {
+  const _SaveButton();
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = AppLocalizations.of(context);
-    final done = ref.watch(taskProvider(taskId)).value?.isDone ?? false;
-    return RelicButton(
-      label: done ? l10n.markUndone : l10n.markDone,
-      primary: !done,
-      onPressed: () async {
-        await _change(ref, (r) => r.setDone(taskId, done: !done));
-        if (done || !context.mounted) return;
-        if (ModalRoute.of(context)?.isCurrent ?? false) Navigator.pop(context);
-      },
-    );
-  }
+  Widget build(BuildContext context) => RelicButton(
+    label: AppLocalizations.of(context).save,
+    onPressed: () {
+      if (ModalRoute.of(context)?.isCurrent ?? false) Navigator.pop(context);
+    },
+  );
 }
 
 class _Subtasks extends ConsumerStatefulWidget {

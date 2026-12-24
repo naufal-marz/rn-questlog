@@ -94,3 +94,5 @@ Dari `staging` ke `main` cukup merge biasa.
 ### Nama dan alamat
 
 Nama aplikasi: **RN Quest Log**. Alamat web staging: `rn-questlog-staging.web.app`. Rencana alamat production: `rn-questlog.web.app`, baru pasti saat proyeknya dibuat.
+
+Aplikasi Android menampilkan alamat web ini (lihat [daftar-layar.md](../rancangan-aplikasi/daftar-layar.md), bagian Alamat versi web). Karena itu alamatnya diatur per lingkungan: APK staging menampilkan alamat staging, dan APK rilis menampilkan alamat production.

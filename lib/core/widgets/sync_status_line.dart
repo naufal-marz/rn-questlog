@@ -26,12 +26,15 @@ class SyncStatusLine extends StatelessWidget {
     final (icon, text) = switch (state) {
       _ when refreshing => (Icons.sync, l10n.syncing),
       null => (Icons.sync, l10n.syncing),
-      SyncState(online: false, pending: 0) => (Icons.cloud_off, l10n.offline),
-      SyncState(online: false, :final pending) => (
+      SyncState(offline: true, pending: 0) => (Icons.cloud_off, l10n.offline),
+      SyncState(offline: true, :final pending) => (
         Icons.cloud_off,
         l10n.offlinePending(pending),
       ),
-      SyncState(pending: 0) => (Icons.cloud_done_outlined, l10n.syncSaved),
+      SyncState(online: true, pending: 0) => (
+        Icons.cloud_done_outlined,
+        l10n.syncSaved,
+      ),
       _ => (Icons.sync, l10n.syncing),
     };
 

@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:rn_questlog/core/time/dates.dart';
 import 'package:rn_questlog/features/tugas/subtask.dart';
 import 'package:rn_questlog/features/tugas/task.dart';
 import 'package:rn_questlog/features/tugas/task_repository.dart';
@@ -24,11 +25,28 @@ class FakeTasks implements TaskRepository {
     _changed.add(null);
   }
 
-  List<Task> get all => [for (final row in tasks.values) Task.fromRow(row)];
+  List<Task> get all => [
+    for (final row in tasks.values)
+      Task.fromRow({
+        ...row,
+        'subtasks_total': stepsOf(row['id']! as String).length,
+        'subtasks_done': stepsOf(row['id']! as String)
+            .where((step) => step.isDone)
+            .length,
+      }),
+  ];
 
-  String seed(String title, {List<String> subtasks = const []}) {
+  /// Tanpa [day], tugasnya untuk hari ini.
+  String seed(String title, {DateTime? day, List<String> subtasks = const []}) {
     final id = 't${_nextId++}';
-    _write(() => tasks[id] = {'id': id, 'title': title, 'difficulty': 'easy'});
+    _write(
+      () => tasks[id] = {
+        'id': id,
+        'title': title,
+        'difficulty': 'easy',
+        'planned_date': (day ?? today()).toIso8601String(),
+      },
+    );
     for (final step in subtasks) {
       unawaited(addSubtask(id, step));
     }
@@ -86,7 +104,16 @@ class FakeTasks implements TaskRepository {
 
   @override
   Future<void> setDone(String id, {required bool done}) =>
-      _set(id, 'completed_at', done ? 'x' : null);
+      _set(id, 'completed_at', done ? DateTime.now().toIso8601String() : null);
+
+  @override
+  Future<void> setFocus(DateTime day, List<String> ids) async => _write(() {
+    for (final row in tasks.values) {
+      final order = ids.indexOf(row['id']! as String);
+      row['focus_date'] = order < 0 ? null : day.toIso8601String();
+      row['focus_order'] = order < 0 ? null : order + 1;
+    }
+  });
 
   @override
   Future<void> setNotes(String id, String notes) =>

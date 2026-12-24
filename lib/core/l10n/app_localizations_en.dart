@@ -135,23 +135,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get deleteTask => 'Delete task';
 
   @override
-  String get noTasks => 'No tasks yet. Tap + to add one.';
-
-  @override
-  String get loadingTasks => 'Loading your tasks...';
-
-  @override
-  String get loadFailed =>
-      'Your data couldn\'t be opened. Close the app and open it again.';
-
-  @override
   String get refresh => 'Refresh';
 
   @override
   String get syncSaved => 'All saved';
-
-  @override
-  String get tasksTitle => 'Tasks';
 
   @override
   String get accountTitle => 'Account';
@@ -306,7 +293,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get markDone => 'Mark as done';
 
   @override
-  String get markUndone => 'Mark as not done';
+  String get save => 'Save';
 
   @override
   String get allStepsDoneTitle => 'All subtasks are done';
@@ -335,4 +322,93 @@ class AppLocalizationsEn extends AppLocalizations {
   String taskDeleted(String title) {
     return '\"$title\" deleted.';
   }
+
+  @override
+  String get loading => 'Loading';
+
+  @override
+  String get loadingButton => 'Loading';
+
+  @override
+  String get loadFailedTitle => 'Can\'t load yet';
+
+  @override
+  String get loadFailedBody =>
+      'Check your internet, then try again. The data on this device is safe.';
+
+  @override
+  String get back => 'Back';
+
+  @override
+  String get focusTitle => 'Focus';
+
+  @override
+  String get focusEmpty => 'Pick up to 3 of today\'s most important tasks.';
+
+  @override
+  String get pickFocus => 'Pick focus';
+
+  @override
+  String get focusQuestion => 'Which 3 matter most?';
+
+  @override
+  String get focusSubtitle => 'Your focus shows at the top of Today.';
+
+  @override
+  String focusPicked(int count, int max) {
+    return '$count of $max picked';
+  }
+
+  @override
+  String get todayTasksTitle => 'Today\'s tasks';
+
+  @override
+  String get noTasksToday => 'No tasks for today yet.';
+
+  @override
+  String get startToday => 'Start the day';
+
+  @override
+  String get overdueTitle => 'Overdue';
+
+  @override
+  String get otherTasksTitle => 'Other tasks';
+
+  @override
+  String doneCount(int count) {
+    return 'Done ($count)';
+  }
+
+  @override
+  String get emptyTodayTitle => 'What is the one most important thing today?';
+
+  @override
+  String get emptyTodayHint => 'Write one task...';
+
+  @override
+  String get allDoneTitle => 'All done for today';
+
+  @override
+  String subtaskCount(int done, int total) {
+    return 'Subtasks $done/$total';
+  }
+
+  @override
+  String dueDay(String day) {
+    return 'due $day';
+  }
+
+  @override
+  String plannedDay(String day) {
+    return 'planned $day';
+  }
+
+  @override
+  String get dayTodayInline => 'today';
+
+  @override
+  String get dayTomorrowInline => 'tomorrow';
+
+  @override
+  String get dayYesterdayInline => 'yesterday';
 }

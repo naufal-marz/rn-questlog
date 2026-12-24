@@ -18,6 +18,10 @@ class Task {
     this.priority,
     this.difficulty = Difficulty.easy,
     this.categoryId,
+    this.focusDate,
+    this.focusOrder,
+    this.subtasksDone = 0,
+    this.subtasksTotal = 0,
   });
 
   Task.fromRow(Map<String, Object?> row)
@@ -31,7 +35,11 @@ class Task {
       priority = Priority.values.asNameMap()[row['priority']],
       difficulty =
           Difficulty.values.asNameMap()[row['difficulty']] ?? Difficulty.easy,
-      categoryId = row['category_id'] as String?;
+      categoryId = row['category_id'] as String?,
+      focusDate = parseIsoDate(row['focus_date']),
+      focusOrder = row['focus_order'] as int?,
+      subtasksDone = row['subtasks_done'] as int? ?? 0,
+      subtasksTotal = row['subtasks_total'] as int? ?? 0;
 
   final String id;
   final String title;
@@ -48,5 +56,19 @@ class Task {
   final Difficulty difficulty;
   final String? categoryId;
 
+  /// Hari saat tugas ini menjadi fokus, dan urutannya (1 sampai 3).
+  final DateTime? focusDate;
+  final int? focusOrder;
+
+  /// Hanya terisi kalau tugasnya dibaca sebagai daftar.
+  final int subtasksDone;
+  final int subtasksTotal;
+
   bool get isDone => completedAt != null;
+
+  /// Hari diselesaikannya menurut jam perangkat. Yang tersimpan adalah UTC.
+  DateTime? get completedDay => switch (DateTime.tryParse(completedAt ?? '')) {
+    final time? => dateOnly(time.toLocal()),
+    null => null,
+  };
 }

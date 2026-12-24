@@ -338,24 +338,6 @@ abstract class AppLocalizations {
   /// **'Delete task'**
   String get deleteTask;
 
-  /// No description provided for @noTasks.
-  ///
-  /// In en, this message translates to:
-  /// **'No tasks yet. Tap + to add one.'**
-  String get noTasks;
-
-  /// No description provided for @loadingTasks.
-  ///
-  /// In en, this message translates to:
-  /// **'Loading your tasks...'**
-  String get loadingTasks;
-
-  /// No description provided for @loadFailed.
-  ///
-  /// In en, this message translates to:
-  /// **'Your data couldn\'t be opened. Close the app and open it again.'**
-  String get loadFailed;
-
   /// No description provided for @refresh.
   ///
   /// In en, this message translates to:
@@ -367,12 +349,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'All saved'**
   String get syncSaved;
-
-  /// No description provided for @tasksTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Tasks'**
-  String get tasksTitle;
 
   /// No description provided for @accountTitle.
   ///
@@ -638,11 +614,11 @@ abstract class AppLocalizations {
   /// **'Mark as done'**
   String get markDone;
 
-  /// No description provided for @markUndone.
+  /// No description provided for @save.
   ///
   /// In en, this message translates to:
-  /// **'Mark as not done'**
-  String get markUndone;
+  /// **'Save'**
+  String get save;
 
   /// No description provided for @allStepsDoneTitle.
   ///
@@ -691,6 +667,162 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'\"{title}\" deleted.'**
   String taskDeleted(String title);
+
+  /// No description provided for @loading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading'**
+  String get loading;
+
+  /// No description provided for @loadingButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading'**
+  String get loadingButton;
+
+  /// No description provided for @loadFailedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Can\'t load yet'**
+  String get loadFailedTitle;
+
+  /// No description provided for @loadFailedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your internet, then try again. The data on this device is safe.'**
+  String get loadFailedBody;
+
+  /// No description provided for @back.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get back;
+
+  /// No description provided for @focusTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus'**
+  String get focusTitle;
+
+  /// No description provided for @focusEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick up to 3 of today\'s most important tasks.'**
+  String get focusEmpty;
+
+  /// No description provided for @pickFocus.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick focus'**
+  String get pickFocus;
+
+  /// No description provided for @focusQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Which 3 matter most?'**
+  String get focusQuestion;
+
+  /// No description provided for @focusSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your focus shows at the top of Today.'**
+  String get focusSubtitle;
+
+  /// No description provided for @focusPicked.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} of {max} picked'**
+  String focusPicked(int count, int max);
+
+  /// No description provided for @todayTasksTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s tasks'**
+  String get todayTasksTitle;
+
+  /// No description provided for @noTasksToday.
+  ///
+  /// In en, this message translates to:
+  /// **'No tasks for today yet.'**
+  String get noTasksToday;
+
+  /// No description provided for @startToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Start the day'**
+  String get startToday;
+
+  /// No description provided for @overdueTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Overdue'**
+  String get overdueTitle;
+
+  /// No description provided for @otherTasksTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Other tasks'**
+  String get otherTasksTitle;
+
+  /// No description provided for @doneCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Done ({count})'**
+  String doneCount(int count);
+
+  /// No description provided for @emptyTodayTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What is the one most important thing today?'**
+  String get emptyTodayTitle;
+
+  /// No description provided for @emptyTodayHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Write one task...'**
+  String get emptyTodayHint;
+
+  /// No description provided for @allDoneTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'All done for today'**
+  String get allDoneTitle;
+
+  /// No description provided for @subtaskCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Subtasks {done}/{total}'**
+  String subtaskCount(int done, int total);
+
+  /// No description provided for @dueDay.
+  ///
+  /// In en, this message translates to:
+  /// **'due {day}'**
+  String dueDay(String day);
+
+  /// No description provided for @plannedDay.
+  ///
+  /// In en, this message translates to:
+  /// **'planned {day}'**
+  String plannedDay(String day);
+
+  /// No description provided for @dayTodayInline.
+  ///
+  /// In en, this message translates to:
+  /// **'today'**
+  String get dayTodayInline;
+
+  /// No description provided for @dayTomorrowInline.
+  ///
+  /// In en, this message translates to:
+  /// **'tomorrow'**
+  String get dayTomorrowInline;
+
+  /// No description provided for @dayYesterdayInline.
+  ///
+  /// In en, this message translates to:
+  /// **'yesterday'**
+  String get dayYesterdayInline;
 }
 
 class _AppLocalizationsDelegate

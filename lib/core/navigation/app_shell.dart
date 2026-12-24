@@ -1,19 +1,31 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../features/tugas/quick_add_sheet.dart';
 import '../l10n/app_localizations.dart';
+import '../sync/sync_service.dart';
 import '../theme/relic_colors.dart';
 import '../time/dates.dart';
+import '../widgets/loading/loading_gate.dart';
+import '../widgets/loading/loading_screen.dart';
+import '../widgets/loading/page_progress.dart'
+    if (dart.library.js_interop) '../widgets/loading/page_progress_web.dart';
 
 /// Kerangka yang selalu tampil: isi tab, menu bawah, dan tombol tambah.
-class AppShell extends StatelessWidget {
+///
+/// Tertutup loading layar penuh sampai data akunnya siap: databasenya sudah
+/// terbuka, dan di perangkat baru, unduhan pertamanya selesai.
+/// Kalau terlalu lama, penutupnya hilang dan setiap tab menampilkan panel
+/// gagalnya sendiri, sehingga Karakter dan tombol Keluar tetap bisa dibuka.
+class AppShell extends ConsumerWidget {
   const AppShell({super.key, required this.shell});
 
   final StatefulNavigationShell shell;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final c = context.relic;
 
@@ -34,7 +46,13 @@ class AppShell extends StatelessWidget {
       ),
     );
 
-    return Scaffold(
+    final state = ref.watch(syncStateProvider);
+    final sync = switch (state) {
+      AsyncData(:final value) => value,
+      _ => null,
+    };
+
+    final page = Scaffold(
       body: shell,
       floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
       floatingActionButton: _AddButton(
@@ -77,6 +95,36 @@ class AppShell extends StatelessWidget {
           ),
         ),
       ),
+    );
+
+    // Di web, melanjutkan loading dari web/index.html.
+    final continued = kIsWeb && (ref.read(sessionProvider)?.restored ?? false);
+
+    return LoadingGate(
+      // Kalau databasenya gagal dibuka, halamannya yang menampilkan panel gagal.
+      ready: (sync?.loaded ?? false) || state is AsyncError,
+      immediately: continued,
+      progress: sync?.progress,
+      builder: (context, phase, _) {
+        final covered =
+            phase == LoadingPhase.waiting || phase == LoadingPhase.loading;
+        return Stack(
+          children: [
+            ExcludeSemantics(
+              excluding: covered,
+              child: LoadingCovered(covered: covered, child: page),
+            ),
+            Positioned.fill(
+              child: LoadingCover(
+                visible: covered,
+                showLogo: phase == LoadingPhase.loading,
+                progress: sync?.progress,
+                start: continued ? pageLoadingProgress : 0,
+              ),
+            ),
+          ],
+        );
+      },
     );
   }
 }

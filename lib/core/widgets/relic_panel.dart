@@ -28,18 +28,24 @@ class RelicPanel extends StatelessWidget {
 /// [RelicPanel] untuk daftar panjang: isinya sliver, jadi hanya baris yang
 /// terlihat yang dibuat.
 class RelicPanelSliver extends StatelessWidget {
-  const RelicPanelSliver({super.key, required this.sliver});
+  const RelicPanelSliver({super.key, required this.sliver, this.open = 1});
 
   final Widget sliver;
+
+  /// 1 terbuka penuh, 0 terlipat dan tidak terlihat.
+  final double open;
 
   @override
   Widget build(BuildContext context) {
     final c = context.relic;
-    return DecoratedSliver(
-      decoration: _PanelDecoration(c.panel, c.goldPale, c.gold),
-      sliver: SliverPadding(
-        padding: const EdgeInsets.fromLTRB(16, 8, 8, 12),
-        sliver: sliver,
+    return SliverOpacity(
+      opacity: open,
+      sliver: DecoratedSliver(
+        decoration: _PanelDecoration(c.panel, c.goldPale, c.gold),
+        sliver: SliverPadding(
+          padding: EdgeInsets.fromLTRB(16, 8 * open, 8, 12 * open),
+          sliver: sliver,
+        ),
       ),
     );
   }

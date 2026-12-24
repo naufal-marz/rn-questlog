@@ -5,16 +5,22 @@ import 'package:rn_questlog/core/sync/sync_service.dart';
 
 /// Pengganti layanan sinkronisasi untuk tes tampilan: tanpa database.
 class FakeSync implements SyncService {
-  FakeSync({this.pending = 0, this.online = true});
+  FakeSync({this.pending = 0, this.online = true, this.loaded = true});
 
   int pending;
   bool online;
+  bool loaded;
   bool cleared = false;
   int refreshes = 0;
 
+  /// Kabar berikutnya setelah keadaan awal.
+  final states = StreamController<SyncState>.broadcast();
+
   @override
-  Stream<SyncState> watchState() =>
-      Stream.value(SyncState(online: online, pending: pending, loaded: true));
+  Stream<SyncState> watchState() async* {
+    yield SyncState(online: online, pending: pending, loaded: loaded);
+    yield* states.stream;
+  }
 
   @override
   Future<bool> refresh() async {
@@ -39,6 +45,9 @@ class FakeSync implements SyncService {
 
   @override
   ConnectRequest? get connector => null;
+
+  @override
+  Duration get offlineAfter => Duration.zero;
 
   @override
   PowerSyncDatabase get db => throw UnimplementedError();

@@ -2,7 +2,7 @@
 
 Mockup hi-fi adalah gambar tampilan akhir aplikasi. Saat menulis kode, gambar ini yang diikuti untuk **tampilan**. Untuk **alur dan kondisi khusus** (misalnya apa yang terjadi saat offline), ikuti [penjelasan-wireframe.md](../../wireframe/penjelasan-wireframe.md). Warna dan ukurannya ada di [tema-ui.md](tema-ui.md).
 
-Status: semua layar HP sudah digambar pada 24 Desember 2026, menunggu persetujuan Ryal.
+Status: semua layar HP sudah digambar pada 24 Desember 2026, dan disetujui Ryal di hari yang sama.
 
 ## Isi folder `mockup-hi-fi/`
 

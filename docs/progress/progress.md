@@ -96,3 +96,4 @@
 - Ryal menggabungkan build-fondasi dan build-mockup-hi-fi ke development. Fondasi langkah 6 dimulai di branch build-staging: cek otomatis GitHub (bagian A) sudah ditulis, menunggu commit Ryal.
 - Fondasi langkah 6: cek otomatis lolos 5 dari 5 di GitHub, dan Ryal membuat proyek staging di Supabase, PowerSync, dan Firebase. Tombol rilis dan pembaruan otomatis (bagian C) ditulis di branch build-staging, menunggu commit Ryal. Rinciannya di ../plan/fondasi.md.
 - Fondasi langkah 6 selesai: rilis pertama ke staging berhasil (database, PowerSync, web, dan APK), dan uji online singkat Ryal di HP asli dan web lolos. Kecepatan tampilan di HP asli belum diukur. Rinciannya di ../plan/fondasi.md dan ../pengujian/uji-sinkronisasi.md.
+- Tahap 5 (Desain UI) dilanjutkan sebelum tahap 8. Mockup hi-fi semua layar HP selesai digambar, terang dan gelap (section A sampai F). Daftar dan perbedaannya dari wireframe ada di ../rancangan-aplikasi/mockup-hi-fi.md. Menunggu persetujuan Ryal.

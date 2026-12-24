@@ -28,7 +28,7 @@ Tebasan dipakai **saat pengguna baru bertemu aplikasi atau memulai sesuatu**, da
 | Pakai tebasan | Jangan pakai tebasan |
 |---|---|
 | Splash screen (dengan animasi) | Header web dan menu |
-| Halaman masuk dan daftar | Ikon aplikasi dan tab browser |
+| Halaman masuk | Ikon aplikasi dan tab browser |
 | Layar pertama pengenalan aplikasi | Dokumen dan laporan panjang |
 | Halaman "Tentang aplikasi" | Email dan pemberitahuan |
 | Sampul GitHub, Play Store, dan presentasi | Ukuran kecil, lebar di bawah 300 piksel |

@@ -1,0 +1,53 @@
+# Dua container untuk sinkronisasi lokal. Supabase harus menyala lebih dulu,
+# karena PowerSync menumpang jaringan Docker milik Supabase.
+name: powersync_rn-to-do-list
+
+services:
+  powersync:
+    image: journeyapps/powersync-service:1.31.1
+    restart: unless-stopped
+    command: ['start', '-r', 'unified']
+    environment:
+      POWERSYNC_CONFIG_PATH: /config/service.yaml
+      NODE_OPTIONS: --max-old-space-size=1000
+    volumes:
+      - ../service.yaml:/config/service.yaml:ro
+      - ../sync-config.yaml:/config/sync-config.yaml:ro
+    ports:
+      # Hanya bisa dibuka dari laptop ini.
+      - '127.0.0.1:8080:8080'
+    networks: [default, supabase]
+    depends_on:
+      pg-storage:
+        condition: service_healthy
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://localhost:8080/probes/liveness').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  pg-storage:
+    image: postgres:18
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: powersync_storage
+      POSTGRES_PASSWORD: khusus-lokal
+    volumes:
+      - pg_storage_data:/var/lib/postgresql
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U postgres -d powersync_storage']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+networks:
+  supabase:
+    name: supabase_network_rn-to-do-list
+    external: true
+
+volumes:
+  pg_storage_data:

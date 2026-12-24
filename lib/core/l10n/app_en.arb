@@ -1,0 +1,71 @@
+{
+  "@@locale": "en",
+  "tabToday": "Today",
+  "tabWeekly": "Weekly",
+  "tabHabit": "Habit",
+  "tabCharacter": "Character",
+  "addButton": "Add",
+  "comingSoon": "Coming soon.",
+  "emptyPage": "This page is not built yet.",
+  "signIn": "Sign in",
+  "signUp": "Sign up",
+  "signOut": "Sign out",
+  "signInTitle": "Welcome back",
+  "signInSubtitle": "Sign in to continue your journey.",
+  "signInOnlineInfo": "You only need internet to sign in. After that, the app works offline.",
+  "noAccountYet": "No account yet?",
+  "haveAccount": "Already have an account?",
+  "signUpTitle": "Create your character",
+  "characterPlaceholder": "Your character",
+  "characterNameLabel": "Character name",
+  "emailLabel": "Campus email",
+  "passwordLabel": "Password",
+  "passwordHint": "Min. 8 characters, letters and numbers",
+  "confirmPasswordLabel": "Confirm password",
+  "confirmPasswordHint": "Type the password again",
+  "showPassword": "Show password",
+  "hidePassword": "Hide password",
+  "passwordWarning": "Keep your password safe. A forgotten password can't be recovered yet.",
+  "errorRequired": "This can't be empty.",
+  "errorInvalidEmail": "This email address isn't valid.",
+  "errorPasswordRule": "At least 8 characters, with letters and numbers.",
+  "errorPasswordMismatch": "The passwords don't match yet.",
+  "errorWrongCredentials": "Wrong email or password.",
+  "errorEmailTaken": "This email already has an account. Please sign in.",
+  "errorNoConnection": "Can't reach the server. Check your internet connection.",
+  "errorTooManyAttempts": "Too many attempts. Please wait a moment.",
+  "errorUnknown": "Something went wrong. Please try again.",
+  "retry": "Try again",
+  "addTask": "Add task",
+  "editTask": "Edit task",
+  "taskTitleLabel": "Task name",
+  "save": "Save",
+  "cancel": "Cancel",
+  "deleteTask": "Delete task",
+  "noTasks": "No tasks yet. Tap + to add one.",
+  "loadingTasks": "Loading your tasks...",
+  "loadFailed": "Your data couldn't be opened. Close the app and open it again.",
+  "refresh": "Refresh",
+  "syncSaved": "All saved",
+  "syncing": "Syncing...",
+  "offline": "Offline",
+  "refreshOffline": "Can't reach the server. Your data is still saved on this device.",
+  "signOutPendingTitle": "Some changes aren't sent yet",
+  "signOutDiscard": "Sign out and discard",
+  "offlinePending": "Offline, {count, plural, =1{1 change waiting} other{{count} changes waiting}}",
+  "@offlinePending": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "signOutPendingBody": "{count, plural, =1{1 change hasn't reached the server} other{{count} changes haven't reached the server}}. If you sign out now, they will be lost.",
+  "@signOutPendingBody": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
+}

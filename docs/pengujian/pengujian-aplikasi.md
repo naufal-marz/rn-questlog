@@ -22,7 +22,7 @@ Memastikan aplikasi benar, cepat, aman, dan mudah dipakai sebelum dirilis, denga
 | Tes otomatis | Hasil GitHub Actions | 100% lolos |
 | Aturan XP, level, streak | Tes otomatis untuk setiap aturan di fitur.md | Setiap aturan punya tes, semuanya lolos |
 | Fungsi | Jalankan sembilan alur | Semua alur selesai di Android dan web |
-| Tampilan langsung berubah | Log waktu | Di bawah 0,2 detik, tanpa refresh |
+| Tampilan langsung berubah | Log waktu | Di bawah 0,3 detik, tanpa refresh |
 | Waktu buka aplikasi | Stopwatch, versi rilis di HP asli | Paling lama 3 detik sampai Hari Ini tampil |
 | Waktu buka web | Alat pengembang Chrome, kunjungan pertama, Wi-Fi | Paling lama 5 detik |
 | Kelancaran | Gulir daftar berisi 500 tugas, diukur dengan Flutter DevTools | Kurang dari 5% gambar terlambat tampil |

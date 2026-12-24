@@ -79,7 +79,7 @@ Layar pertama setelah aplikasi dipasang di Android, sebelum Masuk atau Daftar. B
 ### 4. Hari Ini
 Layar pembuka. Menjawab: "Apa yang harus aku kerjakan sekarang?" Urutan dari atas:
 1. Ringkasan karakter dalam satu baris: level, batang XP, Api semangat (streak), Daily Quest (misalnya 1/3).
-2. **Fokus**: maksimal 3 tugas utama.
+2. **Fokus**: maksimal 3 tugas utama. Panelnya paling menonjol di layar ini.
 3. **Terlambat**, hanya muncul jika ada.
 4. **Tugas lain** hari ini.
 5. **Habit hari ini**, dengan tombol **+** atau **-** sesuai tipenya (lihat layar 14).
@@ -196,6 +196,7 @@ Tiga tipe habit, dibedakan dari tombolnya:
 - Menu ke Pilih Class (18), Kategori (19), serta Akun dan Sinkronisasi (20).
 - Menu **Tampilan**: lembar bawah kecil untuk memilih tema Ikuti perangkat, Terang, atau Gelap. Rinciannya ada di [tema-ui.md](tema-ui.md).
 - Menu **Petunjuk**: membuat semua petunjuk pertama kali muncul lagi.
+- Menu **Tentang Aplikasi** (gambar 17-3): logo dengan tebasan pedang, nomor versi, pembuat, tautan kode sumber, dan lisensi komponen.
 
 ### 18. Pilih Class
 - Empat kartu: Scholar, Warrior, Monk, Druid, dengan kategori tugas masing-masing.

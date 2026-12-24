@@ -86,3 +86,10 @@
 - Atas permintaan Ryal, petunjuk Daily Quest (04-4, section B) dan Questline (11-2, section D) dikerjakan sebelum section F, dan bisa dijalankan sekaligus lewat wireframe/script-figma/section-b-dan-d.ts. Sekarang total 54 gambar. Menunggu review Ryal.
 - Revisi section A serta petunjuk 04-4 dan 11-2 disetujui Ryal. Section F sudah direvisi: istilah Questline dan Class, keuntungan class, tombol refresh di web, serta gambar baru 18-2 (petunjuk Class), 20-3 (popup Keluar), dan W13-2 (questline bentuk Daftar di web). Sekarang total 57 gambar. Menunggu review Ryal.
 - Tahap 4 (wireframe) selesai. Ryal sudah menjalankan dan mengetes semua section di Figma, total 57 gambar.
+- Tahap 7 (Fondasi) dimulai di branch build-fondasi. Rencana rincinya ditulis di ../plan/fondasi.md, menunggu persetujuan Ryal. Belum ada kode.
+- Keputusan Ryal: saat layar ditarik, seluruh isi turun sedikit, header biru meninggi, dan "Menyinkronkan..." masuk dari atas layar. Panel Fokus dibuat paling menonjol di Hari Ini. Lihat ../rancangan-aplikasi/tema-ui.md. Mockup hi-fi section B (../../mockup-hi-fi/section-b) menunggu review.
+- Ryal menyetujui rencana Fondasi dan ID aplikasi com.rnquestlog.app. Langkah 1 selesai dikerjakan: .gitignore dilengkapi, Supabase CLI dan PowerSync CLI dipasang di proyek. Menunggu commit Ryal.
+- Fondasi langkah 2 selesai dikerjakan: kerangka aplikasi jalan di emulator Medium Phone API 37 dan web. Menunggu Ryal mencoba dan commit.
+- Fondasi langkah 3 selesai: Ryal menjalankan migration 10 tabel di Supabase lokal, dan tes dua akun lolos 21 dari 21. Berikutnya langkah 4: Daftar, Masuk, dan Keluar.
+- Fondasi langkah 4 selesai dikerjakan: Daftar, Masuk, dan Keluar jalan di Medium Phone API 37 dan web. Menunggu Ryal menyalakan ulang Supabase, mencoba, dan commit.
+- Fondasi langkah 5: sinkronisasi PowerSync jalan di Android dan web. Uji nomor 2-5 dan 7-9 lulus. Nomor 1 (kecepatan tampilan) belum lulus: sesekali melewati batas 0,3 detik. Pengujian dihentikan sesuai batas waktu Ryal. Rinciannya di ../pengujian/uji-sinkronisasi.md.

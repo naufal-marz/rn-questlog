@@ -1,16 +1,16 @@
 # Environment Lokal
 
-Tahap 3 grandplan. Data dari Ryal, 23 Desember 2026. Belum diverifikasi di PC (versi Flutter dan lainnya belum dicek).
+Tahap 3 grandplan. Data dari Ryal, 23 Desember 2026. Diverifikasi di PC pada 24 Desember 2026; rinciannya di [fondasi.md](fondasi.md).
 
 | Kebutuhan | Status |
 | --- | --- |
-| Flutter SDK | Sudah ada |
+| Flutter SDK | Sudah ada (3.47.9) |
 | Android Studio Rabbit 3 dan plugin-nya | Sudah ada |
 | Git, Chrome, Edge | Sudah ada |
 | Emulator dan HP Android | Sudah ada |
-| Akun Supabase | Belum ada |
-| Akun PowerSync | Belum ada |
-| Akun Firebase | Belum ada |
+| Akun Supabase | Sudah ada, belum ada proyek |
+| Akun PowerSync | Sudah ada, belum ada proyek |
+| Akun Firebase | Sudah ada, belum ada proyek |
 
 **Server Git:** GitHub, akun pribadi Ryal dengan email kampus (menggantikan Gitea kampus).
 

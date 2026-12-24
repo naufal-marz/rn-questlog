@@ -40,6 +40,8 @@ Folder `.eksplorasi-desain-ui` tidak ikut ke GitHub, jadi gambar hanya terlihat 
 | Garis emas pucat | `#E6DBBF` | `#5A594B` |
 | Garis pemisah | `#E9E3D4` | `#48514D` |
 | Aksen utama | `#3A78A6` | `#62CBAE` |
+| Tombol besar dan papan nama Fokus | `#3A78A6` | `#4DAE94` |
+| Tulisan di tombol besar | `#FFFEFA` | `#17201D` |
 | Aksen muda (inti cahaya) | `#7DBCDF` | `#A9EAD7` |
 | Sinar di sekeliling aksen | `#DCEDF6` | `#2B5148` |
 | Merah (terlambat) | `#B2493F` | `#F59A86` |
@@ -49,7 +51,7 @@ Folder `.eksplorasi-desain-ui` tidak ikut ke GitHub, jadi gambar hanya terlihat 
 | Header, tepi pucat | `#A9CADB` | `#3D6257` |
 | Judul di header | `#FFFDF5` | `#F6F2E6` |
 
-Ikon di atas tombol beraksen memakai warna panel: putih gading di tema terang, arang di tema gelap.
+Ikon di atas tombol beraksen memakai warna panel: putih gading di tema terang, arang di tema gelap. Di tema gelap, tombol besar memakai giok yang lebih redup supaya tidak silau.
 
 ## Huruf
 
@@ -62,16 +64,48 @@ Ikon di atas tombol beraksen memakai warna panel: putih gading di tema terang, a
 | --- | --- |
 | Header | Tipis, sapuan cat air dengan tepi bawah tidak rata, dua garis emas, dan motif pusaran samar |
 | Panel | Kotak dengan garis tipis dan ukiran gulungan emas di empat sudut |
+| Panel Fokus | Lebih menonjol dari panel lain: bingkai emas ganda bersudut potong, sinar biru di sekelilingnya, corak segitiga relik, dan papan nama biru berisi "Fokus" serta jumlah yang selesai. Tulisan dan kotak centangnya lebih besar. Hanya dipakai untuk Fokus di Hari Ini |
 | Bingkai level | Segi delapan dengan garis emas dan corak segitiga di setiap sisi. Garis XP menyala mengikuti sisinya. Isinya lambang class dan angka level |
 | Garis penghubung | Garis beraksen dengan sinar tipis, menghubungkan bingkai level dengan angka di sekitarnya |
 | Tombol + dan - (Ikrar) | Satu lempeng segi delapan memanjang: + di atas berwarna penuh, - di bawah. Ada permata kecil di sambungannya |
 | Tombol habit tunggal | Segi delapan kecil |
+| Keadaan tombol habit | Terisi biru berarti sudah ditekan hari ini. Terang dengan garis emas berarti belum |
 | Tombol tambah | Lingkaran di tengah menu bawah |
+| Tombol Lewati | Bingkai tipis bersudut potong tanpa warna isi, di kanan header. Terlihat bisa ditekan, tetapi tidak menyaingi tombol Lanjut |
 | Menu bawah | Warna panel, bukan warna header. Tab aktif ditandai garis dan titik menyala |
+| Menu samping (web) | Berwarna panel, isinya sama dengan menu bawah ditambah tombol Tambah tugas. Bisa diperkecil jadi ikon saja lewat tombol segi delapan di tepinya |
+| Garis progres | Datar seperti garis cahaya: jalur tipis warna emas pucat, garis beraksen dengan sinar muda di belakangnya, dan titik di ujungnya. Tanpa kilau di tengah supaya tidak terlihat 3D. Garis XP di bingkai level memakai gaya yang sama |
 
 Lempeng + dan - digabung supaya kartu habit tidak bertambah tinggi. Area sentuh tiap bagiannya dibuat lebih besar daripada gambarnya, agar tidak salah tekan.
 
 Ilustrasi karakter belum dibuat. Untuk saat ini class ditunjukkan dengan lambang, misalnya tunas untuk Novice.
+
+## Tarik ke bawah untuk menyinkronkan
+
+Ditetapkan Ryal, 24 Desember 2026. Contoh gambarnya: [04-3](../../mockup-hi-fi/section-b/04-3-hari-ini-tarik-refresh.png). Berlaku di semua layar yang bisa ditarik; daftarnya ada di [penjelasan-wireframe.md](../../wireframe/penjelasan-wireframe.md), bagian 04-3. Untuk letak penandanya, ikuti dokumen ini, karena di wireframe penandanya masih di bawah judul.
+
+**Yang harus terlihat**
+1. Saat layar ditarik, seluruh isinya ikut turun sedikit mengikuti jari: judul, kartu karakter, dan semua panel.
+2. Header cat air biru ikut bertambah tinggi, seolah catnya memanjang. Tidak boleh ada celah kosong di atas header.
+3. Ikon dan tulisan "Menyinkronkan..." masuk dari luar layar bagian atas, lalu berhenti di dalam header, di atas judul.
+4. Setelah selesai, penanda keluar lagi ke atas. Header dan isi layar kembali ke tempat semula dengan halus.
+
+Menu bawah, tombol tambah, dan jam di baris status tidak ikut bergerak.
+
+**Usulan ukurannya**, bisa disesuaikan saat dicoba di HP:
+
+| Hal | Nilai awal |
+| --- | --- |
+| Jarak turun saat menyinkronkan | 48 dp (satuan ukuran layar di Android), sama dengan tambahan tinggi header |
+| Batas mulai menyinkronkan | Ditarik minimal 72 dp, lalu dilepas. Jika kurang, layar kembali tanpa menyinkronkan |
+| Rasa tarikan | Makin jauh ditarik makin berat |
+| Ikon | Berputar selama proses berjalan |
+| Lama tampil | Minimal 0,6 detik, supaya tidak berkedip |
+| Gerak kembali | Sekitar 0,3 detik, melambat di akhir |
+
+Saat offline, layar langsung kembali dan muncul pesan singkat bahwa data tetap tersimpan di perangkat. Jika animasi dimatikan di perangkat, penanda langsung tampil tanpa bergeser.
+
+Untuk pengerjaan: `RefreshIndicator` bawaan Flutter tidak cocok karena penandanya melayang di atas isi layar, dan isinya tidak ikut turun. Buat satu komponen sendiri yang dipakai semua layar, dengan satu nilai jarak tarikan yang mengatur posisi isi, tinggi header, dan posisi penanda sekaligus.
 
 ## Ganti tema
 
@@ -98,6 +132,19 @@ Lewat baris **Tampilan** di bagian Pengaturan pada layar Karakter (17). Baris in
 
 - Tema langsung berubah saat pilihan diketuk, tanpa tombol Simpan, sehingga transisinya terlihat.
 - Pilihan disimpan per perangkat, bukan per akun. Jadi HP bisa gelap sementara web tetap terang, dan tidak perlu kolom baru di database.
+
+## Supaya tetap ringan
+
+Aturan untuk pengerjaan, supaya hiasan tidak memperlambat aplikasi:
+
+- **Tepi cat air dan motif pusaran** disimpan sebagai gambar jadi, satu set per tema. Jangan dihitung ulang dengan efek acak saat aplikasi berjalan.
+- **Latar dan header** dipisahkan dari isi layar dengan `RepaintBoundary`, supaya tidak ikut digambar ulang saat daftar digulir atau tugas dicentang.
+- **Sinar** digambar sebagai garis tebal berwarna muda, bukan efek kabur (blur).
+- **Daftar panjang** hanya membuat baris yang terlihat di layar, dengan `ListView.builder` atau sliver. Ukiran sudut dipasang per panel, bukan per tugas.
+- **Animasi** hanya berjalan saat dibutuhkan. Tidak ada hiasan yang bergerak terus-menerus.
+- **Huruf** cukup dua keluarga, dengan ketebalan yang memang dipakai.
+
+Hasilnya diukur di HP asli dengan syarat di [pengujian-aplikasi.md](../pengujian/pengujian-aplikasi.md). Jika tidak lolos, motif latar dan corak segitiga dikurangi lebih dulu, karena tidak memengaruhi fungsi.
 
 ## Easter egg
 

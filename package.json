@@ -1,0 +1,13 @@
+{
+  "name": "rn-questlog-tools",
+  "private": true,
+  "description": "Alat pengembangan RN Quest Log (Supabase dan PowerSync CLI). Kode aplikasinya Flutter.",
+  "scripts": {
+    "supabase": "supabase",
+    "powersync": "powersync"
+  },
+  "devDependencies": {
+    "powersync": "0.10.7",
+    "supabase": "3.8.0"
+  }
+}

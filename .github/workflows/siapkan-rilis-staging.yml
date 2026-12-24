@@ -1,0 +1,54 @@
+# Tombol "Siapkan rilis staging" (tab Actions, lalu "Run workflow").
+# Menyalin isi development ke branch rilis-staging tanpa docs, wireframe, dan
+# mockup. Branch staging tidak disentuh: pull request dan merge dikerjakan Ryal.
+name: Siapkan rilis staging
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: siapkan-rilis-staging
+
+jobs:
+  siapkan:
+    name: Buat branch rilis-staging
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: development
+          fetch-depth: 0
+      - name: Salin development tanpa folder dokumen
+        env:
+          REPO: ${{ github.repository }}
+        run: |
+          if ! git rev-parse --verify --quiet origin/staging > /dev/null; then
+            echo "::error::Branch staging belum ada di GitHub."
+            exit 1
+          fi
+          asal=$(git rev-parse --short HEAD)
+
+          git rm -r --quiet --cached --ignore-unmatch docs wireframe mockup-hi-fi
+          isi=$(git write-tree)
+          if [ "$isi" = "$(git rev-parse 'origin/staging^{tree}')" ]; then
+            echo "Staging sudah sama dengan development ($asal). Tidak ada yang perlu dirilis." | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+
+          # Commit baru diletakkan tepat di atas staging, supaya pull request
+          # tidak pernah bentrok.
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          commit=$(git commit-tree "$isi" -p origin/staging -m "Rilis staging dari development $asal")
+          git push --force origin "$commit:refs/heads/rilis-staging"
+
+          {
+            echo "### Siap dirilis"
+            echo "Isi diambil dari development \`$asal\`."
+            echo
+            echo "[Buat pull request ke staging](https://github.com/$REPO/compare/staging...rilis-staging?expand=1)"
+          } >> "$GITHUB_STEP_SUMMARY"

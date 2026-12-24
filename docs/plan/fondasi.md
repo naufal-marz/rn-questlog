@@ -194,9 +194,9 @@ Dibagi menjadi enam bagian. Setiap bagian diperiksa dan di-commit Ryal dulu.
 
 | Bagian | Isi | Keadaan |
 | --- | --- | --- |
-| A | Cek otomatis di GitHub | Ditulis, menunggu dijalankan di GitHub |
-| B | Proyek Supabase, PowerSync, dan Firebase | Belum |
-| C | Pembaruan otomatis ke staging dan tombol "Siapkan rilis staging" | Belum |
+| A | Cek otomatis di GitHub | Selesai, 5 dari 5 cek lolos di GitHub |
+| B | Proyek Supabase, PowerSync, dan Firebase | Selesai |
+| C | Pembaruan otomatis ke staging dan tombol "Siapkan rilis staging" | Ditulis, diuji sebagian di laptop. Uji penuh setelah D dan E |
 | D | Kunci rahasia di GitHub Secrets | Belum |
 | E | Branch `staging` dan `main` | Belum |
 | F | Uji online di HP asli dan web | Belum |
@@ -212,6 +212,40 @@ Berjalan sendiri di setiap pull request, atau lewat tombol **Run workflow** di t
 5. **Android bisa dibuat.**
 
 Pemeriksaan ini tidak memakai kunci rahasia dan tidak mengubah apa pun di luar GitHub.
+
+**Bagian B: server staging** (semua paket gratis)
+
+| Layanan | Nama | Lokasi |
+| --- | --- | --- |
+| Supabase | `rn-questlog-staging` | Singapura |
+| PowerSync | `rn-questlog`, instance **Development** | Jepang (Singapura tidak tersedia) |
+| Firebase | `rn-questlog-staging`, alamat `https://rn-questlog-staging.web.app` | Diatur Google |
+
+- PowerSync masuk ke Supabase memakai pengguna khusus `powersync_role` yang hanya bisa membaca. Password-nya disimpan Ryal.
+- Supabase dan PowerSync gratis **tertidur kalau sekitar seminggu tidak dipakai**. Bangunkan lewat dashboard masing-masing.
+- Jangan pernah menjalankan `npx supabase db reset` dengan `--remote`, karena isi database online akan terhapus.
+
+**Bagian C: rilis ke staging**
+
+Cara merilis:
+
+1. Buka tab **Actions** di GitHub, pilih **Siapkan rilis staging**, lalu **Run workflow**. Isi `development` disalin ke branch `rilis-staging` tanpa `docs/`, `wireframe/`, dan `mockup-hi-fi/`.
+2. Buka hasilnya, lalu klik tautan **Buat pull request ke staging**.
+3. Tunggu lima cek otomatis hijau, lalu Ryal menekan **Merge**.
+4. **Perbarui staging** berjalan sendiri: database dulu, lalu aturan sinkronisasi, lalu web dan APK dibuat bersamaan. Kalau database atau sinkronisasi gagal, web dan APK tidak dibuat.
+5. APK diunduh dari halaman hasil **Perbarui staging**, bagian **Artifacts**. Disimpan 30 hari.
+
+| Berkas | Gunanya |
+| --- | --- |
+| `.github/workflows/siapkan-rilis-staging.yml` | Tombol rilis |
+| `.github/workflows/perbarui-staging.yml` | Pembaruan otomatis |
+| `config/staging.json` | Alamat server staging. Isinya memang boleh publik, bukan rahasia |
+| `firebase.json` | Pengaturan web: browser selalu memeriksa versi terbaru |
+| `android/app/build.gradle.kts` | Memakai kunci tanda tangan tetap kalau tersedia. Di laptop tetap memakai kunci debug |
+
+Rahasia yang diisi di bagian D, di GitHub environment `staging`: `SUPABASE_ACCESS_TOKEN`, `POWERSYNC_TOKEN`, `FIREBASE_SERVICE_ACCOUNT`, `ANDROID_KEYSTORE_BASE64`, dan `ANDROID_KEYSTORE_PASSWORD`.
+
+Menjalankan aplikasi di laptop dengan server staging: tambahkan `--dart-define-from-file=config/staging.json` pada `flutter run`.
 
 **Keputusan lain**
 - Akun contoh A dan B tidak dikirim ke staging, karena password-nya tertulis di repo publik. Akun uji di staging didaftarkan lewat aplikasi.

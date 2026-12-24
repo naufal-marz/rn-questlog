@@ -29,11 +29,24 @@ android {
         versionName = flutter.versionName
     }
 
+    // Kunci tanda tangan tetap, diisi oleh GitHub Actions. Dengan kunci yang
+    // sama, APK baru bisa dipasang menimpa yang lama.
+    val keystorePath = System.getenv("ANDROID_KEYSTORE_PATH")
+    if (keystorePath != null) {
+        signingConfigs.create("release") {
+            storeFile = file(keystorePath)
+            storePassword = System.getenv("ANDROID_KEYSTORE_PASSWORD")
+            keyAlias = "rnquestlog"
+            keyPassword = System.getenv("ANDROID_KEYSTORE_PASSWORD")
+        }
+    }
+
     buildTypes {
         release {
-            // TODO: Add your own signing config for the release build.
-            // Signing with the debug keys for now, so `flutter run --release` works.
-            signingConfig = signingConfigs.getByName("debug")
+            // Di laptop tidak ada kunci tetap, jadi dipakai kunci debug.
+            signingConfig = signingConfigs.getByName(
+                if (keystorePath != null) "release" else "debug",
+            )
         }
     }
 }

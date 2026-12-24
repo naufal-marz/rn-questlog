@@ -304,10 +304,17 @@ Layarnya sama, hanya susunannya menyesuaikan:
 - Habit (14) menampilkan Latihan, Ikrar, dan Godaan sebagai tiga kolom. Saat panel Tambah habit (15) terbuka, ketiganya tersusun ke bawah. Tombol tambah di tiap kolom langsung memilihkan tipenya.
 - Karakter (17) terbagi dua: karakter dan Daily Quest di kiri, Pengaturan di kanan. Nama dan Class tampil besar di atas lingkaran level, sebagai pusat halaman, karena keduanya kebanggaan pengguna. Bagian ini tidak diberi bingkai atau kotak sama sekali, supaya terasa tenang. Judul di header cukup "Karakter". Isinya memenuhi layar sampai bawah (permintaan Ryal). Pilihan Tampilan (17-2) terbuka di dalam kotak Pengaturan, dengan tombol kembali, bukan sebagai panel kanan. Dengan begitu tidak ada bagian halaman yang berpindah tempat (permintaan Ryal). Panel Lanjutkan di web tidak ada, karena pengguna sudah di web.
 - Tentang Aplikasi (17-3) tidak memuat baris alamat versi web, dengan alasan yang sama.
+- Pilih Class (18), Kategori (19), serta Akun dan Sinkronisasi (20) terbuka di dalam kotak Pengaturan, sama seperti Tampilan. Bagian karakter di kiri tidak bergeser.
+- Papan Quest (6) menampilkan pilihan quest di kiri, dan ringkasan quest yang dipilih di kanan. Paket Persiapan menampilkan jadwal per hari di kiri, dan kalender untuk memilih hari mulai di kanan.
+- Cari (7) memakai kotak pencarian di header. Hasilnya di kiri, dan semua filter langsung terlihat di kanan. Kata yang dicari diberi warna latar.
+- Detail Habit (16) terbuka sebagai panel kanan, dan baris habit yang dibuka diberi bingkai biru.
+- Selamat Datang (3) terbagi dua seperti Daftar (2), tanpa baris alamat versi web.
+- Naik Level (23) dan peringatan Keluar (20) muncul sebagai kotak di tengah layar.
+- Saat offline, tanda "Offline" muncul di kanan atas, dan jumlah perubahan yang menunggu tampil di kiri bawah.
 - Status sinkron dan tombol refresh selalu terlihat di kiri bawah.
 - Masuk (1) dan Daftar (2) terbagi dua: panel cat air di kiri, isian di kanan. Panel kiri memuat logo di Masuk, dan karakter yang sedang dibuat di Daftar.
 
-Gambar utama dibuat untuk HP. Versi web dimulai dari layar 4, 8, dan 13, lalu dilengkapi per section. Yang sudah ada tercatat di [mockup-hi-fi.md](mockup-hi-fi.md).
+Gambar utama dibuat untuk HP. Versi web dimulai dari layar 4, 8, dan 13, lalu dilengkapi per section sampai semua layar punya gambarnya. Yang sudah ada tercatat di [mockup-hi-fi.md](mockup-hi-fi.md).
 
 ## Halaman home web
 

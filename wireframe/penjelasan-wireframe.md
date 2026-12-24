@@ -766,7 +766,7 @@ Web: W04 Hari Ini <-> W08 Minggu <-> W13 Detail Questline <-> W13-2 bentuk Dafta
 
 ### 03 Selamat Datang
 
-Mockup: [terang](../mockup-hi-fi/section-f/03-selamat-datang.png), [gelap](../mockup-hi-fi/section-f/gelap/03-selamat-datang-gelap.png)
+Mockup: [terang](../mockup-hi-fi/section-f/03-selamat-datang.png), [gelap](../mockup-hi-fi/section-f/gelap/03-selamat-datang-gelap.png), [web](../mockup-hi-fi/section-f/w03-web-selamat-datang.png)
 
 - **Fungsi:** menyambut pengguna baru dan mengajaknya membuat tugas pertama.
 - **Fokus:** karakter baru, lalu kartu hitam "Rencanakan hari ini".
@@ -777,7 +777,7 @@ Mockup: [terang](../mockup-hi-fi/section-f/03-selamat-datang.png), [gelap](../mo
 
 ### 06 Papan Quest: Paket Harian
 
-Mockup: [terang](../mockup-hi-fi/section-f/06-papan-quest.png), [gelap](../mockup-hi-fi/section-f/gelap/06-papan-quest-gelap.png)
+Mockup: [terang](../mockup-hi-fi/section-f/06-papan-quest.png), [gelap](../mockup-hi-fi/section-f/gelap/06-papan-quest-gelap.png), [web](../mockup-hi-fi/section-f/w06-web-papan-quest.png)
 
 - **Fungsi:** memberi ide tugas saat hari terasa kosong.
 - **Fokus:** kartu quest yang ditempel di papan, seperti papan guild di game RPG.
@@ -788,7 +788,7 @@ Mockup: [terang](../mockup-hi-fi/section-f/06-papan-quest.png), [gelap](../mocku
 
 ### 06-2 Paket Persiapan
 
-Mockup: [terang](../mockup-hi-fi/section-f/06-2-paket-persiapan.png), [gelap](../mockup-hi-fi/section-f/gelap/06-2-paket-persiapan-gelap.png)
+Mockup: [terang](../mockup-hi-fi/section-f/06-2-paket-persiapan.png), [gelap](../mockup-hi-fi/section-f/gelap/06-2-paket-persiapan-gelap.png), [web](../mockup-hi-fi/section-f/w06-2-web-paket-persiapan.png)
 
 - **Fungsi:** menyiapkan kegiatan besar selama beberapa hari, misalnya ujian.
 - **Fokus:** garis waktu yang menunjukkan quest tiap hari.
@@ -799,7 +799,7 @@ Mockup: [terang](../mockup-hi-fi/section-f/06-2-paket-persiapan.png), [gelap](..
 
 ### 07 Cari dan Filter
 
-Mockup: [terang](../mockup-hi-fi/section-f/07-cari-dan-filter.png), [gelap](../mockup-hi-fi/section-f/gelap/07-cari-dan-filter-gelap.png)
+Mockup: [terang](../mockup-hi-fi/section-f/07-cari-dan-filter.png), [gelap](../mockup-hi-fi/section-f/gelap/07-cari-dan-filter-gelap.png), [web](../mockup-hi-fi/section-f/w07-web-cari-dan-filter.png)
 
 - **Fungsi:** menemukan tugas tanpa membuka layar satu per satu.
 - **Fokus:** kotak pencarian yang langsung aktif.
@@ -810,7 +810,7 @@ Mockup: [terang](../mockup-hi-fi/section-f/07-cari-dan-filter.png), [gelap](../m
 
 ### 16 Detail Habit
 
-Mockup: [terang](../mockup-hi-fi/section-f/16-detail-habit.png), [gelap](../mockup-hi-fi/section-f/gelap/16-detail-habit-gelap.png)
+Mockup: [terang](../mockup-hi-fi/section-f/16-detail-habit.png), [gelap](../mockup-hi-fi/section-f/gelap/16-detail-habit-gelap.png), [web](../mockup-hi-fi/section-f/w16-web-detail-habit.png)
 
 - **Fungsi:** melihat perjalanan satu habit selama sebulan.
 - **Fokus:** kartu hitam dengan angka streak.
@@ -821,7 +821,7 @@ Mockup: [terang](../mockup-hi-fi/section-f/16-detail-habit.png), [gelap](../mock
 
 ### 18 Pilih Class
 
-Mockup: [terang](../mockup-hi-fi/section-f/18-pilih-class.png), [gelap](../mockup-hi-fi/section-f/gelap/18-pilih-class-gelap.png)
+Mockup: [terang](../mockup-hi-fi/section-f/18-pilih-class.png), [gelap](../mockup-hi-fi/section-f/gelap/18-pilih-class-gelap.png), [web](../mockup-hi-fi/section-f/w18-web-pilih-class.png)
 
 - **Fungsi:** memilih class sesuai kebiasaan pengguna.
 - **Fokus:** empat kartu besar. Yang dipilih berwarna hitam.
@@ -832,7 +832,7 @@ Mockup: [terang](../mockup-hi-fi/section-f/18-pilih-class.png), [gelap](../mocku
 
 ### 18-2 Petunjuk: Class
 
-Mockup: [terang](../mockup-hi-fi/section-f/18-2-petunjuk-class.png), [gelap](../mockup-hi-fi/section-f/gelap/18-2-petunjuk-class-gelap.png)
+Mockup: [terang](../mockup-hi-fi/section-f/18-2-petunjuk-class.png), [gelap](../mockup-hi-fi/section-f/gelap/18-2-petunjuk-class-gelap.png), [web](../mockup-hi-fi/section-f/w18-2-web-petunjuk-class.png)
 
 - **Fungsi:** menjelaskan keuntungan class sebelum pengguna memilih.
 - **Fokus:** kotak putih dengan panah ke kartu keuntungan yang disorot.
@@ -843,7 +843,7 @@ Mockup: [terang](../mockup-hi-fi/section-f/18-2-petunjuk-class.png), [gelap](../
 
 ### 19 Kategori
 
-Mockup: [terang](../mockup-hi-fi/section-f/19-kategori.png), [gelap](../mockup-hi-fi/section-f/gelap/19-kategori-gelap.png)
+Mockup: [terang](../mockup-hi-fi/section-f/19-kategori.png), [gelap](../mockup-hi-fi/section-f/gelap/19-kategori-gelap.png), [web](../mockup-hi-fi/section-f/w19-web-kategori.png)
 
 - **Fungsi:** mengatur kategori dan class pasangannya, yang menentukan tugas mana yang mendapat bonus XP.
 - **Fokus:** empat kategori bawaan dengan ikon class-nya.
@@ -854,7 +854,7 @@ Mockup: [terang](../mockup-hi-fi/section-f/19-kategori.png), [gelap](../mockup-h
 
 ### 20 Akun dan Sinkronisasi: tersimpan
 
-Mockup: [terang](../mockup-hi-fi/section-f/20-akun-tersimpan.png), [gelap](../mockup-hi-fi/section-f/gelap/20-akun-tersimpan-gelap.png)
+Mockup: [terang](../mockup-hi-fi/section-f/20-akun-tersimpan.png), [gelap](../mockup-hi-fi/section-f/gelap/20-akun-tersimpan-gelap.png), [web](../mockup-hi-fi/section-f/w20-web-akun-tersimpan.png)
 
 - **Fungsi:** memastikan data aman dan sama di semua perangkat.
 - **Fokus:** gambar Android dan web yang terhubung, dengan tulisan "Semua tersimpan".
@@ -865,7 +865,7 @@ Mockup: [terang](../mockup-hi-fi/section-f/20-akun-tersimpan.png), [gelap](../mo
 
 ### 20-2 Akun dan Sinkronisasi: offline
 
-Mockup: [terang](../mockup-hi-fi/section-f/20-2-akun-offline.png), [gelap](../mockup-hi-fi/section-f/gelap/20-2-akun-offline-gelap.png)
+Mockup: [terang](../mockup-hi-fi/section-f/20-2-akun-offline.png), [gelap](../mockup-hi-fi/section-f/gelap/20-2-akun-offline-gelap.png), [web](../mockup-hi-fi/section-f/w20-2-web-akun-offline.png)
 
 - **Fungsi:** menenangkan pengguna bahwa perubahan tidak hilang saat tidak ada internet.
 - **Fokus:** "Offline, 3 perubahan menunggu".
@@ -876,7 +876,7 @@ Mockup: [terang](../mockup-hi-fi/section-f/20-2-akun-offline.png), [gelap](../mo
 
 ### 20-3 Popup Keluar: perubahan belum tersimpan
 
-Mockup: [terang](../mockup-hi-fi/section-f/20-3-popup-keluar.png), [gelap](../mockup-hi-fi/section-f/gelap/20-3-popup-keluar-gelap.png)
+Mockup: [terang](../mockup-hi-fi/section-f/20-3-popup-keluar.png), [gelap](../mockup-hi-fi/section-f/gelap/20-3-popup-keluar-gelap.png), [web](../mockup-hi-fi/section-f/w20-3-web-popup-keluar.png)
 
 - **Fungsi:** mencegah perubahan hilang tanpa sengaja saat keluar dari akun.
 - **Fokus:** kalimat "3 perubahan belum tersimpan di server".
@@ -887,7 +887,7 @@ Mockup: [terang](../mockup-hi-fi/section-f/20-3-popup-keluar.png), [gelap](../mo
 
 ### 23 Naik Level
 
-Mockup: [terang](../mockup-hi-fi/section-f/23-naik-level.png), [gelap](../mockup-hi-fi/section-f/gelap/23-naik-level-gelap.png)
+Mockup: [terang](../mockup-hi-fi/section-f/23-naik-level.png), [gelap](../mockup-hi-fi/section-f/gelap/23-naik-level-gelap.png), [web](../mockup-hi-fi/section-f/w23-web-naik-level.png)
 
 - **Fungsi:** merayakan kenaikan level.
 - **Fokus:** karakter dan tulisan "Naik level!"

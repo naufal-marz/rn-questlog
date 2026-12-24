@@ -20,7 +20,7 @@ Status: semua layar HP sudah digambar pada 24 Desember 2026, dan disetujui Ryal 
 
 - Versi gelap ada di folder `gelap/` di dalam tiap section, juga di `loading` dan `easter-egg`.
 - `section-b` juga memuat satu contoh berbahasa Inggris.
-- Gambar web namanya diawali `w`, misalnya `w01-web-masuk.png`, dan disimpan bersama gambar HP. Ryal meminta semua layar web digambar per section, tema terang saja (24 Desember 2026). Section A sampai D sudah disetujui. Section E sudah digambar, dan Karakter versi web dicukupkan dulu oleh Ryal. Section F belum digambar.
+- Gambar web namanya diawali `w`, misalnya `w01-web-masuk.png`, dan disimpan bersama gambar HP. Ryal meminta semua layar web digambar per section, tema terang saja (24 Desember 2026). Section A sampai D sudah disetujui. Section E sudah digambar, dan Karakter versi web dicukupkan dulu oleh Ryal. Section F disetujui Ryal, 25 Desember 2026.
 - Hari Ini versi web pindah dari `section-f` ke `section-b`: `w04-1` tanpa panel, dan `w22` dengan panel Detail Tugas.
 - Weekly versi web pindah dari `section-f` ke `section-c`, termasuk satu contoh menu samping yang diperkecil.
 - Detail Questline versi web (`w13`, `w13-2`) pindah dari `section-f` ke `section-d`.
@@ -59,4 +59,4 @@ Kondisi berikut hanya dijelaskan dengan tulisan. Saat dikerjakan, pakai bentuk p
 - **Pilih Class sebelum level 5.**
 - **Ajakan kecil:** Review Minggu di Hari Ini mulai Sabtu, dan "Rencanakan minggu dulu" di 05-2.
 - **Pesan singkat di bawah layar:** saat offline. Bentuknya mengikuti pesan "Tugas dihapus" di `04-6-2`.
-- **Web:** section F, yaitu Papan Quest, Cari, Detail Habit, Class, Kategori, Akun, dan Naik Level. Untuk sementara susunannya mengikuti versi HP.
+- **Web:** versi gelap semua layar, serta Hari Ini, Tambah Cepat, dan Detail Tugas dengan desain baru tanggal 25 Desember 2026.

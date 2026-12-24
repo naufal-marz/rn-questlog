@@ -93,3 +93,4 @@
 - Fondasi langkah 3 selesai: Ryal menjalankan migration 10 tabel di Supabase lokal, dan tes dua akun lolos 21 dari 21. Berikutnya langkah 4: Daftar, Masuk, dan Keluar.
 - Fondasi langkah 4 selesai dikerjakan: Daftar, Masuk, dan Keluar jalan di Medium Phone API 37 dan web. Menunggu Ryal menyalakan ulang Supabase, mencoba, dan commit.
 - Fondasi langkah 5: sinkronisasi PowerSync jalan di Android dan web. Uji nomor 2-5 dan 7-9 lulus. Nomor 1 (kecepatan tampilan) belum lulus: sesekali melewati batas 0,3 detik. Pengujian dihentikan sesuai batas waktu Ryal. Rinciannya di ../pengujian/uji-sinkronisasi.md.
+- Ryal menggabungkan build-fondasi dan build-mockup-hi-fi ke development. Fondasi langkah 6 dimulai di branch build-staging: cek otomatis GitHub (bagian A) sudah ditulis, menunggu commit Ryal.

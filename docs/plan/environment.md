@@ -46,6 +46,8 @@ branch fitur -> development -> staging -> main
 | `staging` | Pengetesan online | Lolos di HP asli dan web, termasuk sinkronisasi dan offline |
 | `main` | Production, dipakai pengguna | Rilis |
 
+**Aturan Ryal (24 Desember 2026):** `staging` hanya boleh menerima dari `development`, dan `main` hanya boleh menerima dari `staging`. Karena `staging` tidak memuat `docs/`, `wireframe/`, dan `mockup-hi-fi/`, isi `development` dibersihkan dulu di branch sementara `rilis-staging`. Pull request yang melanggar aturan ini ditandai gagal secara otomatis.
+
 Repo GitHub bersifat publik. Pekerjaan otomatis memakai GitHub Actions:
 - **Setiap pull request:** cek kualitas kode, jalankan tes, dan pastikan aplikasi bisa dibuat.
 - **Masuk ke `staging`:** database dan web staging langsung diperbarui, dan APK dibuat untuk dites.

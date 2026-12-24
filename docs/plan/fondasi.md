@@ -188,6 +188,35 @@ Paket database PowerSync gagal dibangun kalau alamat Flutter mengandung spasi, s
 - Di web, membuka ulang halaman **tanpa internet sama sekali** belum didukung, karena file halamannya masih diambil dari server. Yang sudah jalan: halaman tetap terbuka saat internet putus, dan perubahannya tidak hilang.
 - Tampilan lengkap Hari Ini dan animasi tarik bergaya Relik Kuno dibuat di tahap 8.
 
+### Langkah 6: Staging dan cek otomatis (sedang dikerjakan)
+
+Dibagi menjadi enam bagian. Setiap bagian diperiksa dan di-commit Ryal dulu.
+
+| Bagian | Isi | Keadaan |
+| --- | --- | --- |
+| A | Cek otomatis di GitHub | Ditulis, menunggu dijalankan di GitHub |
+| B | Proyek Supabase, PowerSync, dan Firebase | Belum |
+| C | Pembaruan otomatis ke staging dan tombol "Siapkan rilis staging" | Belum |
+| D | Kunci rahasia di GitHub Secrets | Belum |
+| E | Branch `staging` dan `main` | Belum |
+| F | Uji online di HP asli dan web | Belum |
+
+**Bagian A: cek otomatis** (`.github/workflows/cek.yml`)
+
+Berjalan sendiri di setiap pull request, atau lewat tombol **Run workflow** di tab Actions. Isinya lima pemeriksaan:
+
+1. **Aturan branch:** pull request ke `staging` hanya boleh dari `rilis-staging`, dan ke `main` hanya boleh dari `staging`.
+2. **Kualitas kode dan tes:** kerapian penulisan, kesalahan kode, dan tes otomatis aplikasi.
+3. **Tes database:** membuat database dari file migration, lalu memastikan akun B tidak bisa menyentuh data akun A.
+4. **Web bisa dibuat.**
+5. **Android bisa dibuat.**
+
+Pemeriksaan ini tidak memakai kunci rahasia dan tidak mengubah apa pun di luar GitHub.
+
+**Keputusan lain**
+- Akun contoh A dan B tidak dikirim ke staging, karena password-nya tertulis di repo publik. Akun uji di staging didaftarkan lewat aplikasi.
+- Uji nomor 1 (kecepatan tampilan) dibiarkan dulu atas keputusan Ryal, dan diukur lagi di HP asli.
+
 ## Risiko
 
 | Risiko | Penanganan |

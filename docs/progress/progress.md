@@ -90,3 +90,4 @@
 - Keputusan Ryal: saat layar ditarik, seluruh isi turun sedikit, header biru meninggi, dan "Menyinkronkan..." masuk dari atas layar. Panel Fokus dibuat paling menonjol di Hari Ini. Lihat ../rancangan-aplikasi/tema-ui.md. Mockup hi-fi section B (../../mockup-hi-fi/section-b) menunggu review.
 - Ryal menyetujui rencana Fondasi dan ID aplikasi com.rnquestlog.app. Langkah 1 selesai dikerjakan: .gitignore dilengkapi, Supabase CLI dan PowerSync CLI dipasang di proyek. Menunggu commit Ryal.
 - Fondasi langkah 2 selesai dikerjakan: kerangka aplikasi jalan di emulator Medium Phone API 37 dan web. Menunggu Ryal mencoba dan commit.
+- Fondasi langkah 3 selesai: Ryal menjalankan migration 10 tabel di Supabase lokal, dan tes dua akun lolos 21 dari 21. Berikutnya langkah 4: Daftar, Masuk, dan Keluar.

@@ -116,6 +116,25 @@ Setiap langkah ditutup dengan laporan singkat dan cara mencobanya. Ryal yang com
 - Build Android yang dijalankan Claude Code gagal ("Unable to establish loopback connection") jika memakai folder sementara bawaan Windows. Jalan keluarnya memakai `C:\Users\Public\rnq-tmp`. Belum diketahui apakah terminal Ryal juga terkena.
 - Belum ada: tata letak khusus layar lebar di web, ikon aplikasi, dan hiasan Relik Kuno.
 
+### Langkah 3: Database lokal (selesai, 24 Desember)
+
+- Ryal menyalakan Supabase lokal dan menjalankan tiga file migration: tabel, aturan akses, dan otomatisasi. Sepuluh tabel ada, dan RLS aktif di semuanya.
+- Tes otomatis lolos 21 dari 21. Lewat jalur yang dipakai aplikasi, akun B hanya melihat tugasnya sendiri, dan pengunjung yang belum masuk ditolak.
+- Rincian yang diputuskan saat menulis tabel:
+  - Kategori bawaan tidak bisa diubah atau dihapus oleh pengguna.
+  - Jika nama karakter kosong saat mendaftar, dipakai bagian email sebelum tanda @.
+  - `seen_hints` dan `schedule_days` disimpan sebagai teks yang dipisah koma, supaya mudah disinkronkan.
+
+| Keperluan | Perintah |
+| --- | --- |
+| Menyalakan | `npx supabase start -x "logflare,vector"` |
+| Mematikan, data tetap ada | `npx supabase stop` |
+| Menerapkan migration baru | `npx supabase migration up` |
+| Mengulang dari nol dengan data contoh (**menghapus isi database lokal**) | `npx supabase db reset` |
+| Menjalankan tes | `npx supabase test db` |
+
+Akun contoh dan password-nya ada di `supabase/seed.sql`. Repo ini publik, jadi sebelum staging dibuat, password akun contoh di sana harus diganti dengan yang tidak tertulis di repo.
+
 ## Risiko
 
 | Risiko | Penanganan |

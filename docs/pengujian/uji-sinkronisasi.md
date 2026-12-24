@@ -75,3 +75,21 @@ Setiap uji dicatat di sini: tanggal, tempat, perangkat, hasil tiap nomor, dan ma
 - Setelah kedua perbaikan itu, nomor 5 diulang 2 kali dan nomor 4 di Android 2 kali, semuanya berhasil. Nomor 3 dan nomor 4 di web tidak diulang, selain uji 30 tugas di Android.
 
 **Catatan percobaan yang tidak dihitung:** beberapa percobaan awal nomor 2 dan 4 gagal karena dua skrip memakai HP bersamaan atau ketikan skrip meleset. Percobaannya diulang satu per satu. Nomor 2 juga sempat terukur 5,4 detik karena skrip lambat membaca layar HP, lalu diukur ulang dari tangkapan layar.
+
+### Uji online singkat, 24 Desember 2026
+
+**Tempat:** server staging, HP Android asli milik Ryal, dan Chrome di laptop. Dijalankan Ryal dengan tangan dan dinilai dengan mata.
+
+**Kesimpulan:** semua yang dicoba lolos. Ini versi singkat, belum 5 kali per nomor dan tanpa pengukur waktu.
+
+| Yang dicoba | Hasil |
+| --- | --- |
+| Tugas dari HP muncul di web (nomor 2) | Lolos |
+| Tugas dari web muncul di HP (nomor 2) | Lolos |
+| Mode pesawat, tambah tugas, tutup aplikasi, buka lagi, lalu online (nomor 3 dan 4) | Lolos |
+| Akun B di web tidak melihat tugas akun A (nomor 7) | Lolos |
+| Centang dan hapus di HP terasa seketika (nomor 1) | Lolos menurut pengamatan Ryal, belum diukur |
+
+**Temuan:** pada percobaan pertama, aplikasi di HP tidak bisa dibuka saat mode pesawat dan menampilkan "You're offline". Dugaan bahwa yang terpasang adalah versi web dari Chrome cocok dengan percobaan ulang: setelah memakai APK, aplikasi terbuka normal tanpa internet. Versi web memang belum mendukung hal ini. Ryal juga merasakan APK lebih cepat daripada versi web di HP.
+
+**Yang belum diuji online:** nomor 5, 8, dan 9, serta pengukuran nomor 1. Dijalankan di uji lengkap tahap 10.

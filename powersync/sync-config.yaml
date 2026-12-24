@@ -1,0 +1,20 @@
+# Aturan sinkronisasi: data apa yang diunduh ke perangkat.
+# auth.user_id() adalah ID akun yang sedang masuk, jadi setiap perangkat hanya
+# menerima baris milik akunnya. File ini juga dipakai untuk staging dan production.
+config:
+  edition: 3
+
+streams:
+  data_saya:
+    auto_subscribe: true
+    queries:
+      - SELECT * FROM profiles WHERE id = auth.user_id()
+      - SELECT * FROM categories WHERE user_id = auth.user_id()
+      - SELECT * FROM questlines WHERE user_id = auth.user_id()
+      - SELECT * FROM questline_sections WHERE user_id = auth.user_id()
+      - SELECT * FROM tasks WHERE user_id = auth.user_id()
+      - SELECT * FROM subtasks WHERE user_id = auth.user_id()
+      - SELECT * FROM habits WHERE user_id = auth.user_id()
+      - SELECT * FROM habit_logs WHERE user_id = auth.user_id()
+      - SELECT * FROM xp_events WHERE user_id = auth.user_id()
+      - SELECT * FROM daily_logs WHERE user_id = auth.user_id()

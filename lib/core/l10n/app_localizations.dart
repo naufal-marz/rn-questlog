@@ -380,6 +380,18 @@ abstract class AppLocalizations {
   /// **'All saved'**
   String get syncSaved;
 
+  /// No description provided for @tasksTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasks'**
+  String get tasksTitle;
+
+  /// No description provided for @accountTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Account'**
+  String get accountTitle;
+
   /// No description provided for @syncing.
   ///
   /// In en, this message translates to:
@@ -421,6 +433,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, =1{1 change hasn\'t reached the server} other{{count} changes haven\'t reached the server}}. If you sign out now, they will be lost.'**
   String signOutPendingBody(int count);
+
+  /// No description provided for @tasksDone.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {total}'**
+  String tasksDone(int done, int total);
 }
 
 class _AppLocalizationsDelegate

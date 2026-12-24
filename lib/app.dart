@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'core/l10n/app_localizations.dart';
@@ -28,6 +29,14 @@ class QuestLogApp extends ConsumerWidget {
       themeAnimationCurve: Curves.easeInOut,
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
+      // Layar tanpa header cat air (Masuk, Daftar) butuh ikon bilah status
+      // yang kontras dengan latarnya. Layar berheader menimpa nilai ini.
+      builder: (context, child) => AnnotatedRegion<SystemUiOverlayStyle>(
+        value: Theme.of(context).brightness == Brightness.dark
+            ? SystemUiOverlayStyle.light
+            : SystemUiOverlayStyle.dark,
+        child: child!,
+      ),
       routerConfig: ref.watch(routerProvider),
     );
   }

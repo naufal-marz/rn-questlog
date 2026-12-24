@@ -1,0 +1,63 @@
+import 'package:flutter/material.dart';
+
+import '../theme/relic_colors.dart';
+
+/// Garis cahaya datar yang menunjukkan kemajuan, dari 0 sampai 1.
+class RelicProgressLine extends StatelessWidget {
+  const RelicProgressLine({super.key, required this.value});
+
+  final double value;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.relic;
+    final target = value.clamp(0.0, 1.0);
+    return Semantics(
+      value: '${(target * 100).round()}%',
+      child: TweenAnimationBuilder<double>(
+        tween: Tween(end: target),
+        duration: MediaQuery.disableAnimationsOf(context)
+            ? Duration.zero
+            : const Duration(milliseconds: 300),
+        curve: Curves.easeInOut,
+        builder: (_, t, _) => CustomPaint(
+          size: const Size(double.infinity, 14),
+          painter: _LinePainter(c, t),
+        ),
+      ),
+    );
+  }
+}
+
+class _LinePainter extends CustomPainter {
+  _LinePainter(this.colors, this.t);
+
+  final RelicColors colors;
+  final double t;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final c = colors;
+    // Titik di ujungnya tidak boleh keluar dari lebar yang tersedia.
+    const pad = 6.5;
+    final y = size.height / 2;
+    final start = Offset(pad, y);
+    final end = Offset(size.width - pad, y);
+    Paint line(Color color, double width) => Paint()
+      ..strokeCap = StrokeCap.round
+      ..strokeWidth = width
+      ..color = color;
+
+    canvas.drawLine(start, end, line(c.goldPale, 1.4));
+    if (t <= 0) return;
+    final tip = Offset.lerp(start, end, t)!;
+    canvas
+      ..drawLine(start, tip, line(c.glow, 7))
+      ..drawLine(start, tip, line(c.accent, 2.4))
+      ..drawCircle(tip, 6.5, Paint()..color = c.glow)
+      ..drawCircle(tip, 3.4, Paint()..color = c.accent);
+  }
+
+  @override
+  bool shouldRepaint(_LinePainter old) => old.t != t || old.colors != colors;
+}

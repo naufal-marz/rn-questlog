@@ -1,9 +1,14 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/l10n/app_localizations.dart';
 import '../../core/sync/sync_service.dart';
 import '../../core/theme/relic_colors.dart';
+import '../../core/widgets/relic_button.dart';
+import '../../core/widgets/relic_page.dart';
+import '../../core/widgets/relic_panel.dart';
+import '../../core/widgets/sync_status_line.dart';
 import '../akun/auth_repository.dart';
 
 /// Sementara hanya berisi akun dan tombol Keluar. Isi lengkapnya di tahap 9.
@@ -15,39 +20,52 @@ class KarakterScreen extends ConsumerWidget {
     final l10n = AppLocalizations.of(context);
     final c = context.relic;
     final auth = ref.watch(authRepositoryProvider);
+    final sync = switch (ref.watch(syncStateProvider)) {
+      AsyncData(:final value) => value,
+      _ => null,
+    };
+    // Di web dan saat offline, RelicPage sudah menampilkan statusnya di atas.
+    final showStatus = !kIsWeb && (sync == null || sync.online);
 
-    return Scaffold(
-      appBar: AppBar(title: Text(l10n.tabCharacter)),
-      body: Center(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.all(24),
-          child: Column(
-            children: [
-              Text(
-                auth.characterName ?? '',
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  color: c.text,
-                  fontSize: 20,
-                  fontWeight: FontWeight.w700,
+    return RelicPage(
+      title: l10n.tabCharacter,
+      slivers: [
+        SliverToBoxAdapter(
+          child: RelicPanel(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                RelicSectionTitle(l10n.accountTitle),
+                const SizedBox(height: 16),
+                Text(
+                  auth.characterName ?? '',
+                  style: TextStyle(
+                    color: c.text,
+                    fontSize: 20,
+                    fontWeight: FontWeight.w700,
+                  ),
                 ),
-              ),
-              const SizedBox(height: 4),
-              Text(
-                auth.email ?? '',
-                textAlign: TextAlign.center,
-                style: TextStyle(color: c.textSecondary),
-              ),
-              const SizedBox(height: 24),
-              OutlinedButton.icon(
-                onPressed: () => _signOut(context, ref),
-                icon: const Icon(Icons.logout),
-                label: Text(l10n.signOut),
-              ),
-            ],
+                const SizedBox(height: 4),
+                Text(
+                  auth.email ?? '',
+                  style: TextStyle(color: c.textSecondary),
+                ),
+                if (showStatus) ...[
+                  const SizedBox(height: 16),
+                  SyncStatusLine(state: sync),
+                ],
+                const SizedBox(height: 16),
+                RelicButton(
+                  label: l10n.signOut,
+                  icon: Icons.logout,
+                  primary: false,
+                  onPressed: () => _signOut(context, ref),
+                ),
+              ],
+            ),
           ),
         ),
-      ),
+      ],
     );
   }
 

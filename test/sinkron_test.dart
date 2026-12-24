@@ -44,9 +44,12 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  testWidgets('status mengikuti keadaan sinkron', (tester) async {
+  testWidgets('saat online, statusnya hanya ada di Karakter', (tester) async {
     await open(tester, FakeSync());
     expect(find.text('Belajar'), findsOneWidget);
+    expect(find.text('Semua tersimpan'), findsNothing);
+    await tester.tap(find.text('Karakter'));
+    await tester.pumpAndSettle();
     expect(find.text('Semua tersimpan'), findsOneWidget);
   });
 
@@ -101,7 +104,7 @@ void main() {
     await tester.enterText(find.byType(TextField).at(1), 'apa saja');
     await tester.tap(find.widgetWithText(FilledButton, 'Masuk'));
     await tester.pumpAndSettle();
-    expect(find.text('Semua tersimpan'), findsOneWidget);
+    expect(find.text('Belajar'), findsOneWidget);
     expect(opened, 2);
   });
 

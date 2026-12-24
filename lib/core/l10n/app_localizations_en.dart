@@ -157,6 +157,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get syncSaved => 'All saved';
 
   @override
+  String get tasksTitle => 'Tasks';
+
+  @override
+  String get accountTitle => 'Account';
+
+  @override
   String get syncing => 'Syncing...';
 
   @override
@@ -192,5 +198,10 @@ class AppLocalizationsEn extends AppLocalizations {
       one: '1 change hasn\'t reached the server',
     );
     return '$_temp0. If you sign out now, they will be lost.';
+  }
+
+  @override
+  String tasksDone(int done, int total) {
+    return '$done of $total';
   }
 }

@@ -1,140 +1,52 @@
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:intl/intl.dart';
 
 import '../../core/l10n/app_localizations.dart';
 import '../../core/sync/change_timer.dart';
 import '../../core/sync/sync_service.dart';
 import '../../core/theme/relic_colors.dart';
+import '../../core/widgets/relic_checkbox.dart';
+import '../../core/widgets/relic_page.dart';
+import '../../core/widgets/relic_panel.dart';
+import '../../core/widgets/relic_progress_line.dart';
 import 'task.dart';
-import 'task_dialog.dart';
 import 'task_repository.dart';
+import 'task_sheet.dart';
 
-/// Layar sederhana untuk menguji sinkronisasi: menampilkan semua tugas akun.
-/// Tampilan lengkapnya (wireframe 04) dibuat di tahap 8.
-class HariIniScreen extends ConsumerStatefulWidget {
+/// Untuk sementara menampilkan semua tugas akun dalam satu panel. Susunan
+/// lengkapnya (layar 04) dibuat di langkah 8.3.
+class HariIniScreen extends ConsumerWidget {
   const HariIniScreen({super.key});
 
   @override
-  ConsumerState<HariIniScreen> createState() => _HariIniScreenState();
-}
-
-class _HariIniScreenState extends ConsumerState<HariIniScreen> {
-  bool _refreshing = false;
-
-  Future<void> _refresh() async {
-    if (_refreshing) return;
-    setState(() => _refreshing = true);
-    var ok = false;
-    try {
-      final sync = await ref.read(syncServiceProvider.future);
-      ok = await sync.refresh();
-    } finally {
-      if (mounted) setState(() => _refreshing = false);
-    }
-    if (ok || !mounted) return;
-    ScaffoldMessenger.of(context)
-      ..hideCurrentSnackBar()
-      ..showSnackBar(
-        SnackBar(content: Text(AppLocalizations.of(context).refreshOffline)),
-      );
-  }
-
-  @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final tasks = ref.watch(tasksProvider);
     ref.listen(tasksProvider, (_, next) {
       if (next is AsyncData) ChangeTimer.stopAfterFrame();
     });
-    // Hanya nilai yang sudah pasti milik sesi ini, bukan sisa sesi sebelumnya.
-    final sync = switch (ref.watch(syncStateProvider)) {
-      AsyncData(:final value) => value,
-      _ => null,
+    final loaded = switch (ref.watch(syncStateProvider)) {
+      AsyncData(:final value) => value.loaded,
+      _ => false,
     };
-    final loaded = sync?.loaded ?? false;
 
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(l10n.tabToday),
-        actions: [
-          // Di web tidak ada gerakan tarik ke bawah.
-          if (kIsWeb)
-            IconButton(
-              tooltip: l10n.refresh,
-              onPressed: _refreshing ? null : _refresh,
-              icon: const Icon(Icons.refresh),
-            ),
-        ],
-      ),
-      body: Column(
-        children: [
-          _SyncStatusLine(state: sync, refreshing: _refreshing),
-          Expanded(
-            child: RefreshIndicator(
-              onRefresh: _refresh,
-              child: switch (tasks) {
-                AsyncData(:final value) when value.isNotEmpty => _TaskList(
-                  value,
-                ),
-                AsyncData() => _Message(
-                  loaded ? l10n.noTasks : l10n.loadingTasks,
-                ),
-                AsyncError() => _Message(l10n.loadFailed),
-                _ => _Message(l10n.loadingTasks),
-              },
-            ),
-          ),
-        ],
-      ),
+    return RelicPage(
+      title: l10n.tabToday,
+      subtitle: DateFormat(
+        'EEEE, d MMMM',
+        l10n.localeName,
+      ).format(DateTime.now()),
+      slivers: switch (tasks) {
+        AsyncData(:final value) when value.isNotEmpty => [_TaskList(value)],
+        AsyncData() => [_Message(loaded ? l10n.noTasks : l10n.loadingTasks)],
+        AsyncError() => [_Message(l10n.loadFailed)],
+        _ => [_Message(l10n.loadingTasks)],
+      },
     );
   }
 }
 
-/// Baris kecil: "Semua tersimpan", "Menyinkronkan...", atau "Offline, ...".
-class _SyncStatusLine extends StatelessWidget {
-  const _SyncStatusLine({required this.state, required this.refreshing});
-
-  final SyncState? state;
-  final bool refreshing;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
-    final c = context.relic;
-    final state = this.state;
-
-    final (icon, text) = switch (state) {
-      _ when refreshing => (Icons.sync, l10n.syncing),
-      null => (Icons.sync, l10n.syncing),
-      SyncState(online: false, pending: 0) => (Icons.cloud_off, l10n.offline),
-      SyncState(online: false, :final pending) => (
-        Icons.cloud_off,
-        l10n.offlinePending(pending),
-      ),
-      SyncState(pending: 0) => (Icons.cloud_done_outlined, l10n.syncSaved),
-      _ => (Icons.sync, l10n.syncing),
-    };
-
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
-      child: Row(
-        children: [
-          Icon(icon, size: 16, color: c.textSecondary),
-          const SizedBox(width: 8),
-          Expanded(
-            child: Text(
-              text,
-              style: TextStyle(color: c.textSecondary, fontSize: 13),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-/// Pesan di tengah layar. Tetap bisa ditarik untuk memuat ulang.
 class _Message extends StatelessWidget {
   const _Message(this.text);
 
@@ -142,27 +54,21 @@ class _Message extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return CustomScrollView(
-      physics: const AlwaysScrollableScrollPhysics(),
-      slivers: [
-        SliverFillRemaining(
-          hasScrollBody: false,
-          child: Center(
-            child: Padding(
-              padding: const EdgeInsets.all(24),
-              child: Text(
-                text,
-                textAlign: TextAlign.center,
-                style: TextStyle(color: context.relic.textSecondary),
-              ),
-            ),
-          ),
+    return SliverToBoxAdapter(
+      child: RelicPanel(
+        padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 48),
+        child: Text(
+          text,
+          textAlign: TextAlign.center,
+          style: TextStyle(color: context.relic.textSecondary, fontSize: 16),
         ),
-      ],
+      ),
     );
   }
 }
 
+/// Satu panel berisi semua tugas. Hanya baris yang terlihat yang dibuat, jadi
+/// daftar panjang tetap ringan.
 class _TaskList extends ConsumerWidget {
   const _TaskList(this.tasks);
 
@@ -172,6 +78,7 @@ class _TaskList extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final c = context.relic;
+    final done = tasks.where((task) => task.isDone).length;
 
     Future<void> change(
       Future<void> Function(TaskRepository repository) action,
@@ -180,36 +87,73 @@ class _TaskList extends ConsumerWidget {
       await action(await ref.read(taskRepositoryProvider.future));
     }
 
-    return ListView.builder(
-      physics: const AlwaysScrollableScrollPhysics(),
-      // Ruang kosong supaya tugas terakhir tidak tertutup tombol tambah.
-      padding: const EdgeInsets.only(bottom: 48),
-      itemCount: tasks.length,
-      itemBuilder: (context, index) {
-        final task = tasks[index];
-        return ListTile(
-          key: ValueKey(task.id),
-          leading: Checkbox(
-            value: task.isDone,
-            semanticLabel: task.title,
-            onChanged: (done) => change((r) => r.setDone(task.id, done: done!)),
-          ),
-          title: Text(
-            task.title,
-            style: TextStyle(
-              color: task.isDone ? c.textSecondary : c.text,
-              decoration: task.isDone ? TextDecoration.lineThrough : null,
+    return RelicPanelSliver(
+      sliver: SliverMainAxisGroup(
+        slivers: [
+          SliverToBoxAdapter(
+            child: Padding(
+              padding: const EdgeInsets.symmetric(vertical: 6),
+              child: Column(
+                children: [
+                  RelicSectionTitle(
+                    l10n.tasksTitle,
+                    info: l10n.tasksDone(done, tasks.length),
+                  ),
+                  const SizedBox(height: 8),
+                  RelicProgressLine(value: done / tasks.length),
+                ],
+              ),
             ),
           ),
-          onTap: () => showRenameTaskDialog(context, ref, task),
-          trailing: IconButton(
-            tooltip: l10n.deleteTask,
-            color: c.textSecondary,
-            icon: const Icon(Icons.delete_outline),
-            onPressed: () => change((r) => r.delete(task.id)),
+          SliverList.separated(
+            itemCount: tasks.length,
+            separatorBuilder: (_, _) =>
+                Divider(height: 1, indent: 42, color: c.divider),
+            itemBuilder: (context, index) {
+              final task = tasks[index];
+              return Row(
+                key: ValueKey(task.id),
+                children: [
+                  Transform.translate(
+                    offset: const Offset(-10, 0),
+                    child: RelicCheckbox(
+                      value: task.isDone,
+                      label: task.title,
+                      onChanged: (done) =>
+                          change((r) => r.setDone(task.id, done: done)),
+                    ),
+                  ),
+                  Expanded(
+                    child: InkWell(
+                      onTap: () => showRenameTaskSheet(context, ref, task),
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 14),
+                        child: Text(
+                          task.title,
+                          style: TextStyle(
+                            color: task.isDone ? c.textSecondary : c.text,
+                            fontSize: 15.5,
+                            fontWeight: FontWeight.w700,
+                            decoration: task.isDone
+                                ? TextDecoration.lineThrough
+                                : null,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                  IconButton(
+                    tooltip: l10n.deleteTask,
+                    color: c.textSecondary,
+                    icon: const Icon(Icons.delete_outline),
+                    onPressed: () => change((r) => r.delete(task.id)),
+                  ),
+                ],
+              );
+            },
           ),
-        );
-      },
+        ],
+      ),
     );
   }
 }

@@ -47,6 +47,8 @@
   "loadFailed": "Datamu tidak bisa dibuka. Tutup aplikasi, lalu buka lagi.",
   "refresh": "Muat ulang",
   "syncSaved": "Semua tersimpan",
+  "tasksTitle": "Tugas",
+  "accountTitle": "Akun",
   "syncing": "Menyinkronkan...",
   "offline": "Offline",
   "refreshOffline": "Server tidak terjangkau. Datamu tetap tersimpan di perangkat ini.",
@@ -64,6 +66,17 @@
   "@signOutPendingBody": {
     "placeholders": {
       "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tasksDone": "{done} dari {total}",
+  "@tasksDone": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
         "type": "int"
       }
     }

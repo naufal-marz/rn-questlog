@@ -156,6 +156,12 @@ class AppLocalizationsId extends AppLocalizations {
   String get syncSaved => 'Semua tersimpan';
 
   @override
+  String get tasksTitle => 'Tugas';
+
+  @override
+  String get accountTitle => 'Akun';
+
+  @override
   String get syncing => 'Menyinkronkan...';
 
   @override
@@ -179,5 +185,10 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String signOutPendingBody(int count) {
     return '$count perubahan belum sampai di server. Kalau keluar sekarang, perubahan itu hilang.';
+  }
+
+  @override
+  String tasksDone(int done, int total) {
+    return '$done dari $total';
   }
 }

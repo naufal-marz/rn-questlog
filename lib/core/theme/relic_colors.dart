@@ -21,6 +21,15 @@ class RelicColors extends ThemeExtension<RelicColors> {
     required this.danger,
     required this.header,
     required this.headerTitle,
+    required this.motif,
+    required this.chipBorder,
+    required this.button,
+    required this.onButton,
+    required this.dangerSoft,
+    required this.headerSubtitle,
+    required this.headerGold,
+    required this.barrier,
+    required this.darkness,
   });
 
   final Color background;
@@ -38,6 +47,23 @@ class RelicColors extends ThemeExtension<RelicColors> {
   final Color header;
   final Color headerTitle;
 
+  /// Motif pusaran di latar.
+  final Color motif;
+  final Color chipBorder;
+
+  /// Tombol besar. Di tema gelap lebih redup daripada [accent].
+  final Color button;
+  final Color onButton;
+  final Color dangerSoft;
+  final Color headerSubtitle;
+  final Color headerGold;
+
+  /// Peredup di belakang lembar bawah dan popup.
+  final Color barrier;
+
+  /// 0 di tema terang, 1 di tema gelap. Dipakai untuk mencampur gambar header.
+  final double darkness;
+
   static const light = RelicColors(
     background: Color(0xFFF6F3EB),
     panel: Color(0xFFFFFEFA),
@@ -53,6 +79,15 @@ class RelicColors extends ThemeExtension<RelicColors> {
     danger: Color(0xFFB2493F),
     header: Color(0xFF457C9E),
     headerTitle: Color(0xFFFFFDF5),
+    motif: Color(0xFFEEEADF),
+    chipBorder: Color(0xFFCDBB8E),
+    button: Color(0xFF3A78A6),
+    onButton: Color(0xFFFFFEFA),
+    dangerSoft: Color(0xFFF7E3DF),
+    headerSubtitle: Color(0xFFFBE9BF),
+    headerGold: Color(0xFFE9CE8C),
+    barrier: Color(0x941C3444),
+    darkness: 0,
   );
 
   static const dark = RelicColors(
@@ -70,6 +105,15 @@ class RelicColors extends ThemeExtension<RelicColors> {
     danger: Color(0xFFF59A86),
     header: Color(0xFF2F6154),
     headerTitle: Color(0xFFF6F2E6),
+    motif: Color(0xFF323A37),
+    chipBorder: Color(0xFF7D7050),
+    button: Color(0xFF4DAE94),
+    onButton: Color(0xFF17201D),
+    dangerSoft: Color(0xFF513630),
+    headerSubtitle: Color(0xFFFBE9BF),
+    headerGold: Color(0xFFE0C78E),
+    barrier: Color(0x940E1513),
+    darkness: 1,
   );
 
   @override
@@ -94,6 +138,15 @@ class RelicColors extends ThemeExtension<RelicColors> {
       danger: mix(danger, other.danger),
       header: mix(header, other.header),
       headerTitle: mix(headerTitle, other.headerTitle),
+      motif: mix(motif, other.motif),
+      chipBorder: mix(chipBorder, other.chipBorder),
+      button: mix(button, other.button),
+      onButton: mix(onButton, other.onButton),
+      dangerSoft: mix(dangerSoft, other.dangerSoft),
+      headerSubtitle: mix(headerSubtitle, other.headerSubtitle),
+      headerGold: mix(headerGold, other.headerGold),
+      barrier: mix(barrier, other.barrier),
+      darkness: darkness + (other.darkness - darkness) * t,
     );
   }
 }

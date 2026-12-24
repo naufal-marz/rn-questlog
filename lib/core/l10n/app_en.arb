@@ -47,6 +47,8 @@
   "loadFailed": "Your data couldn't be opened. Close the app and open it again.",
   "refresh": "Refresh",
   "syncSaved": "All saved",
+  "tasksTitle": "Tasks",
+  "accountTitle": "Account",
   "syncing": "Syncing...",
   "offline": "Offline",
   "refreshOffline": "Can't reach the server. Your data is still saved on this device.",
@@ -64,6 +66,17 @@
   "@signOutPendingBody": {
     "placeholders": {
       "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tasksDone": "{done} of {total}",
+  "@tasksDone": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
         "type": "int"
       }
     }

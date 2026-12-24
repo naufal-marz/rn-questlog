@@ -10,6 +10,7 @@ import '../../features/karakter/karakter_screen.dart';
 import '../../features/minggu/minggu_screen.dart';
 import '../../features/tugas/hari_ini_screen.dart';
 import 'app_shell.dart';
+import 'page_transitions.dart';
 
 /// Halaman yang hanya untuk pengguna yang belum masuk.
 const _accountPages = {'/masuk', '/daftar'};
@@ -38,10 +39,21 @@ final routerProvider = Provider<GoRouter>((ref) {
       return onAccountPage ? '/hari-ini' : null;
     },
     routes: [
-      GoRoute(path: '/masuk', builder: (_, _) => const MasukScreen()),
-      GoRoute(path: '/daftar', builder: (_, _) => const DaftarScreen()),
-      StatefulShellRoute.indexedStack(
-        builder: (context, state, shell) => AppShell(shell: shell),
+      GoRoute(
+        path: '/masuk',
+        pageBuilder: (context, state) =>
+            fadePage(context, state, const MasukScreen()),
+      ),
+      GoRoute(
+        path: '/daftar',
+        pageBuilder: (context, state) =>
+            fadePage(context, state, const DaftarScreen()),
+      ),
+      StatefulShellRoute(
+        pageBuilder: (context, state, shell) =>
+            fadePage(context, state, AppShell(shell: shell)),
+        navigatorContainerBuilder: (context, shell, children) =>
+            FadingTabs(index: shell.currentIndex, children: children),
         branches: [
           branch('/hari-ini', (_, _) => const HariIniScreen()),
           branch('/weekly', (_, _) => const MingguScreen()),

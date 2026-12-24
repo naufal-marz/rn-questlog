@@ -99,3 +99,5 @@
 - Tahap 5 (Desain UI) dilanjutkan sebelum tahap 8. Mockup hi-fi semua layar HP selesai digambar, terang dan gelap (section A sampai F). Daftar dan perbedaannya dari wireframe ada di ../rancangan-aplikasi/mockup-hi-fi.md. Menunggu persetujuan Ryal.
 - Tahap 5 (Desain UI) selesai: Ryal menyetujui mockup hi-fi semua layar. Berikutnya tahap 8, To-do list.
 - Easter egg ditambahkan ke mockup (gambar diam dan animasi). Dokumen daftar layar, alur pengguna, mockup hi-fi, dan penjelasan wireframe diselaraskan dengan mockup final. Menunggu review Ryal.
+- Tahap 8 (To-do list): susunan langkah 8.1 sampai 8.8 disetujui Ryal, ditambah permintaan animasi (pindah halaman memudar, animasi perkenalan). Branch build-todo-list. Rincian 8.1 (../plan/todo-list-8-1.md) menunggu persetujuan.
+- Langkah 8.1 (komponen dasar) selesai dibuat dan diuji di emulator dan Chrome, menunggu tinjauan Ryal. Hasil ujinya, termasuk yang belum diuji, ada di ../plan/todo-list-8-1.md.

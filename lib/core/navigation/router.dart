@@ -1,11 +1,23 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../features/akun/auth_repository.dart';
+import '../../features/akun/daftar_screen.dart';
+import '../../features/akun/masuk_screen.dart';
 import '../../features/habit/habit_screen.dart';
 import '../../features/karakter/karakter_screen.dart';
 import '../../features/minggu/minggu_screen.dart';
 import '../../features/tugas/hari_ini_screen.dart';
 import 'app_shell.dart';
+
+/// Halaman yang hanya untuk pengguna yang belum masuk.
+const _accountPages = {'/masuk', '/daftar'};
+
+/// Meminta router memeriksa ulang apakah pengguna sudah masuk.
+class _ChangeSignal extends ChangeNotifier {
+  void send() => notifyListeners();
+}
 
 final routerProvider = Provider<GoRouter>((ref) {
   StatefulShellBranch branch(String path, GoRouterWidgetBuilder builder) =>
@@ -13,9 +25,21 @@ final routerProvider = Provider<GoRouter>((ref) {
         routes: [GoRoute(path: path, builder: builder)],
       );
 
+  final auth = ref.watch(authRepositoryProvider);
+  final authChanged = _ChangeSignal();
+  final subscription = auth.changes.listen((_) => authChanged.send());
+
   final router = GoRouter(
     initialLocation: '/hari-ini',
+    refreshListenable: authChanged,
+    redirect: (context, state) {
+      final onAccountPage = _accountPages.contains(state.matchedLocation);
+      if (!auth.isSignedIn) return onAccountPage ? null : '/masuk';
+      return onAccountPage ? '/hari-ini' : null;
+    },
     routes: [
+      GoRoute(path: '/masuk', builder: (_, _) => const MasukScreen()),
+      GoRoute(path: '/daftar', builder: (_, _) => const DaftarScreen()),
       StatefulShellRoute.indexedStack(
         builder: (context, state, shell) => AppShell(shell: shell),
         branches: [
@@ -27,6 +51,10 @@ final routerProvider = Provider<GoRouter>((ref) {
       ),
     ],
   );
-  ref.onDispose(router.dispose);
+  ref.onDispose(() {
+    subscription.cancel();
+    router.dispose();
+    authChanged.dispose();
+  });
   return router;
 });

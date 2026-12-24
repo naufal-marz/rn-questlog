@@ -29,4 +29,95 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get emptyPage => 'Halaman ini belum dibuat.';
+
+  @override
+  String get signIn => 'Masuk';
+
+  @override
+  String get signUp => 'Daftar';
+
+  @override
+  String get signOut => 'Keluar';
+
+  @override
+  String get signInTitle => 'Selamat datang kembali';
+
+  @override
+  String get signInSubtitle => 'Masuk untuk melanjutkan perjalananmu.';
+
+  @override
+  String get signInOnlineInfo =>
+      'Butuh internet hanya saat masuk. Setelah itu, aplikasi bisa dipakai offline.';
+
+  @override
+  String get noAccountYet => 'Belum punya akun?';
+
+  @override
+  String get haveAccount => 'Sudah punya akun?';
+
+  @override
+  String get signUpTitle => 'Buat karaktermu';
+
+  @override
+  String get characterPlaceholder => 'Karaktermu';
+
+  @override
+  String get characterNameLabel => 'Nama karakter';
+
+  @override
+  String get emailLabel => 'Email kampus';
+
+  @override
+  String get passwordLabel => 'Password';
+
+  @override
+  String get passwordHint => 'Min. 8 karakter, huruf dan angka';
+
+  @override
+  String get confirmPasswordLabel => 'Konfirmasi password';
+
+  @override
+  String get confirmPasswordHint => 'Ketik ulang password';
+
+  @override
+  String get showPassword => 'Lihat password';
+
+  @override
+  String get hidePassword => 'Sembunyikan password';
+
+  @override
+  String get passwordWarning =>
+      'Simpan password baik-baik. Password yang lupa belum bisa dipulihkan.';
+
+  @override
+  String get errorRequired => 'Bagian ini belum diisi.';
+
+  @override
+  String get errorInvalidEmail => 'Alamat email belum benar.';
+
+  @override
+  String get errorPasswordRule => 'Minimal 8 karakter, berisi huruf dan angka.';
+
+  @override
+  String get errorPasswordMismatch => 'Password belum sama.';
+
+  @override
+  String get errorWrongCredentials => 'Email atau password salah.';
+
+  @override
+  String get errorEmailTaken => 'Email ini sudah terdaftar. Silakan masuk.';
+
+  @override
+  String get errorNoConnection =>
+      'Tidak bisa terhubung ke server. Periksa koneksi internetmu.';
+
+  @override
+  String get errorTooManyAttempts =>
+      'Terlalu banyak percobaan. Tunggu sebentar, ya.';
+
+  @override
+  String get errorUnknown => 'Ada yang tidak beres. Coba lagi, ya.';
+
+  @override
+  String get retry => 'Coba lagi';
 }

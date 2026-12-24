@@ -135,6 +135,28 @@ Setiap langkah ditutup dengan laporan singkat dan cara mencobanya. Ryal yang com
 
 Akun contoh dan password-nya ada di `supabase/seed.sql`. Repo ini publik, jadi sebelum staging dibuat, password akun contoh di sana harus diganti dengan yang tidak tertulis di repo.
 
+### Langkah 4: Daftar, masuk, keluar (selesai dikerjakan, 24 Desember)
+
+**Yang dibuat**
+- Layar Masuk dan Daftar sesuai wireframe 01, 02, dan 02-2, dalam bahasa Indonesia dan Inggris.
+- Tab Karakter sementara berisi nama, email, dan tombol Keluar.
+- Pengguna yang belum masuk selalu dibawa ke layar Masuk. Yang sudah masuk tetap masuk walau aplikasi ditutup.
+- Aplikasi terhubung ke Supabase di laptop tanpa pengaturan tambahan. Alamat untuk staging dan production diisi nanti di langkah 6.
+
+**Yang diuji**
+- 13 tes otomatis lolos.
+- Di Medium Phone API 37: daftar, masuk, keluar, tetap masuk setelah aplikasi ditutup, password salah, email sudah terdaftar, popup syarat password, tanpa internet lalu Coba lagi, dan pesan dalam dua bahasa.
+- Di web: daftar, popup syarat password, tetap masuk setelah halaman dimuat ulang, keluar, lalu masuk lagi.
+
+**Yang belum diuji**
+- Syarat password di sisi server. Pengaturannya sudah diubah di `supabase/config.jsonc`, tetapi baru berlaku setelah Supabase dimatikan dan dinyalakan lagi.
+
+**Catatan**
+- Saat pengujian, layar emulator macet: gambarnya berhenti, dan aplikasi Pengaturan pun ikut macet. Pengujian diteruskan dengan membaca isi layar, bukan melihat gambarnya. Tampilan Daftar di Android belum sempat dilihat langsung.
+- Logo di layar Masuk belum dipasang, karena file logonya dikerjakan di thread lain dan belum di-commit.
+- Bagian `analytics` (pencatat log) Supabase lokal dimatikan di pengaturan. Perintah menyalakannya tetap sama seperti di tabel langkah 3.
+- Akun uji `uji.android@contoh.test` dan `uji.web@contoh.test` ada di database lokal. Keduanya hilang saat `npx supabase db reset`.
+
 ## Risiko
 
 | Risiko | Penanganan |

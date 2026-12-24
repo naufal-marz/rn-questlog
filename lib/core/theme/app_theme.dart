@@ -35,7 +35,32 @@ ThemeData buildAppTheme(Brightness brightness) {
     extensions: [c],
   );
 
+  // Sudut terpotong, mengikuti bentuk tombol di mockup.
+  final buttonShape = BeveledRectangleBorder(
+    borderRadius: BorderRadius.circular(10),
+    side: BorderSide(color: c.gold),
+  );
+  const buttonText = TextStyle(
+    fontFamily: bodyFont,
+    fontSize: 16,
+    fontWeight: FontWeight.w700,
+  );
+
   return base.copyWith(
+    filledButtonTheme: FilledButtonThemeData(
+      style: FilledButton.styleFrom(
+        minimumSize: const Size(64, 50),
+        shape: buttonShape,
+        textStyle: buttonText,
+      ),
+    ),
+    outlinedButtonTheme: OutlinedButtonThemeData(
+      style: OutlinedButton.styleFrom(
+        minimumSize: const Size(64, 50),
+        shape: buttonShape,
+        textStyle: buttonText,
+      ),
+    ),
     appBarTheme: AppBarTheme(
       backgroundColor: c.header,
       foregroundColor: c.headerTitle,

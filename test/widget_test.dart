@@ -3,12 +3,22 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:rn_questlog/app.dart';
 import 'package:rn_questlog/core/theme/relic_colors.dart';
+import 'package:rn_questlog/features/akun/auth_repository.dart';
+
+import 'fake_auth.dart';
 
 void main() {
   Future<void> open(WidgetTester tester, Locale locale) async {
     tester.platformDispatcher.localesTestValue = [locale];
     addTearDown(tester.platformDispatcher.clearLocalesTestValue);
-    await tester.pumpWidget(const ProviderScope(child: QuestLogApp()));
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          authRepositoryProvider.overrideWithValue(FakeAuth(isSignedIn: true)),
+        ],
+        child: const QuestLogApp(),
+      ),
+    );
     await tester.pumpAndSettle();
   }
 

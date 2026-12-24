@@ -1,12 +1,12 @@
 # Daftar Layar
 
-Status: **disetujui Ryal** (23 Desember 2026). Wireframe mengikuti dokumen ini, dengan rencana gambar di [rencana-wireframe.md](rencana-wireframe.md).
+Status: **disetujui Ryal** (23 Desember 2026), lalu disesuaikan dengan mockup hi-fi yang disetujui pada 24 Desember 2026.
 
-Dokumen ini menjawab "layar apa saja yang ada dan apa isinya". Cara pengguna berpindah antar layar ada di [alur-pengguna.md](alur-pengguna.md). Fiturnya mengacu pada [fitur.md](fitur.md).
+Dokumen ini menjawab "layar apa saja yang ada dan apa isinya". Cara pengguna berpindah antar layar ada di [alur-pengguna.md](alur-pengguna.md). Fiturnya mengacu pada [fitur.md](fitur.md). Gambar tampilan akhirnya ada di [mockup-hi-fi.md](mockup-hi-fi.md).
 
 ## Ringkasan
 
-Ada **24 layar**. Nomornya dipakai terus sampai wireframe, jadi saat memberi masukan cukup sebut, misalnya, "layar 9".
+Ada **24 layar**. Nomornya sama di wireframe dan mockup, jadi saat memberi masukan cukup sebut, misalnya, "layar 9". Angka tambahan seperti 17-2 berarti bagian atau keadaan lain dari layar 17.
 
 | Bagian | Layar |
 | --- | --- |
@@ -21,25 +21,27 @@ Yang dicetak tebal adalah layar yang langsung terlihat saat sebuah tab dibuka. L
 
 Perkenalan Aplikasi mendapat nomor 24 karena ditambahkan belakangan, supaya nomor layar lain tidak bergeser. Urutan tampilnya tetap paling awal.
 
-**Digambar lebih dulu (16 layar inti):** 1, 2, 4, 5, 8, 9, 10, 11, 12, 13, 14, 15, 17, 21, 22, 24.
+Semua layar sudah punya wireframe dan mockup hi-fi, terang dan gelap.
 
-**Menyusul (8 layar pendukung):** 3, 6, 7, 16, 18, 19, 20, 23.
+Selain 24 layar itu, ada tiga tampilan tanpa nomor: **splash screen** saat aplikasi dibuka, **petunjuk pertama kali**, dan dua **easter egg**. Penjelasannya ada di bagian [Tampilan tanpa nomor](#tampilan-tanpa-nomor).
 
 ## Empat bentuk layar
 
 | Bentuk | Artinya | Dipakai di |
 | --- | --- | --- |
-| Layar penuh | Menutupi seluruh layar | 1, 2, 3, 4, 6, 7, 8, 11, 13, 14, 16, 17, 19, 20, 24 |
+| Layar penuh | Menutupi seluruh layar | 1, 2, 3, 4, 6, 7, 8, 11, 13, 14, 16, 17, 17-3, 19, 20, 24 |
 | Panduan langkah | Satu pertanyaan per langkah, dengan tombol Lanjut, Kembali, dan Lewati | 5, 9, 10, 12 |
-| Lembar bawah (*bottom sheet*) | Panel yang muncul dari bawah; layar sebelumnya masih terlihat | 15, 18, 21, 22 |
-| Popup | Kotak kecil di tengah layar | 23 |
+| Lembar bawah (*bottom sheet*) | Panel yang muncul dari bawah; layar sebelumnya masih terlihat | 15, 17-2, 18, 21, 22 |
+| Popup | Kotak di tengah layar; bagian lain diredupkan | 13-3 (hapus), 20-3 (keluar), 23 |
 
 ## Yang selalu ada
 
 - **Menu bawah** dengan empat tab: Hari Ini, Weekly, Habit, Karakter.
-- **Tombol +** di semua tab, membuka Tambah Cepat (21). Khusus di tab Habit, tombol ini membuka Tambah Habit (15).
+- **Tombol +** di tengah menu bawah, di semua tab. Tombol ini membuka Tambah Cepat (21). Khusus di tab Habit, tombol ini membuka Tambah Habit (15).
+- **Ikon cari** di kanan atas tab Hari Ini dan Weekly, membuka Cari dan Filter (7).
 - **Tanda offline** kecil di atas, hanya muncul saat tidak ada koneksi. Aplikasi tetap bisa dipakai.
-- **Petunjuk pertama kali:** kotak kecil yang muncul sekali saat pengguna pertama kali menyentuh Questline, Habit, Daily Quest, atau Pilih Class. Aturannya ada di [fitur.md](fitur.md), bagian Petunjuk pertama kali.
+- **Tarik ke bawah** untuk menyinkronkan, di keempat tab serta layar 11 dan 13. Di web gantinya tombol refresh.
+- **Tema terang dan gelap.** Susunan layarnya sama, hanya warnanya berbeda.
 
 ---
 
@@ -78,14 +80,14 @@ Layar pertama setelah aplikasi dipasang di Android, sebelum Masuk atau Daftar. B
 
 ### 4. Hari Ini
 Layar pembuka. Menjawab: "Apa yang harus aku kerjakan sekarang?" Urutan dari atas:
-1. Ringkasan karakter dalam satu baris: level, batang XP, Api semangat (streak), Daily Quest (misalnya 1/3).
+1. Ringkasan karakter: bingkai level dengan garis XP di tengah, Api semangat (streak) di kiri, Daily Quest (misalnya 1/3) di kanan.
 2. **Fokus**: maksimal 3 tugas utama. Panelnya paling menonjol di layar ini.
 3. **Terlambat**, hanya muncul jika ada.
 4. **Tugas lain** hari ini.
 5. **Habit hari ini**, dengan tombol **+** atau **-** sesuai tipenya (lihat layar 14).
 6. **Selesai**, terlipat.
 
-- Di pojok atas ada ikon cari (7) dan ikon daftar untuk membuka lagi Rencanakan Hari Ini (5).
+- Ikon daftar di kiri atas membuka lagi Rencanakan Hari Ini (5).
 - Tugas dari questline diberi label nama questline.
 - Tugas yang punya sub-tugas menampilkan hitungan, misalnya "2/5".
 - **Saat kosong:** "Apa satu hal terpenting hari ini?" dengan tombol Rencanakan Hari Ini dan Ambil dari Papan Quest.
@@ -111,12 +113,13 @@ Terbuka sendiri saat aplikasi pertama dibuka tiap hari. Tiga langkah:
 
 ### 8. Minggu
 Menjawab: "Bagaimana mingguku?"
-- Pilihan `Minggu | Questline` di atas, dan tombol Paket Persiapan (6) di pojok kanan.
+- Rentang tanggal minggu itu di header, dan pilihan `Minggu | Questline` di bawahnya.
+- Ikon daftar di kiri atas membuka Paket Persiapan (6).
 - Deretan hari dan tanggal Senin sampai Minggu, dengan tanggal hari ini dilingkari. Digeser ke kiri atau kanan untuk pindah minggu; daftar hari di bawahnya ikut berganti.
 - **1-3 fokus minggu ini** beserta kemajuannya.
 - Daftar hari Senin sampai Minggu dengan tugasnya.
 - **Belum dijadwalkan:** tugas tanpa hari.
-- Tombol **Rencanakan Minggu** (9) dan **Review Minggu** (10). Yang ditonjolkan menyesuaikan waktu.
+- Tombol **Rencanakan Minggu** (9) dan **Review** (10). Yang ditonjolkan menyesuaikan waktu.
 - **Saat kosong:** ajakan Rencanakan Minggu.
 
 ### 9. Rencanakan Minggu
@@ -133,8 +136,8 @@ Tiga langkah, tanpa grafik:
 
 ### 11. Questline
 - Pilihan `Minggu | Questline` di atas. Tab Weekly mengingat pilihan terakhir.
-- Kartu tiap questline: nama, tenggat, batang kemajuan, dan langkah berikutnya.
-- Questline selesai dilipat di bawah.
+- Kartu tiap questline: nama, bentuk, tenggat, dan batang kemajuan. Bentuk Bertahap menampilkan langkah berikutnya, bentuk Daftar menampilkan tenggat terdekat.
+- Di bawah daftar: questline selesai yang dilipat, dan tombol **Buat Questline** (12).
 - **Saat kosong:** contoh singkat dan tombol Buat Questline.
 
 ### 12. Buat Questline
@@ -148,12 +151,12 @@ Untuk bentuk **Daftar**, langkah 3 berisi kelompok bebas, misalnya nama mata kul
 
 ### 13. Detail Questline
 - Tujuan, tenggat, dan batang kemajuan (tugas selesai dibagi semua tugas).
-- **Langkah berikutnya** ditonjolkan.
+- **Langkah berikutnya** ditonjolkan, lengkap dengan tombol **Kirim ke minggu ini**.
 - Daftar milestone yang bisa dibuka-tutup, berisi tugas yang bisa dicentang. Sub-tugas dibuka lewat Detail Tugas (22).
-- Tombol tambah milestone, tambah tugas, dan **kirim ke minggu ini**.
+- Tombol tambah milestone dan tambah tugas.
 - Menu: ubah, tandai selesai, hapus.
-- Menghapus milestone atau kelompok juga menghapus tugas di dalamnya, setelah popup peringatan.
-- **Bentuk Daftar:** tugas tampil per kelompok beserta tenggatnya. Yang selesai tetap terlihat dan tercoret. Tidak ada Langkah berikutnya.
+- Menghapus milestone atau kelompok juga menghapus tugas di dalamnya, setelah popup peringatan (13-3).
+- **Bentuk Daftar:** tugas tampil per kelompok beserta tenggatnya. Yang selesai tetap terlihat dan tercoret. Tidak ada Langkah berikutnya dan Kirim ke minggu ini.
 
 ## Tab Habit
 
@@ -190,18 +193,20 @@ Tiga tipe habit, dibedakan dari tombolnya:
 ## Tab Karakter
 
 ### 17. Karakter
-- Gambar karakter, nama, class, level, batang XP.
-- Api semangat sekarang dan rekornya.
+- Nama dan class di header. Di bawahnya, bingkai level dengan lambang class dan garis XP. Ilustrasi karakter belum dibuat.
+- Empat angka di sekelilingnya: Api semangat, rekornya, jumlah tugas selesai, dan XP menuju level berikutnya.
 - Daily Quest hari ini.
+- Bagian Pengaturan, berisi semua menu di bawah ini.
 - Menu ke Pilih Class (18), Kategori (19), serta Akun dan Sinkronisasi (20).
-- Menu **Tampilan**: lembar bawah kecil untuk memilih tema Ikuti perangkat, Terang, atau Gelap. Rinciannya ada di [tema-ui.md](tema-ui.md).
+- Menu **Tampilan** (17-2): lembar bawah kecil untuk memilih tema Ikuti perangkat, Terang, atau Gelap. Rinciannya ada di [tema-ui.md](tema-ui.md).
 - Menu **Petunjuk**: membuat semua petunjuk pertama kali muncul lagi.
-- Menu **Tentang Aplikasi** (gambar 17-3): logo dengan tebasan pedang, nomor versi, pembuat, tautan kode sumber, dan lisensi komponen.
+- Menu **Tentang Aplikasi** (17-3): logo dengan tebasan pedang, nomor versi, kalimat singkat tentang aplikasi, pembuat (Naufal Marz), tautan kode sumber di GitHub, dan lisensi komponen.
 
 ### 18. Pilih Class
 - Empat kartu: Scholar, Warrior, Monk, Druid, dengan kategori tugas masing-masing.
 - Keuntungannya ditulis jelas: bonus XP 20% untuk tugas yang kategorinya sesuai.
-- Selama belum waktunya memilih, tampil "Novice" dan syaratnya. Lihat pertanyaan nomor 3 di bawah.
+- Sebelum level 5, kartunya redup dan tombolnya diganti tulisan "Terbuka di level 5". Selama itu class pengguna adalah Novice.
+- Class boleh diganti kapan saja.
 
 ### 19. Kategori
 - Empat kategori bawaan dan kategori buatan sendiri.
@@ -210,7 +215,7 @@ Tiga tipe habit, dibedakan dari tombolnya:
 ### 20. Akun dan Sinkronisasi
 - Nama dan email.
 - Status: "Semua tersimpan", "Menyinkronkan", atau "Offline, 3 perubahan menunggu".
-- Tombol Keluar. Jika semua sudah tersimpan, langsung keluar. Jika masih ada perubahan yang menunggu, muncul popup "3 perubahan belum tersimpan di server" dengan tombol utama Batal dan pilihan "Tetap keluar dan buang perubahan".
+- Tombol Keluar. Jika semua sudah tersimpan, langsung keluar. Jika masih ada perubahan yang menunggu, muncul popup (20-3) "3 perubahan belum tersimpan di server" dengan tombol utama Batal dan pilihan "Tetap keluar dan buang perubahan".
 
 ## Dipakai di semua tab
 
@@ -227,19 +232,45 @@ Tiga tipe habit, dibedakan dari tombolnya:
 - Tombol selesai dan hapus. Setelah dihapus, ada pilihan "Urungkan" beberapa detik.
 
 ### 23. Naik Level
-- Popup ucapan selamat dan level baru.
+- Popup ucapan selamat, level lama dan baru, serta hal baru yang terbuka.
+- Di level 5 ada tombol **Pilih Class** (18) dan **Nanti saja**. Di level lain tombolnya **Lanjut**.
 - XP biasa cukup muncul sebagai tulisan kecil "+25 XP", tanpa popup, agar tidak mengganggu.
+
+## Tampilan tanpa nomor
+
+### Splash screen
+Tampil sebentar setiap aplikasi dibuka: ikon, lalu nama aplikasi dengan tebasan pedang. Rinciannya ada di [logo.md](logo.md).
+
+### Petunjuk pertama kali
+Kotak penjelasan dengan panah ke bagian yang dimaksud, sementara bagian lain diredupkan. Masing-masing muncul sekali per akun:
+
+| Petunjuk | Muncul saat |
+| --- | --- |
+| Daily Quest (04-4) | Satu tugas selesai untuk pertama kali |
+| Questline (11-2) | Questline pertama kali dibuka |
+| Tiga jenis habit (14-2) | Tab Habit pertama kali dibuka |
+| Class (18-2) | Pilih Class pertama kali dibuka |
+
+Aturannya ada di [fitur.md](fitur.md), bagian Petunjuk pertama kali.
+
+### Easter egg
+Kejutan kecil yang jarang muncul dan tidak memberi XP. Dikerjakan paling akhir.
+- **Siluet hijau:** mengintip dari balik menu bawah, lalu bersembunyi lagi.
+- **Balon Peta Tersesat:** balon melayang di header Hari Ini (4). Kartu "Sahabat Peta" **hanya terbuka jika balonnya diketuk**. Jika dibiarkan, balon pergi sendiri.
+
+Aturan lengkapnya ada di [tema-ui.md](tema-ui.md), bagian Easter egg.
 
 ---
 
 ## Tampilan di web
 
 Layarnya sama, hanya susunannya menyesuaikan:
-- Menu bawah pindah ke sisi kiri.
+- Menu bawah pindah ke sisi kiri, dan bisa diperkecil jadi ikon saja.
 - Lembar bawah menjadi panel di sisi kanan.
 - Layar Minggu (8) menampilkan tujuh hari berdampingan.
+- Status sinkron dan tombol refresh selalu terlihat di kiri bawah.
 
-Wireframe utama dibuat untuk HP. Versi web cukup untuk layar 4, 8, dan 13, karena susunannya paling berbeda.
+Gambar utama dibuat untuk HP. Versi web hanya digambar untuk layar 4, 8, dan 13, karena susunannya paling berbeda.
 
 ## Keputusan Ryal (23 Desember 2026)
 

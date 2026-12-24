@@ -152,8 +152,15 @@ Penghormatan kecil untuk Tingle dari seri The Legend of Zelda. Ide dan gambarnya
 
 | Easter egg | Yang terlihat | Gambar |
 | --- | --- | --- |
-| Siluet hijau | Sosok berkepala runcing dan berhidung merah lembut mengintip dari balik menu bawah | [Terang](../../.eksplorasi-desain-ui/relik-v5-easter-egg-siluet-2.png), [gelap](../../.eksplorasi-desain-ui/relik-v5-gelap-siluet.png) |
-| Balon Peta Tersesat | Balon merah pembawa gulungan peta melayang di header Hari Ini. Jika diketuk, muncul kartu cerita dan gelar "Sahabat Peta" | [Terang](../../.eksplorasi-desain-ui/relik-v5-easter-egg.png), [gelap](../../.eksplorasi-desain-ui/relik-v5-gelap-balon.png) |
+| Siluet hijau | Sosok berkepala runcing dan berhidung merah lembut mengintip dari balik menu bawah | [Diam](../../mockup-hi-fi/easter-egg/siluet-mengintip.png), [animasi](../../mockup-hi-fi/easter-egg/siluet-animasi.gif) |
+| Balon Peta Tersesat | Balon merah pembawa gulungan peta melayang di header Hari Ini. Jika diketuk, muncul kartu cerita dan gelar "Sahabat Peta" | [Balon](../../mockup-hi-fi/easter-egg/balon-peta.png), [kartu](../../mockup-hi-fi/easter-egg/kartu-sahabat-peta.png), [animasi](../../mockup-hi-fi/easter-egg/balon-animasi.gif) |
+
+Versi gelapnya ada di folder `gelap/` di tempat yang sama.
+
+Usulan gerakannya:
+- **Siluet (sekitar 5 detik):** tangan muncul di tepi menu, kepala naik, menoleh ke kanan dan kiri, lalu cepat bersembunyi lagi.
+- **Balon:** melayang masuk dari kanan, bergoyang pelan, dan menunggu diketuk. Setelah diketuk, kartu cerita terbuka. Ketuk di mana saja untuk menutupnya. Kalau dibiarkan, balon pergi sendiri.
+- Kalau pengguna mematikan animasi di HP, keduanya tidak muncul.
 
 Usulan aturannya:
 - Muncul sesekali saja. Contoh untuk balon: peluang 1 dari 30 setiap aplikasi dibuka.

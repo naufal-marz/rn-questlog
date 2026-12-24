@@ -1,6 +1,8 @@
 # Mengabaikan semua file dengan ekstensi tertentu (gunakan tanda bintang *)
 *.log
 *.tmp
+*.gif
+!assets/**/*.gif
 
 # Mengabaikan seluruh isi folder (akhiri dengan tanda garis miring /)
 .idea/

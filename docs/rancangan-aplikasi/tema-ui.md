@@ -53,6 +53,33 @@ Folder `.eksplorasi-desain-ui` tidak ikut ke GitHub, jadi gambar hanya terlihat 
 
 Ikon di atas tombol beraksen memakai warna panel: putih gading di tema terang, arang di tema gelap. Di tema gelap, tombol besar memakai giok yang lebih redup supaya tidak silau.
 
+### Warna lembut di baris level
+
+Khusus untuk baris level di Hari Ini versi HP, supaya tugas lebih menonjol (permintaan Ryal, 25 Desember 2026):
+
+| Bagian | Terang | Gelap |
+| --- | --- | --- |
+| Ikon Api semangat | `#D98C80` | `#DDA093` |
+| Angka level, Api, dan Daily Quest | `#74797C` | `#B4B8B2` |
+| Nama Class | `#A48C56` | `#C9B587` |
+| Bingkai level | `#CDBB90` | `#8C7C56` |
+
+Garis XP memakai aksen utama yang dipudarkan: garis 2 dp dengan kepekatan 55%, titik 60%, dan sinar 40%.
+
+### Warna lingkaran tugas dan bagian Selesai
+
+Permintaan Ryal, 25 Desember 2026:
+
+| Bagian | Terang | Gelap |
+| --- | --- | --- |
+| Garis lingkaran, prioritas Tinggi | `#DB857C` | `#E8958A` |
+| Garis lingkaran, prioritas Sedang | `#E0A045` | `#E0A045` |
+| Garis lingkaran, Rendah dan tanpa prioritas | Garis emas biasa | Garis emas biasa |
+| Latar bagian Selesai | `#E7E8E8` | `#313534` |
+| Garis bagian Selesai | `#D3D5D6` | `#474C4B` |
+
+Setelah tugas selesai, lingkarannya terisi warna aksen seperti biasa. Di bagian Selesai, lingkarannya dipudarkan menjadi 62%, sedangkan tulisannya memakai warna teks kedua tanpa dipudarkan.
+
 ## Huruf
 
 - **Cinzel** untuk judul layar, nama bagian, nama class, dan angka level.
@@ -64,19 +91,24 @@ Ikon di atas tombol beraksen memakai warna panel: putih gading di tema terang, a
 | --- | --- |
 | Header | Tipis, sapuan cat air dengan tepi bawah tidak rata, dua garis emas, dan motif pusaran samar |
 | Panel | Kotak dengan garis tipis dan ukiran gulungan emas di empat sudut |
-| Panel Fokus | Lebih menonjol dari panel lain: bingkai emas ganda bersudut potong, sinar biru di sekelilingnya, corak segitiga relik, dan papan nama biru berisi "Fokus" serta jumlah yang selesai. Tulisan dan kotak centangnya lebih besar. Hanya dipakai untuk Fokus di Hari Ini |
-| Bingkai level | Segi delapan dengan garis emas dan corak segitiga di setiap sisi. Garis XP menyala mengikuti sisinya. Isinya lambang class dan angka level |
+| Panel Fokus | Lebih menonjol dari panel lain: bingkai emas ganda bersudut potong, sinar biru di sekelilingnya, corak segitiga relik, dan papan nama biru berisi "Fokus" serta jumlah yang selesai. Ukuran tulisannya sama dengan tugas biasa. Hanya dipakai untuk Fokus di Hari Ini |
+| Baris level | Satu baris pendek di bawah header Hari Ini versi HP: Api semangat di kiri, segi delapan kecil berisi angka level dengan nama Class dan garis XP di tengah, Daily Quest di kanan. Tanpa kotak dan tanpa angka XP |
+| Bingkai level | Dipakai di Karakter, Naik Level, dan Hari Ini versi web. Segi delapan dengan garis emas dan corak segitiga di setiap sisi. Garis XP menyala mengikuti sisinya. Isinya lambang class dan angka level |
 | Garis penghubung | Garis beraksen dengan sinar tipis, menghubungkan bingkai level dengan angka di sekitarnya |
 | Tombol + dan - (Ikrar) | Satu lempeng segi delapan memanjang: + di atas berwarna penuh, - di bawah. Ada permata kecil di sambungannya |
 | Tombol habit tunggal | Segi delapan kecil |
+| Tombol habit di Hari Ini (HP) | Bentuknya sama, ukurannya 68%. Area sentuhnya tetap dibuat lebih besar |
 | Keadaan tombol habit | Terisi biru berarti sudah ditekan hari ini. Terang dengan garis emas berarti belum |
+| Tombol dropdown sub-tugas (HP) | Kotak kecil bersudut potong berisi panah, di sisi kanan tugas yang punya sub-tugas. Panah ke bawah berarti tertutup. Sub-tugasnya berupa daftar polos tanpa latar warna |
+| Judul bagian (HP) | Nama bagian, garis, jumlah, dan panah kecil. Bisa diketuk untuk menciutkan isinya |
+| Tombol hapus di tugas | Hanya di web. Ikon tempat sampah kecil yang samar di sisi kanan tugas. Ikonnya menjadi terang saat mouse berada di atasnya |
 | Tombol tambah | Lingkaran di tengah menu bawah |
 | Tombol Lewati | Bingkai tipis bersudut potong tanpa warna isi, di kanan header. Terlihat bisa ditekan, tetapi tidak menyaingi tombol Lanjut |
 | Menu bawah | Warna panel, bukan warna header. Tab aktif ditandai garis dan titik menyala |
 | Menu samping (web) | Berwarna panel, isinya sama dengan menu bawah ditambah tombol Tambah tugas. Bisa diperkecil jadi ikon saja lewat tombol segi delapan di tepinya |
 | Garis progres | Datar seperti garis cahaya: jalur tipis warna emas pucat, garis beraksen dengan sinar muda di belakangnya, dan titik di ujungnya. Tanpa kilau di tengah supaya tidak terlihat 3D. Garis XP di bingkai level memakai gaya yang sama |
 
-Lempeng + dan - digabung supaya kartu habit tidak bertambah tinggi. Area sentuh tiap bagiannya dibuat lebih besar daripada gambarnya, agar tidak salah tekan.
+Lempeng + dan - digabung supaya terbaca sebagai satu tombol dengan dua pilihan. Bentuk ini tetap dipakai di Habit hari ini, yang tersusun sebagai daftar. Area sentuh tiap bagiannya dibuat lebih besar daripada gambarnya, agar tidak salah tekan.
 
 Ilustrasi karakter belum dibuat. Untuk saat ini class ditunjukkan dengan lambang, misalnya tunas untuk Novice.
 
@@ -85,7 +117,7 @@ Ilustrasi karakter belum dibuat. Untuk saat ini class ditunjukkan dengan lambang
 Ditetapkan Ryal, 24 Desember 2026. Contoh gambarnya: [04-3](../../mockup-hi-fi/section-b/04-3-hari-ini-tarik-refresh.png). Berlaku di semua layar yang bisa ditarik; daftarnya ada di [penjelasan-wireframe.md](../../wireframe/penjelasan-wireframe.md), bagian 04-3. Untuk letak penandanya, ikuti dokumen ini, karena di wireframe penandanya masih di bawah judul.
 
 **Yang harus terlihat**
-1. Saat layar ditarik, seluruh isinya ikut turun sedikit mengikuti jari: judul, kartu karakter, dan semua panel.
+1. Saat layar ditarik, seluruh isinya ikut turun sedikit mengikuti jari: judul, baris level, dan semua panel.
 2. Header cat air biru ikut bertambah tinggi, seolah catnya memanjang. Tidak boleh ada celah kosong di atas header.
 3. Ikon dan tulisan "Menyinkronkan..." masuk dari luar layar bagian atas, lalu berhenti di dalam header, di atas judul.
 4. Setelah selesai, penanda keluar lagi ke atas. Header dan isi layar kembali ke tempat semula dengan halus.
@@ -169,6 +201,51 @@ Status: **final**, ditetapkan Ryal pada 24 Desember 2026. Tujuannya memberi tahu
 - Di web, Flutter sendiri perlu diunduh dulu. Loading untuk saat itu harus ditulis dengan HTML dan CSS di `web/index.html`, karena komponen Flutter belum bisa tampil.
 - Loading menutupi waktu menunggu data. Kalau halaman lambat karena berat digambar, animasinya bisa ikut tersendat, jadi halamannya yang perlu diringankan.
 
+## Animasi tugas selesai
+
+Permintaan Ryal, 25 Desember 2026: tugas yang dicentang tercoret dulu dengan animasi, lalu pindah ke Selesai dengan halus, supaya tidak mengagetkan. Tugas di panel Fokus tetap di tempatnya.
+
+| Urutan | Lama |
+| --- | --- |
+| 1. Garis coret berjalan dari kiri ke kanan | 0,4 detik |
+| 2. Jeda | 0,2 detik |
+| 3. Baris melipat dan memudar, lalu hitungan Selesai bertambah | 0,3 detik |
+
+Ketiga angka ini ditetapkan Ryal dan menggantikan angka lama di kode (0,35, 0,6, dan 0,3 detik). [Contoh gerakannya](../../mockup-hi-fi/section-b/04-11-tugas-selesai-animasi.gif) dibuat sebelum angka ini ditetapkan, jadi belum memperlihatkan jedanya.
+
+## Gerakan di Hari Ini (HP)
+
+Disetujui Ryal, 25 Desember 2026. Kalau animasi dimatikan di perangkat, semuanya langsung berubah tanpa gerak.
+
+### Geser untuk hapus
+
+Contoh: [terang](../../mockup-hi-fi/section-b/04-6-geser-hapus-animasi.gif), [gelap](../../mockup-hi-fi/section-b/gelap/04-6-geser-hapus-animasi-gelap.gif).
+
+- Kartu digeser ke kiri. Awalnya ringan, makin lama makin berat, lalu mentok.
+- Kartu bergeser paling jauh 72 dp, saat jari sudah bergerak 150 dp. Rumusnya: `72 x (1 - (1 - u)^2)`, dengan `u` = gerak jari dibagi 150, paling besar 1.
+- HP bergetar ringan satu kali saat kartu mentok.
+- Kalau dilepas saat mentok, tugas terhapus: barisnya melipat, lalu muncul "Tugas dihapus" dengan tombol **Urungkan**. Kalau belum mentok, kartunya kembali ke tempat semula.
+- Warna di balik kartu makin gelap selama digeser: `#EBC3BC` di awal, `#CF8076` di 70% jarak, dan `#C46C60` saat mentok. Ikon tempat sampahnya merah tua `#8C241A`, makin jelas dan sedikit membesar saat mentok. Warnanya sama di tema terang dan gelap.
+
+### Menciutkan bagian
+
+Contoh: [terang](../../mockup-hi-fi/section-b/04-9-bagian-diciutkan-animasi.gif), [gelap](../../mockup-hi-fi/section-b/gelap/04-9-bagian-diciutkan-animasi-gelap.gif). Isinya melipat dan memudar sekitar 0,3 detik, dan panahnya berputar.
+
+### Header mengecil saat digulir
+
+Contoh: [terang](../../mockup-hi-fi/section-b/04-8-daftar-panjang-animasi.gif), [gelap](../../mockup-hi-fi/section-b/gelap/04-8-daftar-panjang-animasi-gelap.gif), [gambar diam](../../mockup-hi-fi/section-b/04-8-2-daftar-panjang-tengah.png).
+
+Perubahannya mengikuti jari selama 90 dp pertama, dan berbalik saat digulir kembali ke paling atas:
+
+| Bagian | Paling atas | Setelah digulir |
+| --- | --- | --- |
+| Baris level dan tanggal | Terlihat | Memudar sampai hilang |
+| Tinggi header | Sekitar 118 dp | Sekitar 84 dp |
+| Jari-jari kedua tombol | 18 dp | 14 dp |
+| Judul "Hari Ini" | 28, di tengah | 20, di kiri, tepat di sebelah tombol daftar |
+
+Tepi bawah header kecil tetap cat air yang tidak rata dan sebagian transparan. Jangan dibuat lurus.
+
 ## Animasi Perkenalan
 
 Disetujui Ryal, 24 Desember 2026. Contohnya: [terang](../../mockup-hi-fi/section-a/24-animasi-perkenalan.gif), [gelap](../../mockup-hi-fi/section-a/gelap/24-animasi-perkenalan-gelap.gif). Di GIF, halaman berganti sendiri dan lingkaran samar menandai ketukan jari. Di aplikasi, halaman hanya berganti jika pengguna menekan tombol, mengetuk titik, atau menggeser layar.
@@ -195,6 +272,8 @@ Nilai awal, bisa disesuaikan saat dicoba di HP:
 | Lama garis tergambar atau terisi | 0,55 sampai 0,8 detik |
 | Animasi keluar | 0,28 detik, bergeser 36 dp |
 | Titik aktif meluncur | 0,45 detik |
+
+**Versi web** ([contoh](../../mockup-hi-fi/section-a/w00-web-home-animasi.gif)): kelima isinya ada di halaman home. Gerakan khasnya sama, dan dimulai saat sekitar setengah bagian itu sudah masuk ke layar. Garis cahaya di tengah memanjang mengikuti guliran, dan nomor menyala saat garis sampai di sana. Tiap gerakan hanya diputar sekali. Di GIF, halaman menggulir sendiri supaya terlihat semuanya.
 
 Usulan tambahan yang belum ada di GIF:
 - Saat mundur, arah geser keluarnya dibalik ke kanan.

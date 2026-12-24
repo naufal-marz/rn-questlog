@@ -9,7 +9,7 @@ Status: semua layar HP sudah digambar pada 24 Desember 2026, dan disetujui Ryal 
 | Folder | Isi | Layar HP |
 |---|---|---|
 | `section-a` | Perkenalan (dengan animasi GIF), Masuk, Daftar | 8 |
-| `section-b` | Hari Ini, Rencanakan Hari Ini, Tambah Cepat, Detail Tugas | 9 |
+| `section-b` | Hari Ini, Rencanakan Hari Ini, Tambah Cepat, Detail Tugas | 20, ditambah 4 animasi GIF |
 | `section-c` | Weekly, Rencanakan Minggu, Review Minggu | 8 |
 | `section-d` | Questline | 11 |
 | `section-e` | Habit, Karakter, Tampilan, Tentang Aplikasi | 6 |
@@ -20,7 +20,13 @@ Status: semua layar HP sudah digambar pada 24 Desember 2026, dan disetujui Ryal 
 
 - Versi gelap ada di folder `gelap/` di dalam tiap section, juga di `loading` dan `easter-egg`.
 - `section-b` juga memuat satu contoh berbahasa Inggris.
-- `section-f` juga memuat 5 gambar web, termasuk satu contoh menu samping yang diperkecil. Web baru digambar versi terang. Versi gelapnya memakai warna gelap yang sama dengan HP.
+- Gambar web namanya diawali `w`, misalnya `w01-web-masuk.png`, dan disimpan bersama gambar HP. Ryal meminta semua layar web digambar per section, tema terang saja (24 Desember 2026). Section A sampai D sudah disetujui. Section E sudah digambar, dan Karakter versi web dicukupkan dulu oleh Ryal. Section F belum digambar.
+- Hari Ini versi web pindah dari `section-f` ke `section-b`: `w04-1` tanpa panel, dan `w22` dengan panel Detail Tugas.
+- Weekly versi web pindah dari `section-f` ke `section-c`, termasuk satu contoh menu samping yang diperkecil.
+- Detail Questline versi web (`w13`, `w13-2`) pindah dari `section-f` ke `section-d`.
+- Gambar di `easter-egg` dan `loading` masih memperlihatkan Hari Ini dengan bingkai level yang lama. Yang berlaku adalah gambar di `section-b`.
+- Hari Ini, Tambah Cepat, dan Detail Tugas versi web belum mengikuti perubahan HP tanggal 25 Desember 2026. Ryal menundanya.
+- Web baru digambar versi terang. Versi gelapnya memakai warna gelap yang sama dengan HP.
 
 ## Yang berbeda dari wireframe
 
@@ -28,6 +34,9 @@ Status: semua layar HP sudah digambar pada 24 Desember 2026, dan disetujui Ryal 
 |---|---|---|
 | 08, 08-2 Weekly | Judul bulan diganti rentang tanggal di header, dan tombol Review Minggu ditulis "Review" | Layar tidak penuh |
 | Semua layar | Warna hitam di wireframe menjadi warna aksen: biru di tema terang, hijau giok di tema gelap | Mengikuti tema |
+| 04 Hari Ini | Bingkai level besar diganti satu baris pendek di bawah header. Terlambat, Tugas lain, dan Habit hari ini menjadi satu bingkai dan bisa diciutkan. Menghapus dengan menggeser kartu, dan header mengecil saat digulir. Gambar tambahannya `04-5` sampai `04-11` | Permintaan Ryal, supaya fokus ke tugas |
+| 21 Tambah Cepat | Ada gambar tambahan `21-2`, saat tugas baru saja ditambahkan. Tulisannya di tengah. Ada pilihan Prioritas | Permintaan Ryal |
+| 22 Detail Tugas | Tombol besar di bawah menjadi Simpan. Tugas diselesaikan lewat lingkaran di kiri judul. Setelah selesai, tombolnya menjadi Selesai berwarna putih (`22-2`) | Permintaan Ryal |
 | 04-3 Tarik refresh | "Menyinkronkan..." masuk dari atas layar ke dalam header, bukan di bawah judul | Permintaan Ryal |
 | 08, 11 Weekly | Paket Persiapan dibuka lewat ikon daftar di kiri atas, dan ada ikon cari di kanan atas | Header Hari Ini dan Weekly sama |
 | 11 Questline | Tombol Buat Questline ada di bawah daftar | Mudah dijangkau jempol |
@@ -38,6 +47,7 @@ Status: semua layar HP sudah digambar pada 24 Desember 2026, dan disetujui Ryal 
 | 24-1 sampai 24-5 Perkenalan | Tombol Lanjut diganti baris bawah: tombol kiri, lima titik, tombol kanan. Ada animasi masuk dan keluar | Permintaan Ryal |
 | 17-3 Tentang Aplikasi | Layar baru, tidak ada di wireframe | Permintaan Ryal |
 | 02-2 Daftar | Popup password berwarna merah | Merah menandai isian yang perlu diperbaiki |
+| 03, 17, 17-3, 24-5 | Ada alamat versi web. Karakter jadi lebih panjang dari layar, jadi ada gambar tambahan `17-1` saat digulir | Permintaan Ryal |
 | 02 Daftar | Tidak memakai logo | Tempatnya dipakai kartu karakter dan empat isian |
 
 ## Yang belum digambar
@@ -48,5 +58,5 @@ Kondisi berikut hanya dijelaskan dengan tulisan. Saat dikerjakan, pakai bentuk p
 - **Keadaan kosong:** Questline tanpa isi (terlihat sebagian di balik petunjuk 11-2), dan pencarian yang tidak menemukan hasil.
 - **Pilih Class sebelum level 5.**
 - **Ajakan kecil:** Review Minggu di Hari Ini mulai Sabtu, dan "Rencanakan minggu dulu" di 05-2.
-- **Pesan singkat di bawah layar:** saat offline, dan "Urungkan" setelah menghapus tugas.
-- **Web:** Habit, Karakter, dan daftar Questline. Susunannya mengikuti versi HP.
+- **Pesan singkat di bawah layar:** saat offline. Bentuknya mengikuti pesan "Tugas dihapus" di `04-6-2`.
+- **Web:** section F, yaitu Papan Quest, Cari, Detail Habit, Class, Kategori, Akun, dan Naik Level. Untuk sementara susunannya mengikuti versi HP.

@@ -73,7 +73,7 @@ Masuk (1) <-> Daftar (2) -> Selamat Datang (3)
 
 **Kalau sudah punya akun:** setelah Masuk (1), langsung ke Hari Ini (4).
 
-**Di web:** mulai dari Masuk (1), tanpa Perkenalan Aplikasi.
+**Di web:** mulai dari [halaman home](daftar-layar.md#halaman-home-web), yang juga memuat isi perkenalan. Dari sana pilih Mulai gratis atau Daftar (2), atau Masuk (1). Setelah keluar akun, pengguna kembali ke halaman home.
 
 **Kalau tidak ada internet:** daftar dan masuk pertama kali butuh koneksi, jadi aplikasi menjelaskannya dan menyediakan tombol Coba lagi. Setelah masuk, aplikasi bisa dipakai offline.
 
@@ -99,18 +99,20 @@ Masuk (1) <-> Daftar (2) -> Selamat Datang (3)
 2. Tulis nama tugas, lalu simpan. Pilihan lain boleh dilewati.
 3. Kotak tetap terbuka untuk tugas berikutnya. Tutup jika selesai.
 
-Untuk melengkapi tugas, ketuk tugasnya dan buka Detail Tugas (22). Di sana tugas juga bisa dipecah menjadi sub-tugas, misalnya "Buat laporan" menjadi "cari referensi", "tulis draf", dan "rapikan".
+Untuk melengkapi tugas, ketuk tugasnya dan buka Detail Tugas (22). Di sana tugas juga bisa dipecah menjadi sub-tugas, misalnya "Buat laporan" menjadi "cari referensi", "tulis draf", dan "rapikan". Perubahan tersimpan otomatis. Ketuk **Simpan** untuk menutup lembarnya.
+
+**Kalau ingin menghapus tugas:** di HP, geser kartu tugas ke kiri sampai mentok lalu lepas. Di web, klik ikon tempat sampah di sisi kanan tugas. Keduanya juga bisa lewat tombol hapus di Detail Tugas. Ada pilihan "Urungkan" beberapa detik.
 
 ## Alur 4: Menyelesaikan tugas dan mendapat hadiah
 
-1. Centang tugas di layar mana pun.
+1. Centang tugas di layar mana pun. Di Detail Tugas, ketuk lingkaran di kiri judul. Nama tugas tercoret, lalu tugasnya pindah ke Selesai dengan halus.
 2. Muncul "+25 XP" (sesuai kesulitan) dan batang XP bertambah.
 3. Tugas ketiga hari itu menyelesaikan Daily Quest: bonus XP dan Api semangat bertambah.
 4. Jika XP cukup, muncul Naik Level (23). Lanjutannya ada di Alur 10.
 
-**Kalau punya sub-tugas:** centang satu per satu di Detail Tugas (22). Setelah semuanya selesai, aplikasi menawarkan untuk menyelesaikan tugasnya. XP diberikan saat itu.
+**Kalau punya sub-tugas:** centang satu per satu di Detail Tugas (22), atau di HP lewat tombol dropdown di kartu tugasnya. Setelah semuanya selesai, aplikasi menawarkan untuk menyelesaikan tugasnya. XP diberikan saat itu.
 
-**Kalau salah centang:** centang bisa dibatalkan, dan XP-nya ikut ditarik kembali.
+**Kalau salah centang:** buka bagian Selesai, lalu ketuk lingkaran tugasnya lagi. XP-nya ikut ditarik kembali.
 
 ## Alur 5: Merencanakan minggu
 

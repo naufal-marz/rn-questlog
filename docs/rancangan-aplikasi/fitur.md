@@ -20,7 +20,9 @@ Tahap 2 grandplan. Rancangan fitur selesai didiskusikan (23 Desember 2026); rinc
 - Tambah Cepat: ketik judul, lalu pilih hari dan kategori lewat tombol. **Ditunda:** mengenali ketikan seperti "rapat besok".
 - Susunan questline: questline, milestone, tugas, lalu sub-tugas. Ada batang kemajuan, tanpa bagan jadwal. Review mingguan berupa daftar dan angka, tanpa grafik.
 
-**Pertama kali dibuka di Android:** ada perkenalan aplikasi sebelum layar masuk atau daftar.
+**Pertama kali dibuka** (diperbarui 24 Desember 2026)
+- Di Android: ada perkenalan aplikasi sebelum layar masuk atau daftar.
+- Di web: ada halaman home yang juga memuat isi perkenalan itu. Halaman ini tampil selama belum ada akun yang masuk. Rinciannya di [daftar-layar.md](daftar-layar.md), bagian Halaman home web.
 
 ## Akun dan data
 
@@ -38,6 +40,7 @@ Keputusan Ryal, 24 Desember 2026.
 - Data yang sama tampil di Android dan web selama memakai akun yang sama.
 - Tiap akun hanya bisa melihat dan mengubah datanya sendiri. Data antar pengguna tidak boleh tercampur.
 - Kedua hal ini menjadi nilai tambah untuk tugas kuliah, jadi perlu diuji dan ditunjukkan saat demo: satu akun di dua perangkat, lalu dua akun yang berbeda.
+- Alamat versi web ditampilkan di empat tempat dalam aplikasi Android, supaya dosen tahu versi web-nya ada walaupun hanya menerima APK. Rinciannya di [daftar-layar.md](daftar-layar.md), bagian Alamat versi web.
 
 ## Template Quest
 
@@ -87,6 +90,7 @@ Disetujui Ryal, 24 Desember 2026. Idenya seperti tutorial di video game: petunju
 | Questline | Membuka subtab Questline | "Questline: kumpulan tugas untuk satu tujuan. Pilih Bertahap untuk tahap berurutan, atau Daftar untuk kelompok bebas." |
 | Tiga jenis habit | Membuka tab Habit | "Jenisnya menentukan tombol yang kamu tekan," lalu Latihan, Ikrar, dan Godaan beserta tombolnya |
 | Daily Quest | Menyelesaikan satu tugas | "Selesaikan 3 tugas hari ini untuk bonus 30 XP dan menjaga Api semangat." |
+| Geser untuk hapus (HP) | Membuka Hari Ini setelah petunjuk Daily Quest pernah tampil. Dilewati kalau sudah pernah menggeser | "Geser tugas ke kiri untuk menghapusnya. Salah geser? Ketuk Urungkan yang muncul di bawah." |
 | Class | Membuka Pilih Class | "Class memberi bonus XP 20% untuk tugas yang kategorinya sesuai. Boleh diganti kapan saja." |
 
 - Hanya satu petunjuk yang tampil dalam satu waktu.

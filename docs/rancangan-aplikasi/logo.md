@@ -12,7 +12,7 @@ Tulisannya dibuat dari Cinzel, font judul aplikasi, lalu beberapa hurufnya digam
 
 | Berkas (`mockup-hi-fi/logo/`) | Dipakai untuk |
 |---|---|
-| `logo-utama` | Header web, dokumen, laporan |
+| `logo-utama` | Header web (termasuk halaman home), dokumen, laporan |
 | `logo-judul-di-bawah` | Tempat yang tinggi dan sempit |
 | `tulisan-utama` | Tempat yang sudah menampilkan lambang |
 | `logo-tebasan` | Momen istimewa, lihat daftar di bawah |

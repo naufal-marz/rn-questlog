@@ -67,36 +67,37 @@ Jika hari ini belum punya tugas, yang tampil adalah 04-2 (kosong).
 
 ### 04-1 Hari Ini: terisi
 
-Mockup: [terang](../mockup-hi-fi/section-b/04-1-hari-ini-terisi.png), [gelap](../mockup-hi-fi/section-b/gelap/04-1-hari-ini-terisi-gelap.png)
+Mockup: [terang](../mockup-hi-fi/section-b/04-1-hari-ini-terisi.png), [gelap](../mockup-hi-fi/section-b/gelap/04-1-hari-ini-terisi-gelap.png), [web](../mockup-hi-fi/section-b/w04-1-web-hari-ini.png)
 
 - **Fungsi:** menjawab "apa yang harus aku kerjakan sekarang?"
-- **Fokus:** daftar Fokus, maksimal 3 tugas terpenting, diletakkan paling atas setelah kartu karakter.
+- **Fokus:** daftar Fokus, maksimal 3 tugas terpenting, diletakkan paling atas setelah baris level.
 - **Isi:**
   - Judul, dengan ikon daftar (buka lagi Rencanakan Hari Ini) dan ikon cari.
   - Kartu karakter: level, XP, Api semangat, Daily Quest. Dibuat ringkas supaya memotivasi tanpa mengalahkan tugas.
   - Fokus, Terlambat, Tugas lain, Habit hari ini, dan Selesai yang terlipat.
-- **Alur:** centang kotak untuk menyelesaikan, ketuk nama tugas untuk melihat detail, tekan + atau - pada habit. Pada Ikrar, tombol + berada di atas tombol -, sama seperti di layar 14.
+- **Di mockup:** kartu karakter menjadi satu baris pendek tanpa angka XP: Api semangat, level dan Class, lalu Daily Quest. Terlambat, Tugas lain, dan Habit hari ini berada dalam satu bingkai, dan masing-masing bisa diciutkan. Tidak ada "Lihat semua".
+- **Alur:** centang kotak untuk menyelesaikan, ketuk nama tugas untuk melihat detail, geser kartunya ke kiri untuk menghapus, ketuk tombol dropdown untuk melihat sub-tugas, tekan + atau - pada habit. Pada Ikrar, tombol + berada di atas tombol -, sama seperti di layar 14.
 - **Koneksi:**
   - Datang dari 05-3, atau dari tombol Lewati.
   - Tugas ke 22, tombol + ke 21, ikon daftar ke 05-1.
   - Tarik judul "Hari Ini" ke bawah ke 04-3.
-  - Label "Skripsi" ke 13 Detail Questline, kartu karakter ke 17, ikon cari ke 7, "Lihat semua" ke 14.
+  - Label "Skripsi" ke 13 Detail Questline, kartu karakter ke 17, ikon cari ke 7.
 - **Kondisi khusus:** bagian Terlambat hilang jika tidak ada tugas telat. Jika isinya lebih panjang dari layar, daftar bisa digulir, sedangkan menu bawah dan tombol + tetap di tempat.
 
 ### 04-2 Hari Ini: kosong
 
-Mockup: [terang](../mockup-hi-fi/section-b/04-2-hari-ini-kosong.png), [gelap](../mockup-hi-fi/section-b/gelap/04-2-hari-ini-kosong-gelap.png)
+Mockup: [terang](../mockup-hi-fi/section-b/04-2-hari-ini-kosong.png), [gelap](../mockup-hi-fi/section-b/gelap/04-2-hari-ini-kosong-gelap.png), [web](../mockup-hi-fi/section-b/w04-2-web-hari-ini-kosong.png)
 
 - **Fungsi:** membantu pengguna yang bingung harus mulai dari mana.
 - **Fokus:** pertanyaan "Apa satu hal terpenting hari ini?"
 - **Isi:** pertanyaan pemandu, isian satu tugas, tombol Rencanakan Hari Ini, dan tombol Ambil dari Papan Quest.
 - **Alur:** pilih salah satu dari tiga jalan: tulis satu tugas, dipandu langkah demi langkah, atau ambil quest ringan untuk hari ini.
 - **Koneksi:** isian ke 21, Rencanakan Hari Ini ke 05-1, Ambil dari Papan Quest ke 6 (Paket Harian).
-- **Kondisi khusus:** contoh ini memakai pengguna baru (level 1, 0 XP).
+- **Kondisi khusus:** contoh ini memakai pengguna baru (level 1, 0 XP). Di mockup, angka XP tidak ditulis.
 
 ### 04-3 Hari Ini: tarik untuk refresh
 
-Mockup: [terang](../mockup-hi-fi/section-b/04-3-hari-ini-tarik-refresh.png), [gelap](../mockup-hi-fi/section-b/gelap/04-3-hari-ini-tarik-refresh-gelap.png)
+Mockup: [terang](../mockup-hi-fi/section-b/04-3-hari-ini-tarik-refresh.png), [gelap](../mockup-hi-fi/section-b/gelap/04-3-hari-ini-tarik-refresh-gelap.png), [web](../mockup-hi-fi/section-b/w04-3-web-menyinkronkan.png)
 
 **Di mockup:** "Menyinkronkan..." masuk dari atas layar ke dalam header, bukan di bawah judul. Lihat [tema-ui.md](../docs/rancangan-aplikasi/tema-ui.md).
 
@@ -113,7 +114,7 @@ Mockup: [terang](../mockup-hi-fi/section-b/04-3-hari-ini-tarik-refresh.png), [ge
 
 ### 04-4 Petunjuk: Daily Quest
 
-Mockup: [terang](../mockup-hi-fi/section-b/04-4-petunjuk-daily-quest.png), [gelap](../mockup-hi-fi/section-b/gelap/04-4-petunjuk-daily-quest-gelap.png)
+Mockup: [terang](../mockup-hi-fi/section-b/04-4-petunjuk-daily-quest.png), [gelap](../mockup-hi-fi/section-b/gelap/04-4-petunjuk-daily-quest-gelap.png), [web](../mockup-hi-fi/section-b/w04-4-web-petunjuk-daily-quest.png)
 
 - **Fungsi:** menjelaskan Daily Quest tepat setelah pengguna merasakan tugas pertamanya selesai.
 - **Fokus:** kotak putih dengan panah ke kartu karakter yang disorot, karena angka Daily Quest ada di kartu itu.
@@ -122,9 +123,24 @@ Mockup: [terang](../mockup-hi-fi/section-b/04-4-petunjuk-daily-quest.png), [gela
 - **Koneksi:** Mengerti ke 04-1. Di aplikasi, petunjuk ini muncul sendiri. Di prototype, pilih layar ini lalu tekan Present.
 - **Kondisi khusus:** hanya muncul sekali per akun, setelah satu tugas selesai untuk pertama kali. Karena itu, latarnya menunjukkan pengguna baru: level 1, 25 / 50 XP, dan Daily Quest 1/3.
 
+### 04-5 sampai 04-11: tambahan di mockup
+
+Tidak ada di wireframe Figma. Ditambahkan di mockup atas permintaan Ryal, 25 Desember 2026, khusus HP. Aturan lengkapnya ada di [tema-ui.md](../docs/rancangan-aplikasi/tema-ui.md), bagian "Gerakan di Hari Ini".
+
+| Gambar | Yang diperlihatkan |
+| --- | --- |
+| 04-5 [terang](../mockup-hi-fi/section-b/04-5-sub-tugas-terbuka.png), [gelap](../mockup-hi-fi/section-b/gelap/04-5-sub-tugas-terbuka-gelap.png) | Sub-tugas dibuka lewat tombol dropdown |
+| 04-6 [terang](../mockup-hi-fi/section-b/04-6-geser-hapus.png), [gelap](../mockup-hi-fi/section-b/gelap/04-6-geser-hapus-gelap.png), [animasi](../mockup-hi-fi/section-b/04-6-geser-hapus-animasi.gif) | Kartu digeser ke kiri untuk menghapus |
+| 04-6-2 [terang](../mockup-hi-fi/section-b/04-6-2-tugas-dihapus.png), [gelap](../mockup-hi-fi/section-b/gelap/04-6-2-tugas-dihapus-gelap.png) | Pesan "Tugas dihapus" dengan tombol Urungkan |
+| 04-7 [terang](../mockup-hi-fi/section-b/04-7-petunjuk-geser-hapus.png), [gelap](../mockup-hi-fi/section-b/gelap/04-7-petunjuk-geser-hapus-gelap.png) | Petunjuk pertama kali untuk menggeser |
+| 04-8 [terang](../mockup-hi-fi/section-b/04-8-daftar-panjang-atas.png), [gelap](../mockup-hi-fi/section-b/gelap/04-8-daftar-panjang-atas-gelap.png), [tengah](../mockup-hi-fi/section-b/04-8-2-daftar-panjang-tengah.png), [bawah](../mockup-hi-fi/section-b/04-8-3-daftar-panjang-bawah.png), [animasi](../mockup-hi-fi/section-b/04-8-daftar-panjang-animasi.gif) | Daftar panjang yang digulir, dengan header yang mengecil |
+| 04-9 [terang](../mockup-hi-fi/section-b/04-9-bagian-diciutkan.png), [gelap](../mockup-hi-fi/section-b/gelap/04-9-bagian-diciutkan-gelap.png), [animasi](../mockup-hi-fi/section-b/04-9-bagian-diciutkan-animasi.gif) | Bagian yang diciutkan |
+| 04-10 [terang](../mockup-hi-fi/section-b/04-10-selesai-terbuka.png), [gelap](../mockup-hi-fi/section-b/gelap/04-10-selesai-terbuka-gelap.png) | Bagian Selesai saat dibuka |
+| 04-11 [animasi](../mockup-hi-fi/section-b/04-11-tugas-selesai-animasi.gif) | Tugas tercoret lalu pindah ke Selesai |
+
 ### 05-1 Rencanakan Hari Ini: bereskan kemarin
 
-Mockup: [terang](../mockup-hi-fi/section-b/05-1-bereskan-kemarin.png), [gelap](../mockup-hi-fi/section-b/gelap/05-1-bereskan-kemarin-gelap.png)
+Mockup: [terang](../mockup-hi-fi/section-b/05-1-bereskan-kemarin.png), [gelap](../mockup-hi-fi/section-b/gelap/05-1-bereskan-kemarin-gelap.png), [web](../mockup-hi-fi/section-b/w05-1-web-bereskan-kemarin.png)
 
 - **Fungsi:** memastikan tugas kemarin tidak tercecer.
 - **Fokus:** tiga pilihan di setiap tugas: Hari ini, Pindah hari, atau Hapus.
@@ -135,7 +151,7 @@ Mockup: [terang](../mockup-hi-fi/section-b/05-1-bereskan-kemarin.png), [gelap](.
 
 ### 05-2 Rencanakan Hari Ini: pilih tugas
 
-Mockup: [terang](../mockup-hi-fi/section-b/05-2-pilih-tugas.png), [gelap](../mockup-hi-fi/section-b/gelap/05-2-pilih-tugas-gelap.png)
+Mockup: [terang](../mockup-hi-fi/section-b/05-2-pilih-tugas.png), [gelap](../mockup-hi-fi/section-b/gelap/05-2-pilih-tugas-gelap.png), [web](../mockup-hi-fi/section-b/w05-2-web-pilih-tugas.png)
 
 - **Fungsi:** memilih tugas hari ini dari rencana minggu, bukan mengarang dari nol.
 - **Fokus:** kotak centang pada daftar "Dari rencana minggu ini".
@@ -146,7 +162,7 @@ Mockup: [terang](../mockup-hi-fi/section-b/05-2-pilih-tugas.png), [gelap](../moc
 
 ### 05-3 Rencanakan Hari Ini: pilih fokus
 
-Mockup: [terang](../mockup-hi-fi/section-b/05-3-pilih-fokus.png), [gelap](../mockup-hi-fi/section-b/gelap/05-3-pilih-fokus-gelap.png)
+Mockup: [terang](../mockup-hi-fi/section-b/05-3-pilih-fokus.png), [gelap](../mockup-hi-fi/section-b/gelap/05-3-pilih-fokus-gelap.png), [web](../mockup-hi-fi/section-b/w05-3-web-pilih-fokus.png)
 
 - **Fungsi:** memilih maksimal 3 tugas terpenting.
 - **Fokus:** nomor 1, 2, 3 yang muncul sesuai urutan ketukan.
@@ -157,24 +173,25 @@ Mockup: [terang](../mockup-hi-fi/section-b/05-3-pilih-fokus.png), [gelap](../moc
 
 ### 21 Tambah Cepat
 
-Mockup: [terang](../mockup-hi-fi/section-b/21-tambah-cepat.png), [gelap](../mockup-hi-fi/section-b/gelap/21-tambah-cepat-gelap.png)
+Mockup: [terang](../mockup-hi-fi/section-b/21-tambah-cepat.png), [gelap](../mockup-hi-fi/section-b/gelap/21-tambah-cepat-gelap.png), [web](../mockup-hi-fi/section-b/w21-web-tambah-cepat.png), [setelah ditambahkan](../mockup-hi-fi/section-b/21-2-tugas-ditambahkan.png)
 
 - **Fungsi:** mencatat tugas dalam beberapa detik sebelum lupa.
 - **Fokus:** isian judul. Keyboard langsung terbuka.
-- **Isi:** isian judul, tombol simpan, dan pilihan hari, tenggat, kategori, kesulitan, serta questline.
+- **Isi:** isian judul, tombol simpan, dan pilihan hari, tenggat, kategori, kesulitan, serta questline. Di mockup ada juga prioritas.
 - **Alur:** ketik judul, tekan simpan. Kotak tetap terbuka untuk tugas berikutnya.
 - **Koneksi:** dibuka dari tombol + di semua tab, kecuali Habit. Ketuk bagian redup untuk menutup dan kembali ke layar sebelumnya.
 - **Kondisi khusus:** hanya judul yang wajib. Tombol simpan tidak aktif selama judul kosong. "Hari ini" terpilih otomatis jika dibuka dari Hari Ini. Tenggat awalnya kosong, dan berbeda dari hari dikerjakan.
 
 ### 22 Detail Tugas
 
-Mockup: [terang](../mockup-hi-fi/section-b/22-detail-tugas.png), [gelap](../mockup-hi-fi/section-b/gelap/22-detail-tugas-gelap.png)
+Mockup: [terang](../mockup-hi-fi/section-b/22-detail-tugas.png), [gelap](../mockup-hi-fi/section-b/gelap/22-detail-tugas-gelap.png), [web](../mockup-hi-fi/section-b/w22-web-detail-tugas.png)
 
 - **Fungsi:** melengkapi tugas dan memecahnya menjadi langkah kecil.
 - **Fokus:** judul dan daftar sub-tugas.
 - **Isi:** judul, sub-tugas dengan batang kemajuan, lalu hari dikerjakan, tenggat, prioritas, kesulitan, kategori, questline, dan catatan.
 - **Alur:** centang sub-tugas satu per satu, geser untuk mengubah urutan, ketuk rincian untuk mengubahnya. XP diberikan saat tugas utamanya ditandai selesai.
-- **Koneksi:** dibuka dari tugas mana pun. Questline ke 13, Kategori ke 19, Tandai selesai ke 04-1, tanda silang kembali ke layar sebelumnya.
+- **Di mockup:** tombol besar di bawah adalah Simpan, yang menutup lembar. Setelah tugas ditandai selesai, tombolnya menjadi Selesai berwarna putih ([gambar](../mockup-hi-fi/section-b/22-2-detail-tugas-selesai.png)). Perubahan sudah tersimpan otomatis. Tugas diselesaikan lewat lingkaran di kiri judul.
+- **Koneksi:** dibuka dari tugas mana pun. Questline ke 13, Kategori ke 19, Simpan ke 04-1, tanda silang kembali ke layar sebelumnya.
 - **Kondisi khusus:** jika semua sub-tugas selesai, aplikasi menawarkan untuk menandai tugasnya selesai. Setelah menghapus tugas, ada pilihan Urungkan beberapa detik.
 
 ### Catatan section B
@@ -205,7 +222,7 @@ Setelah review, pengguna langsung ke 09-2. Langkah 09-1 dilewati karena sisa min
 
 ### 08 Minggu
 
-Mockup: [terang](../mockup-hi-fi/section-c/08-minggu.png), [gelap](../mockup-hi-fi/section-c/gelap/08-minggu-gelap.png)
+Mockup: [terang](../mockup-hi-fi/section-c/08-minggu.png), [gelap](../mockup-hi-fi/section-c/gelap/08-minggu-gelap.png), [web](../mockup-hi-fi/section-c/w08-web-minggu.png)
 
 **Di mockup:** bulan diganti rentang tanggal di header. Paket Persiapan pindah ke ikon daftar di kiri atas, dan kanan atas berisi ikon cari (ke 07). Tombol Review Minggu ditulis "Review".
 
@@ -225,7 +242,7 @@ Mockup: [terang](../mockup-hi-fi/section-c/08-minggu.png), [gelap](../mockup-hi-
 
 ### 08-2 Minggu: digeser ke minggu depan
 
-Mockup: [terang](../mockup-hi-fi/section-c/08-2-minggu-depan.png), [gelap](../mockup-hi-fi/section-c/gelap/08-2-minggu-depan-gelap.png)
+Mockup: [terang](../mockup-hi-fi/section-c/08-2-minggu-depan.png), [gelap](../mockup-hi-fi/section-c/gelap/08-2-minggu-depan-gelap.png), [web](../mockup-hi-fi/section-c/w08-2-web-minggu-depan.png)
 
 - **Fungsi:** menunjukkan tampilan setelah deretan tanggal digeser satu minggu.
 - **Fokus:** tanggal 28 sampai 3, dan ajakan memilih fokus.
@@ -236,7 +253,7 @@ Mockup: [terang](../mockup-hi-fi/section-c/08-2-minggu-depan.png), [gelap](../mo
 
 ### 09-1 Rencanakan Minggu: sisa minggu lalu
 
-Mockup: [terang](../mockup-hi-fi/section-c/09-1-sisa-minggu-lalu.png), [gelap](../mockup-hi-fi/section-c/gelap/09-1-sisa-minggu-lalu-gelap.png)
+Mockup: [terang](../mockup-hi-fi/section-c/09-1-sisa-minggu-lalu.png), [gelap](../mockup-hi-fi/section-c/gelap/09-1-sisa-minggu-lalu-gelap.png), [web](../mockup-hi-fi/section-c/w09-1-web-sisa-minggu-lalu.png)
 
 - **Fungsi:** memulai minggu tanpa membawa tugas yang terlupakan.
 - **Fokus:** tiga pilihan di setiap tugas: Minggu ini, Simpan dulu, atau Hapus.
@@ -247,7 +264,7 @@ Mockup: [terang](../mockup-hi-fi/section-c/09-1-sisa-minggu-lalu.png), [gelap](.
 
 ### 09-2 Rencanakan Minggu: pilih fokus
 
-Mockup: [terang](../mockup-hi-fi/section-c/09-2-pilih-fokus.png), [gelap](../mockup-hi-fi/section-c/gelap/09-2-pilih-fokus-gelap.png)
+Mockup: [terang](../mockup-hi-fi/section-c/09-2-pilih-fokus.png), [gelap](../mockup-hi-fi/section-c/gelap/09-2-pilih-fokus-gelap.png), [web](../mockup-hi-fi/section-c/w09-2-web-pilih-fokus.png)
 
 - **Fungsi:** menentukan hal yang harus beres minggu ini.
 - **Fokus:** nomor 1, 2, 3 pada pilihan. Caranya sama dengan memilih fokus harian (05-3), supaya pengguna tidak perlu belajar lagi.
@@ -258,7 +275,7 @@ Mockup: [terang](../mockup-hi-fi/section-c/09-2-pilih-fokus.png), [gelap](../moc
 
 ### 09-3 Rencanakan Minggu: sebar ke hari
 
-Mockup: [terang](../mockup-hi-fi/section-c/09-3-sebar-ke-hari.png), [gelap](../mockup-hi-fi/section-c/gelap/09-3-sebar-ke-hari-gelap.png)
+Mockup: [terang](../mockup-hi-fi/section-c/09-3-sebar-ke-hari.png), [gelap](../mockup-hi-fi/section-c/gelap/09-3-sebar-ke-hari-gelap.png), [web](../mockup-hi-fi/section-c/w09-3-web-sebar-ke-hari.png)
 
 - **Fungsi:** memberi hari untuk setiap tugas.
 - **Fokus:** tugas yang sedang dipilih (hitam) dan tempat menaruhnya (garis putus-putus).
@@ -269,7 +286,7 @@ Mockup: [terang](../mockup-hi-fi/section-c/09-3-sebar-ke-hari.png), [gelap](../m
 
 ### 10-1 Review Minggu: yang selesai
 
-Mockup: [terang](../mockup-hi-fi/section-c/10-1-yang-selesai.png), [gelap](../mockup-hi-fi/section-c/gelap/10-1-yang-selesai-gelap.png)
+Mockup: [terang](../mockup-hi-fi/section-c/10-1-yang-selesai.png), [gelap](../mockup-hi-fi/section-c/gelap/10-1-yang-selesai-gelap.png), [web](../mockup-hi-fi/section-c/w10-1-web-yang-selesai.png)
 
 - **Fungsi:** menunjukkan hasil kerja seminggu, supaya pengguna merasa ada kemajuan.
 - **Fokus:** tiga angka besar: tugas selesai, XP, dan Daily Quest.
@@ -280,7 +297,7 @@ Mockup: [terang](../mockup-hi-fi/section-c/10-1-yang-selesai.png), [gelap](../mo
 
 ### 10-2 Review Minggu: yang tertunda
 
-Mockup: [terang](../mockup-hi-fi/section-c/10-2-yang-tertunda.png), [gelap](../mockup-hi-fi/section-c/gelap/10-2-yang-tertunda-gelap.png)
+Mockup: [terang](../mockup-hi-fi/section-c/10-2-yang-tertunda.png), [gelap](../mockup-hi-fi/section-c/gelap/10-2-yang-tertunda-gelap.png), [web](../mockup-hi-fi/section-c/w10-2-web-yang-tertunda.png)
 
 - **Fungsi:** memutuskan nasib tugas yang belum selesai.
 - **Fokus:** tiga pilihan di setiap tugas: Minggu depan, Simpan dulu, atau Hapus.
@@ -291,7 +308,7 @@ Mockup: [terang](../mockup-hi-fi/section-c/10-2-yang-tertunda.png), [gelap](../m
 
 ### 10-3 Review Minggu: rekap habit
 
-Mockup: [terang](../mockup-hi-fi/section-c/10-3-rekap-habit.png), [gelap](../mockup-hi-fi/section-c/gelap/10-3-rekap-habit-gelap.png)
+Mockup: [terang](../mockup-hi-fi/section-c/10-3-rekap-habit.png), [gelap](../mockup-hi-fi/section-c/gelap/10-3-rekap-habit-gelap.png), [web](../mockup-hi-fi/section-c/w10-3-web-rekap-habit.png)
 
 - **Fungsi:** melihat kebiasaan seminggu dan menutup review.
 - **Fokus:** hasil tiap habit, lalu bonus XP.
@@ -344,7 +361,7 @@ Langkah 12-2 sama untuk kedua bentuk, jadi hanya digambar sekali. Di prototype, 
 
 ### 11 Questline
 
-Mockup: [terang](../mockup-hi-fi/section-d/11-questline.png), [gelap](../mockup-hi-fi/section-d/gelap/11-questline-gelap.png)
+Mockup: [terang](../mockup-hi-fi/section-d/11-questline.png), [gelap](../mockup-hi-fi/section-d/gelap/11-questline-gelap.png), [web](../mockup-hi-fi/section-d/w11-web-questline.png)
 
 **Di mockup:** tombol Buat Questline ada di bawah daftar, bukan di kanan atas.
 
@@ -361,7 +378,7 @@ Mockup: [terang](../mockup-hi-fi/section-d/11-questline.png), [gelap](../mockup-
 
 ### 11-2 Petunjuk: Questline
 
-Mockup: [terang](../mockup-hi-fi/section-d/11-2-petunjuk-questline.png), [gelap](../mockup-hi-fi/section-d/gelap/11-2-petunjuk-questline-gelap.png)
+Mockup: [terang](../mockup-hi-fi/section-d/11-2-petunjuk-questline.png), [gelap](../mockup-hi-fi/section-d/gelap/11-2-petunjuk-questline-gelap.png), [web](../mockup-hi-fi/section-d/w11-2-web-petunjuk-questline.png)
 
 - **Fungsi:** menjelaskan apa itu questline dan dua bentuknya, sebelum pengguna membuat yang pertama.
 - **Fokus:** kotak putih dengan panah ke pilihan Questline yang disorot.
@@ -372,7 +389,7 @@ Mockup: [terang](../mockup-hi-fi/section-d/11-2-petunjuk-questline.png), [gelap]
 
 ### 12-1 Buat Questline: tujuan
 
-Mockup: [terang](../mockup-hi-fi/section-d/12-1-tujuan.png), [gelap](../mockup-hi-fi/section-d/gelap/12-1-tujuan-gelap.png)
+Mockup: [terang](../mockup-hi-fi/section-d/12-1-tujuan.png), [gelap](../mockup-hi-fi/section-d/gelap/12-1-tujuan-gelap.png), [web](../mockup-hi-fi/section-d/w12-1-web-tujuan.png)
 
 - **Fungsi:** menetapkan hasil akhir dan memilih bentuk sebelum memikirkan caranya.
 - **Fokus:** pertanyaan "Apa hasil akhirnya?"
@@ -383,7 +400,7 @@ Mockup: [terang](../mockup-hi-fi/section-d/12-1-tujuan.png), [gelap](../mockup-h
 
 ### 12-2 Buat Questline: tenggat
 
-Mockup: [terang](../mockup-hi-fi/section-d/12-2-tenggat.png), [gelap](../mockup-hi-fi/section-d/gelap/12-2-tenggat-gelap.png)
+Mockup: [terang](../mockup-hi-fi/section-d/12-2-tenggat.png), [gelap](../mockup-hi-fi/section-d/gelap/12-2-tenggat-gelap.png), [web](../mockup-hi-fi/section-d/w12-2-web-tenggat.png)
 
 - **Fungsi:** memberi batas waktu pada questline.
 - **Fokus:** kalender, dengan tanggal terpilih di dalam lingkaran hitam.
@@ -394,7 +411,7 @@ Mockup: [terang](../mockup-hi-fi/section-d/12-2-tenggat.png), [gelap](../mockup-
 
 ### 12-3 Buat Questline: milestone
 
-Mockup: [terang](../mockup-hi-fi/section-d/12-3-milestone.png), [gelap](../mockup-hi-fi/section-d/gelap/12-3-milestone-gelap.png)
+Mockup: [terang](../mockup-hi-fi/section-d/12-3-milestone.png), [gelap](../mockup-hi-fi/section-d/gelap/12-3-milestone-gelap.png), [web](../mockup-hi-fi/section-d/w12-3-web-milestone.png)
 
 - **Fungsi:** memecah questline menjadi 2 sampai 5 tahap besar.
 - **Fokus:** daftar bernomor, karena urutannya menjadi urutan pengerjaan.
@@ -405,7 +422,7 @@ Mockup: [terang](../mockup-hi-fi/section-d/12-3-milestone.png), [gelap](../mocku
 
 ### 12-4 Buat Questline: tugas kecil
 
-Mockup: [terang](../mockup-hi-fi/section-d/12-4-tugas-kecil.png), [gelap](../mockup-hi-fi/section-d/gelap/12-4-tugas-kecil-gelap.png)
+Mockup: [terang](../mockup-hi-fi/section-d/12-4-tugas-kecil.png), [gelap](../mockup-hi-fi/section-d/gelap/12-4-tugas-kecil-gelap.png), [web](../mockup-hi-fi/section-d/w12-4-web-tugas-kecil.png)
 
 - **Fungsi:** membuat langkah pertama yang cukup kecil untuk langsung dikerjakan.
 - **Fokus:** tugas untuk milestone pertama saja, supaya pengguna tidak harus merencanakan semuanya sekarang.
@@ -416,7 +433,7 @@ Mockup: [terang](../mockup-hi-fi/section-d/12-4-tugas-kecil.png), [gelap](../moc
 
 ### 12-3b Buat Questline: kelompok (bentuk Daftar)
 
-Mockup: [terang](../mockup-hi-fi/section-d/12-3b-kelompok.png), [gelap](../mockup-hi-fi/section-d/gelap/12-3b-kelompok-gelap.png)
+Mockup: [terang](../mockup-hi-fi/section-d/12-3b-kelompok.png), [gelap](../mockup-hi-fi/section-d/gelap/12-3b-kelompok-gelap.png), [web](../mockup-hi-fi/section-d/w12-3b-web-kelompok.png)
 
 - **Fungsi:** membuat kelompok untuk menata tugas, misalnya nama mata kuliah.
 - **Fokus:** daftar kelompok dengan ikon folder, bukan nomor, karena tidak ada urutan pengerjaan.
@@ -427,7 +444,7 @@ Mockup: [terang](../mockup-hi-fi/section-d/12-3b-kelompok.png), [gelap](../mocku
 
 ### 12-4b Buat Questline: tugas dan tenggat (bentuk Daftar)
 
-Mockup: [terang](../mockup-hi-fi/section-d/12-4b-tugas-dan-tenggat.png), [gelap](../mockup-hi-fi/section-d/gelap/12-4b-tugas-dan-tenggat-gelap.png)
+Mockup: [terang](../mockup-hi-fi/section-d/12-4b-tugas-dan-tenggat.png), [gelap](../mockup-hi-fi/section-d/gelap/12-4b-tugas-dan-tenggat-gelap.png), [web](../mockup-hi-fi/section-d/w12-4b-web-tugas-dan-tenggat.png)
 
 - **Fungsi:** mencatat tugas beserta tenggatnya, seperti daftar tugas di grup WhatsApp.
 - **Fokus:** tugas di kelompok pertama, dengan tenggat di sebelah namanya.
@@ -438,7 +455,7 @@ Mockup: [terang](../mockup-hi-fi/section-d/12-4b-tugas-dan-tenggat.png), [gelap]
 
 ### 13 Detail Questline
 
-Mockup: [terang](../mockup-hi-fi/section-d/13-detail-bertahap.png), [gelap](../mockup-hi-fi/section-d/gelap/13-detail-bertahap-gelap.png)
+Mockup: [terang](../mockup-hi-fi/section-d/13-detail-bertahap.png), [gelap](../mockup-hi-fi/section-d/gelap/13-detail-bertahap-gelap.png), [web](../mockup-hi-fi/section-d/w13-web-questline-bertahap.png)
 
 **Di mockup:** Kirim ke minggu ini berada di dalam panel Langkah berikutnya.
 
@@ -457,7 +474,7 @@ Mockup: [terang](../mockup-hi-fi/section-d/13-detail-bertahap.png), [gelap](../m
 
 ### 13-2 Detail Questline: bentuk Daftar
 
-Mockup: [terang](../mockup-hi-fi/section-d/13-2-detail-daftar.png), [gelap](../mockup-hi-fi/section-d/gelap/13-2-detail-daftar-gelap.png)
+Mockup: [terang](../mockup-hi-fi/section-d/13-2-detail-daftar.png), [gelap](../mockup-hi-fi/section-d/gelap/13-2-detail-daftar-gelap.png), [web](../mockup-hi-fi/section-d/w13-2-web-questline-daftar.png)
 
 **Di mockup:** kemajuan tampil sebagai tulisan, garis, dan persen, bukan angka besar.
 
@@ -474,7 +491,7 @@ Mockup: [terang](../mockup-hi-fi/section-d/13-2-detail-daftar.png), [gelap](../m
 
 ### 13-3 Popup hapus kelompok
 
-Mockup: [terang](../mockup-hi-fi/section-d/13-3-hapus-kelompok.png), [gelap](../mockup-hi-fi/section-d/gelap/13-3-hapus-kelompok-gelap.png)
+Mockup: [terang](../mockup-hi-fi/section-d/13-3-hapus-kelompok.png), [gelap](../mockup-hi-fi/section-d/gelap/13-3-hapus-kelompok-gelap.png), [web](../mockup-hi-fi/section-d/w13-3-web-hapus-kelompok.png)
 
 - **Fungsi:** mencegah tugas terhapus tanpa sengaja.
 - **Fokus:** jumlah tugas yang ikut terhapus.
@@ -515,7 +532,7 @@ Mockup: [terang](../mockup-hi-fi/section-d/13-3-hapus-kelompok.png), [gelap](../
 
 ### 14 Habit
 
-Mockup: [terang](../mockup-hi-fi/section-e/14-habit.png), [gelap](../mockup-hi-fi/section-e/gelap/14-habit-gelap.png)
+Mockup: [terang](../mockup-hi-fi/section-e/14-habit.png), [gelap](../mockup-hi-fi/section-e/gelap/14-habit-gelap.png), [web](../mockup-hi-fi/section-e/w14-web-habit.png)
 
 **Di mockup:** tombol tambah habit ada di tengah menu bawah.
 
@@ -536,7 +553,7 @@ Mockup: [terang](../mockup-hi-fi/section-e/14-habit.png), [gelap](../mockup-hi-f
 
 ### 14-2 Petunjuk: tiga jenis habit
 
-Mockup: [terang](../mockup-hi-fi/section-e/14-2-petunjuk-jenis-habit.png), [gelap](../mockup-hi-fi/section-e/gelap/14-2-petunjuk-jenis-habit-gelap.png)
+Mockup: [terang](../mockup-hi-fi/section-e/14-2-petunjuk-jenis-habit.png), [gelap](../mockup-hi-fi/section-e/gelap/14-2-petunjuk-jenis-habit-gelap.png), [web](../mockup-hi-fi/section-e/w14-2-web-petunjuk-jenis-habit.png)
 
 - **Fungsi:** menjelaskan Latihan, Ikrar, dan Godaan tepat saat dibutuhkan, seperti tutorial di game.
 - **Fokus:** kotak putih dengan panah ke tombol + yang disorot. Bagian lain diredupkan.
@@ -547,7 +564,7 @@ Mockup: [terang](../mockup-hi-fi/section-e/14-2-petunjuk-jenis-habit.png), [gela
 
 ### 15 Tambah Habit
 
-Mockup: [terang](../mockup-hi-fi/section-e/15-tambah-habit.png), [gelap](../mockup-hi-fi/section-e/gelap/15-tambah-habit-gelap.png)
+Mockup: [terang](../mockup-hi-fi/section-e/15-tambah-habit.png), [gelap](../mockup-hi-fi/section-e/gelap/15-tambah-habit-gelap.png), [web](../mockup-hi-fi/section-e/w15-web-tambah-habit.png)
 
 - **Fungsi:** membuat habit baru. Layar yang sama dipakai untuk mengubah habit.
 - **Fokus:** pilihan tipe, karena tipe menentukan tombol dan aturan streak-nya.
@@ -558,9 +575,9 @@ Mockup: [terang](../mockup-hi-fi/section-e/15-tambah-habit.png), [gelap](../mock
 
 ### 17 Karakter
 
-Mockup: [terang](../mockup-hi-fi/section-e/17-karakter.png), [gelap](../mockup-hi-fi/section-e/gelap/17-karakter-gelap.png)
+Mockup: [terang](../mockup-hi-fi/section-e/17-karakter.png), [gelap](../mockup-hi-fi/section-e/gelap/17-karakter-gelap.png), [web](../mockup-hi-fi/section-e/w17-web-karakter.png)
 
-**Di mockup:** bingkai level dikelilingi empat angka: Api semangat, rekor, tugas selesai, dan XP ke level 5. Ada baris Tentang Aplikasi yang membuka 17-3.
+**Di mockup:** bingkai level dikelilingi empat angka: Api semangat, rekor, tugas selesai, dan XP ke level 5. Ada baris Tentang Aplikasi yang membuka 17-3, dan panel Lanjutkan di web berisi alamat versi web di paling bawah. Isi yang di bawah terlihat setelah [digulir](../mockup-hi-fi/section-e/17-1-karakter-digulir.png).
 
 - **Fungsi:** menunjukkan perkembangan pengguna, dan menjadi pintu ke pengaturan.
 - **Fokus:** karakter dan batang XP, supaya terasa sudah dekat ke level berikutnya.
@@ -575,7 +592,7 @@ Mockup: [terang](../mockup-hi-fi/section-e/17-karakter.png), [gelap](../mockup-h
 
 ### 17-2 Tampilan: pilih tema
 
-Mockup: [terang](../mockup-hi-fi/section-e/17-2-tampilan.png), [gelap](../mockup-hi-fi/section-e/gelap/17-2-tampilan-gelap.png)
+Mockup: [terang](../mockup-hi-fi/section-e/17-2-tampilan.png), [gelap](../mockup-hi-fi/section-e/gelap/17-2-tampilan-gelap.png), [web](../mockup-hi-fi/section-e/w17-2-web-tampilan.png)
 
 - **Fungsi:** mengganti tema terang atau gelap.
 - **Fokus:** tiga kartu bergambar HP kecil, sehingga pilihannya terlihat tanpa dibaca.
@@ -594,7 +611,7 @@ Mockup: [terang](../mockup-hi-fi/section-e/17-2-tampilan.png), [gelap](../mockup
 - Isi kemarin di 14 muncul jika Rencanakan Hari Ini dilewati. Kalau sudah diisi di 05-1, tulisan ini tidak tampil.
 - Nama karakter, angka XP, dan rekor hanya contoh. Di mockup, karakter ditunjukkan dengan lambang class. Ilustrasi karakter belum dibuat.
 - Tombol menuju layar 16, 18, 19, dan 20 tersambung setelah section F dijalankan.
-- Mockup punya satu layar tambahan tanpa wireframe, yaitu 17-3 Tentang Aplikasi.
+- Mockup punya satu layar tambahan tanpa wireframe, yaitu 17-3 Tentang Aplikasi: [terang](../mockup-hi-fi/section-e/17-3-tentang-aplikasi.png), [gelap](../mockup-hi-fi/section-e/gelap/17-3-tentang-aplikasi-gelap.png), [web](../mockup-hi-fi/section-e/w17-3-web-tentang-aplikasi.png).
 
 ---
 
@@ -612,7 +629,7 @@ Mockup: [terang](../mockup-hi-fi/section-e/17-2-tampilan.png), [gelap](../mockup
                                   '--> 01 Masuk  -> 04-1 Hari Ini
 ```
 
-Perkenalan (24) hanya muncul sekali di Android. Di web, pengguna langsung ke 01.
+Perkenalan (24) hanya muncul sekali di Android. Di web, isinya menjadi bagian dari halaman home, yang dijelaskan di [daftar-layar.md](../docs/rancangan-aplikasi/daftar-layar.md).
 
 Kelima halaman perkenalan punya susunan yang sama: gambar, judul, satu kalimat, titik penanda halaman, Lewati, dan Lanjut. Lewati selalu menuju 24-5, karena pilihan Daftar atau Masuk ada di sana. Titik penanda bisa diketuk.
 
@@ -679,7 +696,7 @@ Mockup: [terang](../mockup-hi-fi/section-a/24-5-satu-akun.png), [gelap](../mocku
 
 ### 01 Masuk
 
-Mockup: [terang](../mockup-hi-fi/section-a/01-masuk.png), [gelap](../mockup-hi-fi/section-a/gelap/01-masuk-gelap.png)
+Mockup: [terang](../mockup-hi-fi/section-a/01-masuk.png), [gelap](../mockup-hi-fi/section-a/gelap/01-masuk-gelap.png), [web](../mockup-hi-fi/section-a/w01-web-masuk.png)
 
 - **Fungsi:** membuka akun yang sudah ada.
 - **Fokus:** isian email dan password, lalu tombol Masuk.
@@ -693,7 +710,7 @@ Mockup: [terang](../mockup-hi-fi/section-a/01-masuk.png), [gelap](../mockup-hi-f
 
 ### 02 Daftar
 
-Mockup: [terang](../mockup-hi-fi/section-a/02-daftar.png), [gelap](../mockup-hi-fi/section-a/gelap/02-daftar-gelap.png)
+Mockup: [terang](../mockup-hi-fi/section-a/02-daftar.png), [gelap](../mockup-hi-fi/section-a/gelap/02-daftar-gelap.png), [web](../mockup-hi-fi/section-a/w02-web-daftar.png)
 
 - **Fungsi:** membuat akun sekaligus karakter pertama.
 - **Fokus:** kartu karakter di atas. Namanya ikut berubah saat pengguna mengetik, supaya mendaftar terasa seperti memulai permainan.
@@ -705,7 +722,7 @@ Mockup: [terang](../mockup-hi-fi/section-a/02-daftar.png), [gelap](../mockup-hi-
 
 ### 02-2 Daftar: password belum memenuhi syarat
 
-Mockup: [terang](../mockup-hi-fi/section-a/02-2-password-belum-sesuai.png), [gelap](../mockup-hi-fi/section-a/gelap/02-2-password-belum-sesuai-gelap.png)
+Mockup: [terang](../mockup-hi-fi/section-a/02-2-password-belum-sesuai.png), [gelap](../mockup-hi-fi/section-a/gelap/02-2-password-belum-sesuai-gelap.png), [web](../mockup-hi-fi/section-a/w02-2-web-password-belum-sesuai.png)
 
 **Di mockup:** popup berwarna merah.
 
@@ -881,7 +898,7 @@ Mockup: [terang](../mockup-hi-fi/section-f/23-naik-level.png), [gelap](../mockup
 
 ### W04 Web: Hari Ini
 
-Mockup: [terang](../mockup-hi-fi/section-f/w04-web-hari-ini.png)
+Mockup: [tanpa panel](../mockup-hi-fi/section-b/w04-1-web-hari-ini.png), [dengan panel Detail Tugas](../mockup-hi-fi/section-b/w22-web-detail-tugas.png)
 
 **Di mockup:** menu kiri bisa diperkecil jadi ikon. Berlaku di semua layar web.
 
@@ -894,7 +911,7 @@ Mockup: [terang](../mockup-hi-fi/section-f/w04-web-hari-ini.png)
 
 ### W08 Web: Minggu
 
-Mockup: [terang](../mockup-hi-fi/section-f/w08-web-minggu.png)
+Mockup: [terang](../mockup-hi-fi/section-c/w08-web-minggu.png), [menu diperkecil](../mockup-hi-fi/section-c/w08-web-minggu-menu-kecil.png)
 
 **Di mockup:** hari yang sudah lewat hanya menampilkan jumlah tugas selesai, dan kolom hari ini lebih lebar. Sisa tugas ditulis "3 tugas lagi".
 
@@ -907,7 +924,7 @@ Mockup: [terang](../mockup-hi-fi/section-f/w08-web-minggu.png)
 
 ### W13 Web: Detail Questline
 
-Mockup: [terang](../mockup-hi-fi/section-f/w13-web-questline-bertahap.png)
+Mockup: [terang](../mockup-hi-fi/section-d/w13-web-questline-bertahap.png)
 
 - **Fungsi:** sama dengan 13, tetapi semua milestone terlihat sekaligus.
 - **Fokus:** kartu hitam Langkah berikutnya.
@@ -918,7 +935,7 @@ Mockup: [terang](../mockup-hi-fi/section-f/w13-web-questline-bertahap.png)
 
 ### W13-2 Web: Detail Questline bentuk Daftar
 
-Mockup: [terang](../mockup-hi-fi/section-f/w13-2-web-questline-daftar.png)
+Mockup: [terang](../mockup-hi-fi/section-d/w13-2-web-questline-daftar.png)
 
 - **Fungsi:** sama dengan 13-2. Semua tugas kuliah dan tenggatnya terlihat dalam satu layar, jadi mudah di-screenshot.
 - **Fokus:** angka besar 6 dari 9, lalu satu kolom untuk tiap mata kuliah.

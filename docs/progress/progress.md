@@ -86,3 +86,4 @@
 - Atas permintaan Ryal, petunjuk Daily Quest (04-4, section B) dan Questline (11-2, section D) dikerjakan sebelum section F, dan bisa dijalankan sekaligus lewat wireframe/script-figma/section-b-dan-d.ts. Sekarang total 54 gambar. Menunggu review Ryal.
 - Revisi section A serta petunjuk 04-4 dan 11-2 disetujui Ryal. Section F sudah direvisi: istilah Questline dan Class, keuntungan class, tombol refresh di web, serta gambar baru 18-2 (petunjuk Class), 20-3 (popup Keluar), dan W13-2 (questline bentuk Daftar di web). Sekarang total 57 gambar. Menunggu review Ryal.
 - Tahap 4 (wireframe) selesai. Ryal sudah menjalankan dan mengetes semua section di Figma, total 57 gambar.
+- Tahap 7 (Fondasi) dimulai di branch build-fondasi. Rencana rincinya ditulis di ../plan/fondasi.md, menunggu persetujuan Ryal. Belum ada kode.

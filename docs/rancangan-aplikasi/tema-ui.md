@@ -66,6 +66,7 @@ Ikon di atas tombol beraksen memakai warna panel: putih gading di tema terang, a
 | Garis penghubung | Garis beraksen dengan sinar tipis, menghubungkan bingkai level dengan angka di sekitarnya |
 | Tombol + dan - (Ikrar) | Satu lempeng segi delapan memanjang: + di atas berwarna penuh, - di bawah. Ada permata kecil di sambungannya |
 | Tombol habit tunggal | Segi delapan kecil |
+| Keadaan tombol habit | Terisi biru berarti sudah ditekan hari ini. Terang dengan garis emas berarti belum |
 | Tombol tambah | Lingkaran di tengah menu bawah |
 | Menu bawah | Warna panel, bukan warna header. Tab aktif ditandai garis dan titik menyala |
 

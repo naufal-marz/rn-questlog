@@ -1,0 +1,34 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import 'core/l10n/app_localizations.dart';
+import 'core/navigation/router.dart';
+import 'core/theme/app_theme.dart';
+
+class QuestLogApp extends ConsumerWidget {
+  const QuestLogApp({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final noAnimation = WidgetsBinding
+        .instance
+        .platformDispatcher
+        .accessibilityFeatures
+        .disableAnimations;
+
+    return MaterialApp.router(
+      title: 'RN Quest Log',
+      debugShowCheckedModeBanner: false,
+      theme: buildAppTheme(Brightness.light),
+      darkTheme: buildAppTheme(Brightness.dark),
+      themeMode: ThemeMode.system,
+      themeAnimationDuration: noAnimation
+          ? Duration.zero
+          : const Duration(milliseconds: 400),
+      themeAnimationCurve: Curves.easeInOut,
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
+      routerConfig: ref.watch(routerProvider),
+    );
+  }
+}

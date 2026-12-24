@@ -1,0 +1,7 @@
+# Dibaca oleh PowerSync CLI, supaya "npx powersync ..." tahu server mana yang dipakai.
+type: self-hosted
+api_url: http://127.0.0.1:8080
+api_key: khusus-lokal
+plugins:
+  docker:
+    project_name: powersync_rn-to-do-list

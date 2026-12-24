@@ -1,0 +1,111 @@
+# Cek otomatis. Berjalan di setiap pull request, atau lewat tombol "Run workflow".
+# Tidak memakai kunci rahasia dan tidak mengubah apa pun di luar GitHub.
+name: Cek otomatis
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Kalau ada push baru di pull request yang sama, cek yang lama dihentikan.
+concurrency:
+  group: cek-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  FLUTTER_VERSION: 3.47.9
+
+jobs:
+  aturan-branch:
+    name: Aturan branch
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Periksa asal dan tujuan pull request
+        env:
+          ASAL: ${{ github.head_ref }}
+          TUJUAN: ${{ github.base_ref }}
+          REPO_ASAL: ${{ github.event.pull_request.head.repo.full_name }}
+          REPO_INI: ${{ github.repository }}
+        run: |
+          # development -> staging -> main, tidak boleh dilompati.
+          # "rilis-staging" adalah salinan development tanpa docs, wireframe,
+          # dan mockup. Dibuat oleh tombol "Siapkan rilis staging".
+          case "$TUJUAN" in
+            staging) boleh=rilis-staging ;;
+            main) boleh=staging ;;
+            *) echo "Tujuan $TUJUAN tidak dibatasi."; exit 0 ;;
+          esac
+          if [ "$ASAL" != "$boleh" ] || [ "$REPO_ASAL" != "$REPO_INI" ]; then
+            echo "::error::Pull request ke $TUJUAN hanya boleh dari branch $boleh di repo ini."
+            exit 1
+          fi
+          echo "Sesuai aturan: $ASAL ke $TUJUAN."
+
+  kode:
+    name: Kualitas kode dan tes
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2.24.0
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          cache: true
+      - run: flutter pub get --enforce-lockfile
+      - name: Kerapian penulisan
+        run: dart format --output=none --set-exit-if-changed lib test
+      - name: Kualitas kode
+        run: flutter analyze --no-pub
+      - name: Tes
+        run: flutter test --no-pub
+
+  database:
+    name: Tes database (dua akun)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Buat database dari file migration
+        run: npx supabase db start
+      - name: Tes
+        run: npx supabase test db
+
+  web:
+    name: Web bisa dibuat
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2.24.0
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          cache: true
+      - run: flutter pub get --enforce-lockfile
+      - run: flutter build web --release --no-pub
+
+  android:
+    name: Android bisa dibuat
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: gradle
+      - uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2.24.0
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          cache: true
+      - run: flutter pub get --enforce-lockfile
+      - run: flutter build apk --release --no-pub

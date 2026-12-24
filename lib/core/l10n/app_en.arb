@@ -37,9 +37,7 @@
   "errorUnknown": "Something went wrong. Please try again.",
   "retry": "Try again",
   "addTask": "Add task",
-  "editTask": "Edit task",
   "taskTitleLabel": "Task name",
-  "save": "Save",
   "cancel": "Cancel",
   "deleteTask": "Delete task",
   "noTasks": "No tasks yet. Tap + to add one.",
@@ -78,6 +76,64 @@
       },
       "total": {
         "type": "int"
+      }
+    }
+  },
+  "categoryStudy": "Study",
+  "categoryWork": "Work",
+  "categorySelf": "Self",
+  "categoryHobby": "Hobby",
+  "fieldDay": "Day",
+  "fieldPlannedDate": "Planned day",
+  "fieldDueDate": "Due date",
+  "fieldCategory": "Category",
+  "fieldDifficulty": "Difficulty",
+  "fieldPriority": "Priority",
+  "fieldNotes": "Notes",
+  "dayToday": "Today",
+  "dayTomorrow": "Tomorrow",
+  "pickDate": "Pick a date",
+  "noDay": "No day",
+  "thisWeek": "This week",
+  "noDueDate": "No due date",
+  "noCategory": "No category",
+  "noPriority": "No priority",
+  "priorityHigh": "High",
+  "priorityMedium": "Medium",
+  "priorityLow": "Low",
+  "difficultyEasy": "Easy",
+  "difficultyMedium": "Medium",
+  "difficultyHard": "Hard",
+  "quickAddHint": "Only the title is required. This box stays open after saving.",
+  "taskDetail": "Task details",
+  "subtasksTitle": "Subtasks",
+  "detailsTitle": "Details",
+  "addSubtask": "Add a subtask",
+  "deleteSubtask": "Delete subtask",
+  "moveSubtask": "Reorder",
+  "notesHint": "Write a note",
+  "noNotes": "None",
+  "markDone": "Mark as done",
+  "markUndone": "Mark as not done",
+  "allStepsDoneTitle": "All subtasks are done",
+  "allStepsDoneBody": "Mark this task as done too?",
+  "notYet": "Not yet",
+  "done": "Done",
+  "undo": "Undo",
+  "close": "Close",
+  "taskAdded": "\"{title}\" added.",
+  "@taskAdded": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "taskDeleted": "\"{title}\" deleted.",
+  "@taskDeleted": {
+    "placeholders": {
+      "title": {
+        "type": "String"
       }
     }
   }

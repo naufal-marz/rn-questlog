@@ -37,9 +37,7 @@
   "errorUnknown": "Ada yang tidak beres. Coba lagi, ya.",
   "retry": "Coba lagi",
   "addTask": "Tambah tugas",
-  "editTask": "Ubah tugas",
   "taskTitleLabel": "Nama tugas",
-  "save": "Simpan",
   "cancel": "Batal",
   "deleteTask": "Hapus tugas",
   "noTasks": "Belum ada tugas. Ketuk + untuk menambah.",
@@ -78,6 +76,64 @@
       },
       "total": {
         "type": "int"
+      }
+    }
+  },
+  "categoryStudy": "Kuliah",
+  "categoryWork": "Kerja",
+  "categorySelf": "Diri",
+  "categoryHobby": "Hobi",
+  "fieldDay": "Hari",
+  "fieldPlannedDate": "Hari dikerjakan",
+  "fieldDueDate": "Tenggat",
+  "fieldCategory": "Kategori",
+  "fieldDifficulty": "Kesulitan",
+  "fieldPriority": "Prioritas",
+  "fieldNotes": "Catatan",
+  "dayToday": "Hari ini",
+  "dayTomorrow": "Besok",
+  "pickDate": "Pilih tanggal",
+  "noDay": "Tanpa hari",
+  "thisWeek": "Minggu ini",
+  "noDueDate": "Tanpa tenggat",
+  "noCategory": "Tanpa kategori",
+  "noPriority": "Tanpa prioritas",
+  "priorityHigh": "Tinggi",
+  "priorityMedium": "Sedang",
+  "priorityLow": "Rendah",
+  "difficultyEasy": "Mudah",
+  "difficultyMedium": "Sedang",
+  "difficultyHard": "Sulit",
+  "quickAddHint": "Hanya judul yang wajib. Kotak tetap terbuka setelah simpan.",
+  "taskDetail": "Detail tugas",
+  "subtasksTitle": "Sub-tugas",
+  "detailsTitle": "Rincian",
+  "addSubtask": "Tambah sub-tugas",
+  "deleteSubtask": "Hapus sub-tugas",
+  "moveSubtask": "Ubah urutan",
+  "notesHint": "Tulis catatan",
+  "noNotes": "Belum ada",
+  "markDone": "Tandai selesai",
+  "markUndone": "Batalkan selesai",
+  "allStepsDoneTitle": "Semua sub-tugas selesai",
+  "allStepsDoneBody": "Tandai tugas ini selesai juga?",
+  "notYet": "Nanti saja",
+  "done": "Selesai",
+  "undo": "Urungkan",
+  "close": "Tutup",
+  "taskAdded": "\"{title}\" ditambahkan.",
+  "@taskAdded": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "taskDeleted": "\"{title}\" dihapus.",
+  "@taskDeleted": {
+    "placeholders": {
+      "title": {
+        "type": "String"
       }
     }
   }

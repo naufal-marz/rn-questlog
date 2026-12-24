@@ -276,29 +276,77 @@ void main() {
   group('pindah tab', () {
     Widget tabs(int index, {bool noAnimation = false}) => app(
       noAnimation: noAnimation,
-      FadingTabs(index: index, children: const [Text('Satu'), Text('Dua')]),
+      SlidingTabs(
+        index: index,
+        children: const [
+          MovingPart(child: Text('Satu')),
+          MovingPart(child: Text('Dua')),
+          MovingPart(child: Text('Tiga')),
+        ],
+      ),
     );
     double opacity(WidgetTester tester, String text) => tester
-        .widget<FadeTransition>(
+        .widget<Opacity>(
           find
-              .ancestor(
-                of: find.text(text),
-                matching: find.byType(FadeTransition),
-              )
+              .ancestor(of: find.text(text), matching: find.byType(Opacity))
               .first,
         )
-        .opacity
-        .value;
+        .opacity;
+    double left(WidgetTester tester, String text) =>
+        tester.getTopLeft(find.text(text)).dx;
 
-    testWidgets('memudar di atas tab lama', (tester) async {
+    testWidgets('ke kanan: isi baru dari kanan, isi lama ke kiri', (
+      tester,
+    ) async {
       await tester.pumpWidget(tabs(0));
       await tester.pumpWidget(tabs(1));
-      await tester.pump(const Duration(milliseconds: 125));
+      expect(opacity(tester, 'Dua'), 0);
+      expect(left(tester, 'Dua'), 36);
+      await tester.pump(const Duration(milliseconds: 150));
       expect(opacity(tester, 'Dua'), moreOrLessEquals(0.5, epsilon: 0.05));
-      expect(find.text('Satu'), findsOneWidget);
+      expect(left(tester, 'Dua'), moreOrLessEquals(18, epsilon: 2));
+      expect(left(tester, 'Satu'), moreOrLessEquals(-18, epsilon: 2));
       await tester.pumpAndSettle();
       expect(opacity(tester, 'Dua'), 1);
+      expect(left(tester, 'Dua'), 0);
       expect(find.text('Satu'), findsNothing);
+    });
+
+    testWidgets('ke kiri: arahnya dibalik', (tester) async {
+      await tester.pumpWidget(tabs(2));
+      await tester.pumpWidget(tabs(0));
+      expect(left(tester, 'Satu'), -36);
+      await tester.pump(const Duration(milliseconds: 150));
+      expect(left(tester, 'Tiga'), greaterThan(0));
+      await tester.pumpAndSettle();
+      expect(left(tester, 'Satu'), 0);
+    });
+
+    testWidgets('diketuk cepat berturut-turut tidak melompat', (tester) async {
+      await tester.pumpWidget(tabs(0));
+      await tester.pumpWidget(tabs(1));
+      await tester.pump(const Duration(milliseconds: 100));
+
+      // Pindah lagi sebelum selesai.
+      var x = left(tester, 'Dua');
+      var o = opacity(tester, 'Dua');
+      await tester.pumpWidget(tabs(2));
+      expect(left(tester, 'Dua'), moreOrLessEquals(x));
+      expect(opacity(tester, 'Dua'), moreOrLessEquals(o));
+      expect(opacity(tester, 'Tiga'), 0);
+      await tester.pump(const Duration(milliseconds: 100));
+
+      // Kembali ke tab yang masih terlihat.
+      x = left(tester, 'Dua');
+      o = opacity(tester, 'Tiga');
+      await tester.pumpWidget(tabs(1));
+      expect(left(tester, 'Dua'), moreOrLessEquals(x));
+      expect(opacity(tester, 'Tiga'), moreOrLessEquals(o));
+      await tester.pumpAndSettle();
+      expect(left(tester, 'Dua'), 0);
+      expect(opacity(tester, 'Dua'), 1);
+      expect(find.text('Satu'), findsNothing);
+      expect(find.text('Tiga'), findsNothing);
     });
 
     testWidgets('langsung berganti kalau animasi dimatikan', (tester) async {
@@ -306,6 +354,7 @@ void main() {
       await tester.pumpWidget(tabs(1, noAnimation: true));
       await tester.pump();
       expect(opacity(tester, 'Dua'), 1);
+      expect(left(tester, 'Dua'), 0);
       expect(find.text('Satu'), findsNothing);
     });
   });

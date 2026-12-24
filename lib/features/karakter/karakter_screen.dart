@@ -86,6 +86,8 @@ class KarakterScreen extends ConsumerWidget {
       }
       await sync.clear();
     }
+    // Urungkan milik akun ini tidak berlaku lagi setelah keluar.
+    if (context.mounted) ScaffoldMessenger.of(context).clearSnackBars();
     await auth.signOut();
   }
 

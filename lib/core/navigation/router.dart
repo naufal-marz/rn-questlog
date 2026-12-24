@@ -42,18 +42,32 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/masuk',
         pageBuilder: (context, state) =>
-            fadePage(context, state, const MasukScreen()),
+            // Muncul setelah Keluar. Daftar yang masuk di atasnya dari kanan.
+            motionPage(
+              context,
+              state,
+              const MasukScreen(),
+              entrance: PageEntrance.bottom,
+            ),
       ),
       GoRoute(
         path: '/daftar',
-        pageBuilder: (context, state) =>
-            fadePage(context, state, const DaftarScreen()),
+        pageBuilder: (context, state) => motionPage(
+          context,
+          state,
+          const DaftarScreen(),
+          entrance: PageEntrance.right,
+        ),
       ),
       StatefulShellRoute(
-        pageBuilder: (context, state, shell) =>
-            fadePage(context, state, AppShell(shell: shell)),
+        pageBuilder: (context, state, shell) => motionPage(
+          context,
+          state,
+          AppShell(shell: shell),
+          entrance: PageEntrance.bottom,
+        ),
         navigatorContainerBuilder: (context, shell, children) =>
-            FadingTabs(index: shell.currentIndex, children: children),
+            SlidingTabs(index: shell.currentIndex, children: children),
         branches: [
           branch('/hari-ini', (_, _) => const HariIniScreen()),
           branch('/weekly', (_, _) => const MingguScreen()),

@@ -101,3 +101,6 @@
 - Easter egg ditambahkan ke mockup (gambar diam dan animasi). Dokumen daftar layar, alur pengguna, mockup hi-fi, dan penjelasan wireframe diselaraskan dengan mockup final. Menunggu review Ryal.
 - Tahap 8 (To-do list): susunan langkah 8.1 sampai 8.8 disetujui Ryal, ditambah permintaan animasi (pindah halaman memudar, animasi perkenalan). Branch build-todo-list. Rincian 8.1 (../plan/todo-list-8-1.md) menunggu persetujuan.
 - Langkah 8.1 (komponen dasar) selesai dibuat dan diuji di emulator dan Chrome, menunggu tinjauan Ryal. Hasil ujinya, termasuk yang belum diuji, ada di ../plan/todo-list-8-1.md.
+- Langkah 8.1 diterima dan di-commit Ryal. Permintaan baru Ryal: animasi pindah halaman ditambah gerakan bergeser (masuk 8.2), dan fitur loading (dicatat dulu di ../plan/todo-list.md, menunggu mockup GIF dari Ryal).
+- Rincian langkah 8.2 (../plan/todo-list-8-2.md) menunggu persetujuan Ryal.
+- Langkah 8.2 (Tambah dan Detail Tugas, serta geser pindah halaman) selesai dibuat dan diuji di emulator dan Chrome, menunggu tinjauan Ryal. Hasil ujinya, termasuk yang belum diuji, ada di ../plan/todo-list-8-2.md.

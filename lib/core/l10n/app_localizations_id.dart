@@ -125,13 +125,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get addTask => 'Tambah tugas';
 
   @override
-  String get editTask => 'Ubah tugas';
-
-  @override
   String get taskTitleLabel => 'Nama tugas';
-
-  @override
-  String get save => 'Simpan';
 
   @override
   String get cancel => 'Batal';
@@ -190,5 +184,142 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String tasksDone(int done, int total) {
     return '$done dari $total';
+  }
+
+  @override
+  String get categoryStudy => 'Kuliah';
+
+  @override
+  String get categoryWork => 'Kerja';
+
+  @override
+  String get categorySelf => 'Diri';
+
+  @override
+  String get categoryHobby => 'Hobi';
+
+  @override
+  String get fieldDay => 'Hari';
+
+  @override
+  String get fieldPlannedDate => 'Hari dikerjakan';
+
+  @override
+  String get fieldDueDate => 'Tenggat';
+
+  @override
+  String get fieldCategory => 'Kategori';
+
+  @override
+  String get fieldDifficulty => 'Kesulitan';
+
+  @override
+  String get fieldPriority => 'Prioritas';
+
+  @override
+  String get fieldNotes => 'Catatan';
+
+  @override
+  String get dayToday => 'Hari ini';
+
+  @override
+  String get dayTomorrow => 'Besok';
+
+  @override
+  String get pickDate => 'Pilih tanggal';
+
+  @override
+  String get noDay => 'Tanpa hari';
+
+  @override
+  String get thisWeek => 'Minggu ini';
+
+  @override
+  String get noDueDate => 'Tanpa tenggat';
+
+  @override
+  String get noCategory => 'Tanpa kategori';
+
+  @override
+  String get noPriority => 'Tanpa prioritas';
+
+  @override
+  String get priorityHigh => 'Tinggi';
+
+  @override
+  String get priorityMedium => 'Sedang';
+
+  @override
+  String get priorityLow => 'Rendah';
+
+  @override
+  String get difficultyEasy => 'Mudah';
+
+  @override
+  String get difficultyMedium => 'Sedang';
+
+  @override
+  String get difficultyHard => 'Sulit';
+
+  @override
+  String get quickAddHint =>
+      'Hanya judul yang wajib. Kotak tetap terbuka setelah simpan.';
+
+  @override
+  String get taskDetail => 'Detail tugas';
+
+  @override
+  String get subtasksTitle => 'Sub-tugas';
+
+  @override
+  String get detailsTitle => 'Rincian';
+
+  @override
+  String get addSubtask => 'Tambah sub-tugas';
+
+  @override
+  String get deleteSubtask => 'Hapus sub-tugas';
+
+  @override
+  String get moveSubtask => 'Ubah urutan';
+
+  @override
+  String get notesHint => 'Tulis catatan';
+
+  @override
+  String get noNotes => 'Belum ada';
+
+  @override
+  String get markDone => 'Tandai selesai';
+
+  @override
+  String get markUndone => 'Batalkan selesai';
+
+  @override
+  String get allStepsDoneTitle => 'Semua sub-tugas selesai';
+
+  @override
+  String get allStepsDoneBody => 'Tandai tugas ini selesai juga?';
+
+  @override
+  String get notYet => 'Nanti saja';
+
+  @override
+  String get done => 'Selesai';
+
+  @override
+  String get undo => 'Urungkan';
+
+  @override
+  String get close => 'Tutup';
+
+  @override
+  String taskAdded(String title) {
+    return '\"$title\" ditambahkan.';
+  }
+
+  @override
+  String taskDeleted(String title) {
+    return '\"$title\" dihapus.';
   }
 }

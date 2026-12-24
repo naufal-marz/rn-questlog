@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
 import '../l10n/app_localizations.dart';
+import '../navigation/page_transitions.dart';
 import '../theme/app_theme.dart';
 import '../theme/relic_colors.dart';
 import 'relic_background.dart';
@@ -93,36 +94,38 @@ class RelicHeader extends StatelessWidget {
                 leading: _centered(leading),
                 trailing: _centered(trailing),
                 middleSpacing: 8,
-                middle: FittedBox(
-                  fit: BoxFit.scaleDown,
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      if (subtitle case final subtitle?)
-                        Text(
-                          subtitle.toUpperCase(),
-                          style: TextStyle(
-                            color: c.headerSubtitle,
-                            fontSize: 11.5,
-                            height: 1.2,
-                            fontWeight: FontWeight.w700,
-                            letterSpacing: 2.2,
+                middle: MovingPart(
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        if (subtitle case final subtitle?)
+                          Text(
+                            subtitle.toUpperCase(),
+                            style: TextStyle(
+                              color: c.headerSubtitle,
+                              fontSize: 11.5,
+                              height: 1.2,
+                              fontWeight: FontWeight.w700,
+                              letterSpacing: 2.2,
+                            ),
+                          ),
+                        Semantics(
+                          header: true,
+                          child: Text(
+                            title,
+                            style: TextStyle(
+                              fontFamily: titleFont,
+                              color: c.headerTitle,
+                              fontSize: 28,
+                              height: 1.25,
+                              fontWeight: FontWeight.w700,
+                            ),
                           ),
                         ),
-                      Semantics(
-                        header: true,
-                        child: Text(
-                          title,
-                          style: TextStyle(
-                            fontFamily: titleFont,
-                            color: c.headerTitle,
-                            fontSize: 28,
-                            height: 1.25,
-                            fontWeight: FontWeight.w700,
-                          ),
-                        ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
                 ),
               ),

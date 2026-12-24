@@ -1,19 +1,19 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../features/tugas/task_sheet.dart';
+import '../../features/tugas/quick_add_sheet.dart';
 import '../l10n/app_localizations.dart';
 import '../theme/relic_colors.dart';
+import '../time/dates.dart';
 
 /// Kerangka yang selalu tampil: isi tab, menu bawah, dan tombol tambah.
-class AppShell extends ConsumerWidget {
+class AppShell extends StatelessWidget {
   const AppShell({super.key, required this.shell});
 
   final StatefulNavigationShell shell;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final c = context.relic;
 
@@ -39,11 +39,15 @@ class AppShell extends ConsumerWidget {
       floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
       floatingActionButton: _AddButton(
         tooltip: l10n.addButton,
-        onPressed: () => shell.currentIndex == 0
-            ? showAddTaskSheet(context, ref)
-            : (ScaffoldMessenger.of(context)
-                ..hideCurrentSnackBar()
-                ..showSnackBar(SnackBar(content: Text(l10n.comingSoon)))),
+        onPressed: () => switch (shell.currentIndex) {
+          1 => showQuickAddSheet(context, week: mondayOf(today())),
+          // Tambah Habit dibuat di tahap 9.
+          2 =>
+            ScaffoldMessenger.of(context)
+              ..hideCurrentSnackBar()
+              ..showSnackBar(SnackBar(content: Text(l10n.comingSoon))),
+          _ => showQuickAddSheet(context),
+        },
       ),
       bottomNavigationBar: DecoratedBox(
         decoration: BoxDecoration(

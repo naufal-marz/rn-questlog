@@ -74,6 +74,42 @@ class RelicButton extends StatelessWidget {
   }
 }
 
+/// Tombol persegi berisi ikon, untuk menyimpan di sebelah isian.
+class RelicSquareButton extends StatelessWidget {
+  const RelicSquareButton({
+    super.key,
+    required this.icon,
+    required this.tooltip,
+    required this.onPressed,
+  });
+
+  final IconData icon;
+  final String tooltip;
+
+  /// Kosong berarti tombol belum bisa ditekan.
+  final VoidCallback? onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.relic;
+    return Tooltip(
+      message: tooltip,
+      child: Opacity(
+        opacity: onPressed == null ? 0.5 : 1,
+        child: _Pressable(
+          onTap: onPressed,
+          color: c.button,
+          shape: cutCorners(12, color: c.gold, width: 1.4),
+          child: SizedBox.square(
+            dimension: 48,
+            child: Icon(icon, color: c.onButton),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
 /// Tombol pilihan kecil, misalnya "Hari ini" atau "Besok".
 class RelicChip extends StatelessWidget {
   const RelicChip({

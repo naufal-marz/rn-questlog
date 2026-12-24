@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../l10n/app_localizations.dart';
+import '../navigation/page_transitions.dart';
 import '../sync/sync_service.dart';
 import 'pull_to_sync.dart';
 import 'relic_background.dart';
@@ -97,34 +98,36 @@ class _RelicPageState extends ConsumerState<RelicPage> {
                 pull: pull,
                 syncing: syncing,
               ),
-              bodyBuilder: (physics) => CustomScrollView(
-                physics: physics,
-                slivers: [
-                  SliverPadding(
-                    padding: EdgeInsets.fromLTRB(
-                      side > 16 ? side : 16,
-                      RelicHeader.heightOf(context) + 8,
-                      side > 16 ? side : 16,
-                      48, // supaya isi terakhir tidak tertutup tombol tambah
-                    ),
-                    sliver: SliverMainAxisGroup(
-                      slivers: [
-                        // Di web statusnya selalu tampil, karena di sebelahnya
-                        // ada tombol muat ulang pengganti gerakan tarik.
-                        if (kIsWeb || (offline && !_reconnecting))
-                          SliverToBoxAdapter(
-                            child: SyncStatusLine(
-                              state: sync,
-                              refreshing: _refreshing,
-                              onRefresh: kIsWeb ? _refresh : null,
+              bodyBuilder: (physics) => MovingPart(
+                child: CustomScrollView(
+                  physics: physics,
+                  slivers: [
+                    SliverPadding(
+                      padding: EdgeInsets.fromLTRB(
+                        side > 16 ? side : 16,
+                        RelicHeader.heightOf(context) + 8,
+                        side > 16 ? side : 16,
+                        48, // supaya isi terakhir tidak tertutup tombol tambah
+                      ),
+                      sliver: SliverMainAxisGroup(
+                        slivers: [
+                          // Di web statusnya selalu tampil, karena di sebelahnya
+                          // ada tombol muat ulang pengganti gerakan tarik.
+                          if (kIsWeb || (offline && !_reconnecting))
+                            SliverToBoxAdapter(
+                              child: SyncStatusLine(
+                                state: sync,
+                                refreshing: _refreshing,
+                                onRefresh: kIsWeb ? _refresh : null,
+                              ),
                             ),
-                          ),
-                        const SliverPadding(padding: EdgeInsets.only(top: 8)),
-                        ...widget.slivers,
-                      ],
+                          const SliverPadding(padding: EdgeInsets.only(top: 8)),
+                          ...widget.slivers,
+                        ],
+                      ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
           ],

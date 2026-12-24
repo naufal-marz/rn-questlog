@@ -1,6 +1,6 @@
 # Rencana Tahap 8: To-Do List
 
-Status: **susunan langkah disetujui Ryal, 24 Desember 2026.** Belum ada kode yang ditulis. Branch kerja: `build-todo-list`.
+Status: **langkah 8.1 selesai. Langkah 8.2 sedang dikerjakan.** Susunan langkah disetujui Ryal, 24 Desember 2026. Branch kerja: `build-todo-list`.
 
 Target di [grandplan.md](grandplan.md): selesai 1 Januari 2027. Fondasi sudah selesai, jadi tahap ini bisa dimulai lebih awal.
 
@@ -48,11 +48,32 @@ Angka di bawah adalah nilai awal dan bisa disesuaikan setelah dicoba di HP. *Eas
 
 | Animasi | Yang terlihat | Dikerjakan di |
 | --- | --- | --- |
-| Pindah halaman dan pindah tab | Halaman lama memudar keluar, halaman baru memudar masuk, dengan ease in/ease out, sekitar 250 milidetik. Menu bawah dan tombol + tetap diam | 8.1, lalu otomatis berlaku di semua layar |
+| Pindah halaman dan pindah tab | Halaman lama memudar keluar, halaman baru memudar masuk, dengan ease in/ease out, sekitar 250 milidetik. Menu bawah dan tombol + tetap diam | 8.1 (selesai) |
+| Pindah halaman, ditambah gerakan bergeser | Sambil memudar, isi halaman bergeser sedikit ke kiri atau kanan mengikuti letak tab. Arah lengkapnya di [rincian 8.2](todo-list-8-2.md) | 8.2, lalu berlaku di semua layar |
 | Perkenalan (section A), saat masuk | Gambar, judul, dan kalimat muncul berurutan: memudar sambil naik sedikit | Tahap 10 |
 | Perkenalan, saat keluar | Isi halaman memudar mengikuti geseran jari, tombol kiri dan kanan, atau titik penanda, lalu halaman berikutnya masuk. Rinciannya di [tema-ui.md](../rancangan-aplikasi/tema-ui.md), bagian Animasi Perkenalan | Tahap 10 |
 
 Lembar bawah tetap muncul dari bawah seperti di mockup.
+
+## Loading (permintaan Ryal, 24 Desember 2026)
+
+Status: **mockup sudah direvisi dan menunggu tinjauan Ryal. Kodenya ditahan sampai disetujui.**
+
+**Alasannya:** di beberapa HP atau web, halaman mungkin butuh waktu lama untuk tampil. Pengguna perlu tahu bahwa aplikasi sedang bekerja, bukan macet.
+
+| Tempat | Yang terlihat |
+| --- | --- |
+| Layar penuh | Logo dan garis cahaya, seperti splash screen |
+| Area isi halaman | Tiga permata, tanpa tulisan. Header dan menu bawah tetap tampil |
+| Dalam tombol | Tulisan "Sedang memuat" dengan titik yang bergerak |
+
+Gambar, ukuran, gerak, dan aturan lengkapnya (termasuk tampilan gagal memuat) ada di [tema-ui.md](../rancangan-aplikasi/tema-ui.md), bagian Loading.
+
+**Keadaan sekarang:** hanya ada tulisan "Memuat tugas" di Hari Ini dan tanda sinkron di header.
+
+**Ikut dibereskan bersama fitur ini:** sesaat setelah Masuk sempat tertulis "Offline", padahal aplikasi baru menyambung.
+
+Waktu pengerjaan yang diusulkan: disisipkan ke langkah yang sedang berjalan setelah mockup disetujui, paling lambat 8.8.
 
 ## Hubungan dengan mockup hi-fi
 
@@ -86,6 +107,7 @@ Jika mockup nanti diubah setelah kodenya jadi, yang diubah hanya tampilannya. Da
 
 ## Rincian tiap langkah
 
-- [8.1 Komponen dasar](todo-list-8-1.md)
+- [8.1 Komponen dasar](todo-list-8-1.md) (selesai)
+- [8.2 Tambah dan detail tugas](todo-list-8-2.md)
 
 Semua commit, push, dan merge tetap dikerjakan Ryal.

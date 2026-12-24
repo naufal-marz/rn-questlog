@@ -5,9 +5,13 @@ import 'relic_shapes.dart';
 
 /// Membuka lembar bawah. Bisa ditutup dengan digeser turun atau mengetuk
 /// bagian yang redup. Isinya naik sendiri saat keyboard terbuka.
+///
+/// [footer] tetap terlihat di bawah walau isinya digulir. Saat keyboard
+/// terbuka, [footer] disembunyikan supaya isinya tidak terlalu sempit.
 Future<T?> showRelicSheet<T>(
   BuildContext context, {
   required WidgetBuilder builder,
+  WidgetBuilder? footer,
 }) => showModalBottomSheet<T>(
   context: context,
   isScrollControlled: true,
@@ -18,30 +22,48 @@ Future<T?> showRelicSheet<T>(
   sheetAnimationStyle: MediaQuery.disableAnimationsOf(context)
       ? AnimationStyle.noAnimation
       : null,
-  builder: (context) => _RelicSheet(child: Builder(builder: builder)),
+  builder: (context) => _RelicSheet(
+    footer: footer == null ? null : Builder(builder: footer),
+    child: Builder(builder: builder),
+  ),
 );
 
 class _RelicSheet extends StatelessWidget {
-  const _RelicSheet({required this.child});
+  const _RelicSheet({required this.child, this.footer});
 
   final Widget child;
+  final Widget? footer;
 
   @override
   Widget build(BuildContext context) {
     final c = context.relic;
+    final keyboard = MediaQuery.viewInsetsOf(context).bottom;
     return CustomPaint(
       painter: _SheetPainter(c.panel, c.gold, c.goldPale),
       child: Material(
         type: MaterialType.transparency,
         child: Padding(
-          padding: EdgeInsets.only(
-            bottom: MediaQuery.viewInsetsOf(context).bottom,
-          ),
+          padding: EdgeInsets.only(bottom: keyboard),
           child: SafeArea(
             top: false,
-            child: SingleChildScrollView(
-              padding: const EdgeInsets.fromLTRB(24, 32, 24, 20),
-              child: child,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                // Isi yang digulir tidak boleh menimpa garis di tepi atas.
+                const SizedBox(height: 24),
+                Flexible(
+                  child: SingleChildScrollView(
+                    padding: const EdgeInsets.fromLTRB(24, 8, 24, 20),
+                    child: child,
+                  ),
+                ),
+                if (footer case final footer? when keyboard == 0)
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(21, 4, 21, 16),
+                    child: footer,
+                  ),
+              ],
             ),
           ),
         ),

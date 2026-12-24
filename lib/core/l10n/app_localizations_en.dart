@@ -126,13 +126,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get addTask => 'Add task';
 
   @override
-  String get editTask => 'Edit task';
-
-  @override
   String get taskTitleLabel => 'Task name';
-
-  @override
-  String get save => 'Save';
 
   @override
   String get cancel => 'Cancel';
@@ -203,5 +197,142 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String tasksDone(int done, int total) {
     return '$done of $total';
+  }
+
+  @override
+  String get categoryStudy => 'Study';
+
+  @override
+  String get categoryWork => 'Work';
+
+  @override
+  String get categorySelf => 'Self';
+
+  @override
+  String get categoryHobby => 'Hobby';
+
+  @override
+  String get fieldDay => 'Day';
+
+  @override
+  String get fieldPlannedDate => 'Planned day';
+
+  @override
+  String get fieldDueDate => 'Due date';
+
+  @override
+  String get fieldCategory => 'Category';
+
+  @override
+  String get fieldDifficulty => 'Difficulty';
+
+  @override
+  String get fieldPriority => 'Priority';
+
+  @override
+  String get fieldNotes => 'Notes';
+
+  @override
+  String get dayToday => 'Today';
+
+  @override
+  String get dayTomorrow => 'Tomorrow';
+
+  @override
+  String get pickDate => 'Pick a date';
+
+  @override
+  String get noDay => 'No day';
+
+  @override
+  String get thisWeek => 'This week';
+
+  @override
+  String get noDueDate => 'No due date';
+
+  @override
+  String get noCategory => 'No category';
+
+  @override
+  String get noPriority => 'No priority';
+
+  @override
+  String get priorityHigh => 'High';
+
+  @override
+  String get priorityMedium => 'Medium';
+
+  @override
+  String get priorityLow => 'Low';
+
+  @override
+  String get difficultyEasy => 'Easy';
+
+  @override
+  String get difficultyMedium => 'Medium';
+
+  @override
+  String get difficultyHard => 'Hard';
+
+  @override
+  String get quickAddHint =>
+      'Only the title is required. This box stays open after saving.';
+
+  @override
+  String get taskDetail => 'Task details';
+
+  @override
+  String get subtasksTitle => 'Subtasks';
+
+  @override
+  String get detailsTitle => 'Details';
+
+  @override
+  String get addSubtask => 'Add a subtask';
+
+  @override
+  String get deleteSubtask => 'Delete subtask';
+
+  @override
+  String get moveSubtask => 'Reorder';
+
+  @override
+  String get notesHint => 'Write a note';
+
+  @override
+  String get noNotes => 'None';
+
+  @override
+  String get markDone => 'Mark as done';
+
+  @override
+  String get markUndone => 'Mark as not done';
+
+  @override
+  String get allStepsDoneTitle => 'All subtasks are done';
+
+  @override
+  String get allStepsDoneBody => 'Mark this task as done too?';
+
+  @override
+  String get notYet => 'Not yet';
+
+  @override
+  String get done => 'Done';
+
+  @override
+  String get undo => 'Undo';
+
+  @override
+  String get close => 'Close';
+
+  @override
+  String taskAdded(String title) {
+    return '\"$title\" added.';
+  }
+
+  @override
+  String taskDeleted(String title) {
+    return '\"$title\" deleted.';
   }
 }

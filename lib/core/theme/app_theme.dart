@@ -77,6 +77,20 @@ ThemeData buildAppTheme(Brightness brightness) {
       modalBarrierColor: c.barrier,
       elevation: 0,
     ),
+    datePickerTheme: DatePickerThemeData(
+      backgroundColor: c.panel,
+      headerBackgroundColor: c.header,
+      headerForegroundColor: c.headerTitle,
+      dividerColor: c.gold,
+      elevation: 0,
+      shape: BeveledRectangleBorder(
+        borderRadius: BorderRadius.circular(14),
+        side: BorderSide(color: c.gold, width: 1.6),
+      ),
+      dayShape: WidgetStatePropertyAll(
+        BeveledRectangleBorder(borderRadius: BorderRadius.circular(8)),
+      ),
+    ),
     // Melayang, supaya tombol tambah tidak ikut naik saat pesan muncul.
     snackBarTheme: SnackBarThemeData(
       behavior: SnackBarBehavior.floating,

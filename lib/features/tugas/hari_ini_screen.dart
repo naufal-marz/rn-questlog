@@ -11,8 +11,8 @@ import '../../core/widgets/relic_page.dart';
 import '../../core/widgets/relic_panel.dart';
 import '../../core/widgets/relic_progress_line.dart';
 import 'task.dart';
+import 'task_detail_sheet.dart';
 import 'task_repository.dart';
-import 'task_sheet.dart';
 
 /// Untuk sementara menampilkan semua tugas akun dalam satu panel. Susunan
 /// lengkapnya (layar 04) dibuat di langkah 8.3.
@@ -125,7 +125,7 @@ class _TaskList extends ConsumerWidget {
                   ),
                   Expanded(
                     child: InkWell(
-                      onTap: () => showRenameTaskSheet(context, ref, task),
+                      onTap: () => showTaskDetailSheet(context, task.id),
                       child: Padding(
                         padding: const EdgeInsets.symmetric(vertical: 14),
                         child: Text(
@@ -141,12 +141,6 @@ class _TaskList extends ConsumerWidget {
                         ),
                       ),
                     ),
-                  ),
-                  IconButton(
-                    tooltip: l10n.deleteTask,
-                    color: c.textSecondary,
-                    icon: const Icon(Icons.delete_outline),
-                    onPressed: () => change((r) => r.delete(task.id)),
                   ),
                 ],
               );

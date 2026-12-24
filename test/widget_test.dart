@@ -44,8 +44,8 @@ void main() {
   testWidgets('tombol tambah tidak bergeser saat pesan muncul', (tester) async {
     await open(tester, const Locale('id'));
     final button = find.byType(FloatingActionButton);
-    // Di Hari Ini tombolnya sudah menambah tugas, jadi dicoba di tab lain.
-    await tester.tap(find.text('Weekly'));
+    // Di tab lain tombolnya sudah menambah tugas, jadi dicoba di Habit.
+    await tester.tap(find.text('Habit'));
     await tester.pumpAndSettle();
     final before = tester.getCenter(button);
     await tester.tap(button);

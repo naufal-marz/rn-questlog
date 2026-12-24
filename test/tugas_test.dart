@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:powersync/powersync.dart';
 import 'package:rn_questlog/core/database/schema.dart';
 import 'package:rn_questlog/core/sync/sync_service.dart';
+import 'package:rn_questlog/features/tugas/task.dart';
 import 'package:rn_questlog/features/tugas/task_repository.dart';
 
 /// Memakai database sungguhan di folder sementara, tanpa jaringan.
@@ -68,6 +69,133 @@ void main() {
     await tasks.delete(id);
     expect(await db.getAll('SELECT * FROM subtasks'), isEmpty);
   });
+
+  Future<Map<String, Object?>> only(String table) =>
+      db.get('SELECT * FROM $table');
+
+  test('semua isian Tambah Cepat tersimpan', () async {
+    await tasks.add(
+      'Laporan',
+      plannedDate: DateTime(2026, 12, 25),
+      plannedWeek: DateTime(2026, 12, 21),
+      dueDate: DateTime(2027, 1, 6),
+      categoryId: 'kuliah',
+      difficulty: Difficulty.hard,
+    );
+    final task = (await tasks.watchAll().first).single;
+    expect(task.plannedDate, DateTime(2026, 12, 25));
+    expect(task.plannedWeek, isNull); // harinya sudah dipilih
+    expect(task.dueDate, DateTime(2027, 1, 6));
+    expect(task.categoryId, 'kuliah');
+    expect(task.difficulty, Difficulty.hard);
+  });
+
+  test('dari Weekly, tugas masuk ke minggu itu tanpa hari', () async {
+    await tasks.add('Laporan', plannedWeek: DateTime(2026, 12, 21));
+    final task = (await tasks.watchAll().first).single;
+    expect(task.plannedDate, isNull);
+    expect(task.plannedWeek, DateTime(2026, 12, 21));
+
+    await tasks.setPlannedDate(task.id, DateTime(2026, 12, 23));
+    final planned = (await tasks.watch(task.id).first)!;
+    expect(planned.plannedDate, DateTime(2026, 12, 23));
+    expect(planned.plannedWeek, isNull);
+    // Memilih hari untuk pertama kali bukan jadwal ulang.
+    expect((await only('tasks'))['reschedule_count'], 0);
+  });
+
+  test('hanya mundur ke hari yang lebih akhir dihitung jadwal ulang', () async {
+    await tasks.add('Belajar', plannedDate: DateTime(2026, 12, 24));
+    final id = (await only('tasks'))['id']! as String;
+    Future<Object?> moveTo(DateTime? day) async {
+      await tasks.setPlannedDate(id, day);
+      return (await only('tasks'))['reschedule_count'];
+    }
+
+    expect(await moveTo(DateTime(2026, 12, 26)), 1);
+    expect(await moveTo(DateTime(2026, 12, 25)), 1);
+    expect(await moveTo(null), 1);
+    expect(await moveTo(DateTime(2026, 12, 31)), 1);
+    expect(await moveTo(DateTime(2027)), 2);
+  });
+
+  test('rincian bisa diubah dan dikosongkan lagi', () async {
+    await tasks.add('Belajar');
+    final id = (await only('tasks'))['id']! as String;
+    await tasks.setPriority(id, Priority.high);
+    await tasks.setDifficulty(id, Difficulty.medium);
+    await tasks.setDueDate(id, DateTime(2026, 12, 31));
+    await tasks.setCategory(id, 'kerja');
+    await tasks.setNotes(id, '  Bab 1  ');
+    var task = (await tasks.watch(id).first)!;
+    expect(task.priority, Priority.high);
+    expect(task.difficulty, Difficulty.medium);
+    expect(task.dueDate, DateTime(2026, 12, 31));
+    expect(task.categoryId, 'kerja');
+    expect(task.notes, 'Bab 1');
+
+    await tasks.setPriority(id, null);
+    await tasks.setDueDate(id, null);
+    await tasks.setCategory(id, null);
+    await tasks.setNotes(id, ' ');
+    task = (await tasks.watch(id).first)!;
+    expect([
+      task.priority,
+      task.dueDate,
+      task.categoryId,
+      task.notes,
+    ], everyElement(isNull));
+  });
+
+  test('urutan sub-tugas bisa diubah', () async {
+    await tasks.add('Belajar');
+    final id = (await only('tasks'))['id']! as String;
+    for (final title in ['a', 'b', 'c']) {
+      await tasks.addSubtask(id, title);
+    }
+    final steps = await tasks.watchSubtasks(id).first;
+    expect([for (final s in steps) s.title], ['a', 'b', 'c']);
+    await (await db.getCrudBatch())!.complete();
+
+    await tasks.reorderSubtasks([steps[1].id, steps[0].id, steps[2].id]);
+    expect(
+      [for (final s in await tasks.watchSubtasks(id).first) s.title],
+      ['b', 'a', 'c'],
+    );
+    // Hanya dua baris yang berpindah yang dikirim ke server.
+    expect((await db.getCrudBatch())!.crud, hasLength(2));
+  });
+
+  test('Urungkan mengembalikan tugas dan sub-tugas dengan utuh', () async {
+    await tasks.add('Belajar', plannedDate: DateTime(2026, 12, 24));
+    final id = (await only('tasks'))['id']! as String;
+    await tasks.setNotes(id, 'Bab 1');
+    await tasks.addSubtask(id, 'a');
+    await tasks.addSubtask(id, 'b');
+    final first = (await tasks.watchSubtasks(id).first).first;
+    await tasks.setSubtaskDone(first.id, done: true);
+    final task = await only('tasks');
+    final steps = await db.getAll('SELECT * FROM subtasks ORDER BY position');
+
+    final deleted = await tasks.delete(id);
+    expect(await db.getAll('SELECT * FROM tasks'), isEmpty);
+    await tasks.restore(deleted!);
+    expect(await only('tasks'), task);
+    expect(await db.getAll('SELECT * FROM subtasks ORDER BY position'), steps);
+    // Tugasnya harus sampai di server sebelum sub-tugasnya.
+    final sent = (await db.getCrudBatch())!.crud;
+    expect(
+      [for (final c in sent.skip(sent.length - 3)) c.table],
+      ['tasks', 'subtasks', 'subtasks'],
+    );
+  });
+
+  test(
+    'menghapus tugas yang sudah tidak ada tidak berakibat apa pun',
+    () async {
+      expect(await tasks.delete('tidak-ada'), isNull);
+    },
+  );
 
   test('jumlah tertunda dihitung, dan hilang setelah dibersihkan', () async {
     final sync = SyncService(db);

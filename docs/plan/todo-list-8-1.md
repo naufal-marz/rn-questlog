@@ -1,6 +1,6 @@
 # Langkah 8.1: Komponen Dasar
 
-Status: **selesai dibuat dan diuji, menunggu tinjauan Ryal.** Bagian dari [rencana tahap 8](todo-list.md).
+Status: **selesai, 24 Desember 2026.** Animasi pindah halaman direvisi di [langkah 8.2](todo-list-8-2.md). Bagian dari [rencana tahap 8](todo-list.md).
 
 Istilah **komponen** berarti potongan tampilan yang dibuat sekali lalu dipakai di banyak layar, misalnya tombol atau panel.
 

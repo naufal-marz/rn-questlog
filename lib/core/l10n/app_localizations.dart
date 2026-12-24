@@ -320,23 +320,11 @@ abstract class AppLocalizations {
   /// **'Add task'**
   String get addTask;
 
-  /// No description provided for @editTask.
-  ///
-  /// In en, this message translates to:
-  /// **'Edit task'**
-  String get editTask;
-
   /// No description provided for @taskTitleLabel.
   ///
   /// In en, this message translates to:
   /// **'Task name'**
   String get taskTitleLabel;
-
-  /// No description provided for @save.
-  ///
-  /// In en, this message translates to:
-  /// **'Save'**
-  String get save;
 
   /// No description provided for @cancel.
   ///
@@ -439,6 +427,270 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{done} of {total}'**
   String tasksDone(int done, int total);
+
+  /// No description provided for @categoryStudy.
+  ///
+  /// In en, this message translates to:
+  /// **'Study'**
+  String get categoryStudy;
+
+  /// No description provided for @categoryWork.
+  ///
+  /// In en, this message translates to:
+  /// **'Work'**
+  String get categoryWork;
+
+  /// No description provided for @categorySelf.
+  ///
+  /// In en, this message translates to:
+  /// **'Self'**
+  String get categorySelf;
+
+  /// No description provided for @categoryHobby.
+  ///
+  /// In en, this message translates to:
+  /// **'Hobby'**
+  String get categoryHobby;
+
+  /// No description provided for @fieldDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Day'**
+  String get fieldDay;
+
+  /// No description provided for @fieldPlannedDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Planned day'**
+  String get fieldPlannedDate;
+
+  /// No description provided for @fieldDueDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Due date'**
+  String get fieldDueDate;
+
+  /// No description provided for @fieldCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get fieldCategory;
+
+  /// No description provided for @fieldDifficulty.
+  ///
+  /// In en, this message translates to:
+  /// **'Difficulty'**
+  String get fieldDifficulty;
+
+  /// No description provided for @fieldPriority.
+  ///
+  /// In en, this message translates to:
+  /// **'Priority'**
+  String get fieldPriority;
+
+  /// No description provided for @fieldNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes'**
+  String get fieldNotes;
+
+  /// No description provided for @dayToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get dayToday;
+
+  /// No description provided for @dayTomorrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Tomorrow'**
+  String get dayTomorrow;
+
+  /// No description provided for @pickDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a date'**
+  String get pickDate;
+
+  /// No description provided for @noDay.
+  ///
+  /// In en, this message translates to:
+  /// **'No day'**
+  String get noDay;
+
+  /// No description provided for @thisWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'This week'**
+  String get thisWeek;
+
+  /// No description provided for @noDueDate.
+  ///
+  /// In en, this message translates to:
+  /// **'No due date'**
+  String get noDueDate;
+
+  /// No description provided for @noCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'No category'**
+  String get noCategory;
+
+  /// No description provided for @noPriority.
+  ///
+  /// In en, this message translates to:
+  /// **'No priority'**
+  String get noPriority;
+
+  /// No description provided for @priorityHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'High'**
+  String get priorityHigh;
+
+  /// No description provided for @priorityMedium.
+  ///
+  /// In en, this message translates to:
+  /// **'Medium'**
+  String get priorityMedium;
+
+  /// No description provided for @priorityLow.
+  ///
+  /// In en, this message translates to:
+  /// **'Low'**
+  String get priorityLow;
+
+  /// No description provided for @difficultyEasy.
+  ///
+  /// In en, this message translates to:
+  /// **'Easy'**
+  String get difficultyEasy;
+
+  /// No description provided for @difficultyMedium.
+  ///
+  /// In en, this message translates to:
+  /// **'Medium'**
+  String get difficultyMedium;
+
+  /// No description provided for @difficultyHard.
+  ///
+  /// In en, this message translates to:
+  /// **'Hard'**
+  String get difficultyHard;
+
+  /// No description provided for @quickAddHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the title is required. This box stays open after saving.'**
+  String get quickAddHint;
+
+  /// No description provided for @taskDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'Task details'**
+  String get taskDetail;
+
+  /// No description provided for @subtasksTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Subtasks'**
+  String get subtasksTitle;
+
+  /// No description provided for @detailsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Details'**
+  String get detailsTitle;
+
+  /// No description provided for @addSubtask.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a subtask'**
+  String get addSubtask;
+
+  /// No description provided for @deleteSubtask.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete subtask'**
+  String get deleteSubtask;
+
+  /// No description provided for @moveSubtask.
+  ///
+  /// In en, this message translates to:
+  /// **'Reorder'**
+  String get moveSubtask;
+
+  /// No description provided for @notesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Write a note'**
+  String get notesHint;
+
+  /// No description provided for @noNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get noNotes;
+
+  /// No description provided for @markDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as done'**
+  String get markDone;
+
+  /// No description provided for @markUndone.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as not done'**
+  String get markUndone;
+
+  /// No description provided for @allStepsDoneTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'All subtasks are done'**
+  String get allStepsDoneTitle;
+
+  /// No description provided for @allStepsDoneBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark this task as done too?'**
+  String get allStepsDoneBody;
+
+  /// No description provided for @notYet.
+  ///
+  /// In en, this message translates to:
+  /// **'Not yet'**
+  String get notYet;
+
+  /// No description provided for @done.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get done;
+
+  /// No description provided for @undo.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get undo;
+
+  /// No description provided for @close.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get close;
+
+  /// No description provided for @taskAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'\"{title}\" added.'**
+  String taskAdded(String title);
+
+  /// No description provided for @taskDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'\"{title}\" deleted.'**
+  String taskDeleted(String title);
 }
 
 class _AppLocalizationsDelegate

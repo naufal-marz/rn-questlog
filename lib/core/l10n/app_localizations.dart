@@ -823,6 +823,390 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'yesterday'**
   String get dayYesterdayInline;
+
+  /// No description provided for @taskDeletedShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Task deleted'**
+  String get taskDeletedShort;
+
+  /// No description provided for @priorityNone.
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get priorityNone;
+
+  /// No description provided for @nextWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Next week'**
+  String get nextWeek;
+
+  /// No description provided for @showSubtasks.
+  ///
+  /// In en, this message translates to:
+  /// **'Show subtasks'**
+  String get showSubtasks;
+
+  /// No description provided for @hideSubtasks.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide subtasks'**
+  String get hideSubtasks;
+
+  /// No description provided for @tabWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Week'**
+  String get tabWeek;
+
+  /// No description provided for @tabQuestline.
+  ///
+  /// In en, this message translates to:
+  /// **'Questline'**
+  String get tabQuestline;
+
+  /// No description provided for @weekFocus.
+  ///
+  /// In en, this message translates to:
+  /// **'This week\'s focus'**
+  String get weekFocus;
+
+  /// No description provided for @nextWeekFocus.
+  ///
+  /// In en, this message translates to:
+  /// **'Next week\'s focus'**
+  String get nextWeekFocus;
+
+  /// No description provided for @otherWeekFocus.
+  ///
+  /// In en, this message translates to:
+  /// **'That week\'s focus'**
+  String get otherWeekFocus;
+
+  /// No description provided for @toThisWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'To this week'**
+  String get toThisWeek;
+
+  /// No description provided for @previousWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous week'**
+  String get previousWeek;
+
+  /// No description provided for @followingWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Following week'**
+  String get followingWeek;
+
+  /// No description provided for @focusDone.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {total} done'**
+  String focusDone(int done, int total);
+
+  /// No description provided for @notPlannedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Not planned yet'**
+  String get notPlannedTitle;
+
+  /// No description provided for @notPlannedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick 1 to 3 focus tasks first.'**
+  String get notPlannedBody;
+
+  /// No description provided for @planWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan the Week'**
+  String get planWeek;
+
+  /// No description provided for @planThisWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan this week'**
+  String get planThisWeek;
+
+  /// No description provided for @planNextWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan next week'**
+  String get planNextWeek;
+
+  /// No description provided for @review.
+  ///
+  /// In en, this message translates to:
+  /// **'Review'**
+  String get review;
+
+  /// No description provided for @reviewLastWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Review last week'**
+  String get reviewLastWeek;
+
+  /// No description provided for @reviewWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly Review'**
+  String get reviewWeek;
+
+  /// No description provided for @noTasksYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No tasks yet'**
+  String get noTasksYet;
+
+  /// No description provided for @noTasksThatDay.
+  ///
+  /// In en, this message translates to:
+  /// **'No tasks'**
+  String get noTasksThatDay;
+
+  /// No description provided for @countDone.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} done'**
+  String countDone(int count);
+
+  /// No description provided for @countOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} not done'**
+  String countOpen(int count);
+
+  /// No description provided for @andOthers.
+  ///
+  /// In en, this message translates to:
+  /// **'{title}, and {count} more'**
+  String andOthers(String title, int count);
+
+  /// No description provided for @unscheduled.
+  ///
+  /// In en, this message translates to:
+  /// **'Unscheduled'**
+  String get unscheduled;
+
+  /// No description provided for @unscheduledInline.
+  ///
+  /// In en, this message translates to:
+  /// **'unscheduled'**
+  String get unscheduledInline;
+
+  /// No description provided for @moreCount.
+  ///
+  /// In en, this message translates to:
+  /// **'+{count} more'**
+  String moreCount(int count);
+
+  /// No description provided for @showLess.
+  ///
+  /// In en, this message translates to:
+  /// **'Show less'**
+  String get showLess;
+
+  /// No description provided for @skip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get skip;
+
+  /// No description provided for @next.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get next;
+
+  /// No description provided for @leftoverQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear up last week'**
+  String get leftoverQuestion;
+
+  /// No description provided for @leftoverSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Decide one by one, so this week starts clean.'**
+  String get leftoverSubtitle;
+
+  /// No description provided for @unfinished.
+  ///
+  /// In en, this message translates to:
+  /// **'Unfinished'**
+  String get unfinished;
+
+  /// No description provided for @keepForLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep for later'**
+  String get keepForLater;
+
+  /// No description provided for @deleteChoice.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get deleteChoice;
+
+  /// No description provided for @keepForLaterNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep for later: moves to Unscheduled.'**
+  String get keepForLaterNote;
+
+  /// No description provided for @movedTimes.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{moved once} other{moved {count} times}}'**
+  String movedTimes(int count);
+
+  /// No description provided for @noDueDateInline.
+  ///
+  /// In en, this message translates to:
+  /// **'no due date'**
+  String get noDueDateInline;
+
+  /// No description provided for @tasksDeletedCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 task deleted} other{{count} tasks deleted}}'**
+  String tasksDeletedCount(int count);
+
+  /// No description provided for @weekFocusQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'What must get done?'**
+  String get weekFocusQuestion;
+
+  /// No description provided for @weekFocusSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick the 1 to 3 tasks that matter most.'**
+  String get weekFocusSubtitle;
+
+  /// No description provided for @tasksTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasks'**
+  String get tasksTitle;
+
+  /// No description provided for @writeNewTask.
+  ///
+  /// In en, this message translates to:
+  /// **'Write a new task'**
+  String get writeNewTask;
+
+  /// No description provided for @noTasksToPick.
+  ///
+  /// In en, this message translates to:
+  /// **'No tasks to pick yet. Write one first.'**
+  String get noTasksToPick;
+
+  /// No description provided for @spreadQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'When will you do them?'**
+  String get spreadQuestion;
+
+  /// No description provided for @spreadSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a task, then tap its day.'**
+  String get spreadSubtitle;
+
+  /// No description provided for @putHere.
+  ///
+  /// In en, this message translates to:
+  /// **'Put here'**
+  String get putHere;
+
+  /// No description provided for @allScheduled.
+  ///
+  /// In en, this message translates to:
+  /// **'Every task has a day.'**
+  String get allScheduled;
+
+  /// No description provided for @savePlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Save plan'**
+  String get savePlan;
+
+  /// No description provided for @reviewDoneQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Look what you finished'**
+  String get reviewDoneQuestion;
+
+  /// No description provided for @reviewDoneSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Week of {range}. Good work!'**
+  String reviewDoneSubtitle(String range);
+
+  /// No description provided for @reviewNoneSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Week of {range}. That\'s fine, start fresh next week.'**
+  String reviewNoneSubtitle(String range);
+
+  /// No description provided for @tasksDoneLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'tasks done'**
+  String get tasksDoneLabel;
+
+  /// No description provided for @seeMore.
+  ///
+  /// In en, this message translates to:
+  /// **'See {count} more'**
+  String seeMore(int count);
+
+  /// No description provided for @nothingDone.
+  ///
+  /// In en, this message translates to:
+  /// **'No tasks finished this week yet. Pick a small one to get going.'**
+  String get nothingDone;
+
+  /// No description provided for @pendingQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'What about the rest?'**
+  String get pendingQuestion;
+
+  /// No description provided for @pendingSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep what still matters, let go of the rest.'**
+  String get pendingSubtitle;
+
+  /// No description provided for @closingQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Another week wrapped up'**
+  String get closingQuestion;
+
+  /// No description provided for @closingSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready to plan the next one?'**
+  String get closingSubtitle;
+
+  /// No description provided for @reviewFinished.
+  ///
+  /// In en, this message translates to:
+  /// **'Review finished'**
+  String get reviewFinished;
+
+  /// No description provided for @stepOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {step} of {total}'**
+  String stepOf(int step, int total);
 }
 
 class _AppLocalizationsDelegate

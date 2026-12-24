@@ -104,6 +104,85 @@ void main() {
     expect((await only('tasks'))['reschedule_count'], 0);
   });
 
+  Future<Map<String, Object?>> row(String title) =>
+      db.get('SELECT * FROM tasks WHERE title = ?', [title]);
+  Future<String> idOf(String title) async =>
+      (await row(title))['id']! as String;
+  final monday = DateTime(2026, 12, 21);
+  final nextWeek = DateTime(2026, 12, 28);
+
+  test('sisa minggu: dibawa, disimpan, dihapus, lalu diurungkan', () async {
+    await tasks.add('Bawa', plannedDate: DateTime(2026, 12, 23));
+    await tasks.add('Simpan', plannedWeek: monday);
+    await tasks.add('Hapus', plannedDate: monday, priority: Priority.high);
+    final gone = await idOf('Hapus');
+    await tasks.addSubtask(gone, 'Langkah');
+
+    final deleted = await tasks.settle(
+      nextWeek,
+      toWeek: [await idOf('Bawa')],
+      toLater: [await idOf('Simpan')],
+      remove: [gone, 'sudah tidak ada'],
+    );
+    final bring = await row('Bawa');
+    expect(bring['planned_date'], isNull);
+    expect(bring['planned_week'], '2026-12-28');
+    expect(bring['reschedule_count'], 1);
+    final keep = await row('Simpan');
+    expect(keep['planned_week'], isNull);
+    expect(keep['reschedule_count'], 0);
+    expect(await db.getAll('SELECT * FROM subtasks'), isEmpty);
+
+    expect(deleted, hasLength(1));
+    await tasks.restoreAll(deleted);
+    expect((await row('Hapus'))['priority'], 'high');
+    expect(await db.getAll('SELECT * FROM subtasks'), hasLength(1));
+  });
+
+  test('menyebar ke hari: dari minggunya sendiri bukan jadwal ulang', () async {
+    await tasks.add('A', plannedWeek: monday);
+    await tasks.add('B', plannedDate: DateTime(2026, 12, 22));
+    await tasks.add('C', plannedDate: DateTime(2026, 12, 22));
+    await tasks.planDays(monday, {
+      await idOf('A'): DateTime(2026, 12, 24),
+      await idOf('B'): DateTime(2026, 12, 25),
+      await idOf('C'): null,
+    });
+    final [a, b, c] = [await row('A'), await row('B'), await row('C')];
+    expect(a['planned_date'], '2026-12-24');
+    expect(a['planned_week'], isNull);
+    expect(a['reschedule_count'], 0);
+    expect(b['reschedule_count'], 1);
+    expect(c['planned_date'], isNull);
+    expect(c['planned_week'], '2026-12-21');
+    expect(c['reschedule_count'], 0);
+
+    // Dari minggu lama ke hari di minggu berikutnya: dijadwalkan ulang.
+    await tasks.planDays(nextWeek, {await idOf('C'): nextWeek});
+    expect((await row('C'))['reschedule_count'], 1);
+  });
+
+  test('fokus minggu: yang lama dilepas, yang tanpa rencana ikut', () async {
+    await tasks.add('A');
+    await tasks.add('B', plannedDate: DateTime(2026, 12, 24));
+    await tasks.add('C');
+    final [a, b, c] = [await idOf('A'), await idOf('B'), await idOf('C')];
+    await tasks.setWeekFocus(monday, [a, b]);
+    expect((await row('A'))['planned_week'], '2026-12-21');
+    expect((await row('B'))['planned_week'], isNull);
+    await (await db.getCrudBatch())!.complete();
+
+    // Hanya yang berubah yang dikirim.
+    await tasks.setWeekFocus(monday, [b, c]);
+    expect((await row('A'))['focus_week'], isNull);
+    final changed = {for (final e in (await db.getCrudBatch())!.crud) e.id};
+    expect(changed, {a, c});
+    expect(
+      () => tasks.setWeekFocus(monday, [a, b, c, 'd']),
+      throwsArgumentError,
+    );
+  });
+
   test('hanya mundur ke hari yang lebih akhir dihitung jadwal ulang', () async {
     await tasks.add('Belajar', plannedDate: DateTime(2026, 12, 24));
     final id = (await only('tasks'))['id']! as String;

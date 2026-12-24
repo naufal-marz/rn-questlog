@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/device/phone_design.dart';
 import '../../core/l10n/app_localizations.dart';
 import '../../core/sync/change_timer.dart';
 import '../../core/theme/relic_colors.dart';
@@ -41,6 +42,7 @@ class _QuickAddState extends ConsumerState<_QuickAdd> {
   DateTime? _customDay;
   DateTime? _dueDate;
   String? _categoryId;
+  Priority? _priority;
   var _difficulty = Difficulty.easy;
   var _saving = false;
   String? _lastAdded;
@@ -70,6 +72,7 @@ class _QuickAddState extends ConsumerState<_QuickAdd> {
         plannedWeek: widget.week,
         dueDate: _dueDate,
         categoryId: _categoryId,
+        priority: _priority,
         difficulty: _difficulty,
       );
       if (!mounted) return;
@@ -191,6 +194,18 @@ class _QuickAddState extends ConsumerState<_QuickAdd> {
             ),
           ],
         ),
+        if (phoneDesign)
+          _ChoiceRow(
+            label: l10n.fieldPriority,
+            chips: [
+              for (final priority in [null, ...Priority.values])
+                RelicChip(
+                  label: priority?.label(l10n) ?? l10n.priorityNone,
+                  selected: _priority == priority,
+                  onTap: () => setState(() => _priority = priority),
+                ),
+            ],
+          ),
         if (categories.isNotEmpty)
           _ChoiceRow(
             label: l10n.fieldCategory,

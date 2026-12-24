@@ -42,11 +42,12 @@ class _FoldState extends State<Fold> with SingleTickerProviderStateMixin {
   }
 
   void _run() {
-    final target = widget.visible ? 1.0 : 0.0;
     if (MediaQuery.disableAnimationsOf(context)) {
-      _controller.value = target;
+      _controller.value = widget.visible ? 1 : 0;
+    } else if (widget.visible) {
+      _controller.forward();
     } else {
-      _controller.animateTo(target);
+      _controller.reverse();
     }
   }
 

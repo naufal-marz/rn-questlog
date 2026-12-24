@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:powersync/powersync.dart';
+import 'package:sqlite_async/sqlite_async.dart' show SqliteWriteContext;
 
 import '../../core/sync/sync_service.dart';
 import '../../core/time/dates.dart';
@@ -54,11 +55,13 @@ class TaskRepository {
     DateTime? plannedWeek,
     DateTime? dueDate,
     String? categoryId,
+    Priority? priority,
     Difficulty difficulty = Difficulty.easy,
   }) => _db.execute(
     'INSERT INTO tasks (id, user_id, title, planned_date, planned_week, '
-    'due_date, category_id, difficulty, position, reschedule_count, '
-    'created_at) VALUES (uuid(), ?, ?, ?, ?, ?, ?, ?, 0, 0, ?)',
+    'due_date, category_id, priority, difficulty, position, '
+    'reschedule_count, created_at) '
+    'VALUES (uuid(), ?, ?, ?, ?, ?, ?, ?, ?, 0, 0, ?)',
     [
       _userId,
       title.trim(),
@@ -67,6 +70,7 @@ class TaskRepository {
       plannedDate == null ? _date(plannedWeek) : null,
       _date(dueDate),
       categoryId,
+      priority?.name,
       difficulty.name,
       _now(),
     ],
@@ -123,29 +127,107 @@ class TaskRepository {
   /// Angkanya ditampilkan di Review Minggu. Tugas yang dipindah dari hari
   /// fokusnya tidak lagi menjadi fokus.
   Future<void> setPlannedDate(String id, DateTime? day) =>
+      _db.writeTransaction((tx) => _plan(tx, id, day: day));
+
+  /// Menyimpan hasil Rencanakan Minggu sekaligus. Yang harinya kosong tetap
+  /// tercatat untuk minggu [week].
+  Future<void> planDays(DateTime week, Map<String, DateTime?> days) =>
       _db.writeTransaction((tx) async {
-        final row = await tx.getOptional(
-          'SELECT planned_date, focus_date FROM tasks WHERE id = ?',
-          [id],
-        );
-        if (row == null) return;
-        final old = parseIsoDate(row['planned_date']);
-        final focus = row['focus_date'];
-        final unfocus = focus != null && focus != _date(day);
-        final later = old != null && day != null && day.isAfter(old);
-        await tx.execute(
-          'UPDATE tasks SET planned_date = ?, planned_week = NULL'
-          '${later ? ', reschedule_count = reschedule_count + 1' : ''}'
-          '${unfocus ? ', focus_date = NULL, focus_order = NULL' : ''} '
-          'WHERE id = ?',
-          [_date(day), id],
-        );
+        for (final MapEntry(key: id, value: day) in days.entries) {
+          await _plan(tx, id, day: day, week: week);
+        }
       });
+
+  /// Memutuskan nasib tugas yang belum selesai. [toWeek] masuk ke minggu
+  /// [week] tanpa hari, [toLater] ke Belum dijadwalkan, dan [remove] dihapus.
+  Future<List<DeletedTask>> settle(
+    DateTime week, {
+    List<String> toWeek = const [],
+    List<String> toLater = const [],
+    List<String> remove = const [],
+  }) => _db.writeTransaction((tx) async {
+    for (final id in toWeek) {
+      await _plan(tx, id, week: week);
+    }
+    for (final id in toLater) {
+      await _plan(tx, id);
+    }
+    return [for (final id in remove) ?await _delete(tx, id)];
+  });
+
+  /// Menjadikan [ids] fokus minggu [week]. Fokus lain di minggu itu dilepas,
+  /// dan yang belum punya rencana ikut masuk ke minggu itu.
+  Future<void> setWeekFocus(DateTime week, List<String> ids) {
+    if (ids.length > maxFocus) {
+      throw ArgumentError.value(ids, 'ids', 'paling banyak $maxFocus');
+    }
+    final date = _date(week);
+    return _db.writeTransaction((tx) async {
+      await tx.execute(
+        'UPDATE tasks SET focus_week = NULL WHERE focus_week = ? '
+        'AND id NOT IN (${List.filled(ids.length, '?').join(', ')})',
+        [date, ...ids],
+      );
+      for (final id in ids) {
+        await tx.execute(
+          'UPDATE tasks SET focus_week = ? WHERE id = ? AND focus_week IS NOT ?',
+          [date, id, date],
+        );
+        await tx.execute(
+          'UPDATE tasks SET planned_week = ? WHERE id = ? '
+          'AND planned_date IS NULL AND planned_week IS NOT ? '
+          'AND completed_at IS NULL',
+          [date, id, date],
+        );
+      }
+    });
+  }
+
+  /// Tanpa [day], tugasnya masuk ke minggu [week]. Tanpa keduanya, ke Belum
+  /// dijadwalkan. Yang tidak berubah tidak ditulis ulang.
+  static Future<void> _plan(
+    SqliteWriteContext tx,
+    String id, {
+    DateTime? day,
+    DateTime? week,
+  }) async {
+    final row = await tx.getOptional(
+      'SELECT planned_date, planned_week, focus_date FROM tasks WHERE id = ?',
+      [id],
+    );
+    if (row == null) return;
+    final date = _date(day);
+    final monday = day == null ? _date(week) : null;
+    if (row['planned_date'] == date && row['planned_week'] == monday) return;
+
+    final old =
+        parseIsoDate(row['planned_date']) ?? parseIsoDate(row['planned_week']);
+    final next = day ?? week;
+    final later =
+        old != null &&
+        next != null &&
+        // Dari "minggu itu" ke salah satu harinya bukan jadwal ulang.
+        (row['planned_date'] == null
+            ? mondayOf(next).isAfter(old)
+            : next.isAfter(old));
+    final focus = row['focus_date'];
+    final unfocus = focus != null && focus != date;
+    await tx.execute(
+      'UPDATE tasks SET planned_date = ?, planned_week = ?'
+      '${later ? ', reschedule_count = reschedule_count + 1' : ''}'
+      '${unfocus ? ', focus_date = NULL, focus_order = NULL' : ''} '
+      'WHERE id = ?',
+      [date, monday, id],
+    );
+  }
 
   /// Sub-tugas ikut dihapus di sini, karena database di perangkat tidak
   /// menghapus data turunannya sendiri seperti di server. Hasilnya `null`
   /// kalau tugasnya sudah tidak ada.
-  Future<DeletedTask?> delete(String id) => _db.writeTransaction((tx) async {
+  Future<DeletedTask?> delete(String id) =>
+      _db.writeTransaction((tx) => _delete(tx, id));
+
+  static Future<DeletedTask?> _delete(SqliteWriteContext tx, String id) async {
     final task = await tx.getOptional('SELECT * FROM tasks WHERE id = ?', [id]);
     if (task == null) return null;
     final subtasks = await tx.getAll(
@@ -160,17 +242,22 @@ class TaskRepository {
         for (final row in subtasks) {...row},
       ],
     );
-  });
+  }
 
   /// Mengembalikan tugas dan sub-tugasnya dengan ID yang sama.
-  Future<void> restore(DeletedTask deleted) => _db.writeTransaction((tx) async {
-    final (sql, values) = _insert('tasks', deleted._task);
-    await tx.execute(sql, values);
-    for (final row in deleted._subtasks) {
-      final (sql, values) = _insert('subtasks', row);
-      await tx.execute(sql, values);
-    }
-  });
+  Future<void> restore(DeletedTask deleted) => restoreAll([deleted]);
+
+  Future<void> restoreAll(List<DeletedTask> all) =>
+      _db.writeTransaction((tx) async {
+        for (final deleted in all) {
+          final (sql, values) = _insert('tasks', deleted._task);
+          await tx.execute(sql, values);
+          for (final row in deleted._subtasks) {
+            final (sql, values) = _insert('subtasks', row);
+            await tx.execute(sql, values);
+          }
+        }
+      });
 
   Future<void> addSubtask(String taskId, String title) => _db.execute(
     'INSERT INTO subtasks (id, user_id, task_id, title, position, created_at) '

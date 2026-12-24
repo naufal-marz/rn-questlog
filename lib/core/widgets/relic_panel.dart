@@ -1,7 +1,10 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 
 import '../theme/app_theme.dart';
 import '../theme/relic_colors.dart';
+import 'fold.dart';
 import 'relic_shapes.dart';
 
 /// Panel dengan garis tipis dan ukiran gulungan emas di empat sudut.
@@ -28,9 +31,15 @@ class RelicPanel extends StatelessWidget {
 /// [RelicPanel] untuk daftar panjang: isinya sliver, jadi hanya baris yang
 /// terlihat yang dibuat.
 class RelicPanelSliver extends StatelessWidget {
-  const RelicPanelSliver({super.key, required this.sliver, this.open = 1});
+  const RelicPanelSliver({
+    super.key,
+    required this.sliver,
+    this.open = 1,
+    this.padding = const EdgeInsets.fromLTRB(16, 8, 8, 12),
+  });
 
   final Widget sliver;
+  final EdgeInsets padding;
 
   /// 1 terbuka penuh, 0 terlipat dan tidak terlihat.
   final double open;
@@ -43,7 +52,10 @@ class RelicPanelSliver extends StatelessWidget {
       sliver: DecoratedSliver(
         decoration: _PanelDecoration(c.panel, c.goldPale, c.gold),
         sliver: SliverPadding(
-          padding: EdgeInsets.fromLTRB(16, 8 * open, 8, 12 * open),
+          padding: padding.copyWith(
+            top: padding.top * open,
+            bottom: padding.bottom * open,
+          ),
           sliver: sliver,
         ),
       ),
@@ -141,6 +153,7 @@ class RelicSectionTitle extends StatelessWidget {
     super.key,
     this.info,
     this.danger = false,
+    this.collapsed,
   });
 
   final String title;
@@ -151,13 +164,35 @@ class RelicSectionTitle extends StatelessWidget {
   /// Merah, khusus untuk bagian Terlambat.
   final bool danger;
 
+  /// Kalau diisi, ada panah kecil di kanan yang berputar saat berubah.
+  final bool? collapsed;
+
+  static double _widthOf(BuildContext context, String text, TextStyle style) {
+    final painter = TextPainter(
+      text: TextSpan(
+        text: text,
+        style: DefaultTextStyle.of(context).style.merge(style),
+      ),
+      textScaler: MediaQuery.textScalerOf(context),
+      textDirection: Directionality.of(context),
+    )..layout();
+    final width = painter.width.ceilToDouble();
+    painter.dispose();
+    return width;
+  }
+
   @override
   Widget build(BuildContext context) {
     final c = context.relic;
+    final infoStyle = TextStyle(color: c.textSecondary, fontSize: 13);
     return LayoutBuilder(
       builder: (context, box) {
-        // Sisa lebar setelah titik, jarak, dan garis terpendek.
-        final free = box.maxWidth - 52;
+        // Sisa lebar setelah titik, jarak, dan garis terpendek. Keterangannya
+        // memakai lebarnya sendiri, dan judulnya mendapat sisanya.
+        final free = box.maxWidth - (collapsed == null ? 52 : 78);
+        final infoWidth = info == null
+            ? 0.0
+            : math.min(_widthOf(context, info!, infoStyle), free * 0.45);
         return Row(
           children: [
             Container(
@@ -177,9 +212,7 @@ class RelicSectionTitle extends StatelessWidget {
             ),
             const SizedBox(width: 8),
             ConstrainedBox(
-              constraints: BoxConstraints(
-                maxWidth: info == null ? free : free * 0.65,
-              ),
+              constraints: BoxConstraints(maxWidth: free - infoWidth),
               child: Semantics(
                 header: true,
                 child: Text(
@@ -201,11 +234,22 @@ class RelicSectionTitle extends StatelessWidget {
             if (info case final info?) ...[
               const SizedBox(width: 10),
               ConstrainedBox(
-                constraints: BoxConstraints(maxWidth: free * 0.35),
-                child: Text(
-                  info,
-                  textAlign: TextAlign.end,
-                  style: TextStyle(color: c.textSecondary, fontSize: 13),
+                constraints: BoxConstraints(maxWidth: infoWidth),
+                child: Text(info, textAlign: TextAlign.end, style: infoStyle),
+              ),
+            ],
+            if (collapsed case final collapsed?) ...[
+              const SizedBox(width: 8),
+              AnimatedRotation(
+                turns: collapsed ? 0.5 : 0,
+                duration: MediaQuery.disableAnimationsOf(context)
+                    ? Duration.zero
+                    : foldTime,
+                curve: Curves.easeInOut,
+                child: Icon(
+                  Icons.keyboard_arrow_up,
+                  size: 18,
+                  color: c.textSecondary,
                 ),
               ),
             ],

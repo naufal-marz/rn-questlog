@@ -20,6 +20,8 @@ class Task {
     this.categoryId,
     this.focusDate,
     this.focusOrder,
+    this.focusWeek,
+    this.moves = 0,
     this.subtasksDone = 0,
     this.subtasksTotal = 0,
   });
@@ -38,6 +40,8 @@ class Task {
       categoryId = row['category_id'] as String?,
       focusDate = parseIsoDate(row['focus_date']),
       focusOrder = row['focus_order'] as int?,
+      focusWeek = parseIsoDate(row['focus_week']),
+      moves = row['reschedule_count'] as int? ?? 0,
       subtasksDone = row['subtasks_done'] as int? ?? 0,
       subtasksTotal = row['subtasks_total'] as int? ?? 0;
 
@@ -59,6 +63,12 @@ class Task {
   /// Hari saat tugas ini menjadi fokus, dan urutannya (1 sampai 3).
   final DateTime? focusDate;
   final int? focusOrder;
+
+  /// Senin di minggu saat tugas ini menjadi fokus minggu.
+  final DateTime? focusWeek;
+
+  /// Berapa kali dipindah ke hari atau minggu yang lebih akhir.
+  final int moves;
 
   /// Hanya terisi kalau tugasnya dibaca sebagai daftar.
   final int subtasksDone;

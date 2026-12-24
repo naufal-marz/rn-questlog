@@ -5,6 +5,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
+import '../../core/device/device_preferences.dart';
+import '../../core/device/phone_design.dart';
 import '../../core/l10n/app_localizations.dart';
 import '../../core/sync/change_timer.dart';
 import '../../core/sync/sync_service.dart';
@@ -18,9 +20,12 @@ import '../../core/widgets/relic_medallion.dart';
 import '../../core/widgets/relic_page.dart';
 import '../../core/widgets/relic_panel.dart';
 import '../../core/widgets/relic_shapes.dart';
+import '../../core/widgets/sliver_reveal.dart';
 import 'focus_panel.dart';
 import 'quick_add_sheet.dart';
+import 'task.dart';
 import 'task_repository.dart';
+import 'task_row.dart';
 import 'today_board.dart';
 import 'today_plan.dart';
 
@@ -37,6 +42,7 @@ class HariIniScreen extends ConsumerWidget {
     void pickFocus() => context.push('/fokus');
 
     return RelicPage(
+      shrinks: phoneDesign,
       title: l10n.tabToday,
       subtitle: DateFormat(
         'EEEE, d MMMM',
@@ -49,7 +55,7 @@ class HariIniScreen extends ConsumerWidget {
       ),
       slivers: [
         TasksLoading(
-          builder: (plan) => TodayBoard(
+          builder: (plan, _) => TodayBoard(
             plan: plan,
             builder: (_, board) => SliverMainAxisGroup(
               slivers: [
@@ -64,11 +70,13 @@ class HariIniScreen extends ConsumerWidget {
                   sliver: SliverMainAxisGroup(
                     slivers: [
                       _Section(
+                        name: 'overdue',
                         title: l10n.overdueTitle,
                         rows: board[TodayPart.overdue],
                         danger: true,
                       ),
                       _Section(
+                        name: 'others',
                         title: l10n.otherTasksTitle,
                         rows: board[TodayPart.others],
                       ),
@@ -149,18 +157,24 @@ class _FoldingPanel extends StatelessWidget {
     builder: (_, t, _) => SliverMainAxisGroup(
       slivers: [
         _Gap(gap * t),
-        if (open || t > 0) RelicPanelSliver(open: t, sliver: sliver),
+        if (open || t > 0)
+          RelicPanelSliver(
+            open: t,
+            // Barisnya selebar panel, supaya merah saat digeser sampai tepi.
+            padding: const EdgeInsets.only(top: 8, bottom: 12),
+            sliver: sliver,
+          ),
       ],
     ),
   );
 }
 
-/// Menampilkan loading sampai tugas hari ini siap. Dipakai juga oleh layar
-/// Pilih Fokus.
+/// Menampilkan loading sampai tugasnya siap. Dipakai juga oleh Pilih Fokus dan
+/// layar-layar Weekly.
 class TasksLoading extends ConsumerWidget {
   const TasksLoading({super.key, required this.builder});
 
-  final Widget Function(TodayPlan plan) builder;
+  final Widget Function(TodayPlan plan, List<Task> tasks) builder;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -191,7 +205,7 @@ class TasksLoading extends ConsumerWidget {
           ref.invalidate(syncServiceProvider);
         }
       },
-      sliver: (_) => builder(plan!),
+      sliver: (_) => builder(plan!, tasks.value ?? const []),
     );
   }
 }
@@ -206,45 +220,78 @@ class _Gap extends StatelessWidget {
       SliverToBoxAdapter(child: SizedBox(height: height));
 }
 
-/// Judul bagian dan tugas-tugasnya.
-class _Section extends StatelessWidget {
+/// Judul bagian dan tugas-tugasnya. Di HP, judulnya bisa diketuk untuk
+/// menciutkan isinya, dan pilihannya diingat di perangkat ini.
+class _Section extends ConsumerWidget {
   const _Section({
+    required this.name,
     required this.title,
     required this.rows,
     this.danger = false,
   });
 
+  /// Nama yang disimpan, tidak ikut bahasa.
+  final String name;
   final String title;
   final List<BoardRow> rows;
   final bool danger;
 
   @override
-  Widget build(BuildContext context) => SliverMainAxisGroup(
-    slivers: [
-      SliverToBoxAdapter(
-        child: Fold(
-          visible: rows.staying > 0,
-          child: Padding(
-            padding: const EdgeInsets.only(top: 6, bottom: 2, right: 8),
-            child: RelicSectionTitle(
-              title,
-              // Angkanya tidak sempat menjadi 0 selagi melipat.
-              info: '${max(1, rows.staying)}',
-              danger: danger,
-            ),
+  Widget build(BuildContext context, WidgetRef ref) {
+    final collapsed =
+        phoneDesign && ref.watch(collapsedSectionsProvider).contains(name);
+    final heading = Padding(
+      padding: phoneDesign
+          ? const EdgeInsets.symmetric(horizontal: 16)
+          : const EdgeInsets.fromLTRB(16, 4, 16, 2),
+      child: ConstrainedBox(
+        constraints: BoxConstraints(minHeight: phoneDesign ? 30 : 0),
+        // Di HP judulnya dekat dengan tugas pertamanya, dan ruang di atasnya
+        // ikut bisa diketuk.
+        child: Align(
+          alignment: Alignment.bottomCenter,
+          heightFactor: 1,
+          child: RelicSectionTitle(
+            title,
+            // Angkanya tidak sempat menjadi 0 selagi melipat.
+            info: '${max(1, rows.staying)}',
+            danger: danger,
+            collapsed: phoneDesign ? collapsed : null,
           ),
         ),
       ),
-      _TaskList(rows),
-    ],
-  );
+    );
+    return SliverMainAxisGroup(
+      slivers: [
+        SliverToBoxAdapter(
+          child: Fold(
+            visible: rows.staying > 0,
+            child: phoneDesign
+                ? Semantics(
+                    button: true,
+                    expanded: !collapsed,
+                    child: InkWell(
+                      onTap: () => ref
+                          .read(collapsedSectionsProvider.notifier)
+                          .toggle(name),
+                      child: heading,
+                    ),
+                  )
+                : heading,
+          ),
+        ),
+        SliverReveal(open: !collapsed, sliver: _TaskList(rows)),
+      ],
+    );
+  }
 }
 
 /// Hanya baris yang terlihat yang dibuat, jadi daftar panjang tetap ringan.
 class _TaskList extends StatelessWidget {
-  const _TaskList(this.rows);
+  const _TaskList(this.rows, {this.look = TaskLook.normal});
 
   final List<BoardRow> rows;
+  final TaskLook look;
 
   @override
   Widget build(BuildContext context) => SliverList.builder(
@@ -254,11 +301,12 @@ class _TaskList extends StatelessWidget {
       final index = rows.indexWhere((row) => ValueKey(row.task.id) == key);
       return index < 0 ? null : index;
     },
-    itemBuilder: (_, index) => BoardRowTile(rows, index),
+    itemBuilder: (_, index) => BoardRowTile(rows, index, look: look),
   );
 }
 
-/// "Selesai (2)", terlipat sampai diketuk.
+/// "Selesai (2)". Tertutup, hanya tulisan tanpa bingkai. Terbuka, isinya ada
+/// di bingkai abu-abu.
 class _DoneSection extends StatefulWidget {
   const _DoneSection(this.rows);
 
@@ -296,7 +344,8 @@ class _DoneSectionState extends State<_DoneSection> {
                           turns: _open ? 0.25 : 0,
                           duration: MediaQuery.disableAnimationsOf(context)
                               ? Duration.zero
-                              : const Duration(milliseconds: 200),
+                              : foldTime,
+                          curve: Curves.easeInOut,
                           child: Icon(Icons.chevron_right, color: c.goldTitle),
                         ),
                         const SizedBox(width: 4),
@@ -319,12 +368,24 @@ class _DoneSectionState extends State<_DoneSection> {
             ),
           ),
         ),
-        if (_open)
-          _FoldingPanel(
-            gap: 6,
-            open: count > 0,
-            sliver: _TaskList(widget.rows),
-          ),
+        SliverReveal(
+          open: _open && count > 0,
+          sliver: phoneDesign
+              ? DecoratedSliver(
+                  decoration: ShapeDecoration(
+                    color: c.mutedPanel,
+                    shape: cutCorners(9, color: c.mutedLine, width: 1.2),
+                  ),
+                  sliver: SliverPadding(
+                    padding: const EdgeInsets.symmetric(vertical: 3),
+                    sliver: _TaskList(widget.rows, look: TaskLook.done),
+                  ),
+                )
+              : RelicPanelSliver(
+                  padding: const EdgeInsets.only(top: 8, bottom: 12),
+                  sliver: _TaskList(widget.rows),
+                ),
+        ),
       ],
     );
   }

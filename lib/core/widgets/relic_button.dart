@@ -117,9 +117,13 @@ class RelicChip extends StatelessWidget {
     required this.label,
     required this.selected,
     required this.onTap,
+    this.oneLine = false,
   });
 
   final String label;
+
+  /// Tulisan panjang dipotong, untuk nama tugas.
+  final bool oneLine;
   final bool selected;
   final VoidCallback? onTap;
 
@@ -135,6 +139,8 @@ class RelicChip extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
         child: Text(
           label,
+          maxLines: oneLine ? 1 : null,
+          overflow: oneLine ? TextOverflow.ellipsis : null,
           style: TextStyle(
             color: selected ? c.panel : c.text,
             fontSize: 13.5,

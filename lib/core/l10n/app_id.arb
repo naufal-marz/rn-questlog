@@ -199,5 +199,155 @@
   },
   "dayTodayInline": "hari ini",
   "dayTomorrowInline": "besok",
-  "dayYesterdayInline": "kemarin"
+  "dayYesterdayInline": "kemarin",
+  "taskDeletedShort": "Tugas dihapus",
+  "priorityNone": "Tanpa",
+  "nextWeek": "Minggu depan",
+  "showSubtasks": "Lihat sub-tugas",
+  "hideSubtasks": "Tutup sub-tugas",
+  "tabWeek": "Minggu",
+  "tabQuestline": "Questline",
+  "weekFocus": "Fokus minggu ini",
+  "nextWeekFocus": "Fokus minggu depan",
+  "otherWeekFocus": "Fokus minggu itu",
+  "toThisWeek": "Ke minggu ini",
+  "previousWeek": "Minggu sebelumnya",
+  "followingWeek": "Minggu berikutnya",
+  "focusDone": "{done} dari {total} beres",
+  "@focusDone": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "notPlannedTitle": "Belum direncanakan",
+  "notPlannedBody": "Pilih 1 sampai 3 fokus dulu.",
+  "planWeek": "Rencanakan Minggu",
+  "planThisWeek": "Rencanakan minggu ini",
+  "planNextWeek": "Rencanakan minggu depan",
+  "review": "Review",
+  "reviewLastWeek": "Review minggu lalu",
+  "reviewWeek": "Review Minggu",
+  "noTasksYet": "Belum ada tugas",
+  "noTasksThatDay": "Tidak ada tugas",
+  "countDone": "{count} selesai",
+  "@countDone": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "countOpen": "{count} belum",
+  "@countOpen": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "andOthers": "{title}, dan {count} lainnya",
+  "@andOthers": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "unscheduled": "Belum dijadwalkan",
+  "unscheduledInline": "belum dijadwalkan",
+  "moreCount": "+{count} lainnya",
+  "@moreCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "showLess": "Ciutkan",
+  "skip": "Lewati",
+  "next": "Lanjut",
+  "leftoverQuestion": "Bereskan sisa minggu lalu",
+  "leftoverSubtitle": "Putuskan satu per satu, supaya minggu ini mulai bersih.",
+  "unfinished": "Belum selesai",
+  "keepForLater": "Simpan dulu",
+  "deleteChoice": "Hapus",
+  "keepForLaterNote": "Simpan dulu: pindah ke Belum dijadwalkan.",
+  "movedTimes": "sudah {count} kali dipindah",
+  "@movedTimes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "noDueDateInline": "tanpa tenggat",
+  "tasksDeletedCount": "{count} tugas dihapus",
+  "@tasksDeletedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "weekFocusQuestion": "Apa yang harus beres?",
+  "weekFocusSubtitle": "Pilih 1 sampai 3 tugas yang paling penting.",
+  "tasksTitle": "Tugas",
+  "writeNewTask": "Tulis tugas baru",
+  "noTasksToPick": "Belum ada tugas yang bisa dipilih. Tulis satu dulu.",
+  "spreadQuestion": "Kapan mau dikerjakan?",
+  "spreadSubtitle": "Pilih tugas, lalu ketuk harinya.",
+  "putHere": "Taruh di sini",
+  "allScheduled": "Semua tugas sudah punya hari.",
+  "savePlan": "Simpan rencana",
+  "reviewDoneQuestion": "Ini yang sudah kamu bereskan",
+  "reviewDoneSubtitle": "Minggu {range}. Kerja bagus!",
+  "@reviewDoneSubtitle": {
+    "placeholders": {
+      "range": {
+        "type": "String"
+      }
+    }
+  },
+  "reviewNoneSubtitle": "Minggu {range}. Tidak apa-apa, minggu depan mulai lagi.",
+  "@reviewNoneSubtitle": {
+    "placeholders": {
+      "range": {
+        "type": "String"
+      }
+    }
+  },
+  "tasksDoneLabel": "tugas selesai",
+  "seeMore": "Lihat {count} lainnya",
+  "@seeMore": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "nothingDone": "Belum ada tugas yang selesai minggu ini. Pilih satu yang kecil untuk memulai.",
+  "pendingQuestion": "Mau diapakan yang tertunda?",
+  "pendingSubtitle": "Pilih yang masih penting, lepaskan sisanya.",
+  "closingQuestion": "Satu minggu lagi beres",
+  "closingSubtitle": "Siap merencanakan minggu berikutnya?",
+  "reviewFinished": "Review selesai",
+  "stepOf": "Langkah {step} dari {total}",
+  "@stepOf": {
+    "placeholders": {
+      "step": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  }
 }

@@ -199,5 +199,155 @@
   },
   "dayTodayInline": "today",
   "dayTomorrowInline": "tomorrow",
-  "dayYesterdayInline": "yesterday"
+  "dayYesterdayInline": "yesterday",
+  "taskDeletedShort": "Task deleted",
+  "priorityNone": "None",
+  "nextWeek": "Next week",
+  "showSubtasks": "Show subtasks",
+  "hideSubtasks": "Hide subtasks",
+  "tabWeek": "Week",
+  "tabQuestline": "Questline",
+  "weekFocus": "This week's focus",
+  "nextWeekFocus": "Next week's focus",
+  "otherWeekFocus": "That week's focus",
+  "toThisWeek": "To this week",
+  "previousWeek": "Previous week",
+  "followingWeek": "Following week",
+  "focusDone": "{done} of {total} done",
+  "notPlannedTitle": "Not planned yet",
+  "notPlannedBody": "Pick 1 to 3 focus tasks first.",
+  "planWeek": "Plan the Week",
+  "planThisWeek": "Plan this week",
+  "planNextWeek": "Plan next week",
+  "review": "Review",
+  "reviewLastWeek": "Review last week",
+  "reviewWeek": "Weekly Review",
+  "noTasksYet": "No tasks yet",
+  "noTasksThatDay": "No tasks",
+  "countDone": "{count} done",
+  "countOpen": "{count} not done",
+  "andOthers": "{title}, and {count} more",
+  "unscheduled": "Unscheduled",
+  "unscheduledInline": "unscheduled",
+  "moreCount": "+{count} more",
+  "showLess": "Show less",
+  "skip": "Skip",
+  "next": "Next",
+  "leftoverQuestion": "Clear up last week",
+  "leftoverSubtitle": "Decide one by one, so this week starts clean.",
+  "unfinished": "Unfinished",
+  "keepForLater": "Keep for later",
+  "deleteChoice": "Delete",
+  "keepForLaterNote": "Keep for later: moves to Unscheduled.",
+  "movedTimes": "{count, plural, =1{moved once} other{moved {count} times}}",
+  "noDueDateInline": "no due date",
+  "tasksDeletedCount": "{count, plural, =1{1 task deleted} other{{count} tasks deleted}}",
+  "weekFocusQuestion": "What must get done?",
+  "weekFocusSubtitle": "Pick the 1 to 3 tasks that matter most.",
+  "tasksTitle": "Tasks",
+  "writeNewTask": "Write a new task",
+  "noTasksToPick": "No tasks to pick yet. Write one first.",
+  "spreadQuestion": "When will you do them?",
+  "spreadSubtitle": "Pick a task, then tap its day.",
+  "putHere": "Put here",
+  "allScheduled": "Every task has a day.",
+  "savePlan": "Save plan",
+  "reviewDoneQuestion": "Look what you finished",
+  "reviewDoneSubtitle": "Week of {range}. Good work!",
+  "reviewNoneSubtitle": "Week of {range}. That's fine, start fresh next week.",
+  "tasksDoneLabel": "tasks done",
+  "seeMore": "See {count} more",
+  "nothingDone": "No tasks finished this week yet. Pick a small one to get going.",
+  "pendingQuestion": "What about the rest?",
+  "pendingSubtitle": "Keep what still matters, let go of the rest.",
+  "closingQuestion": "Another week wrapped up",
+  "closingSubtitle": "Ready to plan the next one?",
+  "reviewFinished": "Review finished",
+  "stepOf": "Step {step} of {total}",
+  "@focusDone": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "@countDone": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@countOpen": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@andOthers": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@moreCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@movedTimes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@tasksDeletedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@reviewDoneSubtitle": {
+    "placeholders": {
+      "range": {
+        "type": "String"
+      }
+    }
+  },
+  "@reviewNoneSubtitle": {
+    "placeholders": {
+      "range": {
+        "type": "String"
+      }
+    }
+  },
+  "@seeMore": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@stepOf": {
+    "placeholders": {
+      "step": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  }
 }

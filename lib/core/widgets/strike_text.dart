@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 /// Lama garis coret berjalan.
-const strikeTime = Duration(milliseconds: 350);
+const strikeTime = Duration(milliseconds: 400);
 
 /// Tulisan yang tercoret dari kiri ke kanan, baris demi baris, saat [struck]
 /// menjadi `true`. Kalau dibatalkan, garisnya berjalan mundur.

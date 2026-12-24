@@ -4,6 +4,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'app.dart';
 import 'core/config/app_config.dart';
+import 'core/device/device_preferences.dart';
 import 'core/widgets/relic_images.dart';
 
 Future<void> main() async {
@@ -14,5 +15,11 @@ Future<void> main() async {
     publishableKey: AppConfig.supabasePublishableKey,
   );
   await loadRelicImages();
-  runApp(const ProviderScope(child: QuestLogApp()));
+  final preferences = await DevicePreferences.open();
+  runApp(
+    ProviderScope(
+      overrides: [devicePreferencesProvider.overrideWithValue(preferences)],
+      child: const QuestLogApp(),
+    ),
+  );
 }

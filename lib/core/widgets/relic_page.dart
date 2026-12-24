@@ -22,6 +22,7 @@ class RelicPage extends ConsumerStatefulWidget {
     this.leading,
     this.trailing,
     this.footer,
+    this.shrinks = false,
   });
 
   final String title;
@@ -33,6 +34,9 @@ class RelicPage extends ConsumerStatefulWidget {
   /// Tetap di bawah layar, misalnya tombol simpan.
   final Widget? footer;
 
+  /// Headernya mengecil mengikuti 90 dp pertama saat isinya digulir.
+  final bool shrinks;
+
   /// Lebar isi dibatasi supaya tetap nyaman dibaca di web.
   static const maxWidth = 640.0;
 
@@ -41,11 +45,23 @@ class RelicPage extends ConsumerStatefulWidget {
 }
 
 class _RelicPageState extends ConsumerState<RelicPage> {
+  final _scroll = ScrollController();
   var _refreshing = false;
 
   /// Menyambung ulang memutus sambungan sebentar. Itu bukan offline, jadi
   /// baris statusnya jangan ikut muncul di bawah penanda di header.
   var _reconnecting = false;
+
+  @override
+  void dispose() {
+    _scroll.dispose();
+    super.dispose();
+  }
+
+  double get _shrink {
+    if (!widget.shrinks || !_scroll.hasClients) return 0;
+    return Curves.easeInOut.transform((_scroll.offset / 90).clamp(0.0, 1.0));
+  }
 
   Future<void> _refresh() async {
     if (_refreshing) return;
@@ -95,16 +111,21 @@ class _RelicPageState extends ConsumerState<RelicPage> {
             PullToSync(
               onSync: _refresh,
               offline: offline,
-              headerBuilder: (pull, syncing) => RelicHeader(
-                title: widget.title,
-                subtitle: widget.subtitle,
-                leading: widget.leading,
-                trailing: widget.trailing,
-                pull: pull,
-                syncing: syncing,
+              headerBuilder: (pull, syncing) => ListenableBuilder(
+                listenable: _scroll,
+                builder: (_, _) => RelicHeader(
+                  title: widget.title,
+                  subtitle: widget.subtitle,
+                  leading: widget.leading,
+                  trailing: widget.trailing,
+                  pull: pull,
+                  syncing: syncing,
+                  shrink: _shrink,
+                ),
               ),
               bodyBuilder: (physics) => MovingPart(
                 child: CustomScrollView(
+                  controller: _scroll,
                   physics: physics,
                   slivers: [
                     SliverPadding(

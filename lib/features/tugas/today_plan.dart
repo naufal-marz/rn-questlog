@@ -20,7 +20,7 @@ class TodayPlan {
 
     // Dua perangkat yang sama-sama offline bisa memilih fokus berbeda, jadi
     // setelah sinkron jumlahnya mungkin lebih dari batas.
-    final focus = _sorted(
+    final focus = stableSorted(
       tasks.where(isFocus),
       (a, b) => (a.focusOrder ?? 9).compareTo(b.focusOrder ?? 9),
     ).take(maxFocus).toList();
@@ -30,11 +30,11 @@ class TodayPlan {
 
     return TodayPlan._(
       focus: focus,
-      overdue: _sorted(
+      overdue: stableSorted(
         open.where((task) => task.lateSince(day) != null),
         (a, b) => a.lateSince(day)!.compareTo(b.lateSince(day)!),
       ),
-      others: _sorted(
+      others: stableSorted(
         open.where(
           (task) =>
               task.lateSince(day) == null &&
@@ -42,7 +42,7 @@ class TodayPlan {
         ),
         (a, b) => (b.priority?.index ?? -1).compareTo(a.priority?.index ?? -1),
       ),
-      done: _sorted(
+      done: stableSorted(
         rest.where((task) => task.completedDay == day),
         (a, b) => b.completedAt!.compareTo(a.completedAt!),
       ),
@@ -63,20 +63,20 @@ class TodayPlan {
 
   /// Tidak ada lagi yang perlu dikerjakan atau dipilih.
   bool get isEmpty => focus.isEmpty && overdue.isEmpty && others.isEmpty;
+}
 
-  /// Mengurutkan tanpa mengacak yang nilainya sama. `List.sort` tidak menjamin
-  /// itu.
-  static List<Task> _sorted(
-    Iterable<Task> tasks,
-    int Function(Task a, Task b) compare,
-  ) {
-    final indexed = tasks.indexed.toList()
-      ..sort((a, b) {
-        final order = compare(a.$2, b.$2);
-        return order != 0 ? order : a.$1.compareTo(b.$1);
-      });
-    return [for (final (_, task) in indexed) task];
-  }
+/// Mengurutkan tanpa mengacak yang nilainya sama. `List.sort` tidak menjamin
+/// itu.
+List<Task> stableSorted(
+  Iterable<Task> tasks,
+  int Function(Task a, Task b) compare,
+) {
+  final indexed = tasks.indexed.toList()
+    ..sort((a, b) {
+      final order = compare(a.$2, b.$2);
+      return order != 0 ? order : a.$1.compareTo(b.$1);
+    });
+  return [for (final (_, task) in indexed) task];
 }
 
 extension Lateness on Task {

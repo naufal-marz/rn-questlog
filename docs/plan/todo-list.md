@@ -1,6 +1,6 @@
 # Rencana Tahap 8: To-Do List
 
-Status: **langkah 8.1 dan 8.2 selesai. Loading dan langkah 8.3 selesai dibuat, menunggu tinjauan Ryal.** Berikutnya 8.4. Susunan langkah disetujui Ryal, 24 Desember 2026. Branch kerja: `build-todo-list`.
+Status: **langkah 8.1 sampai 8.3 dan loading selesai. Langkah 8.4 selesai dibuat dan diuji, menunggu tinjauan Ryal.** Berikutnya 8.5. Susunan langkah disetujui Ryal, 24 Desember 2026. Branch kerja: `build-todo-list`.
 
 Target di [grandplan.md](grandplan.md): selesai 1 Januari 2027. Fondasi sudah selesai, jadi tahap ini bisa dimulai lebih awal.
 
@@ -42,6 +42,12 @@ Urutannya mengikuti [tujuan utama](../tujuan-utama.md): yang paling penting untu
 Target di atas padat dan bergantung pada seberapa cepat tiap langkah bisa dicoba.
 
 **Kalau tertinggal**, yang dikurangi berurutan: Template Quest, kategori buatan sendiri, filter di layar Cari, lalu tata letak web untuk layar lebar. Weekly dan Questline tidak dikurangi.
+
+## Keputusan untuk langkah berikutnya
+
+- **8.6 Rencanakan Hari Ini:** pada hari pendaftaran, yang tampil cukup halaman Selamat Datang. Rencanakan Hari Ini baru muncul otomatis mulai besoknya (Ryal, 25 Desember 2026).
+- **Ajakan mingguan:** Review Minggu dan Rencanakan Minggu tidak terbuka otomatis, cukup berupa ajakan (Ryal, 25 Desember 2026).
+- **Review dan rencana berdekatan:** setelah review selesai, pengguna langsung diarahkan merencanakan minggu berikutnya, supaya yang terlewat bisa langsung dijadwalkan (Ryal, 25 Desember 2026). Bentuk ajakannya dirinci di 8.6.
 
 ## Animasi (permintaan Ryal, 24 Desember 2026)
 
@@ -105,6 +111,7 @@ Jika mockup nanti diubah setelah kodenya jadi, yang diubah hanya tampilannya. Da
 - [8.1 Komponen dasar](todo-list-8-1.md) (selesai)
 - [8.2 Tambah dan detail tugas](todo-list-8-2.md)
 - [Loading](loading.md)
-- [8.3 Hari Ini](todo-list-8-3.md)
+- [8.3 Hari Ini](todo-list-8-3.md) (selesai)
+- [8.4 Weekly, dan desain baru Hari Ini](todo-list-8-4.md)
 
 Semua commit, push, dan merge tetap dikerjakan Ryal.

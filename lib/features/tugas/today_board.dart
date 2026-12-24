@@ -67,7 +67,7 @@ class _Leaving {
 
 class _TodayBoardState extends State<TodayBoard> with TickerProviderStateMixin {
   /// Waktu untuk melihat tugas yang sudah tercoret, dan membatalkannya.
-  static const _pause = Duration(milliseconds: 600);
+  static const _pause = Duration(milliseconds: 200);
 
   /// Perubahan yang lebih banyak dari ini, misalnya data yang baru terunduh,
   /// langsung ditampilkan tanpa animasi.
@@ -224,16 +224,18 @@ class _TodayBoardState extends State<TodayBoard> with TickerProviderStateMixin {
 
 /// Baris ke-[index] dari [rows], dengan garis pemisah di atasnya.
 class BoardRowTile extends StatelessWidget {
-  BoardRowTile(this.rows, this.index, {this.large = false})
+  BoardRowTile(this.rows, this.index, {this.look = TaskLook.normal})
     : super(key: ValueKey(rows[index].task.id));
 
   final List<BoardRow> rows;
   final int index;
-  final bool large;
+  final TaskLook look;
 
   @override
   Widget build(BuildContext context) {
+    final c = context.relic;
     final row = rows[index];
+    final focus = look == TaskLook.focus;
     return Fold(
       visible: !row.leaving,
       appear: row.fresh,
@@ -242,11 +244,11 @@ class BoardRowTile extends StatelessWidget {
           if (rows.take(index).any((above) => !above.leaving))
             Divider(
               height: 1,
-              indent: large ? 60 : 38,
-              endIndent: large ? 10 : 0,
-              color: context.relic.divider,
+              indent: focus ? 52 : 54,
+              endIndent: focus ? 18 : 14,
+              color: look == TaskLook.done ? c.mutedLine : c.divider,
             ),
-          TaskRow(row.task, large: large),
+          TaskRow(row.task, look: look, leaving: row.leaving),
         ],
       ),
     );

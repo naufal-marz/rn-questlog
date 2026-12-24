@@ -29,6 +29,10 @@ class RelicColors extends ThemeExtension<RelicColors> {
     required this.headerSubtitle,
     required this.headerGold,
     required this.barrier,
+    required this.priorityHigh,
+    required this.priorityMedium,
+    required this.mutedPanel,
+    required this.mutedLine,
     required this.darkness,
   });
 
@@ -61,6 +65,14 @@ class RelicColors extends ThemeExtension<RelicColors> {
   /// Peredup di belakang lembar bawah dan popup.
   final Color barrier;
 
+  /// Garis kotak centang menurut prioritas tugasnya.
+  final Color priorityHigh;
+  final Color priorityMedium;
+
+  /// Latar dan garis abu-abu bagian Selesai.
+  final Color mutedPanel;
+  final Color mutedLine;
+
   /// 0 di tema terang, 1 di tema gelap. Dipakai untuk mencampur gambar header.
   final double darkness;
 
@@ -87,6 +99,10 @@ class RelicColors extends ThemeExtension<RelicColors> {
     headerSubtitle: Color(0xFFFBE9BF),
     headerGold: Color(0xFFE9CE8C),
     barrier: Color(0x941C3444),
+    priorityHigh: Color(0xFFDB857C),
+    priorityMedium: Color(0xFFE0A045),
+    mutedPanel: Color(0xFFE7E8E8),
+    mutedLine: Color(0xFFD3D5D6),
     darkness: 0,
   );
 
@@ -113,6 +129,10 @@ class RelicColors extends ThemeExtension<RelicColors> {
     headerSubtitle: Color(0xFFFBE9BF),
     headerGold: Color(0xFFE0C78E),
     barrier: Color(0x940E1513),
+    priorityHigh: Color(0xFFE8958A),
+    priorityMedium: Color(0xFFE0A045),
+    mutedPanel: Color(0xFF313534),
+    mutedLine: Color(0xFF474C4B),
     darkness: 1,
   );
 
@@ -146,6 +166,10 @@ class RelicColors extends ThemeExtension<RelicColors> {
       headerSubtitle: mix(headerSubtitle, other.headerSubtitle),
       headerGold: mix(headerGold, other.headerGold),
       barrier: mix(barrier, other.barrier),
+      priorityHigh: mix(priorityHigh, other.priorityHigh),
+      priorityMedium: mix(priorityMedium, other.priorityMedium),
+      mutedPanel: mix(mutedPanel, other.mutedPanel),
+      mutedLine: mix(mutedLine, other.mutedLine),
       darkness: darkness + (other.darkness - darkness) * t,
     );
   }

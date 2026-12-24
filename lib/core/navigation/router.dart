@@ -8,13 +8,22 @@ import '../../features/akun/masuk_screen.dart';
 import '../../features/habit/habit_screen.dart';
 import '../../features/karakter/karakter_screen.dart';
 import '../../features/minggu/minggu_screen.dart';
+import '../../features/minggu/rencana_minggu_screen.dart';
+import '../../features/minggu/review_minggu_screen.dart';
 import '../../features/tugas/hari_ini_screen.dart';
 import '../../features/tugas/pilih_fokus_screen.dart';
+import '../time/dates.dart';
 import 'app_shell.dart';
 import 'page_transitions.dart';
 
 /// Halaman yang hanya untuk pengguna yang belum masuk.
 const _accountPages = {'/masuk', '/daftar'};
+
+/// Alamatnya bisa diketik sendiri di web, jadi yang salah dianggap minggu ini.
+DateTime _mondayIn(GoRouterState state) {
+  final day = DateTime.tryParse(state.pathParameters['minggu'] ?? '');
+  return mondayOf(day ?? today());
+}
 
 /// Meminta router memeriksa ulang apakah pengguna sudah masuk.
 class _ChangeSignal extends ChangeNotifier {
@@ -69,6 +78,25 @@ final routerProvider = Provider<GoRouter>((ref) {
           entrance: PageEntrance.right,
         ),
       ),
+      for (final (path, builder) in [
+        (
+          '/rencana-minggu/:minggu',
+          (DateTime monday) => RencanaMingguScreen(monday: monday),
+        ),
+        (
+          '/review-minggu/:minggu',
+          (DateTime monday) => ReviewMingguScreen(monday: monday),
+        ),
+      ])
+        GoRoute(
+          path: path,
+          pageBuilder: (context, state) => motionPage(
+            context,
+            state,
+            builder(_mondayIn(state)),
+            entrance: PageEntrance.right,
+          ),
+        ),
       StatefulShellRoute(
         pageBuilder: (context, state, shell) => motionPage(
           context,

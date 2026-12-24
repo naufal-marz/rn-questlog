@@ -411,4 +411,232 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get dayYesterdayInline => 'yesterday';
+
+  @override
+  String get taskDeletedShort => 'Task deleted';
+
+  @override
+  String get priorityNone => 'None';
+
+  @override
+  String get nextWeek => 'Next week';
+
+  @override
+  String get showSubtasks => 'Show subtasks';
+
+  @override
+  String get hideSubtasks => 'Hide subtasks';
+
+  @override
+  String get tabWeek => 'Week';
+
+  @override
+  String get tabQuestline => 'Questline';
+
+  @override
+  String get weekFocus => 'This week\'s focus';
+
+  @override
+  String get nextWeekFocus => 'Next week\'s focus';
+
+  @override
+  String get otherWeekFocus => 'That week\'s focus';
+
+  @override
+  String get toThisWeek => 'To this week';
+
+  @override
+  String get previousWeek => 'Previous week';
+
+  @override
+  String get followingWeek => 'Following week';
+
+  @override
+  String focusDone(int done, int total) {
+    return '$done of $total done';
+  }
+
+  @override
+  String get notPlannedTitle => 'Not planned yet';
+
+  @override
+  String get notPlannedBody => 'Pick 1 to 3 focus tasks first.';
+
+  @override
+  String get planWeek => 'Plan the Week';
+
+  @override
+  String get planThisWeek => 'Plan this week';
+
+  @override
+  String get planNextWeek => 'Plan next week';
+
+  @override
+  String get review => 'Review';
+
+  @override
+  String get reviewLastWeek => 'Review last week';
+
+  @override
+  String get reviewWeek => 'Weekly Review';
+
+  @override
+  String get noTasksYet => 'No tasks yet';
+
+  @override
+  String get noTasksThatDay => 'No tasks';
+
+  @override
+  String countDone(int count) {
+    return '$count done';
+  }
+
+  @override
+  String countOpen(int count) {
+    return '$count not done';
+  }
+
+  @override
+  String andOthers(String title, int count) {
+    return '$title, and $count more';
+  }
+
+  @override
+  String get unscheduled => 'Unscheduled';
+
+  @override
+  String get unscheduledInline => 'unscheduled';
+
+  @override
+  String moreCount(int count) {
+    return '+$count more';
+  }
+
+  @override
+  String get showLess => 'Show less';
+
+  @override
+  String get skip => 'Skip';
+
+  @override
+  String get next => 'Next';
+
+  @override
+  String get leftoverQuestion => 'Clear up last week';
+
+  @override
+  String get leftoverSubtitle =>
+      'Decide one by one, so this week starts clean.';
+
+  @override
+  String get unfinished => 'Unfinished';
+
+  @override
+  String get keepForLater => 'Keep for later';
+
+  @override
+  String get deleteChoice => 'Delete';
+
+  @override
+  String get keepForLaterNote => 'Keep for later: moves to Unscheduled.';
+
+  @override
+  String movedTimes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'moved $count times',
+      one: 'moved once',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get noDueDateInline => 'no due date';
+
+  @override
+  String tasksDeletedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tasks deleted',
+      one: '1 task deleted',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get weekFocusQuestion => 'What must get done?';
+
+  @override
+  String get weekFocusSubtitle => 'Pick the 1 to 3 tasks that matter most.';
+
+  @override
+  String get tasksTitle => 'Tasks';
+
+  @override
+  String get writeNewTask => 'Write a new task';
+
+  @override
+  String get noTasksToPick => 'No tasks to pick yet. Write one first.';
+
+  @override
+  String get spreadQuestion => 'When will you do them?';
+
+  @override
+  String get spreadSubtitle => 'Pick a task, then tap its day.';
+
+  @override
+  String get putHere => 'Put here';
+
+  @override
+  String get allScheduled => 'Every task has a day.';
+
+  @override
+  String get savePlan => 'Save plan';
+
+  @override
+  String get reviewDoneQuestion => 'Look what you finished';
+
+  @override
+  String reviewDoneSubtitle(String range) {
+    return 'Week of $range. Good work!';
+  }
+
+  @override
+  String reviewNoneSubtitle(String range) {
+    return 'Week of $range. That\'s fine, start fresh next week.';
+  }
+
+  @override
+  String get tasksDoneLabel => 'tasks done';
+
+  @override
+  String seeMore(int count) {
+    return 'See $count more';
+  }
+
+  @override
+  String get nothingDone =>
+      'No tasks finished this week yet. Pick a small one to get going.';
+
+  @override
+  String get pendingQuestion => 'What about the rest?';
+
+  @override
+  String get pendingSubtitle => 'Keep what still matters, let go of the rest.';
+
+  @override
+  String get closingQuestion => 'Another week wrapped up';
+
+  @override
+  String get closingSubtitle => 'Ready to plan the next one?';
+
+  @override
+  String get reviewFinished => 'Review finished';
+
+  @override
+  String stepOf(int step, int total) {
+    return 'Step $step of $total';
+  }
 }

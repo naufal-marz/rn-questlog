@@ -1,6 +1,6 @@
 # Langkah 8.3: Hari Ini
 
-Status: **selesai dibuat, menunggu tinjauan Ryal.** Ryal meminta langkah ini dikerjakan langsung bersama [loading](loading.md), 24 Desember 2026. Bagian dari [rencana tahap 8](todo-list.md).
+Status: **selesai dan sudah di-commit Ryal.** Desain Hari Ini versi HP kemudian diperbarui lagi, lihat [langkah 8.4](todo-list-8-4.md): ikon hapus menjadi geser, dan animasinya menjadi coret 0,4 detik, jeda 0,2 detik, melipat 0,3 detik. Kalau berbeda dengan dokumen ini, yang berlaku langkah 8.4. Ryal meminta langkah ini dikerjakan langsung bersama [loading](loading.md), 24 Desember 2026. Bagian dari [rencana tahap 8](todo-list.md).
 
 ## Hasil akhirnya
 

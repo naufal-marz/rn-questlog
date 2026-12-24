@@ -1,0 +1,151 @@
+import 'package:flutter/material.dart';
+
+import '../../core/theme/relic_colors.dart';
+import '../../core/widgets/relic_shapes.dart';
+import 'task.dart';
+
+/// Satu tugas yang bisa dipilih, dengan nomor fokusnya di kanan.
+class TaskChoiceCard extends StatelessWidget {
+  const TaskChoiceCard({
+    super.key,
+    required this.task,
+    required this.info,
+    required this.number,
+    required this.onTap,
+  });
+
+  final Task task;
+
+  /// Keterangan di bawah namanya.
+  final String info;
+
+  /// 0 kalau belum dipilih.
+  final int number;
+
+  /// Kosong kalau sudah ada tiga fokus lain.
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.relic;
+    final picked = number > 0;
+    final shape = cutCorners(
+      10,
+      color: picked ? c.accent : c.goldPale,
+      width: picked ? 1.6 : 1.1,
+    );
+
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 8),
+      child: Semantics(
+        container: true,
+        button: true,
+        selected: picked,
+        enabled: onTap != null,
+        value: picked ? '$number' : null,
+        child: AnimatedOpacity(
+          opacity: onTap == null ? 0.5 : 1,
+          duration: MediaQuery.disableAnimationsOf(context)
+              ? Duration.zero
+              : const Duration(milliseconds: 180),
+          child: Material(
+            color: picked ? Color.lerp(c.panel, c.glow, 0.5) : c.panel,
+            shape: shape,
+            clipBehavior: Clip.antiAlias,
+            child: InkWell(
+              onTap: onTap,
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(14, 6, 8, 6),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            task.title,
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                              color: task.isDone ? c.textSecondary : c.text,
+                              fontSize: 15.5,
+                              height: 1.25,
+                              fontWeight: FontWeight.w700,
+                              decoration: task.isDone
+                                  ? TextDecoration.lineThrough
+                                  : null,
+                            ),
+                          ),
+                          Text(
+                            info,
+                            style: TextStyle(
+                              color: c.textSecondary,
+                              fontSize: 13,
+                              height: 1.25,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    ExcludeSemantics(
+                      child: CustomPaint(
+                        painter: _NumberPainter(c, picked: picked),
+                        child: SizedBox.square(
+                          dimension: 36,
+                          child: Center(
+                            child: picked
+                                ? Text(
+                                    '$number',
+                                    textScaler: TextScaler.noScaling,
+                                    style: TextStyle(
+                                      color: c.panel,
+                                      fontSize: 15,
+                                      fontWeight: FontWeight.w700,
+                                    ),
+                                  )
+                                : null,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _NumberPainter extends CustomPainter {
+  _NumberPainter(this.colors, {required this.picked});
+
+  final RelicColors colors;
+  final bool picked;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final c = colors;
+    final center = size.center(Offset.zero);
+    final box = octagon(center, picked ? 14 : 12.5);
+    if (picked) {
+      canvas.drawPath(octagon(center, 17), Paint()..color = c.glow);
+    }
+    canvas
+      ..drawPath(box, Paint()..color = picked ? c.accent : c.panel)
+      ..drawPath(
+        box,
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = picked ? 1.5 : 1.3
+          ..color = c.gold,
+      );
+  }
+
+  @override
+  bool shouldRepaint(_NumberPainter old) =>
+      old.picked != picked || old.colors != colors;
+}

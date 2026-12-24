@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/device/phone_design.dart';
 import '../../core/l10n/app_localizations.dart';
 import '../../core/sync/change_timer.dart';
 import '../../core/theme/relic_colors.dart';
@@ -17,6 +18,7 @@ import '../../core/widgets/relic_sheet.dart';
 import '../kategori/category_repository.dart';
 import 'delete_task.dart';
 import 'subtask.dart';
+import 'subtask_done.dart';
 import 'task.dart';
 import 'task_labels.dart';
 import 'task_repository.dart';
@@ -27,7 +29,7 @@ Future<void> showTaskDetailSheet(BuildContext context, String taskId) {
   return showRelicSheet<void>(
     context,
     builder: (_) => _TaskDetail(taskId: taskId, messenger: messenger),
-    footer: (_) => const _SaveButton(),
+    footer: (_) => _SaveButton(taskId),
   );
 }
 
@@ -225,6 +227,7 @@ class _TaskDetailState extends ConsumerState<_TaskDetail> {
                 child: RelicCheckbox(
                   value: task.isDone,
                   label: task.title,
+                  ring: task.ring(c),
                   onChanged: (done) =>
                       _change(ref, (r) => r.setDone(_id, done: done)),
                 ),
@@ -256,6 +259,9 @@ class _TaskDetailState extends ConsumerState<_TaskDetail> {
               Task(plannedDate: final day?) => date(day),
               Task(:final plannedWeek?) when plannedWeek == mondayOf(today()) =>
                 l10n.thisWeek,
+              Task(:final plannedWeek?)
+                  when plannedWeek == addDays(mondayOf(today()), 7) =>
+                l10n.nextWeek,
               _ => l10n.noDay,
             },
             filled: task.plannedDate != null || task.plannedWeek != null,
@@ -301,16 +307,27 @@ class _TaskDetailState extends ConsumerState<_TaskDetail> {
 
 /// Tombol besar di bawah lembar. Perubahannya sudah tersimpan satu per satu,
 /// jadi tombol ini hanya menutup lembar. Ketikan terakhir ikut tersimpan.
-class _SaveButton extends StatelessWidget {
-  const _SaveButton();
+///
+/// Di HP, setelah tugasnya selesai, tulisannya menjadi "Selesai" dan warnanya
+/// tidak mencolok lagi.
+class _SaveButton extends ConsumerWidget {
+  const _SaveButton(this.taskId);
+
+  final String taskId;
 
   @override
-  Widget build(BuildContext context) => RelicButton(
-    label: AppLocalizations.of(context).save,
-    onPressed: () {
-      if (ModalRoute.of(context)?.isCurrent ?? false) Navigator.pop(context);
-    },
-  );
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    final done =
+        phoneDesign && (ref.watch(taskProvider(taskId)).value?.isDone ?? false);
+    return RelicButton(
+      label: done ? l10n.done : l10n.save,
+      primary: !done,
+      onPressed: () {
+        if (ModalRoute.of(context)?.isCurrent ?? false) Navigator.pop(context);
+      },
+    );
+  }
 }
 
 class _Subtasks extends ConsumerStatefulWidget {
@@ -340,19 +357,6 @@ class _SubtasksState extends ConsumerState<_Subtasks> {
       ref,
       (r) => r.reorderSubtasks([for (final step in moved) step.id]),
     );
-  }
-
-  Future<void> _toggle(List<Subtask> steps, Subtask step, bool done) async {
-    await _change(ref, (r) => r.setSubtaskDone(step.id, done: done));
-    final finished =
-        done && steps.every((other) => other.id == step.id || other.isDone);
-    if (!finished || widget.task.isDone || !mounted) return;
-    final yes = await showDialog<bool>(
-      context: context,
-      builder: (_) => const _AllDoneDialog(),
-    );
-    if (yes != true) return;
-    await _change(ref, (r) => r.setDone(_taskId, done: true));
   }
 
   @override
@@ -392,7 +396,14 @@ class _SubtasksState extends ConsumerState<_Subtasks> {
                 key: ValueKey(step.id),
                 step: step,
                 index: index,
-                onDone: (done) => _toggle(steps, step, done),
+                onDone: (done) => changeSubtaskDone(
+                  context,
+                  ref,
+                  task: widget.task,
+                  steps: steps,
+                  step: step,
+                  done: done,
+                ),
               );
             },
           ),
@@ -539,29 +550,6 @@ class _NewSubtaskState extends State<_NewSubtask> {
               contentPadding: const EdgeInsets.symmetric(vertical: 14),
             ),
           ),
-        ),
-      ],
-    );
-  }
-}
-
-class _AllDoneDialog extends StatelessWidget {
-  const _AllDoneDialog();
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
-    return AlertDialog(
-      title: Text(l10n.allStepsDoneTitle),
-      content: Text(l10n.allStepsDoneBody),
-      actions: [
-        TextButton(
-          onPressed: () => Navigator.pop(context, false),
-          child: Text(l10n.notYet),
-        ),
-        FilledButton(
-          onPressed: () => Navigator.pop(context, true),
-          child: Text(l10n.markDone),
         ),
       ],
     );

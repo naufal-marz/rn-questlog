@@ -22,6 +22,8 @@ class RelicHeader extends StatelessWidget {
     this.trailing,
     this.pull = 0,
     this.syncing = false,
+    this.shrink = 0,
+    this.titleSize = 28,
   });
 
   final String title;
@@ -32,6 +34,12 @@ class RelicHeader extends StatelessWidget {
   final Widget? trailing;
   final double pull;
   final bool syncing;
+
+  /// 0 ukuran biasa, 1 pendek dengan judul di kiri. Dipakai saat digulir.
+  final double shrink;
+
+  /// Judul panduan langkah lebih kecil, karena di kanannya ada tombol Lewati.
+  final double titleSize;
 
   /// Jarak turun selama menyinkronkan.
   static const syncExtent = 48.0;
@@ -44,7 +52,8 @@ class RelicHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = context.relic;
     final top = MediaQuery.paddingOf(context).top;
-    final height = heightOf(context) + pull;
+    final small = shrink;
+    final height = heightOf(context) - 30 * small + pull;
 
     return SizedBox(
       height: height,
@@ -53,7 +62,7 @@ class RelicHeader extends StatelessWidget {
         child: Stack(
           fit: StackFit.expand,
           children: [
-            const RelicWash(),
+            RelicWash(shrink: small),
             if (pull > 0)
               Positioned(
                 left: 16,
@@ -64,55 +73,82 @@ class RelicHeader extends StatelessWidget {
                 child: _SyncMark(spinning: syncing),
               ),
             Positioned(
-              top: top + pull,
+              top: top + pull - 7 * small,
               left: 20,
               right: 20,
               height: 60,
-              child: NavigationToolbar(
-                leading: _centered(leading),
-                trailing: _centered(trailing),
-                middleSpacing: 8,
-                middle: MovingPart(
-                  child: FittedBox(
-                    fit: BoxFit.scaleDown,
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        if (subtitle case final subtitle?)
-                          Text(
-                            subtitle.toUpperCase(),
-                            style: TextStyle(
-                              color: c.headerSubtitle,
-                              fontSize: 11.5,
-                              height: 1.2,
-                              fontWeight: FontWeight.w700,
-                              letterSpacing: 2.2,
-                            ),
-                          ),
-                        Semantics(
-                          header: true,
-                          child: Text(
-                            title,
-                            style: TextStyle(
-                              fontFamily: titleFont,
-                              color: c.headerTitle,
-                              fontSize: 28,
-                              height: 1.25,
-                              fontWeight: FontWeight.w700,
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
+              child: _ButtonShrink(
+                shrink: small,
+                child: NavigationToolbar(
+                  leading: _centered(leading),
+                  trailing: _centered(trailing),
+                  middleSpacing: 8,
+                  middle: small == 0
+                      ? MovingPart(child: _title(c))
+                      : const SizedBox.expand(),
                 ),
               ),
             ),
+            if (small > 0)
+              // Dari tengah ke kiri, tepat di sebelah tombol daftar.
+              Positioned(
+                top: top + pull - 7 * small,
+                left: 20 + 42 * small,
+                right: 20 + 42 * small,
+                height: 60,
+                child: Align(
+                  alignment: Alignment(-small, 0),
+                  child: MovingPart(child: _title(c)),
+                ),
+              ),
           ],
         ),
       ),
     );
   }
+
+  Widget _title(RelicColors c) => FittedBox(
+    fit: BoxFit.scaleDown,
+    child: Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        if (subtitle case final subtitle?)
+          ClipRect(
+            child: Align(
+              heightFactor: 1 - shrink,
+              // Sudah tidak terlihat, jadi tidak lagi melebarkan judulnya.
+              widthFactor: math.min(1, 2 - 2 * shrink),
+              child: Opacity(
+                opacity: math.max(0, 1 - 2 * shrink),
+                child: Text(
+                  subtitle.toUpperCase(),
+                  style: TextStyle(
+                    color: c.headerSubtitle,
+                    fontSize: 11.5,
+                    height: 1.2,
+                    fontWeight: FontWeight.w700,
+                    letterSpacing: 2.2,
+                  ),
+                ),
+              ),
+            ),
+          ),
+        Semantics(
+          header: true,
+          child: Text(
+            title,
+            style: TextStyle(
+              fontFamily: titleFont,
+              color: c.headerTitle,
+              fontSize: titleSize - 8 * shrink,
+              height: 1.25,
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+        ),
+      ],
+    ),
+  );
 
   Widget? _centered(Widget? child) =>
       child == null ? null : Center(widthFactor: 1, child: child);
@@ -120,7 +156,10 @@ class RelicHeader extends StatelessWidget {
 
 /// Cat air, motif, dan dua garis emas di latar header. Mengisi ruang yang ada.
 class RelicWash extends StatelessWidget {
-  const RelicWash({super.key});
+  const RelicWash({super.key, this.shrink = 0});
+
+  /// Garis emas dan motifnya mendekat ke tepi bawah saat headernya pendek.
+  final double shrink;
 
   @override
   Widget build(BuildContext context) {
@@ -140,7 +179,7 @@ class RelicWash extends StatelessWidget {
         if (c.darkness < 1) wash('terang'),
         if (c.darkness > 0) Opacity(opacity: c.darkness, child: wash('gelap')),
         Padding(
-          padding: const EdgeInsets.only(bottom: 34),
+          padding: EdgeInsets.only(bottom: 34 - 18 * shrink),
           child: DecoratedBox(
             decoration: BoxDecoration(
               image: relicMotif(
@@ -150,7 +189,7 @@ class RelicWash extends StatelessWidget {
             ),
           ),
         ),
-        CustomPaint(painter: _GoldLines(c.gold, c.headerGold)),
+        CustomPaint(painter: _GoldLines(c.gold, c.headerGold, shrink)),
       ],
     );
   }
@@ -172,13 +211,16 @@ class RelicRoundButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.relic;
+    final shrink = _ButtonShrink.of(context);
+    final size = Size.square(38 - 10 * shrink);
     return IconButton(
       tooltip: tooltip,
       onPressed: onPressed,
-      iconSize: 20,
+      iconSize: 20 - 4 * shrink,
       style: IconButton.styleFrom(
-        fixedSize: const Size.square(38),
-        minimumSize: const Size.square(38),
+        fixedSize: size,
+        minimumSize: size,
+        tapTargetSize: MaterialTapTargetSize.padded,
         padding: EdgeInsets.zero,
         backgroundColor: c.panel,
         foregroundColor: c.text,
@@ -189,10 +231,25 @@ class RelicRoundButton extends StatelessWidget {
   }
 }
 
+/// Memberi tahu tombol di header seberapa kecil headernya. Area sentuhnya
+/// tidak ikut mengecil.
+class _ButtonShrink extends InheritedWidget {
+  const _ButtonShrink({required this.shrink, required super.child});
+
+  final double shrink;
+
+  static double of(BuildContext context) =>
+      context.dependOnInheritedWidgetOfExactType<_ButtonShrink>()?.shrink ?? 0;
+
+  @override
+  bool updateShouldNotify(_ButtonShrink old) => old.shrink != shrink;
+}
+
 /// Dua garis emas yang bergelombang di tepi bawah header.
 class _GoldLines extends CustomPainter {
-  _GoldLines(this.dark, this.light);
+  _GoldLines(this.dark, this.light, this.shrink);
 
+  final double shrink;
   final Color dark;
   final Color light;
 
@@ -208,19 +265,22 @@ class _GoldLines extends CustomPainter {
       paint,
     );
     // Dihitung dari tepi bawah, supaya ikut turun saat layar ditarik.
-    final base = size.height - 24;
+    final base = size.height - 24 + 12 * shrink;
+    final flat = 1 - 0.35 * shrink;
     paint
       ..color = dark
       ..strokeWidth = 1.1;
-    wave(base, base + 19, base - 21, base + 5);
+    wave(base, base + 19 * flat, base - 21 * flat, base + 5 * flat);
     paint
       ..color = light
       ..strokeWidth = 0.8;
-    wave(base + 8, base - 5, base + 19, base - 4);
+    final second = base + 8 * flat;
+    wave(second, second - 13 * flat, second + 11 * flat, second - 12 * flat);
   }
 
   @override
-  bool shouldRepaint(_GoldLines old) => old.dark != dark || old.light != light;
+  bool shouldRepaint(_GoldLines old) =>
+      old.dark != dark || old.light != light || old.shrink != shrink;
 }
 
 class _SyncMark extends StatefulWidget {

@@ -398,4 +398,221 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get dayYesterdayInline => 'kemarin';
+
+  @override
+  String get taskDeletedShort => 'Tugas dihapus';
+
+  @override
+  String get priorityNone => 'Tanpa';
+
+  @override
+  String get nextWeek => 'Minggu depan';
+
+  @override
+  String get showSubtasks => 'Lihat sub-tugas';
+
+  @override
+  String get hideSubtasks => 'Tutup sub-tugas';
+
+  @override
+  String get tabWeek => 'Minggu';
+
+  @override
+  String get tabQuestline => 'Questline';
+
+  @override
+  String get weekFocus => 'Fokus minggu ini';
+
+  @override
+  String get nextWeekFocus => 'Fokus minggu depan';
+
+  @override
+  String get otherWeekFocus => 'Fokus minggu itu';
+
+  @override
+  String get toThisWeek => 'Ke minggu ini';
+
+  @override
+  String get previousWeek => 'Minggu sebelumnya';
+
+  @override
+  String get followingWeek => 'Minggu berikutnya';
+
+  @override
+  String focusDone(int done, int total) {
+    return '$done dari $total beres';
+  }
+
+  @override
+  String get notPlannedTitle => 'Belum direncanakan';
+
+  @override
+  String get notPlannedBody => 'Pilih 1 sampai 3 fokus dulu.';
+
+  @override
+  String get planWeek => 'Rencanakan Minggu';
+
+  @override
+  String get planThisWeek => 'Rencanakan minggu ini';
+
+  @override
+  String get planNextWeek => 'Rencanakan minggu depan';
+
+  @override
+  String get review => 'Review';
+
+  @override
+  String get reviewLastWeek => 'Review minggu lalu';
+
+  @override
+  String get reviewWeek => 'Review Minggu';
+
+  @override
+  String get noTasksYet => 'Belum ada tugas';
+
+  @override
+  String get noTasksThatDay => 'Tidak ada tugas';
+
+  @override
+  String countDone(int count) {
+    return '$count selesai';
+  }
+
+  @override
+  String countOpen(int count) {
+    return '$count belum';
+  }
+
+  @override
+  String andOthers(String title, int count) {
+    return '$title, dan $count lainnya';
+  }
+
+  @override
+  String get unscheduled => 'Belum dijadwalkan';
+
+  @override
+  String get unscheduledInline => 'belum dijadwalkan';
+
+  @override
+  String moreCount(int count) {
+    return '+$count lainnya';
+  }
+
+  @override
+  String get showLess => 'Ciutkan';
+
+  @override
+  String get skip => 'Lewati';
+
+  @override
+  String get next => 'Lanjut';
+
+  @override
+  String get leftoverQuestion => 'Bereskan sisa minggu lalu';
+
+  @override
+  String get leftoverSubtitle =>
+      'Putuskan satu per satu, supaya minggu ini mulai bersih.';
+
+  @override
+  String get unfinished => 'Belum selesai';
+
+  @override
+  String get keepForLater => 'Simpan dulu';
+
+  @override
+  String get deleteChoice => 'Hapus';
+
+  @override
+  String get keepForLaterNote => 'Simpan dulu: pindah ke Belum dijadwalkan.';
+
+  @override
+  String movedTimes(int count) {
+    return 'sudah $count kali dipindah';
+  }
+
+  @override
+  String get noDueDateInline => 'tanpa tenggat';
+
+  @override
+  String tasksDeletedCount(int count) {
+    return '$count tugas dihapus';
+  }
+
+  @override
+  String get weekFocusQuestion => 'Apa yang harus beres?';
+
+  @override
+  String get weekFocusSubtitle => 'Pilih 1 sampai 3 tugas yang paling penting.';
+
+  @override
+  String get tasksTitle => 'Tugas';
+
+  @override
+  String get writeNewTask => 'Tulis tugas baru';
+
+  @override
+  String get noTasksToPick =>
+      'Belum ada tugas yang bisa dipilih. Tulis satu dulu.';
+
+  @override
+  String get spreadQuestion => 'Kapan mau dikerjakan?';
+
+  @override
+  String get spreadSubtitle => 'Pilih tugas, lalu ketuk harinya.';
+
+  @override
+  String get putHere => 'Taruh di sini';
+
+  @override
+  String get allScheduled => 'Semua tugas sudah punya hari.';
+
+  @override
+  String get savePlan => 'Simpan rencana';
+
+  @override
+  String get reviewDoneQuestion => 'Ini yang sudah kamu bereskan';
+
+  @override
+  String reviewDoneSubtitle(String range) {
+    return 'Minggu $range. Kerja bagus!';
+  }
+
+  @override
+  String reviewNoneSubtitle(String range) {
+    return 'Minggu $range. Tidak apa-apa, minggu depan mulai lagi.';
+  }
+
+  @override
+  String get tasksDoneLabel => 'tugas selesai';
+
+  @override
+  String seeMore(int count) {
+    return 'Lihat $count lainnya';
+  }
+
+  @override
+  String get nothingDone =>
+      'Belum ada tugas yang selesai minggu ini. Pilih satu yang kecil untuk memulai.';
+
+  @override
+  String get pendingQuestion => 'Mau diapakan yang tertunda?';
+
+  @override
+  String get pendingSubtitle => 'Pilih yang masih penting, lepaskan sisanya.';
+
+  @override
+  String get closingQuestion => 'Satu minggu lagi beres';
+
+  @override
+  String get closingSubtitle => 'Siap merencanakan minggu berikutnya?';
+
+  @override
+  String get reviewFinished => 'Review selesai';
+
+  @override
+  String stepOf(int step, int total) {
+    return 'Langkah $step dari $total';
+  }
 }

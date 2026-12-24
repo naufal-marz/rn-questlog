@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../features/minggu/viewed_week.dart';
 import '../../features/tugas/quick_add_sheet.dart';
 import '../l10n/app_localizations.dart';
 import '../sync/sync_service.dart';
@@ -23,6 +24,13 @@ class AppShell extends ConsumerWidget {
   const AppShell({super.key, required this.shell});
 
   final StatefulNavigationShell shell;
+
+  /// Minggu yang sedang dilihat, kecuali minggu itu sudah lewat.
+  static DateTime _weekToAddTo(WidgetRef ref) {
+    final viewed = ref.read(viewedWeekProvider);
+    final thisWeek = mondayOf(today());
+    return viewed.isBefore(thisWeek) ? thisWeek : viewed;
+  }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -58,7 +66,7 @@ class AppShell extends ConsumerWidget {
       floatingActionButton: _AddButton(
         tooltip: l10n.addButton,
         onPressed: () => switch (shell.currentIndex) {
-          1 => showQuickAddSheet(context, week: mondayOf(today())),
+          1 => showQuickAddSheet(context, week: _weekToAddTo(ref)),
           // Tambah Habit dibuat di tahap 9.
           2 =>
             ScaffoldMessenger.of(context)

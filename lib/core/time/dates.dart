@@ -24,3 +24,17 @@ String shortDate(DateTime day, String locale) => DateFormat(
   day.year == DateTime.now().year ? 'EEE, d MMM' : 'EEE, d MMM y',
   locale,
 ).format(day);
+
+/// Rentang tujuh hari sejak [monday], misalnya "21 – 27 Desember" atau
+/// "28 Des – 3 Jan".
+String weekRange(DateTime monday, String locale) {
+  final sunday = addDays(monday, 6);
+  final english = locale.startsWith('en');
+  if (monday.month == sunday.month) {
+    final month = DateFormat.MMMM(locale).format(monday);
+    final days = '${monday.day} – ${sunday.day}';
+    return english ? '$month $days' : '$days $month';
+  }
+  final day = DateFormat.MMMd(locale);
+  return '${day.format(monday)} – ${day.format(sunday)}';
+}

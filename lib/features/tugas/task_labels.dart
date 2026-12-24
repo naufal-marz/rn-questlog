@@ -1,6 +1,10 @@
+import 'dart:ui';
+
 import 'package:intl/intl.dart';
 
+import '../../core/device/phone_design.dart';
 import '../../core/l10n/app_localizations.dart';
+import '../../core/theme/relic_colors.dart';
 import '../kategori/category.dart';
 import 'task.dart';
 
@@ -9,6 +13,15 @@ extension PriorityLabel on Priority {
     Priority.high => l10n.priorityHigh,
     Priority.medium => l10n.priorityMedium,
     Priority.low => l10n.priorityLow,
+  };
+}
+
+extension PriorityRing on Task {
+  /// Warna garis kotak centangnya. Kosong berarti emas seperti biasa.
+  Color? ring(RelicColors c) => switch (priority) {
+    Priority.high when phoneDesign => c.priorityHigh,
+    Priority.medium when phoneDesign => c.priorityMedium,
+    _ => null,
   };
 }
 
@@ -66,7 +79,7 @@ String taskInfo(
   ].join(' · ').capitalized;
 }
 
-extension on String {
+extension Capitalized on String {
   String get capitalized =>
       isEmpty ? this : this[0].toUpperCase() + substring(1);
 }

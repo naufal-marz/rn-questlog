@@ -4,6 +4,7 @@ import '../../core/l10n/app_localizations.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/theme/relic_colors.dart';
 import '../../core/widgets/relic_shapes.dart';
+import 'task_row.dart';
 import 'today_board.dart';
 
 /// Panel paling menonjol di Hari Ini: bingkai emas ganda yang bersinar, corak
@@ -31,13 +32,13 @@ class FocusPanel extends StatelessWidget {
           child: CustomPaint(
             painter: _FramePainter(c),
             child: Padding(
-              padding: const EdgeInsets.fromLTRB(0, 18, 8, 8),
+              padding: const EdgeInsets.only(top: 18, bottom: 8),
               child: rows.isEmpty
                   ? _Empty(onPick: onPick)
                   : Column(
                       children: [
                         for (var i = 0; i < rows.length; i++)
-                          BoardRowTile(rows, i, large: true),
+                          BoardRowTile(rows, i, look: TaskLook.focus),
                       ],
                     ),
             ),
@@ -62,7 +63,7 @@ class _Empty extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final c = context.relic;
     return Padding(
-      padding: const EdgeInsets.fromLTRB(18, 10, 10, 0),
+      padding: const EdgeInsets.fromLTRB(18, 10, 18, 0),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [

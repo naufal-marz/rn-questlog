@@ -12,8 +12,6 @@ class FakeTasks implements TaskRepository {
   final steps = <String, Map<String, Object?>>{};
   final _changed = StreamController<void>.broadcast();
   var _nextId = 0;
-  Map<String, Object?>? _trash;
-  var _trashSteps = <String, Map<String, Object?>>{};
 
   Stream<T> _watch<T>(T Function() read) async* {
     yield read();
@@ -80,6 +78,7 @@ class FakeTasks implements TaskRepository {
     DateTime? plannedWeek,
     DateTime? dueDate,
     String? categoryId,
+    Priority? priority,
     Difficulty difficulty = Difficulty.easy,
   }) async {
     final id = 't${_nextId++}';
@@ -91,6 +90,7 @@ class FakeTasks implements TaskRepository {
         'planned_week': plannedWeek?.toIso8601String(),
         'due_date': dueDate?.toIso8601String(),
         'category_id': categoryId,
+        'priority': priority?.name,
         'difficulty': difficulty.name,
       },
     );
@@ -120,8 +120,47 @@ class FakeTasks implements TaskRepository {
       _set(id, 'notes', notes.trim().isEmpty ? null : notes.trim());
 
   @override
-  Future<void> setPlannedDate(String id, DateTime? day) =>
-      _set(id, 'planned_date', day?.toIso8601String());
+  Future<void> setPlannedDate(String id, DateTime? day) async =>
+      _write(() => _plan(id, day, null));
+
+  void _plan(String id, DateTime? day, DateTime? week) {
+    tasks[id]!['planned_date'] = day?.toIso8601String();
+    tasks[id]!['planned_week'] = day == null ? week?.toIso8601String() : null;
+  }
+
+  @override
+  Future<void> planDays(DateTime week, Map<String, DateTime?> days) async =>
+      _write(() => days.forEach((id, day) => _plan(id, day, week)));
+
+  @override
+  Future<List<DeletedTask>> settle(
+    DateTime week, {
+    List<String> toWeek = const [],
+    List<String> toLater = const [],
+    List<String> remove = const [],
+  }) async {
+    _write(() {
+      for (final id in toWeek) {
+        _plan(id, null, week);
+      }
+      for (final id in toLater) {
+        _plan(id, null, null);
+      }
+    });
+    return [for (final id in remove) ?await delete(id)];
+  }
+
+  @override
+  Future<void> setWeekFocus(DateTime week, List<String> ids) async =>
+      _write(() {
+        final date = week.toIso8601String();
+        for (final MapEntry(key: id, value: row) in tasks.entries) {
+          if (row['focus_week'] == date) row['focus_week'] = null;
+          if (!ids.contains(id)) continue;
+          row['focus_week'] = date;
+          if (row['planned_date'] == null) row['planned_week'] = date;
+        }
+      });
 
   @override
   Future<void> setDueDate(String id, DateTime? day) =>
@@ -142,21 +181,26 @@ class FakeTasks implements TaskRepository {
   @override
   Future<DeletedTask?> delete(String id) async {
     if (!tasks.containsKey(id)) return null;
+    late final _Deleted deleted;
     _write(() {
-      _trash = tasks.remove(id);
-      _trashSteps = {
+      deleted = _Deleted(tasks.remove(id)!, {
         for (final MapEntry(:key, :value) in steps.entries)
           if (value['task_id'] == id) key: value,
-      };
-      steps.removeWhere((key, _) => _trashSteps.containsKey(key));
+      });
+      steps.removeWhere((key, _) => deleted.steps.containsKey(key));
     });
-    return const _Deleted();
+    return deleted;
   }
 
   @override
-  Future<void> restore(DeletedTask deleted) async => _write(() {
-    tasks[_trash!['id']! as String] = _trash!;
-    steps.addAll(_trashSteps);
+  Future<void> restore(DeletedTask deleted) => restoreAll([deleted]);
+
+  @override
+  Future<void> restoreAll(List<DeletedTask> all) async => _write(() {
+    for (final deleted in all.cast<_Deleted>()) {
+      tasks[deleted.task['id']! as String] = deleted.task;
+      steps.addAll(deleted.steps);
+    }
   });
 
   @override
@@ -184,7 +228,10 @@ class FakeTasks implements TaskRepository {
 }
 
 class _Deleted implements DeletedTask {
-  const _Deleted();
+  const _Deleted(this.task, this.steps);
+
+  final Map<String, Object?> task;
+  final Map<String, Map<String, Object?>> steps;
 
   @override
   dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);

@@ -40,6 +40,8 @@ Folder `.eksplorasi-desain-ui` tidak ikut ke GitHub, jadi gambar hanya terlihat 
 | Garis emas pucat | `#E6DBBF` | `#5A594B` |
 | Garis pemisah | `#E9E3D4` | `#48514D` |
 | Aksen utama | `#3A78A6` | `#62CBAE` |
+| Tombol besar dan papan nama Fokus | `#3A78A6` | `#4DAE94` |
+| Tulisan di tombol besar | `#FFFEFA` | `#17201D` |
 | Aksen muda (inti cahaya) | `#7DBCDF` | `#A9EAD7` |
 | Sinar di sekeliling aksen | `#DCEDF6` | `#2B5148` |
 | Merah (terlambat) | `#B2493F` | `#F59A86` |
@@ -49,7 +51,7 @@ Folder `.eksplorasi-desain-ui` tidak ikut ke GitHub, jadi gambar hanya terlihat 
 | Header, tepi pucat | `#A9CADB` | `#3D6257` |
 | Judul di header | `#FFFDF5` | `#F6F2E6` |
 
-Ikon di atas tombol beraksen memakai warna panel: putih gading di tema terang, arang di tema gelap.
+Ikon di atas tombol beraksen memakai warna panel: putih gading di tema terang, arang di tema gelap. Di tema gelap, tombol besar memakai giok yang lebih redup supaya tidak silau.
 
 ## Huruf
 
@@ -71,6 +73,8 @@ Ikon di atas tombol beraksen memakai warna panel: putih gading di tema terang, a
 | Tombol tambah | Lingkaran di tengah menu bawah |
 | Tombol Lewati | Bingkai tipis bersudut potong tanpa warna isi, di kanan header. Terlihat bisa ditekan, tetapi tidak menyaingi tombol Lanjut |
 | Menu bawah | Warna panel, bukan warna header. Tab aktif ditandai garis dan titik menyala |
+| Menu samping (web) | Berwarna panel, isinya sama dengan menu bawah ditambah tombol Tambah tugas. Bisa diperkecil jadi ikon saja lewat tombol segi delapan di tepinya |
+| Garis progres | Datar seperti garis cahaya: jalur tipis warna emas pucat, garis beraksen dengan sinar muda di belakangnya, dan titik di ujungnya. Tanpa kilau di tengah supaya tidak terlihat 3D. Garis XP di bingkai level memakai gaya yang sama |
 
 Lempeng + dan - digabung supaya kartu habit tidak bertambah tinggi. Area sentuh tiap bagiannya dibuat lebih besar daripada gambarnya, agar tidak salah tekan.
 
@@ -128,6 +132,19 @@ Lewat baris **Tampilan** di bagian Pengaturan pada layar Karakter (17). Baris in
 
 - Tema langsung berubah saat pilihan diketuk, tanpa tombol Simpan, sehingga transisinya terlihat.
 - Pilihan disimpan per perangkat, bukan per akun. Jadi HP bisa gelap sementara web tetap terang, dan tidak perlu kolom baru di database.
+
+## Supaya tetap ringan
+
+Aturan untuk pengerjaan, supaya hiasan tidak memperlambat aplikasi:
+
+- **Tepi cat air dan motif pusaran** disimpan sebagai gambar jadi, satu set per tema. Jangan dihitung ulang dengan efek acak saat aplikasi berjalan.
+- **Latar dan header** dipisahkan dari isi layar dengan `RepaintBoundary`, supaya tidak ikut digambar ulang saat daftar digulir atau tugas dicentang.
+- **Sinar** digambar sebagai garis tebal berwarna muda, bukan efek kabur (blur).
+- **Daftar panjang** hanya membuat baris yang terlihat di layar, dengan `ListView.builder` atau sliver. Ukiran sudut dipasang per panel, bukan per tugas.
+- **Animasi** hanya berjalan saat dibutuhkan. Tidak ada hiasan yang bergerak terus-menerus.
+- **Huruf** cukup dua keluarga, dengan ketebalan yang memang dipakai.
+
+Hasilnya diukur di HP asli dengan syarat di [pengujian-aplikasi.md](../pengujian/pengujian-aplikasi.md). Jika tidak lolos, motif latar dan corak segitiga dikurangi lebih dulu, karena tidak memengaruhi fungsi.
 
 ## Easter egg
 

@@ -1,6 +1,6 @@
 # Rencana Wireframe
 
-Status: **disetujui Ryal** (23 Desember 2026). Urutan pengerjaan: **B, C, D, E, A, F**. Semua section sudah dibuat. Revisi besar mulai 24 Desember 2026 dikerjakan dengan urutan **D, B, C, E, A, F**.
+Status: **disetujui Ryal** (23 Desember 2026). Urutan pengerjaan: **B, C, D, E, A, F**. Semua section sudah dibuat. Revisi besar mulai 24 Desember 2026 dikerjakan dengan urutan **D, B, C, E, A, F**. Revisi itu **selesai pada 24 Desember 2026**: semua section sudah dijalankan dan dites Ryal di Figma.
 
 Wireframe adalah sketsa susunan layar. Tujuannya memeriksa apakah alurnya nyaman, bukan memilih warna atau gaya. Tampilan akhir dibahas di tahap Desain UI.
 

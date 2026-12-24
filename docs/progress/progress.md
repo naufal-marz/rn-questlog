@@ -85,3 +85,4 @@
 - Revisi section E disetujui Ryal, termasuk kolom `seen_hints` di tabel `profiles` untuk mencatat petunjuk yang sudah dilihat (../rancangan-aplikasi/database.md). Section A sudah direvisi: nama RN Quest Log di layar 01 dan 380 / 400 XP di 24-4. Jumlahnya tetap 8 gambar. Menunggu review Ryal.
 - Atas permintaan Ryal, petunjuk Daily Quest (04-4, section B) dan Questline (11-2, section D) dikerjakan sebelum section F, dan bisa dijalankan sekaligus lewat wireframe/script-figma/section-b-dan-d.ts. Sekarang total 54 gambar. Menunggu review Ryal.
 - Revisi section A serta petunjuk 04-4 dan 11-2 disetujui Ryal. Section F sudah direvisi: istilah Questline dan Class, keuntungan class, tombol refresh di web, serta gambar baru 18-2 (petunjuk Class), 20-3 (popup Keluar), dan W13-2 (questline bentuk Daftar di web). Sekarang total 57 gambar. Menunggu review Ryal.
+- Tahap 4 (wireframe) selesai. Ryal sudah menjalankan dan mengetes semua section di Figma, total 57 gambar.

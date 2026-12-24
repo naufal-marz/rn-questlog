@@ -1,6 +1,6 @@
 # Rencana Tahap 8: To-Do List
 
-Status: **langkah 8.1 selesai. Langkah 8.2 sedang dikerjakan.** Susunan langkah disetujui Ryal, 24 Desember 2026. Branch kerja: `build-todo-list`.
+Status: **langkah 8.1 selesai. Langkah 8.2 selesai dibuat dan sudah di-commit.** Berikutnya loading, lalu 8.3. Susunan langkah disetujui Ryal, 24 Desember 2026. Branch kerja: `build-todo-list`.
 
 Target di [grandplan.md](grandplan.md): selesai 1 Januari 2027. Fondasi sudah selesai, jadi tahap ini bisa dimulai lebih awal.
 
@@ -57,7 +57,7 @@ Lembar bawah tetap muncul dari bawah seperti di mockup.
 
 ## Loading (permintaan Ryal, 24 Desember 2026)
 
-Status: **mockup sudah direvisi dan menunggu tinjauan Ryal. Kodenya ditahan sampai disetujui.**
+Status: **desainnya final (Ryal, 24 Desember 2026).** Rincian kodenya di [loading.md](loading.md), menunggu persetujuan Ryal.
 
 **Alasannya:** di beberapa HP atau web, halaman mungkin butuh waktu lama untuk tampil. Pengguna perlu tahu bahwa aplikasi sedang bekerja, bukan macet.
 
@@ -73,7 +73,7 @@ Gambar, ukuran, gerak, dan aturan lengkapnya (termasuk tampilan gagal memuat) ad
 
 **Ikut dibereskan bersama fitur ini:** sesaat setelah Masuk sempat tertulis "Offline", padahal aplikasi baru menyambung.
 
-Waktu pengerjaan yang diusulkan: disisipkan ke langkah yang sedang berjalan setelah mockup disetujui, paling lambat 8.8.
+Waktu pengerjaan yang diusulkan: sebelum 8.3, supaya layar-layar berikutnya langsung memakainya.
 
 ## Hubungan dengan mockup hi-fi
 
@@ -109,5 +109,6 @@ Jika mockup nanti diubah setelah kodenya jadi, yang diubah hanya tampilannya. Da
 
 - [8.1 Komponen dasar](todo-list-8-1.md) (selesai)
 - [8.2 Tambah dan detail tugas](todo-list-8-2.md)
+- [Loading](loading.md)
 
 Semua commit, push, dan merge tetap dikerjakan Ryal.

@@ -104,3 +104,4 @@
 - Langkah 8.1 diterima dan di-commit Ryal. Permintaan baru Ryal: animasi pindah halaman ditambah gerakan bergeser (masuk 8.2), dan fitur loading (dicatat dulu di ../plan/todo-list.md, menunggu mockup GIF dari Ryal).
 - Rincian langkah 8.2 (../plan/todo-list-8-2.md) menunggu persetujuan Ryal.
 - Langkah 8.2 (Tambah dan Detail Tugas, serta geser pindah halaman) selesai dibuat dan diuji di emulator dan Chrome, menunggu tinjauan Ryal. Hasil ujinya, termasuk yang belum diuji, ada di ../plan/todo-list-8-2.md.
+- Langkah 8.2 di-commit Ryal. Desain loading ditetapkan final oleh Ryal. Rincian kodenya (../plan/loading.md) menunggu persetujuan.

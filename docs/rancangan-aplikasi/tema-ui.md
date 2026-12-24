@@ -135,7 +135,7 @@ Lewat baris **Tampilan** di bagian Pengaturan pada layar Karakter (17). Baris in
 
 ## Loading
 
-Ditetapkan Ryal, 24 Desember 2026. Tujuannya memberi tahu pengguna bahwa aplikasi sedang bekerja, bukan macet. Bentuknya mengikuti apa yang sedang ditunggu:
+Status: **final**, ditetapkan Ryal pada 24 Desember 2026. Tujuannya memberi tahu pengguna bahwa aplikasi sedang bekerja, bukan macet. Bentuknya mengikuti apa yang sedang ditunggu:
 
 | Bentuk | Dipakai saat | Yang terlihat | Contoh |
 | --- | --- | --- | --- |

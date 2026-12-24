@@ -188,7 +188,7 @@ Paket database PowerSync gagal dibangun kalau alamat Flutter mengandung spasi, s
 - Di web, membuka ulang halaman **tanpa internet sama sekali** belum didukung, karena file halamannya masih diambil dari server. Yang sudah jalan: halaman tetap terbuka saat internet putus, dan perubahannya tidak hilang.
 - Tampilan lengkap Hari Ini dan animasi tarik bergaya Relik Kuno dibuat di tahap 8.
 
-### Langkah 6: Staging dan cek otomatis (sedang dikerjakan)
+### Langkah 6: Staging dan cek otomatis (selesai, 24 Desember)
 
 Dibagi menjadi enam bagian. Setiap bagian diperiksa dan di-commit Ryal dulu.
 
@@ -196,10 +196,10 @@ Dibagi menjadi enam bagian. Setiap bagian diperiksa dan di-commit Ryal dulu.
 | --- | --- | --- |
 | A | Cek otomatis di GitHub | Selesai, 5 dari 5 cek lolos di GitHub |
 | B | Proyek Supabase, PowerSync, dan Firebase | Selesai |
-| C | Pembaruan otomatis ke staging dan tombol "Siapkan rilis staging" | Ditulis, diuji sebagian di laptop. Uji penuh setelah D dan E |
-| D | Kunci rahasia di GitHub Secrets | Belum |
-| E | Branch `staging` dan `main` | Belum |
-| F | Uji online di HP asli dan web | Belum |
+| C | Pembaruan otomatis ke staging dan tombol "Siapkan rilis staging" | Selesai. Rilis pertama berhasil dalam 7,5 menit |
+| D | Kunci rahasia di GitHub Secrets | Selesai, lima kunci |
+| E | Branch `staging` dan `main` | Selesai |
+| F | Uji online di HP asli dan web | Selesai, uji singkat lolos |
 
 **Bagian A: cek otomatis** (`.github/workflows/cek.yml`)
 
@@ -243,9 +243,26 @@ Cara merilis:
 | `firebase.json` | Pengaturan web: browser selalu memeriksa versi terbaru |
 | `android/app/build.gradle.kts` | Memakai kunci tanda tangan tetap kalau tersedia. Di laptop tetap memakai kunci debug |
 
-Rahasia yang diisi di bagian D, di GitHub environment `staging`: `SUPABASE_ACCESS_TOKEN`, `POWERSYNC_TOKEN`, `FIREBASE_SERVICE_ACCOUNT`, `ANDROID_KEYSTORE_BASE64`, dan `ANDROID_KEYSTORE_PASSWORD`.
+Rahasia yang diisi di bagian D, di GitHub environment `staging` (hanya bisa dipakai branch `staging`): `SUPABASE_ACCESS_TOKEN`, `POWERSYNC_TOKEN`, `FIREBASE_SERVICE_ACCOUNT`, `ANDROID_KEYSTORE_BASE64`, dan `ANDROID_KEYSTORE_PASSWORD`.
 
 Menjalankan aplikasi di laptop dengan server staging: tambahkan `--dart-define-from-file=config/staging.json` pada `flutter run`.
+
+**Yang harus disimpan Ryal**
+- File `rnquestlog-staging.jks` beserta password-nya. Kalau hilang, APK staging baru tidak bisa dipasang menimpa yang lama. Kunci production dibuat terpisah nanti.
+- Token Supabase punya masa berlaku. Kalau **Perbarui staging** tiba-tiba gagal di bagian database, periksa masa berlakunya lebih dulu.
+
+**Bagian E: branch rilis**
+
+`staging` dan `main` berawal dari satu commit kosong yang sama, tanpa riwayat `development`. `main` dibiarkan kosong sampai rilis production.
+
+**Bagian F: uji online**
+
+Hasilnya ada di [uji-sinkronisasi.md](../pengujian/uji-sinkronisasi.md). Untuk menguji di HP, pakai APK. Jangan pakai tombol "Install" di Chrome, karena itu memasang versi web yang tidak bisa dibuka tanpa internet. Cara membedakannya: ikon APK bernama **RN Quest Log**, sedangkan versi web bernama **Quest Log**.
+
+**Yang belum selesai dari Fondasi**
+- Uji nomor 1 (kecepatan tampilan) belum diukur di HP asli. Ryal menilainya cepat dengan mata.
+- Uji online lengkap, 5 kali per nomor, belum dijalankan.
+- Ikon aplikasi dan ikon web masih bawaan Flutter. Logo finalnya sudah ada di `mockup-hi-fi/`.
 
 **Keputusan lain**
 - Akun contoh A dan B tidak dikirim ke staging, karena password-nya tertulis di repo publik. Akun uji di staging didaftarkan lewat aplikasi.

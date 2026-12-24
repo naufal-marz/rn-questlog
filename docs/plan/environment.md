@@ -83,14 +83,14 @@ Dibuat bertahap: cek otomatis dan staging lebih dulu, tombol production menjelan
 
 Tombol **Run workflow** di tab Actions GitHub. Isinya file resep buatan kita di `.github/workflows/`, yang ditulis di tahap kode.
 
-1. Isi `development` disalin ke branch sementara.
-2. docs/, wireframe/, dan folder lain yang bukan untuk build dibuang dari salinan itu.
-3. Cek kualitas dan tes dijalankan pada salinan itu.
-4. Kalau lolos, GitHub membuka pull request ke `staging`.
+1. Isi `development` disalin ke branch sementara `rilis-staging`.
+2. docs/, wireframe/, dan mockup-hi-fi/ dibuang dari salinan itu.
+3. Ryal membuka pull request ke `staging` lewat tautan yang disediakan. Pull request buatan GitHub sendiri tidak menjalankan cek otomatis, jadi harus dibuka Ryal.
+4. Cek kualitas dan tes berjalan di pull request itu.
 5. Ryal memeriksa dan menekan Merge.
 
 Dari `staging` ke `main` cukup merge biasa.
 
 ### Nama dan alamat
 
-Nama aplikasi: **RN Quest Log**. Rencana alamat web: `rn-quest-log-staging.web.app` dan `rn-quest-log.web.app`. Ketersediaannya baru pasti saat proyek Firebase dibuat.
+Nama aplikasi: **RN Quest Log**. Alamat web staging: `rn-questlog-staging.web.app`. Rencana alamat production: `rn-questlog.web.app`, baru pasti saat proyeknya dibuat.

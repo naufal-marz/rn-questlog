@@ -55,7 +55,7 @@ Efek kilat tebasannya sendiri, tanpa logo, boleh dipakai saat naik level.
 3. **Tebasan pedang** melintasi tulisan, lalu aplikasi terbuka.
 
 - Tahap 2 dan 3 sekitar satu detik. Jangan menahan pengguna demi animasi.
-- Garis cahaya hanya muncul kalau data masih dimuat.
+- Garis cahaya di bawah logo hanya muncul kalau data masih dimuat. Rinciannya di [tema-ui.md](tema-ui.md), bagian Loading.
 - Kalau pengguna mematikan animasi di HP, langsung tampilkan gambar akhirnya.
 - Warnanya mengikuti tema terang atau gelap.
 

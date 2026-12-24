@@ -133,6 +133,42 @@ Lewat baris **Tampilan** di bagian Pengaturan pada layar Karakter (17). Baris in
 - Tema langsung berubah saat pilihan diketuk, tanpa tombol Simpan, sehingga transisinya terlihat.
 - Pilihan disimpan per perangkat, bukan per akun. Jadi HP bisa gelap sementara web tetap terang, dan tidak perlu kolom baru di database.
 
+## Loading
+
+Ditetapkan Ryal, 24 Desember 2026. Tujuannya memberi tahu pengguna bahwa aplikasi sedang bekerja, bukan macet. Bentuknya mengikuti apa yang sedang ditunggu:
+
+| Bentuk | Dipakai saat | Yang terlihat | Contoh |
+| --- | --- | --- | --- |
+| Layar penuh | Belum ada halaman yang bisa tampil: baru masuk di perangkat baru, atau web pertama kali dibuka | Logo dan **garis cahaya**, sama dengan splash screen | HP: [terang](../../mockup-hi-fi/loading/1-layar-penuh.gif), [gelap](../../mockup-hi-fi/loading/gelap/1-layar-penuh-gelap.gif). Web: [terang](../../mockup-hi-fi/loading/1-layar-penuh-web.gif), [gelap](../../mockup-hi-fi/loading/gelap/1-layar-penuh-web-gelap.gif) |
+| Area isi | Pindah ke halaman yang datanya belum siap. Header, menu bawah, dan tombol + tetap tampil | **Tiga permata** berputar, tanpa tulisan | [terang](../../mockup-hi-fi/loading/2-area-isi.gif), [gelap](../../mockup-hi-fi/loading/gelap/2-area-isi-gelap.gif) |
+| Dalam tombol | Menunggu jawaban server, misalnya Masuk dan Daftar | Tulisan **"Sedang memuat"** dengan tiga titik yang bergerak | [terang](../../mockup-hi-fi/loading/3-dalam-tombol.gif), [gelap](../../mockup-hi-fi/loading/gelap/3-dalam-tombol-gelap.gif) |
+| Gagal memuat | Terlalu lama atau gagal | Panel dengan tombol Coba lagi | [terang](../../mockup-hi-fi/loading/4-gagal-memuat.png), [gelap](../../mockup-hi-fi/loading/gelap/4-gagal-memuat-gelap.png) |
+
+**Aturannya**
+- Loading baru muncul jika menunggu lebih dari 0,3 detik, supaya tidak berkedip di HP yang cepat.
+- Setelah muncul, tampil minimal 0,5 detik, lalu memudar dan isi halaman masuk.
+- Setelah 15 detik (usulan), loading diganti panel gagal memuat. Untuk layar penuh, hitungannya dimulai sejak garisnya berhenti maju.
+- Selama tombol memuat, tombolnya tidak bisa ditekan lagi dan lebarnya tidak berubah.
+- Jika animasi dimatikan di perangkat, permata dan titik tampil diam. Garis cahaya tetap maju karena menunjukkan kemajuan.
+
+**Ukuran dan gerak** (nilai awal)
+
+| Hal | Nilai |
+| --- | --- |
+| Logo di layar penuh | Lebar 420 dp di web dan 338 dp di HP. Di monitor besar tetap 420 dp, tidak ikut membesar |
+| Garis cahaya | Lebar 132 dp di HP dan 180 dp di web, 56 dp dan 48 dp di bawah logo. Gayanya sama dengan garis progres: garis beraksen, sinar muda, dan titik di ujung |
+| Permata, satu putaran | 1,4 detik, kecepatan tetap, searah jarum jam |
+| Permata, membesar dan mengecil | Dua kali per putaran, dari 0,65 sampai 1,3 kali ukuran dasar. Tiap permata bergeser sepertiga siklus |
+| Permata, ukuran dasar | Jari-jari 8 dp, jarak dari titik tengah 21,6 dp |
+| Permata, warna | Aksen utama, aksen muda, dan garis emas, dengan sinar di sekelilingnya |
+| Titik di tombol | Naik 4,5 dp bergantian dari kiri, satu siklus 1,1 detik, jeda antar titik 0,16 siklus. Tulisannya diam |
+
+**Untuk pengerjaan**
+- Garis cahaya sebaiknya mengikuti jumlah data yang sudah diunduh. Kalau jumlahnya tidak diketahui, garis maju perlahan sampai sekitar 90%, lalu penuh saat selesai.
+- Permata tidak punya tulisan, jadi beri label "Memuat" untuk pembaca layar (fitur HP yang membacakan isi layar bagi tunanetra).
+- Di web, Flutter sendiri perlu diunduh dulu. Loading untuk saat itu harus ditulis dengan HTML dan CSS di `web/index.html`, karena komponen Flutter belum bisa tampil.
+- Loading menutupi waktu menunggu data. Kalau halaman lambat karena berat digambar, animasinya bisa ikut tersendat, jadi halamannya yang perlu diringankan.
+
 ## Animasi Perkenalan
 
 Disetujui Ryal, 24 Desember 2026. Contohnya: [terang](../../mockup-hi-fi/section-a/24-animasi-perkenalan.gif), [gelap](../../mockup-hi-fi/section-a/gelap/24-animasi-perkenalan-gelap.gif). Di GIF, halaman berganti sendiri dan lingkaran samar menandai ketukan jari. Di aplikasi, halaman hanya berganti jika pengguna menekan tombol, mengetuk titik, atau menggeser layar.

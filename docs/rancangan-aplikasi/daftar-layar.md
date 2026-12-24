@@ -23,7 +23,7 @@ Perkenalan Aplikasi mendapat nomor 24 karena ditambahkan belakangan, supaya nomo
 
 Semua layar sudah punya wireframe dan mockup hi-fi, terang dan gelap.
 
-Selain 24 layar itu, ada tiga tampilan tanpa nomor: **splash screen** saat aplikasi dibuka, **petunjuk pertama kali**, dan dua **easter egg**. Penjelasannya ada di bagian [Tampilan tanpa nomor](#tampilan-tanpa-nomor).
+Selain 24 layar itu, ada empat tampilan tanpa nomor: **splash screen** saat aplikasi dibuka, **loading**, **petunjuk pertama kali**, dan dua **easter egg**. Penjelasannya ada di bagian [Tampilan tanpa nomor](#tampilan-tanpa-nomor).
 
 ## Empat bentuk layar
 
@@ -243,6 +243,14 @@ Tiga tipe habit, dibedakan dari tombolnya:
 
 ### Splash screen
 Tampil sebentar setiap aplikasi dibuka: ikon, lalu nama aplikasi dengan tebasan pedang. Rinciannya ada di [logo.md](logo.md).
+
+### Loading
+Muncul hanya jika menunggu lebih dari 0,3 detik. Ada tiga bentuk:
+- **Layar penuh:** logo dan garis cahaya, saat belum ada halaman yang bisa tampil.
+- **Area isi:** tiga permata berputar tanpa tulisan, saat berpindah halaman.
+- **Dalam tombol:** tulisan "Sedang memuat" dengan titik bergerak, saat menunggu jawaban server.
+
+Kalau terlalu lama atau gagal, muncul panel dengan tombol **Coba lagi**. Rinciannya di [tema-ui.md](tema-ui.md), bagian Loading.
 
 ### Petunjuk pertama kali
 Kotak penjelasan dengan panah ke bagian yang dimaksud, sementara bagian lain diredupkan. Masing-masing muncul sekali per akun:

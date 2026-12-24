@@ -14,10 +14,11 @@ Status: semua layar HP sudah digambar pada 24 Desember 2026, dan disetujui Ryal 
 | `section-d` | Questline | 11 |
 | `section-e` | Habit, Karakter, Tampilan, Tentang Aplikasi | 6 |
 | `section-f` | Papan Quest, Cari, Detail Habit, Class, Kategori, Akun, Naik Level | 12 |
+| `loading` | Loading layar penuh (HP dan web), area isi, dalam tombol, dan gagal memuat. Aturannya di [tema-ui.md](tema-ui.md) | - |
 | `easter-egg` | Siluet dan Balon Peta Tersesat, gambar diam dan animasi (GIF). Aturannya di [tema-ui.md](tema-ui.md) | - |
 | `logo`, `ikon-aplikasi`, `splash-screen`, `sampul` | Logo dan turunannya. Aturannya di [logo.md](logo.md) | - |
 
-- Versi gelap ada di folder `gelap/` di dalam tiap section, juga di `easter-egg`.
+- Versi gelap ada di folder `gelap/` di dalam tiap section, juga di `loading` dan `easter-egg`.
 - `section-b` juga memuat satu contoh berbahasa Inggris.
 - `section-f` juga memuat 5 gambar web, termasuk satu contoh menu samping yang diperkecil. Web baru digambar versi terang. Versi gelapnya memakai warna gelap yang sama dengan HP.
 

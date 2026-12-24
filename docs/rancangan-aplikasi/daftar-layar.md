@@ -196,6 +196,7 @@ Tiga tipe habit, dibedakan dari tombolnya:
 - Menu ke Pilih Class (18), Kategori (19), serta Akun dan Sinkronisasi (20).
 - Menu **Tampilan**: lembar bawah kecil untuk memilih tema Ikuti perangkat, Terang, atau Gelap. Rinciannya ada di [tema-ui.md](tema-ui.md).
 - Menu **Petunjuk**: membuat semua petunjuk pertama kali muncul lagi.
+- Menu **Tentang Aplikasi** (gambar 17-3): logo dengan tebasan pedang, nomor versi, pembuat, tautan kode sumber, dan lisensi komponen.
 
 ### 18. Pilih Class
 - Empat kartu: Scholar, Warrior, Monk, Druid, dengan kategori tugas masing-masing.

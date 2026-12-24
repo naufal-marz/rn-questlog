@@ -23,6 +23,7 @@ class AuthFailureException implements Exception {
 /// Satu-satunya pintu ke urusan akun. Layar tidak memanggil Supabase langsung.
 abstract class AuthRepository {
   bool get isSignedIn;
+  String? get userId;
   String? get email;
   String? get characterName;
 
@@ -47,6 +48,9 @@ class SupabaseAuthRepository implements AuthRepository {
 
   @override
   bool get isSignedIn => _auth.currentSession != null;
+
+  @override
+  String? get userId => _auth.currentUser?.id;
 
   @override
   String? get email => _auth.currentUser?.email;
@@ -81,7 +85,9 @@ class SupabaseAuthRepository implements AuthRepository {
   @override
   Future<void> signOut() async {
     try {
-      await _auth.signOut();
+      await _auth.signOut().timeout(const Duration(seconds: 3));
+    } on TimeoutException {
+      // Sama seperti di bawah.
     } on AuthException {
       // Sesi di perangkat sudah dihapus. Server tidak terjangkau tidak apa-apa.
     }

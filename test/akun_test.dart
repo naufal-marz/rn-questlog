@@ -2,10 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:rn_questlog/app.dart';
+import 'package:rn_questlog/core/sync/sync_service.dart';
 import 'package:rn_questlog/features/akun/account_rules.dart';
 import 'package:rn_questlog/features/akun/auth_repository.dart';
+import 'package:rn_questlog/features/tugas/task_repository.dart';
 
 import 'fake_auth.dart';
+import 'fake_sync.dart';
 
 const _rule = 'Minimal 8 karakter, berisi huruf dan angka.';
 
@@ -26,7 +29,11 @@ void main() {
     addTearDown(tester.view.reset);
     await tester.pumpWidget(
       ProviderScope(
-        overrides: [authRepositoryProvider.overrideWithValue(auth)],
+        overrides: [
+          authRepositoryProvider.overrideWithValue(auth),
+          syncServiceProvider.overrideWith((ref) => FakeSync()),
+          tasksProvider.overrideWith((ref) => Stream.value(const [])),
+        ],
         child: const QuestLogApp(),
       ),
     );

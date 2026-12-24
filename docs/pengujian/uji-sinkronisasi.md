@@ -14,7 +14,7 @@ Topik 6 tahap arsitektur. Status: **ditetapkan Ryal, 24 Desember 2026**, termasu
 
 | No | Yang diuji | Caranya | Cara mengukur | Lulus jika |
 | --- | --- | --- | --- | --- |
-| 1 | Tampilan langsung berubah | Centang, ubah, dan hapus tugas | Selisih waktu di log antara tombol ditekan dan tampilan berubah | Di bawah 0,2 detik, tanpa refresh, juga saat offline |
+| 1 | Tampilan langsung berubah | Centang, ubah, dan hapus tugas | Selisih waktu di log antara tombol ditekan dan tampilan berubah | Di bawah 0,3 detik, tanpa refresh, juga saat offline |
 | 2 | Android ke web dan sebaliknya | Tambah tugas di satu perangkat, lihat perangkat lain | Stopwatch atau rekaman layar | Muncul sendiri dalam 5 detik |
 | 3 | Offline lalu online lagi | Mode pesawat, buat 10 perubahan, nyalakan lagi internetnya | Stopwatch, lalu bandingkan isi database di Supabase Studio | Ke-10 perubahan sampai dalam 30 detik, tidak ada yang hilang atau dobel |
 | 4 | Aplikasi ditutup saat offline | Buat perubahan offline, tutup aplikasi atau browser, buka lagi | Hitung tugas sebelum dan sesudah | Jumlah dan isinya sama, lalu terkirim setelah online |
@@ -25,6 +25,8 @@ Topik 6 tahap arsitektur. Status: **ditetapkan Ryal, 24 Desember 2026**, termasu
 | 9 | Tarik ke bawah untuk refresh | Tarik saat online, lalu saat offline | Amati layar | Online: data terbaru muncul. Offline: ada pesan singkat, data tetap ada |
 
 Nomor 6 baru bisa diuji setelah gamifikasi dibuat.
+
+Batas nomor 1 semula 0,2 detik, lalu dinaikkan Ryal menjadi 0,3 detik pada 24 Desember 2026.
 
 ## Kapan dijalankan
 
@@ -46,3 +48,30 @@ Nomor 6 baru bisa diuji setelah gamifikasi dibuat.
 ## Catatan hasil
 
 Setiap uji dicatat di sini: tanggal, tempat, perangkat, hasil tiap nomor, dan masalah yang ditemukan.
+
+### Uji awal, 24 Desember 2026
+
+**Tempat:** Supabase dan PowerSync di laptop, emulator Medium Phone API 37, dan Chrome. Tombol dan ketikan dijalankan oleh skrip.
+
+**Kesimpulan:** nomor 2-5 dan 7-9 lulus. **Nomor 1 belum lulus.** Pengujian dihentikan karena batas waktu 20 menit dari Ryal.
+
+| No | Android | Web | Keterangan |
+| --- | --- | --- | --- |
+| 1. Tampilan langsung berubah | **Belum lulus**, 39 dari 40 | **Belum lulus**, 38 dari 40 | Umumnya di bawah 0,2 detik. Yang melewati 0,3 detik: 1,01 detik di Android (hapus), serta 0,54 (tambah) dan 0,38 detik (hapus) di web |
+| 2. Antar perangkat | Lulus | Lulus | HP ke web paling lama 0,7 detik (5 kali). Web ke HP paling lama 2,7 detik (10 kali) |
+| 3. Offline lalu online | Lulus 5 dari 5 | Lulus 5 dari 5 | 10 perubahan sampai dalam 2-7 detik. Satu percobaan Android tidak terukur waktunya. Tambahan: 30 tugas offline sampai semua, tanpa dobel |
+| 4. Ditutup saat offline | Lulus 5 dari 5 | Lulus 5 dari 5 | Di web, halamannya dimuat ulang saat server data terputus |
+| 5. Mengubah tugas yang sama | Lulus 5 dari 5 | Lulus 5 dari 5 | Kolom berbeda dan kolom sama |
+| 7. Data dua akun terpisah | Lulus | Lulus | Ganti akun 12 kali berturut-turut di HP. Database di HP, akses SQL, dan PowerSync juga diperiksa |
+| 8. Keluar dari akun | Lulus 5 dari 5 | Lulus 5 dari 5 | Peringatan menyebut 3 perubahan |
+| 9. Refresh | Lulus 5 dari 5 | Lulus 5 dari 5 | Pesan offline di HP muncul sekitar 4 detik setelah ditarik |
+
+**Masalah yang ditemukan dan sudah diperbaiki**
+1. Masuk lagi ke akun yang sama membuat sinkronisasi tidak tersambung sampai aplikasi dibuka ulang. Perubahan yang tertahan tidak hilang: 30 dari 30 terkirim setelah diperbaiki.
+2. Perbaikan pertama untuk masalah nomor 1 membuat layar HP kadang masih menampilkan daftar akun sebelumnya. Cara mengenali pergantian akun lalu diganti. Kedua masalah sekarang dijaga tes otomatis.
+
+**Yang belum selesai**
+- Penyebab lonjakan di nomor 1 belum pasti. Dugaan: penyimpanan sesekali menunggu PowerSync yang sedang menulis ke database yang sama.
+- Setelah kedua perbaikan itu, nomor 5 diulang 2 kali dan nomor 4 di Android 2 kali, semuanya berhasil. Nomor 3 dan nomor 4 di web tidak diulang, selain uji 30 tugas di Android.
+
+**Catatan percobaan yang tidak dihitung:** beberapa percobaan awal nomor 2 dan 4 gagal karena dua skrip memakai HP bersamaan atau ketikan skrip meleset. Percobaannya diulang satu per satu. Nomor 2 juga sempat terukur 5,4 detik karena skrip lambat membaca layar HP, lalu diukur ulang dari tangkapan layar.

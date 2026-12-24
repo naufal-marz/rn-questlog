@@ -2,10 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:rn_questlog/app.dart';
+import 'package:rn_questlog/core/sync/sync_service.dart';
 import 'package:rn_questlog/core/theme/relic_colors.dart';
 import 'package:rn_questlog/features/akun/auth_repository.dart';
+import 'package:rn_questlog/features/tugas/task_repository.dart';
 
 import 'fake_auth.dart';
+import 'fake_sync.dart';
 
 void main() {
   Future<void> open(WidgetTester tester, Locale locale) async {
@@ -15,6 +18,8 @@ void main() {
       ProviderScope(
         overrides: [
           authRepositoryProvider.overrideWithValue(FakeAuth(isSignedIn: true)),
+          syncServiceProvider.overrideWith((ref) => FakeSync()),
+          tasksProvider.overrideWith((ref) => Stream.value(const [])),
         ],
         child: const QuestLogApp(),
       ),
@@ -38,6 +43,9 @@ void main() {
   testWidgets('tombol tambah tidak bergeser saat pesan muncul', (tester) async {
     await open(tester, const Locale('id'));
     final button = find.byType(FloatingActionButton);
+    // Di Hari Ini tombolnya sudah menambah tugas, jadi dicoba di tab lain.
+    await tester.tap(find.text('Weekly'));
+    await tester.pumpAndSettle();
     final before = tester.getCenter(button);
     await tester.tap(button);
     await tester.pumpAndSettle();

@@ -120,4 +120,64 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get retry => 'Coba lagi';
+
+  @override
+  String get addTask => 'Tambah tugas';
+
+  @override
+  String get editTask => 'Ubah tugas';
+
+  @override
+  String get taskTitleLabel => 'Nama tugas';
+
+  @override
+  String get save => 'Simpan';
+
+  @override
+  String get cancel => 'Batal';
+
+  @override
+  String get deleteTask => 'Hapus tugas';
+
+  @override
+  String get noTasks => 'Belum ada tugas. Ketuk + untuk menambah.';
+
+  @override
+  String get loadingTasks => 'Memuat tugasmu...';
+
+  @override
+  String get loadFailed =>
+      'Datamu tidak bisa dibuka. Tutup aplikasi, lalu buka lagi.';
+
+  @override
+  String get refresh => 'Muat ulang';
+
+  @override
+  String get syncSaved => 'Semua tersimpan';
+
+  @override
+  String get syncing => 'Menyinkronkan...';
+
+  @override
+  String get offline => 'Offline';
+
+  @override
+  String get refreshOffline =>
+      'Server tidak terjangkau. Datamu tetap tersimpan di perangkat ini.';
+
+  @override
+  String get signOutPendingTitle => 'Ada perubahan yang belum terkirim';
+
+  @override
+  String get signOutDiscard => 'Tetap keluar dan buang';
+
+  @override
+  String offlinePending(int count) {
+    return 'Offline, $count perubahan menunggu';
+  }
+
+  @override
+  String signOutPendingBody(int count) {
+    return '$count perubahan belum sampai di server. Kalau keluar sekarang, perubahan itu hilang.';
+  }
 }

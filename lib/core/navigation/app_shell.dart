@@ -1,17 +1,19 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../features/tugas/task_dialog.dart';
 import '../l10n/app_localizations.dart';
 import '../theme/relic_colors.dart';
 
 /// Kerangka yang selalu tampil: isi tab, menu bawah, dan tombol tambah.
-class AppShell extends StatelessWidget {
+class AppShell extends ConsumerWidget {
   const AppShell({super.key, required this.shell});
 
   final StatefulNavigationShell shell;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final c = context.relic;
 
@@ -37,9 +39,11 @@ class AppShell extends StatelessWidget {
       floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
       floatingActionButton: FloatingActionButton(
         tooltip: l10n.addButton,
-        onPressed: () => ScaffoldMessenger.of(context)
-          ..hideCurrentSnackBar()
-          ..showSnackBar(SnackBar(content: Text(l10n.comingSoon))),
+        onPressed: () => shell.currentIndex == 0
+            ? showAddTaskDialog(context, ref)
+            : (ScaffoldMessenger.of(context)
+                ..hideCurrentSnackBar()
+                ..showSnackBar(SnackBar(content: Text(l10n.comingSoon)))),
         child: const Icon(Icons.add, size: 30),
       ),
       bottomNavigationBar: DecoratedBox(

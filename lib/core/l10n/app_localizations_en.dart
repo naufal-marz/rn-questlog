@@ -121,4 +121,76 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get retry => 'Try again';
+
+  @override
+  String get addTask => 'Add task';
+
+  @override
+  String get editTask => 'Edit task';
+
+  @override
+  String get taskTitleLabel => 'Task name';
+
+  @override
+  String get save => 'Save';
+
+  @override
+  String get cancel => 'Cancel';
+
+  @override
+  String get deleteTask => 'Delete task';
+
+  @override
+  String get noTasks => 'No tasks yet. Tap + to add one.';
+
+  @override
+  String get loadingTasks => 'Loading your tasks...';
+
+  @override
+  String get loadFailed =>
+      'Your data couldn\'t be opened. Close the app and open it again.';
+
+  @override
+  String get refresh => 'Refresh';
+
+  @override
+  String get syncSaved => 'All saved';
+
+  @override
+  String get syncing => 'Syncing...';
+
+  @override
+  String get offline => 'Offline';
+
+  @override
+  String get refreshOffline =>
+      'Can\'t reach the server. Your data is still saved on this device.';
+
+  @override
+  String get signOutPendingTitle => 'Some changes aren\'t sent yet';
+
+  @override
+  String get signOutDiscard => 'Sign out and discard';
+
+  @override
+  String offlinePending(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count changes waiting',
+      one: '1 change waiting',
+    );
+    return 'Offline, $_temp0';
+  }
+
+  @override
+  String signOutPendingBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count changes haven\'t reached the server',
+      one: '1 change hasn\'t reached the server',
+    );
+    return '$_temp0. If you sign out now, they will be lost.';
+  }
 }

@@ -16,10 +16,18 @@ abstract final class AppConfig {
     defaultValue: 'sb_publishable_ACJWlzQHlZjBrEguHvfOxg_3BJgxAaH',
   );
 
+  static const _powerSyncUrl = String.fromEnvironment(
+    'POWERSYNC_URL',
+    defaultValue: 'http://127.0.0.1:8080',
+  );
+
+  static String get supabaseUrl => _reachable(_url);
+  static String get powerSyncUrl => _reachable(_powerSyncUrl);
+
   /// Di emulator Android, 127.0.0.1 berarti emulator itu sendiri. Laptopnya
   /// dikenali dengan alamat khusus 10.0.2.2.
-  static String get supabaseUrl =>
+  static String _reachable(String url) =>
       !kIsWeb && defaultTargetPlatform == TargetPlatform.android
-      ? _url.replaceFirst('//127.0.0.1', '//10.0.2.2')
-      : _url;
+      ? url.replaceFirst('//127.0.0.1', '//10.0.2.2')
+      : url;
 }

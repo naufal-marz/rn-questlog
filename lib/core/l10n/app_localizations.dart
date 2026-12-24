@@ -313,6 +313,114 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Try again'**
   String get retry;
+
+  /// No description provided for @addTask.
+  ///
+  /// In en, this message translates to:
+  /// **'Add task'**
+  String get addTask;
+
+  /// No description provided for @editTask.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit task'**
+  String get editTask;
+
+  /// No description provided for @taskTitleLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Task name'**
+  String get taskTitleLabel;
+
+  /// No description provided for @save.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get save;
+
+  /// No description provided for @cancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get cancel;
+
+  /// No description provided for @deleteTask.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete task'**
+  String get deleteTask;
+
+  /// No description provided for @noTasks.
+  ///
+  /// In en, this message translates to:
+  /// **'No tasks yet. Tap + to add one.'**
+  String get noTasks;
+
+  /// No description provided for @loadingTasks.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading your tasks...'**
+  String get loadingTasks;
+
+  /// No description provided for @loadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Your data couldn\'t be opened. Close the app and open it again.'**
+  String get loadFailed;
+
+  /// No description provided for @refresh.
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh'**
+  String get refresh;
+
+  /// No description provided for @syncSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'All saved'**
+  String get syncSaved;
+
+  /// No description provided for @syncing.
+  ///
+  /// In en, this message translates to:
+  /// **'Syncing...'**
+  String get syncing;
+
+  /// No description provided for @offline.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline'**
+  String get offline;
+
+  /// No description provided for @refreshOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Can\'t reach the server. Your data is still saved on this device.'**
+  String get refreshOffline;
+
+  /// No description provided for @signOutPendingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Some changes aren\'t sent yet'**
+  String get signOutPendingTitle;
+
+  /// No description provided for @signOutDiscard.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out and discard'**
+  String get signOutDiscard;
+
+  /// No description provided for @offlinePending.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline, {count, plural, =1{1 change waiting} other{{count} changes waiting}}'**
+  String offlinePending(int count);
+
+  /// No description provided for @signOutPendingBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 change hasn\'t reached the server} other{{count} changes haven\'t reached the server}}. If you sign out now, they will be lost.'**
+  String signOutPendingBody(int count);
 }
 
 class _AppLocalizationsDelegate

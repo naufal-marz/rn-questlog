@@ -35,5 +35,37 @@
   "errorNoConnection": "Tidak bisa terhubung ke server. Periksa koneksi internetmu.",
   "errorTooManyAttempts": "Terlalu banyak percobaan. Tunggu sebentar, ya.",
   "errorUnknown": "Ada yang tidak beres. Coba lagi, ya.",
-  "retry": "Coba lagi"
+  "retry": "Coba lagi",
+  "addTask": "Tambah tugas",
+  "editTask": "Ubah tugas",
+  "taskTitleLabel": "Nama tugas",
+  "save": "Simpan",
+  "cancel": "Batal",
+  "deleteTask": "Hapus tugas",
+  "noTasks": "Belum ada tugas. Ketuk + untuk menambah.",
+  "loadingTasks": "Memuat tugasmu...",
+  "loadFailed": "Datamu tidak bisa dibuka. Tutup aplikasi, lalu buka lagi.",
+  "refresh": "Muat ulang",
+  "syncSaved": "Semua tersimpan",
+  "syncing": "Menyinkronkan...",
+  "offline": "Offline",
+  "refreshOffline": "Server tidak terjangkau. Datamu tetap tersimpan di perangkat ini.",
+  "signOutPendingTitle": "Ada perubahan yang belum terkirim",
+  "signOutDiscard": "Tetap keluar dan buang",
+  "offlinePending": "Offline, {count} perubahan menunggu",
+  "@offlinePending": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "signOutPendingBody": "{count} perubahan belum sampai di server. Kalau keluar sekarang, perubahan itu hilang.",
+  "@signOutPendingBody": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

@@ -9,6 +9,9 @@ class FakeAuth implements AuthRepository {
   @override
   bool isSignedIn;
   @override
+  String? get userId => isSignedIn ? _userId : null;
+  String _userId = 'akun-tes';
+  @override
   String? email = 'tes@contoh.test';
   @override
   String? characterName;
@@ -33,8 +36,10 @@ class FakeAuth implements AuthRepository {
   }
 
   @override
-  Future<void> signIn({required String email, required String password}) =>
-      _attempt();
+  Future<void> signIn({required String email, required String password}) {
+    _userId = email;
+    return _attempt();
+  }
 
   @override
   Future<void> signUp({

@@ -157,6 +157,37 @@ Akun contoh dan password-nya ada di `supabase/seed.sql`. Repo ini publik, jadi s
 - Bagian `analytics` (pencatat log) Supabase lokal dimatikan di pengaturan. Perintah menyalakannya tetap sama seperti di tabel langkah 3.
 - Akun uji `uji.android@contoh.test` dan `uji.web@contoh.test` ada di database lokal. Keduanya hilang saat `npx supabase db reset`.
 
+### Langkah 5: Sinkronisasi (dikerjakan 24 Desember, uji nomor 1 belum lulus)
+
+**Yang dibuat**
+- PowerSync berjalan di Docker laptop dan tersambung ke Supabase lokal. Tiap perangkat hanya mengunduh data milik akun yang masuk.
+- Tab Hari Ini berisi daftar tugas sederhana: tambah, centang, ganti nama (ketuk namanya), dan hapus.
+- Baris status di atas daftar: "Semua tersimpan", "Menyinkronkan...", atau "Offline, 3 perubahan menunggu".
+- Tarik ke bawah untuk refresh di HP, tombol refresh di web.
+- Peringatan saat Keluar kalau ada perubahan yang belum terkirim. Tombol utamanya Batal.
+- Setiap akun punya file database sendiri di perangkat, dan isinya dihapus saat Keluar.
+
+**Hasil uji** ada di [uji-sinkronisasi.md](../pengujian/uji-sinkronisasi.md).
+
+**Perintah PowerSync** (Supabase harus menyala lebih dulu)
+
+| Keperluan | Perintah |
+| --- | --- |
+| Menyalakan | `npx powersync docker start` |
+| Mematikan, data tetap ada | `npx powersync docker stop` |
+| Memeriksa keadaan | `npx powersync status` |
+
+Urutan mematikan: PowerSync dulu, baru Supabase. Cara mengulang database dari nol (`npx supabase db reset`) saat PowerSync terpasang **belum diuji**, jadi jangan dijalankan dulu.
+
+**Flutter harus dipanggil dari alamat tanpa spasi**
+
+Paket database PowerSync gagal dibangun kalau alamat Flutter mengandung spasi, seperti `C:\Users\Ryal Naufal\...`. Pesan salahnya: `'C:\Users\Ryal' is not recognized`. Flutter-nya tidak dipindah; hanya dibuat jalan pintas folder di `C:\Users\Public\rnq-flutter`. Pakai alamat itu untuk menjalankan Flutter dan sebagai Flutter SDK path di Android Studio.
+
+**Yang perlu diingat**
+- `web/sqlite3.wasm` dan `web/powersync_db.worker.js` adalah mesin database untuk web. Keduanya ikut Git dan harus diunduh ulang setiap kali versi PowerSync dinaikkan.
+- Di web, membuka ulang halaman **tanpa internet sama sekali** belum didukung, karena file halamannya masih diambil dari server. Yang sudah jalan: halaman tetap terbuka saat internet putus, dan perubahannya tidak hilang.
+- Tampilan lengkap Hari Ini dan animasi tarik bergaya Relik Kuno dibuat di tahap 8.
+
 ## Risiko
 
 | Risiko | Penanganan |

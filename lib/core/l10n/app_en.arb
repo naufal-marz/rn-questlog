@@ -1,0 +1,10 @@
+{
+  "@@locale": "en",
+  "tabToday": "Today",
+  "tabWeekly": "Weekly",
+  "tabHabit": "Habit",
+  "tabCharacter": "Character",
+  "addButton": "Add",
+  "comingSoon": "Coming soon.",
+  "emptyPage": "This page is not built yet."
+}

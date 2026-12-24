@@ -89,3 +89,4 @@
 - Tahap 7 (Fondasi) dimulai di branch build-fondasi. Rencana rincinya ditulis di ../plan/fondasi.md, menunggu persetujuan Ryal. Belum ada kode.
 - Keputusan Ryal: saat layar ditarik, seluruh isi turun sedikit, header biru meninggi, dan "Menyinkronkan..." masuk dari atas layar. Panel Fokus dibuat paling menonjol di Hari Ini. Lihat ../rancangan-aplikasi/tema-ui.md. Mockup hi-fi section B (../../mockup-hi-fi/section-b) menunggu review.
 - Ryal menyetujui rencana Fondasi dan ID aplikasi com.rnquestlog.app. Langkah 1 selesai dikerjakan: .gitignore dilengkapi, Supabase CLI dan PowerSync CLI dipasang di proyek. Menunggu commit Ryal.
+- Fondasi langkah 2 selesai dikerjakan: kerangka aplikasi jalan di emulator Medium Phone API 37 dan web. Menunggu Ryal mencoba dan commit.

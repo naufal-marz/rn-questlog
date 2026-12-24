@@ -107,6 +107,15 @@ Setiap langkah ditutup dengan laporan singkat dan cara mencobanya. Ryal yang com
 - Setelah mengambil repo di komputer lain, jalankan `npm ci` untuk memasang alat yang sama.
 - `npm audit` melaporkan 32 peringatan. Yang tingkatnya tinggi ada di dalam alat bawaan PowerSync CLI, bukan di aplikasi yang dipakai pengguna.
 
+### Langkah 2: Kerangka aplikasi (selesai dikerjakan, 24 Desember)
+
+- Proyek Flutter untuk Android dan web dibuat, dengan ID `com.rnquestlog.app` dan nama tampil RN Quest Log.
+- Empat tab, tombol tambah, tema terang dan gelap, huruf Cinzel dan Roboto Condensed, serta dua bahasa sudah jalan. Bahasa perangkat selain Indonesia memakai Bahasa Inggris.
+- Diuji di emulator Medium Phone API 37 dan di web: pindah tab, tema, bahasa, dan tombol tambah. Enam tes otomatis lolos.
+- Temuan yang sudah diperbaiki: tombol tambah ikut naik saat pesan muncul di bawah layar.
+- Build Android yang dijalankan Claude Code gagal ("Unable to establish loopback connection") jika memakai folder sementara bawaan Windows. Jalan keluarnya memakai `C:\Users\Public\rnq-tmp`. Belum diketahui apakah terminal Ryal juga terkena.
+- Belum ada: tata letak khusus layar lebar di web, ikon aplikasi, dan hiasan Relik Kuno.
+
 ## Risiko
 
 | Risiko | Penanganan |

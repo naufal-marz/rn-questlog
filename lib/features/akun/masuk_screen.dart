@@ -60,16 +60,19 @@ class _MasukScreenState extends ConsumerState<MasukScreen> {
     if (_emailInvalid || _passwordEmpty) return;
 
     setState(() => _busy = true);
+    var signedIn = false;
     try {
       await ref
           .read(authRepositoryProvider)
           .signIn(email: _email.text.trim(), password: _password.text);
+      signedIn = true;
       TextInput.finishAutofillContext();
       // Pindah layar dikerjakan router begitu status masuk berubah.
     } on AuthFailureException catch (error) {
       if (mounted) setState(() => _failure = error.reason);
     } finally {
-      if (mounted) setState(() => _busy = false);
+      // Kalau berhasil, tombolnya tetap memuat sampai halamannya berganti.
+      if (mounted && !signedIn) setState(() => _busy = false);
     }
   }
 

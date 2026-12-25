@@ -126,13 +126,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get addTask => 'Add task';
 
   @override
-  String get editTask => 'Edit task';
-
-  @override
   String get taskTitleLabel => 'Task name';
-
-  @override
-  String get save => 'Save';
 
   @override
   String get cancel => 'Cancel';
@@ -141,20 +135,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get deleteTask => 'Delete task';
 
   @override
-  String get noTasks => 'No tasks yet. Tap + to add one.';
-
-  @override
-  String get loadingTasks => 'Loading your tasks...';
-
-  @override
-  String get loadFailed =>
-      'Your data couldn\'t be opened. Close the app and open it again.';
-
-  @override
   String get refresh => 'Refresh';
 
   @override
   String get syncSaved => 'All saved';
+
+  @override
+  String get accountTitle => 'Account';
 
   @override
   String get syncing => 'Syncing...';
@@ -193,4 +180,1249 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0. If you sign out now, they will be lost.';
   }
+
+  @override
+  String tasksDone(int done, int total) {
+    return '$done of $total';
+  }
+
+  @override
+  String get categoryStudy => 'Study';
+
+  @override
+  String get categoryWork => 'Work';
+
+  @override
+  String get categorySelf => 'Self';
+
+  @override
+  String get categoryHobby => 'Hobby';
+
+  @override
+  String get fieldDay => 'Day';
+
+  @override
+  String get fieldPlannedDate => 'Planned day';
+
+  @override
+  String get fieldDueDate => 'Due date';
+
+  @override
+  String get fieldCategory => 'Category';
+
+  @override
+  String get fieldDifficulty => 'Difficulty';
+
+  @override
+  String get fieldPriority => 'Priority';
+
+  @override
+  String get fieldNotes => 'Notes';
+
+  @override
+  String get dayToday => 'Today';
+
+  @override
+  String get dayTomorrow => 'Tomorrow';
+
+  @override
+  String get pickDate => 'Pick a date';
+
+  @override
+  String get noDay => 'No day';
+
+  @override
+  String get thisWeek => 'This week';
+
+  @override
+  String get noDueDate => 'No due date';
+
+  @override
+  String get noCategory => 'No category';
+
+  @override
+  String get noPriority => 'No priority';
+
+  @override
+  String get priorityHigh => 'High';
+
+  @override
+  String get priorityMedium => 'Medium';
+
+  @override
+  String get priorityLow => 'Low';
+
+  @override
+  String get difficultyEasy => 'Easy';
+
+  @override
+  String get difficultyMedium => 'Medium';
+
+  @override
+  String get difficultyHard => 'Hard';
+
+  @override
+  String get quickAddHint =>
+      'Only the title is required. This box stays open after saving.';
+
+  @override
+  String get taskDetail => 'Task details';
+
+  @override
+  String get subtasksTitle => 'Subtasks';
+
+  @override
+  String get detailsTitle => 'Details';
+
+  @override
+  String get addSubtask => 'Add a subtask';
+
+  @override
+  String get deleteSubtask => 'Delete subtask';
+
+  @override
+  String get moveSubtask => 'Reorder';
+
+  @override
+  String get notesHint => 'Write a note';
+
+  @override
+  String get noNotes => 'None';
+
+  @override
+  String get markDone => 'Mark as done';
+
+  @override
+  String get save => 'Save';
+
+  @override
+  String get allStepsDoneTitle => 'All subtasks are done';
+
+  @override
+  String get allStepsDoneBody => 'Mark this task as done too?';
+
+  @override
+  String get notYet => 'Not yet';
+
+  @override
+  String get done => 'Done';
+
+  @override
+  String get undo => 'Undo';
+
+  @override
+  String get close => 'Close';
+
+  @override
+  String taskAdded(String title) {
+    return '\"$title\" added.';
+  }
+
+  @override
+  String taskDeleted(String title) {
+    return '\"$title\" deleted.';
+  }
+
+  @override
+  String get loading => 'Loading';
+
+  @override
+  String get loadingButton => 'Loading';
+
+  @override
+  String get loadFailedTitle => 'Can\'t load yet';
+
+  @override
+  String get loadFailedBody =>
+      'Check your internet, then try again. The data on this device is safe.';
+
+  @override
+  String get back => 'Back';
+
+  @override
+  String get focusTitle => 'Focus';
+
+  @override
+  String get focusEmpty => 'Pick up to 3 of today\'s most important tasks.';
+
+  @override
+  String get pickFocus => 'Pick focus';
+
+  @override
+  String get focusQuestion => 'Which 3 matter most?';
+
+  @override
+  String get focusSubtitle => 'Your focus shows at the top of Today.';
+
+  @override
+  String focusPicked(int count, int max) {
+    return '$count of $max picked';
+  }
+
+  @override
+  String get todayTasksTitle => 'Today\'s tasks';
+
+  @override
+  String get noTasksToday => 'No tasks for today yet.';
+
+  @override
+  String get startToday => 'Start the day';
+
+  @override
+  String get overdueTitle => 'Overdue';
+
+  @override
+  String get otherTasksTitle => 'Other tasks';
+
+  @override
+  String doneCount(int count) {
+    return 'Done ($count)';
+  }
+
+  @override
+  String get emptyTodayTitle => 'What is the one most important thing today?';
+
+  @override
+  String get emptyTodayHint => 'Write one task...';
+
+  @override
+  String get allDoneTitle => 'All done for today';
+
+  @override
+  String subtaskCount(int done, int total) {
+    return 'Subtasks $done/$total';
+  }
+
+  @override
+  String dueDay(String day) {
+    return 'due $day';
+  }
+
+  @override
+  String plannedDay(String day) {
+    return 'planned $day';
+  }
+
+  @override
+  String get dayTodayInline => 'today';
+
+  @override
+  String get dayTomorrowInline => 'tomorrow';
+
+  @override
+  String get dayYesterdayInline => 'yesterday';
+
+  @override
+  String get taskDeletedShort => 'Task deleted';
+
+  @override
+  String get priorityNone => 'None';
+
+  @override
+  String get nextWeek => 'Next week';
+
+  @override
+  String get showSubtasks => 'Show subtasks';
+
+  @override
+  String get hideSubtasks => 'Hide subtasks';
+
+  @override
+  String get tabWeek => 'Week';
+
+  @override
+  String get tabQuestline => 'Questline';
+
+  @override
+  String get weekFocus => 'This week\'s focus';
+
+  @override
+  String get nextWeekFocus => 'Next week\'s focus';
+
+  @override
+  String get otherWeekFocus => 'That week\'s focus';
+
+  @override
+  String get toThisWeek => 'To this week';
+
+  @override
+  String get previousWeek => 'Previous week';
+
+  @override
+  String get followingWeek => 'Following week';
+
+  @override
+  String focusDone(int done, int total) {
+    return '$done of $total done';
+  }
+
+  @override
+  String get notPlannedTitle => 'Not planned yet';
+
+  @override
+  String get notPlannedBody => 'Pick 1 to 3 focus tasks first.';
+
+  @override
+  String get planWeek => 'Plan the Week';
+
+  @override
+  String get planThisWeek => 'Plan this week';
+
+  @override
+  String get planNextWeek => 'Plan next week';
+
+  @override
+  String get review => 'Review';
+
+  @override
+  String get reviewLastWeek => 'Review last week';
+
+  @override
+  String get reviewWeek => 'Weekly Review';
+
+  @override
+  String get noTasksYet => 'No tasks yet';
+
+  @override
+  String get noTasksThatDay => 'No tasks';
+
+  @override
+  String countDone(int count) {
+    return '$count done';
+  }
+
+  @override
+  String countOpen(int count) {
+    return '$count not done';
+  }
+
+  @override
+  String andOthers(String title, int count) {
+    return '$title, and $count more';
+  }
+
+  @override
+  String get unscheduled => 'Unscheduled';
+
+  @override
+  String get unscheduledInline => 'unscheduled';
+
+  @override
+  String moreCount(int count) {
+    return '+$count more';
+  }
+
+  @override
+  String get showLess => 'Show less';
+
+  @override
+  String get skip => 'Skip';
+
+  @override
+  String get next => 'Next';
+
+  @override
+  String get leftoverQuestion => 'Clear up last week';
+
+  @override
+  String get leftoverSubtitle =>
+      'Decide one by one, so this week starts clean.';
+
+  @override
+  String get unfinished => 'Unfinished';
+
+  @override
+  String get keepForLater => 'Keep for later';
+
+  @override
+  String get deleteChoice => 'Delete';
+
+  @override
+  String get keepForLaterNote => 'Keep for later: moves to Unscheduled.';
+
+  @override
+  String movedTimes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'moved $count times',
+      one: 'moved once',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get noDueDateInline => 'no due date';
+
+  @override
+  String tasksDeletedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tasks deleted',
+      one: '1 task deleted',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get weekFocusQuestion => 'What must get done?';
+
+  @override
+  String get weekFocusSubtitle => 'Pick the 1 to 3 tasks that matter most.';
+
+  @override
+  String get tasksTitle => 'Tasks';
+
+  @override
+  String get writeNewTask => 'Write a new task';
+
+  @override
+  String get noTasksToPick => 'No tasks to pick yet. Write one first.';
+
+  @override
+  String get spreadQuestion => 'When will you do them?';
+
+  @override
+  String get spreadSubtitle => 'Pick a task, then tap its day.';
+
+  @override
+  String get putHere => 'Put here';
+
+  @override
+  String get allScheduled => 'Every task has a day.';
+
+  @override
+  String get savePlan => 'Save plan';
+
+  @override
+  String get reviewDoneQuestion => 'Look what you finished';
+
+  @override
+  String reviewDoneSubtitle(String range) {
+    return 'Week of $range. Good work!';
+  }
+
+  @override
+  String reviewNoneSubtitle(String range) {
+    return 'Week of $range. That\'s fine, start fresh next week.';
+  }
+
+  @override
+  String get tasksDoneLabel => 'tasks done';
+
+  @override
+  String seeMore(int count) {
+    return 'See $count more';
+  }
+
+  @override
+  String get nothingDone =>
+      'No tasks finished this week yet. Pick a small one to get going.';
+
+  @override
+  String get pendingQuestion => 'What about the rest?';
+
+  @override
+  String get pendingSubtitle => 'Keep what still matters, let go of the rest.';
+
+  @override
+  String get closingQuestion => 'Another week wrapped up';
+
+  @override
+  String get closingSubtitle => 'Ready to plan the next one?';
+
+  @override
+  String get reviewFinished => 'Review finished';
+
+  @override
+  String stepOf(int step, int total) {
+    return 'Step $step of $total';
+  }
+
+  @override
+  String get questlinesActive => 'In progress';
+
+  @override
+  String get shapeStaged => 'Staged';
+
+  @override
+  String get shapeList => 'List';
+
+  @override
+  String get shapeStagedInfo => 'In order, like the chapters of a thesis.';
+
+  @override
+  String get shapeListInfo => 'No order, like assignments per course.';
+
+  @override
+  String questTasks(int done, int total) {
+    return '$done of $total tasks';
+  }
+
+  @override
+  String questTasksDone(int done, int total) {
+    return '$done of $total tasks done';
+  }
+
+  @override
+  String countOf(int done, int total) {
+    return '$done of $total';
+  }
+
+  @override
+  String sectionsFinished(int done, int total) {
+    return '$done of $total done';
+  }
+
+  @override
+  String get nextUp => 'Next:';
+
+  @override
+  String get nearestDue => 'Due soon:';
+
+  @override
+  String get nextStepTitle => 'Next step';
+
+  @override
+  String get newQuestline => 'New Questline';
+
+  @override
+  String get createQuestline => 'Create questline';
+
+  @override
+  String get questlineEmptyTitle => 'Got something big to do?';
+
+  @override
+  String get questlineEmptyBody =>
+      'Break it into small steps inside one questline, such as \"Thesis\" or \"Final exams\".';
+
+  @override
+  String get goalQuestion => 'What is the end result?';
+
+  @override
+  String get goalSubtitle =>
+      'Write it as if it\'s done, so the direction is clear.';
+
+  @override
+  String get questlineName => 'Questline name';
+
+  @override
+  String get questlineNameHint => 'For example: Thesis';
+
+  @override
+  String get goalLabel => 'End result';
+
+  @override
+  String get goalHint => 'Optional';
+
+  @override
+  String get goalExample => 'Example: all final assignments handed in';
+
+  @override
+  String get shapeTitle => 'Shape';
+
+  @override
+  String get pickOne => 'Pick one';
+
+  @override
+  String get dueQuestion => 'When is it due?';
+
+  @override
+  String get dueSubtitle => 'Leave it empty if you don\'t know yet.';
+
+  @override
+  String weeksLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count weeks to go',
+      one: '1 week to go',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String daysLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days to go',
+      one: '1 day to go',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get previousMonth => 'Previous month';
+
+  @override
+  String get followingMonth => 'Next month';
+
+  @override
+  String get milestoneQuestion => 'What are the big parts?';
+
+  @override
+  String get milestoneSubtitle =>
+      'Write 2 to 5 milestones, starting with the first.';
+
+  @override
+  String get milestone => 'Milestone';
+
+  @override
+  String get addMilestoneHere => 'Write another milestone';
+
+  @override
+  String get firstMilestoneHere => 'Write the first milestone';
+
+  @override
+  String get milestoneTipTitle => 'What is a milestone?';
+
+  @override
+  String get milestoneTip =>
+      'A big stage with a result you can see, such as one chapter handed in.';
+
+  @override
+  String get groupQuestion => 'How do you want to group it?';
+
+  @override
+  String get groupSubtitle => 'There\'s no order, so you can start anywhere.';
+
+  @override
+  String get group => 'Group';
+
+  @override
+  String groupCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count groups',
+      one: '1 group',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get addGroupHere => 'Write another group';
+
+  @override
+  String get firstGroupHere => 'Write the first group';
+
+  @override
+  String get groupTipTitle => 'Example groups';
+
+  @override
+  String get groupTip =>
+      'Courses during finals, or rooms when cleaning the house.';
+
+  @override
+  String get firstTasksQuestion => 'What is the first step?';
+
+  @override
+  String get firstTasksSubtitle => 'Write small tasks you can finish in a day.';
+
+  @override
+  String get groupTasksQuestion => 'What are the tasks?';
+
+  @override
+  String get groupTasksSubtitle =>
+      'Write the tasks and due dates, one group at a time.';
+
+  @override
+  String countTasks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tasks',
+      one: '1 task',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get addNextTask => 'Write the next task';
+
+  @override
+  String get otherMilestones => 'Other milestones';
+
+  @override
+  String get otherGroups => 'Other groups';
+
+  @override
+  String get fillLater => 'Can be filled later';
+
+  @override
+  String removeItem(String name) {
+    return 'Remove $name';
+  }
+
+  @override
+  String moveItem(String name) {
+    return 'Reorder $name';
+  }
+
+  @override
+  String get discardTitle => 'Discard this draft?';
+
+  @override
+  String get discardBody => 'The unfinished questline won\'t be saved.';
+
+  @override
+  String get discard => 'Discard';
+
+  @override
+  String get keepEditing => 'Keep editing';
+
+  @override
+  String goalLine(String goal) {
+    return 'End result: $goal';
+  }
+
+  @override
+  String sendToWeek(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Send $count tasks to this week',
+      one: 'Send 1 task to this week',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String sentToWeek(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tasks added to Not scheduled in Weekly.',
+      one: '1 task added to Not scheduled in Weekly.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String milestoneDone(String name) {
+    return '$name is done!';
+  }
+
+  @override
+  String fillNext(String name) {
+    return 'Now add tasks for $name.';
+  }
+
+  @override
+  String fillFirst(String name) {
+    return 'Start with the first task for $name.';
+  }
+
+  @override
+  String get addTaskHere => 'Add task';
+
+  @override
+  String get addMilestone => 'Add milestone';
+
+  @override
+  String get addGroup => 'Add group';
+
+  @override
+  String get allTasksDoneTitle => 'All tasks are done';
+
+  @override
+  String get allTasksDoneBody =>
+      'Is this questline complete? If something is missing, add it below.';
+
+  @override
+  String get markQuestlineDone => 'Mark as done';
+
+  @override
+  String get reopen => 'Reopen';
+
+  @override
+  String get edit => 'Edit';
+
+  @override
+  String get editQuestline => 'Edit questline';
+
+  @override
+  String get questlineMenu => 'Questline menu';
+
+  @override
+  String sectionMenu(String name) {
+    return 'Menu for $name';
+  }
+
+  @override
+  String get rename => 'Rename';
+
+  @override
+  String get moveUp => 'Move up';
+
+  @override
+  String get moveDown => 'Move down';
+
+  @override
+  String deleteName(String name) {
+    return 'Delete $name';
+  }
+
+  @override
+  String deleteWithTasks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'and the $count tasks inside?',
+      one: 'and the task inside?',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get deleteEmpty => 'There are no tasks inside.';
+
+  @override
+  String get deleteKeepsXp =>
+      'You keep the XP you earned, and your level stays.';
+
+  @override
+  String deleteTasksButton(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Delete $count tasks',
+      one: 'Delete 1 task',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get withoutSection => 'Other tasks';
+
+  @override
+  String get openQuestline => 'Open questline';
+
+  @override
+  String get noQuestline => 'No questline';
+
+  @override
+  String get weekFocusSubtitleQuest =>
+      'Pick 1 to 3. Tasks and questlines both work.';
+
+  @override
+  String get questlineChoose => 'Choose';
+
+  @override
+  String get sectionPick => 'Which part does it go in?';
+
+  @override
+  String get deleteQuestlineOnly => 'Delete questline';
+
+  @override
+  String get deleteSectionOnly => 'Delete';
+
+  @override
+  String get questlineDoneInfo => 'Questline done';
+
+  @override
+  String get savedChanges => 'Save changes';
+
+  @override
+  String get planToday => 'Plan Today';
+
+  @override
+  String get yesterdayQuestion => 'Clear up yesterday';
+
+  @override
+  String get yesterdaySubtitle =>
+      'Decide on what\'s unfinished, so nothing slips through.';
+
+  @override
+  String get unfinishedTasks => 'Unfinished tasks';
+
+  @override
+  String get moveDay => 'Another day';
+
+  @override
+  String get moveDayTitle => 'Move to which day?';
+
+  @override
+  String get undecidedNote => 'Undecided tasks stay in Overdue.';
+
+  @override
+  String get todayQuestion => 'What will you do today?';
+
+  @override
+  String get todaySubtitle =>
+      'Pick just enough. The rest stays safe in the week plan.';
+
+  @override
+  String get fromWeekPlan => 'From this week\'s plan';
+
+  @override
+  String get dueSoonTitle => 'Due soon';
+
+  @override
+  String pickedOf(int done, int total) {
+    return '$done of $total';
+  }
+
+  @override
+  String get nothingToPick =>
+      'Nothing to pick yet. Write the one thing that matters most today.';
+
+  @override
+  String get addNewTask => 'Add a new task';
+
+  @override
+  String tasksForToday(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tasks for today',
+      one: '1 task for today',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get planWeekFirst => 'Plan the week first';
+
+  @override
+  String get newWeekTitle => 'New week. Plan it first?';
+
+  @override
+  String get newWeekBody =>
+      'Pick this week\'s focus, then come back to your day.';
+
+  @override
+  String get newWeekReviewBody =>
+      'Close last week first, then pick this week\'s focus.';
+
+  @override
+  String get closeWeekTitle => 'Close this week, then plan the next';
+
+  @override
+  String get closeWeekBody => 'About 5 minutes, so Monday starts clear.';
+
+  @override
+  String get hideInvite => 'Hide this invitation';
+
+  @override
+  String get search => 'Search';
+
+  @override
+  String get searchHint => 'Search tasks';
+
+  @override
+  String get clearSearch => 'Clear search';
+
+  @override
+  String get clearFilters => 'Clear filters';
+
+  @override
+  String get filterTitle => 'Filters';
+
+  @override
+  String get filterStatus => 'Status';
+
+  @override
+  String get filterAll => 'All';
+
+  @override
+  String get statusOpen => 'Not done';
+
+  @override
+  String get statusDone => 'Done';
+
+  @override
+  String get recentSearches => 'Recent searches';
+
+  @override
+  String get clearRecent => 'Clear';
+
+  @override
+  String get searchIntro =>
+      'Type part of a task name, or use the filters above.';
+
+  @override
+  String get searchIntroWide =>
+      'Type part of a task name, or use the filters beside.';
+
+  @override
+  String get nothingFound => 'Nothing found';
+
+  @override
+  String get nothingFoundInfo => 'Try another word, or loosen the filters.';
+
+  @override
+  String get infoDue => 'due';
+
+  @override
+  String infoDone(String day) {
+    return 'done $day';
+  }
+
+  @override
+  String get categoriesTitle => 'Categories';
+
+  @override
+  String get categoriesIntro =>
+      'Tasks in your class\'s categories earn 20% bonus XP.';
+
+  @override
+  String get defaultCategories => 'Built in';
+
+  @override
+  String get ownCategories => 'Your own';
+
+  @override
+  String get addCategory => 'Add category';
+
+  @override
+  String get editCategory => 'Edit category';
+
+  @override
+  String get deleteCategory => 'Delete category';
+
+  @override
+  String get defaultCategoriesNote => 'Built-in categories can\'t be deleted.';
+
+  @override
+  String get categoryName => 'Category name';
+
+  @override
+  String get categoryNameHint => 'For example: Volunteering';
+
+  @override
+  String get categoryClass => 'Matching class';
+
+  @override
+  String classLabel(String name) {
+    return '$name class';
+  }
+
+  @override
+  String categoryMoves(String category) {
+    return 'Everything in it moves to $category. No tasks are deleted.';
+  }
+
+  @override
+  String get categoryDeleteAsk =>
+      'This category will be gone from all your devices.';
+
+  @override
+  String get manageCategories => 'Manage categories';
+
+  @override
+  String get collapseMenu => 'Collapse menu';
+
+  @override
+  String get expandMenu => 'Expand menu';
+
+  @override
+  String get prepPack => 'Prep Pack';
+
+  @override
+  String get dragHint => 'Drag to one of the days';
+
+  @override
+  String moreTasks(int x) {
+    String _temp0 = intl.Intl.pluralLogic(
+      x,
+      locale: localeName,
+      other: '$x more tasks',
+      one: '1 more task',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get spreadSubtitleWide =>
+      'Drag a task to its day, or click a task and then its day.';
+
+  @override
+  String get questBoard => 'Quest Board';
+
+  @override
+  String get questBoardFrom => 'Pick from the Quest Board';
+
+  @override
+  String get dailyPack => 'Daily pack';
+
+  @override
+  String get yourQuests => 'Your quests';
+
+  @override
+  String questsPicked(int x) {
+    return '$x quests picked';
+  }
+
+  @override
+  String get questsGoToday => 'They go into today\'s tasks.';
+
+  @override
+  String get noQuestPicked => 'No quests picked yet.';
+
+  @override
+  String takeQuests(int x) {
+    return 'Take $x quests';
+  }
+
+  @override
+  String get rewardIfDone => 'Reward if you finish them all';
+
+  @override
+  String xpReward(int x) {
+    return '+$x XP';
+  }
+
+  @override
+  String xpAmount(int x) {
+    return '$x XP';
+  }
+
+  @override
+  String get startDay => 'Start';
+
+  @override
+  String get startWhich => 'Which day to start?';
+
+  @override
+  String get change => 'Change';
+
+  @override
+  String spreadOver(int x) {
+    return 'Spread over $x days';
+  }
+
+  @override
+  String questCount(int x) {
+    return '$x quests';
+  }
+
+  @override
+  String addQuests(int x) {
+    return 'Add $x quests';
+  }
+
+  @override
+  String get uncheckHint => 'Uncheck the quests you don\'t need.';
+
+  @override
+  String questsAdded(int x) {
+    return '$x quests added';
+  }
+
+  @override
+  String get packLight => 'Light Quests';
+
+  @override
+  String get packStudy => 'Study Buddy';
+
+  @override
+  String get packHome => 'Tidy Home';
+
+  @override
+  String get packExam => 'Exam Week';
+
+  @override
+  String get packDeadline => 'Deadline Week';
+
+  @override
+  String get packWeekend => 'Weekend';
+
+  @override
+  String get questDesk => 'Tidy your desk for 10 minutes';
+
+  @override
+  String get questWalk => 'Walk for 15 minutes';
+
+  @override
+  String get questRead => 'Read 5 pages';
+
+  @override
+  String get questReply => 'Reply to waiting messages';
+
+  @override
+  String get questClothes => 'Lay out tomorrow\'s clothes';
+
+  @override
+  String get questIdea => 'Write down one idea';
+
+  @override
+  String get questNotes => 'Reread your class notes';
+
+  @override
+  String get questFocus25 => 'Study with focus for 25 minutes';
+
+  @override
+  String get questSummary => 'Write a one-page summary';
+
+  @override
+  String get questPractice => 'Do 5 practice questions';
+
+  @override
+  String get questMaterials => 'Organise your class files';
+
+  @override
+  String get questAsk => 'Note one thing you don\'t get yet';
+
+  @override
+  String get questBed => 'Make your bed';
+
+  @override
+  String get questDishes => 'Wash the dishes';
+
+  @override
+  String get questSweep => 'Sweep one room';
+
+  @override
+  String get questTrash => 'Take out the trash';
+
+  @override
+  String get questFold => 'Fold clean clothes';
+
+  @override
+  String get questFridge => 'Check the fridge';
+
+  @override
+  String get prepCollect => 'Collect your class notes';
+
+  @override
+  String get prepSummarise => 'Summarise each chapter';
+
+  @override
+  String get prepExercises => 'Do practice questions';
+
+  @override
+  String get prepRepeat => 'Go over the hard parts';
+
+  @override
+  String get prepTools => 'Prepare your exam kit';
+
+  @override
+  String get prepSplit => 'Split the work into small parts';
+
+  @override
+  String get prepHardest => 'Do the hardest part';
+
+  @override
+  String get prepContinue => 'Continue with the next part';
+
+  @override
+  String get prepCheck => 'Check and improve the result';
+
+  @override
+  String get prepSubmit => 'Submit the final result';
+
+  @override
+  String get prepLaundry => 'Do the week\'s laundry';
+
+  @override
+  String get prepRoom => 'Clean your room';
+
+  @override
+  String get prepShopping => 'Shop for next week';
+
+  @override
+  String get prepBag => 'Pack your bag for Monday';
 }

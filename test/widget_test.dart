@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:rn_questlog/app.dart';
+import 'package:rn_questlog/core/widgets/relic_header.dart';
 import 'package:rn_questlog/core/sync/sync_service.dart';
 import 'package:rn_questlog/core/theme/relic_colors.dart';
 import 'package:rn_questlog/features/akun/auth_repository.dart';
@@ -28,7 +29,7 @@ void main() {
   }
 
   Finder title(String text) =>
-      find.descendant(of: find.byType(AppBar), matching: find.text(text));
+      find.descendant(of: find.byType(RelicHeader), matching: find.text(text));
 
   testWidgets('keempat tab bisa dipindah', (tester) async {
     await open(tester, const Locale('id'));
@@ -43,8 +44,8 @@ void main() {
   testWidgets('tombol tambah tidak bergeser saat pesan muncul', (tester) async {
     await open(tester, const Locale('id'));
     final button = find.byType(FloatingActionButton);
-    // Di Hari Ini tombolnya sudah menambah tugas, jadi dicoba di tab lain.
-    await tester.tap(find.text('Weekly'));
+    // Di tab lain tombolnya sudah menambah tugas, jadi dicoba di Habit.
+    await tester.tap(find.text('Habit'));
     await tester.pumpAndSettle();
     final before = tester.getCenter(button);
     await tester.tap(button);
@@ -65,7 +66,8 @@ void main() {
 
   testWidgets('warna mengikuti mode terang dan gelap', (tester) async {
     addTearDown(tester.platformDispatcher.clearPlatformBrightnessTestValue);
-    Color background() => tester.element(find.byType(AppBar)).relic.background;
+    Color background() =>
+        tester.element(find.byType(RelicHeader)).relic.background;
 
     tester.platformDispatcher.platformBrightnessTestValue = Brightness.light;
     await open(tester, const Locale('id'));

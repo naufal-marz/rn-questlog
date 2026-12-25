@@ -49,6 +49,8 @@ ThemeData buildAppTheme(Brightness brightness) {
   return base.copyWith(
     filledButtonTheme: FilledButtonThemeData(
       style: FilledButton.styleFrom(
+        backgroundColor: c.button,
+        foregroundColor: c.onButton,
         minimumSize: const Size(64, 50),
         shape: buttonShape,
         textStyle: buttonText,
@@ -61,17 +63,33 @@ ThemeData buildAppTheme(Brightness brightness) {
         textStyle: buttonText,
       ),
     ),
-    appBarTheme: AppBarTheme(
-      backgroundColor: c.header,
-      foregroundColor: c.headerTitle,
-      centerTitle: true,
-      titleTextStyle: TextStyle(
-        fontFamily: titleFont,
-        fontSize: 24,
-        fontWeight: FontWeight.w700,
-        color: c.headerTitle,
+    dialogTheme: DialogThemeData(
+      backgroundColor: c.panel,
+      barrierColor: c.barrier,
+      elevation: 0,
+      shape: BeveledRectangleBorder(
+        borderRadius: BorderRadius.circular(14),
+        side: BorderSide(color: c.gold, width: 1.6),
       ),
-      shape: Border(bottom: BorderSide(color: c.gold, width: 2)),
+    ),
+    bottomSheetTheme: BottomSheetThemeData(
+      backgroundColor: c.panel,
+      modalBarrierColor: c.barrier,
+      elevation: 0,
+    ),
+    datePickerTheme: DatePickerThemeData(
+      backgroundColor: c.panel,
+      headerBackgroundColor: c.header,
+      headerForegroundColor: c.headerTitle,
+      dividerColor: c.gold,
+      elevation: 0,
+      shape: BeveledRectangleBorder(
+        borderRadius: BorderRadius.circular(14),
+        side: BorderSide(color: c.gold, width: 1.6),
+      ),
+      dayShape: WidgetStatePropertyAll(
+        BeveledRectangleBorder(borderRadius: BorderRadius.circular(8)),
+      ),
     ),
     // Melayang, supaya tombol tambah tidak ikut naik saat pesan muncul.
     snackBarTheme: SnackBarThemeData(
@@ -79,15 +97,6 @@ ThemeData buildAppTheme(Brightness brightness) {
       backgroundColor: c.text,
       contentTextStyle: TextStyle(fontFamily: bodyFont, color: c.background),
       elevation: 0,
-    ),
-    floatingActionButtonTheme: FloatingActionButtonThemeData(
-      backgroundColor: c.accent,
-      foregroundColor: c.panel,
-      elevation: 0,
-      focusElevation: 0,
-      hoverElevation: 0,
-      highlightElevation: 0,
-      shape: CircleBorder(side: BorderSide(color: c.gold, width: 2)),
     ),
   );
 }

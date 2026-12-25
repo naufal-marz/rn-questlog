@@ -31,16 +31,156 @@
 
   <title>RN Quest Log</title>
   <link rel="manifest" href="manifest.json">
+
+  <!--
+    Loading sebelum aplikasinya siap: logo dan garis cahaya. Susunannya sama
+    dengan lib/core/widgets/loading/loading_screen.dart.
+  -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    #loading {
+      --background: #F6F3EB; --motif: #EEEADF; --line: #E6DBBF;
+      --accent: #3A78A6; --glow: #DCEDF6; --text: #6C6F75;
+      --gold: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 126' preserveAspectRatio='none' fill='none'%3E%3Cpath d='M0 102C24 121 52 81 100 107' stroke='%23B79C5E' stroke-width='1.1' vector-effect='non-scaling-stroke'/%3E%3Cpath d='M0 110C24 97 52 121 100 98' stroke='%23E9CE8C' stroke-width='.8' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+      --logo: url(assets/assets/images/logo-terang.webp);
+      --wash: url(assets/assets/images/header-terang.webp);
+      --wash-top: -38px; --logo-width: min(338px, 100vw - 40px, 86vh);
+      --line-width: 132px; --line-gap: 56px;
+      position: fixed; inset: 0; z-index: 1; overflow: hidden;
+      background: var(--background); transition: opacity .25s ease-in-out .2s;
+    }
+    @media (prefers-color-scheme: dark) {
+      #loading {
+        --background: #2A312F; --motif: #323A37; --line: #5A594B;
+        --accent: #62CBAE; --glow: #2B5148; --text: #BBBCB1;
+        --gold: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 126' preserveAspectRatio='none' fill='none'%3E%3Cpath d='M0 102C24 121 52 81 100 107' stroke='%23AE945F' stroke-width='1.1' vector-effect='non-scaling-stroke'/%3E%3Cpath d='M0 110C24 97 52 121 100 98' stroke='%23E0C78E' stroke-width='.8' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+        --logo: url(assets/assets/images/logo-gelap.webp);
+        --wash: url(assets/assets/images/header-gelap.webp);
+      }
+    }
+    @media (min-width: 700px) {
+      #loading {
+        --wash: url(assets/assets/images/header-lebar-terang.webp);
+        --wash-top: -18px; --logo-width: min(420px, 86vh);
+        --line-width: 180px; --line-gap: 48px;
+      }
+    }
+    @media (min-width: 700px) and (prefers-color-scheme: dark) {
+      #loading { --wash: url(assets/assets/images/header-lebar-gelap.webp); }
+    }
+    #loading.ready { opacity: 0; pointer-events: none; }
+    #loading .motif {
+      position: absolute; inset: 0; background: var(--motif);
+      -webkit-mask: url(assets/assets/images/motif-pusaran.png) 0 0 / 66px 152px;
+      mask: url(assets/assets/images/motif-pusaran.png) 0 0 / 66px 152px;
+    }
+    #loading .clear {
+      position: absolute; inset: 6% -12% 10%;
+      background: radial-gradient(closest-side, var(--background) 35%, transparent);
+    }
+    #loading .wash {
+      position: absolute; left: 0; right: 0; top: var(--wash-top); height: 126px;
+      background: var(--gold) 0 0 / 100% 100% no-repeat,
+        var(--wash) 0 0 / 100% 100% no-repeat;
+    }
+    #loading .wash.bottom {
+      top: auto; bottom: var(--wash-top); transform: rotate(180deg);
+    }
+    /* Baru muncul setelah 0,3 detik, supaya tidak berkedip. */
+    #loading .center {
+      position: absolute; left: 50%; top: 47.5%; width: var(--logo-width);
+      transform: translate(-50%, -50%); animation: loading-in .2s .3s both;
+    }
+    #loading .logo {
+      aspect-ratio: 1056 / 763; background: var(--logo) center / contain no-repeat;
+    }
+    #loading .below {
+      position: absolute; top: calc(100% + var(--line-gap)); left: 50%;
+      transform: translate(-50%, -50%);
+    }
+    #loading .line {
+      width: calc(var(--line-width) - 13px); height: 1.4px;
+      border-radius: 1px; background: var(--line);
+    }
+    #loading .light {
+      position: relative; top: -.5px; width: 0; height: 2.4px;
+      border-radius: 2px; background: var(--accent);
+      box-shadow: 0 0 0 2.3px var(--glow); transition: width .2s ease-out;
+    }
+    #loading .light::after {
+      content: ""; position: absolute; right: -3.4px; top: -2.2px;
+      width: 6.8px; height: 6.8px; border-radius: 50%;
+      background: var(--accent); box-shadow: 0 0 0 3.1px var(--glow);
+    }
+    #loading.failed .line { display: none; }
+    #loading:not(.failed) .slow { display: none; }
+    #loading .slow {
+      top: calc(100% + var(--line-gap) + 44px); width: 280px; text-align: center;
+      font: 15px/1.45 sans-serif; color: var(--text);
+    }
+    #loading .slow button {
+      font: inherit; font-weight: 700; color: var(--accent); cursor: pointer;
+      background: none; border: 0; padding: 12px 16px;
+    }
+    @keyframes loading-in { from { opacity: 0 } }
+  </style>
 </head>
 <body>
-  <!--
-    You can customize the "flutter_bootstrap.js" script.
-    This is useful to provide a custom configuration to the Flutter loader
-    or to give the user feedback during the initialization process.
+  <div id="loading" role="status" aria-label="Loading">
+    <div class="motif"></div>
+    <div class="clear"></div>
+    <div class="wash"></div>
+    <div class="wash bottom"></div>
+    <div class="center">
+      <div class="logo"></div>
+      <div class="below"><div class="line"><div class="light"></div></div></div>
+      <div class="below slow"><span></span><br><button type="button"></button></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const loading = document.getElementById('loading');
+      const light = loading.querySelector('.light');
+      const indonesian = navigator.language.toLowerCase().startsWith('id');
+      loading.querySelector('.slow span').textContent = indonesian
+        ? 'Belum bisa dimuat. Periksa internetmu, lalu coba lagi.'
+        : "Can't load yet. Check your internet, then try again.";
+      const retry = loading.querySelector('.slow button');
+      retry.textContent = indonesian ? 'Coba lagi' : 'Try again';
+      retry.onclick = () => location.reload();
+      if (indonesian) loading.setAttribute('aria-label', 'Memuat');
 
-    For more details:
-    * https://docs.flutter.dev/platform-integration/web/initialization
-  -->
-  <script src="flutter_bootstrap.js" async></script>
+      // Garisnya merayap pelan sampai sekitar 90%, karena browser tidak memberi
+      // tahu berapa bagian aplikasi yang sudah diunduh.
+      const start = performance.now();
+      const creep = setInterval(() => {
+        const seconds = (performance.now() - start) / 1000;
+        // Dibaca aplikasi, supaya garisnya melanjutkan dari sini.
+        window.questLogLoading = 0.9 * (1 - Math.exp(-seconds / 4));
+        light.style.width = 100 * window.questLogLoading + '%';
+      }, 100);
+
+      // Unduhannya tetap berjalan. Kalau akhirnya selesai, pesannya ikut hilang.
+      // Hitungannya lebih lama daripada di dalam aplikasi, karena satu berkas
+      // besar bisa butuh waktu di internet lambat.
+      const fail = () => loading.classList.add('failed');
+      let limit = setTimeout(fail, 30000);
+      const downloads = new PerformanceObserver(() => {
+        clearTimeout(limit);
+        limit = setTimeout(fail, 30000);
+      });
+      downloads.observe({ type: 'resource' });
+
+      window.addEventListener('flutter-first-frame', () => {
+        clearInterval(creep);
+        clearTimeout(limit);
+        downloads.disconnect();
+        loading.classList.add('ready');
+        setTimeout(() => loading.remove(), 500);
+      }, { once: true });
+    })();
+  </script>
+  <script src="flutter_bootstrap.js" async
+    onerror="document.getElementById('loading').classList.add('failed')"></script>
 </body>
 </html>

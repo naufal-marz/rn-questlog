@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 
 import '../l10n/app_localizations.dart';
 import '../theme/relic_colors.dart';
+import 'relic_page.dart';
+import 'relic_panel.dart';
 
 /// Halaman sementara untuk fitur yang belum dibuat.
 class PlaceholderPage extends StatelessWidget {
@@ -11,18 +13,24 @@ class PlaceholderPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: Text(title)),
-      body: Center(
-        child: Padding(
-          padding: const EdgeInsets.all(24),
-          child: Text(
-            AppLocalizations.of(context).emptyPage,
-            textAlign: TextAlign.center,
-            style: TextStyle(color: context.relic.textSecondary, fontSize: 16),
+    return RelicPage(
+      tab: 2, // Baru dipakai Habit.
+      title: title,
+      slivers: [
+        SliverToBoxAdapter(
+          child: RelicPanel(
+            padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 48),
+            child: Text(
+              AppLocalizations.of(context).emptyPage,
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                color: context.relic.textSecondary,
+                fontSize: 16,
+              ),
+            ),
           ),
         ),
-      ),
+      ],
     );
   }
 }

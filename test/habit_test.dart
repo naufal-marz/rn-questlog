@@ -111,6 +111,21 @@ void main() {
       expect(allKeptOn([done, history(HabitType.vow, const {})], day), isFalse);
     });
 
+    test('rekap seminggu', () {
+      final monday = addDays(day, -4);
+      final vow = history(HabitType.vow, {4: plus, 3: minus, 2: plus, 8: plus});
+      // Kemarin belum diisi tetap dihitung, hari ini belum.
+      expect(vow.recap(monday), (count: 2, due: 4));
+      final some = history(HabitType.vow, {4: plus, 0: plus}, days: {1, 5});
+      expect(some.recap(monday), (count: 2, due: 2));
+      final slips = history(HabitType.temptation, {1: minus, 2: minus});
+      expect(slips.recap(monday)!.count, 2);
+      expect(
+        history(HabitType.vow, const {}, age: 2).recap(addDays(monday, -7)),
+        isNull,
+      );
+    });
+
     test('sebelum habitnya dibuat tidak dihitung', () {
       final fresh = history(HabitType.vow, {0: plus}, age: 0);
       expect(fresh.on(fresh.yesterday), HabitDay.off);

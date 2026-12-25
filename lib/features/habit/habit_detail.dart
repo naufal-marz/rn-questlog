@@ -37,7 +37,6 @@ Future<void> openHabitDetail(BuildContext context, String id) async {
   await showRelicSheet<void>(
     context,
     side: true,
-    covers: true,
     builder: (_) => _Watch(
       id: id,
       builder: (context, history) => Column(

@@ -3073,6 +3073,102 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Log a slip: {name}'**
   String markSlip(String name);
+
+  /// No description provided for @habitsTodayTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s habits'**
+  String get habitsTodayTitle;
+
+  /// No description provided for @habitsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {total}'**
+  String habitsCount(int done, int total);
+
+  /// No description provided for @habitStreakInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'{type} · streak {count}'**
+  String habitStreakInfo(String type, int count);
+
+  /// No description provided for @habitCleanInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'{type} · {count} clean {count, plural, =1{day} other{days}}'**
+  String habitCleanInfo(String type, int count);
+
+  /// No description provided for @startSmall.
+  ///
+  /// In en, this message translates to:
+  /// **'Start with one small habit.'**
+  String get startSmall;
+
+  /// No description provided for @noOtherTasks.
+  ///
+  /// In en, this message translates to:
+  /// **'No other tasks today.'**
+  String get noOtherTasks;
+
+  /// No description provided for @orWord.
+  ///
+  /// In en, this message translates to:
+  /// **'or'**
+  String get orWord;
+
+  /// No description provided for @vowsUnfilled.
+  ///
+  /// In en, this message translates to:
+  /// **'Unfilled vows'**
+  String get vowsUnfilled;
+
+  /// No description provided for @vowYesterday.
+  ///
+  /// In en, this message translates to:
+  /// **'Did you keep it yesterday?'**
+  String get vowYesterday;
+
+  /// No description provided for @vowsNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Days before yesterday can no longer be filled in.'**
+  String get vowsNote;
+
+  /// No description provided for @dontForgetHabits.
+  ///
+  /// In en, this message translates to:
+  /// **'Don\'t forget today\'s habits'**
+  String get dontForgetHabits;
+
+  /// No description provided for @habitRecapQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'How were your habits?'**
+  String get habitRecapQuestion;
+
+  /// No description provided for @habitRecapSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Recap of {range}.'**
+  String habitRecapSubtitle(String range);
+
+  /// No description provided for @timesCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} {count, plural, =1{time} other{times}}'**
+  String timesCount(int count);
+
+  /// No description provided for @keptOfDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{kept} of {due} {due, plural, =1{day} other{days}}'**
+  String keptOfDays(int kept, int due);
+
+  /// No description provided for @xpOfNext.
+  ///
+  /// In en, this message translates to:
+  /// **'{current} / {needed} XP'**
+  String xpOfNext(int current, int needed);
 }
 
 class _AppLocalizationsDelegate

@@ -1679,4 +1679,66 @@ class AppLocalizationsId extends AppLocalizations {
   String markSlip(String name) {
     return 'Catat terlanjur: $name';
   }
+
+  @override
+  String get habitsTodayTitle => 'Habit hari ini';
+
+  @override
+  String habitsCount(int done, int total) {
+    return '$done dari $total';
+  }
+
+  @override
+  String habitStreakInfo(String type, int count) {
+    return '$type · streak $count';
+  }
+
+  @override
+  String habitCleanInfo(String type, int count) {
+    return '$type · $count hari bersih';
+  }
+
+  @override
+  String get startSmall => 'Mulai dari satu kebiasaan kecil.';
+
+  @override
+  String get noOtherTasks => 'Tidak ada tugas lain hari ini.';
+
+  @override
+  String get orWord => 'atau';
+
+  @override
+  String get vowsUnfilled => 'Ikrar belum diisi';
+
+  @override
+  String get vowYesterday => 'Kemarin dijalankan?';
+
+  @override
+  String get vowsNote => 'Lewat dari kemarin tidak bisa diisi lagi.';
+
+  @override
+  String get dontForgetHabits => 'Jangan lupa habit hari ini';
+
+  @override
+  String get habitRecapQuestion => 'Bagaimana habitmu?';
+
+  @override
+  String habitRecapSubtitle(String range) {
+    return 'Rekap $range.';
+  }
+
+  @override
+  String timesCount(int count) {
+    return '$count kali';
+  }
+
+  @override
+  String keptOfDays(int kept, int due) {
+    return '$kept dari $due hari';
+  }
+
+  @override
+  String xpOfNext(int current, int needed) {
+    return '$current / $needed XP';
+  }
 }

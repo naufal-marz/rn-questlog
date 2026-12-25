@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import '../device/wide_layout.dart';
 import '../theme/relic_colors.dart';
 import 'relic_header.dart';
+import 'relic_page.dart';
 import 'relic_panel.dart';
 import 'relic_shapes.dart';
 
@@ -16,13 +17,12 @@ import 'relic_shapes.dart';
 ///
 /// Di tampilan komputer, lembarnya menjadi kotak di tengah layar. Kalau [side],
 /// menjadi panel di kanan, dan halaman di sebelahnya tetap bisa dipakai. Kalau
-/// [covers], panelnya menunggu kolom kanan halaman itu memudar dulu.
+/// halaman itu punya kolom kanan, panelnya menunggu kolom itu memudar dulu.
 Future<T?> showRelicSheet<T>(
   BuildContext context, {
   required WidgetBuilder builder,
   WidgetBuilder? footer,
   bool side = false,
-  bool covers = false,
 }) {
   final body = Builder(builder: builder);
   final bottom = footer == null ? null : Builder(builder: footer);
@@ -41,7 +41,7 @@ Future<T?> showRelicSheet<T>(
     );
   }
   final box = _RelicBox(footer: bottom, child: body);
-  if (side) return _openSidePanel(context, box, covers: covers);
+  if (side) return _openSidePanel(context, box);
   return showDialog<T>(
     context: context,
     builder: (_) => Dialog(
@@ -94,16 +94,12 @@ class SidePanelDismisser extends StatelessWidget {
   );
 }
 
-Future<T?> _openSidePanel<T>(
-  BuildContext context,
-  Widget child, {
-  required bool covers,
-}) {
+Future<T?> _openSidePanel<T>(BuildContext context, Widget child) {
   closeSidePanel();
   final navigator = Navigator.of(context, rootNavigator: true);
   return navigator.push(
     _SidePanelRoute<T>(
-      covers: covers,
+      covers: RelicPage.hasAside(context),
       child: InheritedTheme.captureAll(context, child, to: navigator.context),
       duration: MediaQuery.disableAnimationsOf(context)
           ? Duration.zero

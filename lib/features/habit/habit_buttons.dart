@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -7,47 +9,74 @@ import '../../game/habit_history.dart';
 import 'habit.dart';
 import 'habit_repository.dart';
 
-/// Tombol + dan - sesuai tipe habitnya, untuk mencatat hari [day]. Pada Ikrar
-/// keduanya digabung, + di atas dan - di bawah.
-///
-/// Menekan tombol yang sudah menyala membatalkan catatannya.
+/// Tombol + dan - yang mencatat hari [day] saat ditekan. Menekan tombol yang
+/// sudah menyala membatalkan catatannya.
 class HabitButtons extends ConsumerWidget {
   const HabitButtons({
     super.key,
     required this.history,
     required this.day,
+    this.scale = 1,
     this.onMarked,
   });
 
   final HabitHistory history;
   final DateTime day;
+  final double scale;
 
   /// Dipanggil setelah tersimpan, dengan catatan barunya.
   final ValueChanged<HabitMark?>? onMarked;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = AppLocalizations.of(context);
-    final habit = history.habit;
-    final current = history.marks[day];
-
-    Future<void> press(HabitMark mark) async {
-      final next = current == mark ? null : mark;
+  Widget build(BuildContext context, WidgetRef ref) => HabitPlates(
+    habit: history.habit,
+    mark: history.marks[day],
+    scale: scale,
+    onChanged: (mark) async {
       final repository = await ref.read(habitRepositoryProvider.future);
-      await repository.mark(habit.id, day, next);
-      onMarked?.call(next);
-    }
+      await repository.mark(history.habit.id, day, mark);
+      onMarked?.call(mark);
+    },
+  );
+}
+
+/// Bentuk tombolnya, sesuai tipe habitnya. Pada Ikrar keduanya digabung, + di
+/// atas dan - di bawah.
+class HabitPlates extends StatelessWidget {
+  const HabitPlates({
+    super.key,
+    required this.habit,
+    required this.mark,
+    required this.onChanged,
+    this.scale = 1,
+  });
+
+  final Habit habit;
+
+  /// Yang menyala.
+  final HabitMark? mark;
+
+  /// Kosong kalau tombol yang menyala ditekan lagi.
+  final ValueChanged<HabitMark?> onChanged;
+
+  /// Ukuran gambarnya. Area sentuhnya tidak ikut mengecil sebanyak itu.
+  final double scale;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
 
     Widget button(HabitMark mark, _Part part) => _PlateButton(
       part: part,
+      scale: scale,
       icon: mark == HabitMark.plus ? Icons.add : Icons.remove,
       label: switch (mark) {
         HabitMark.plus => l10n.markPlus(habit.name),
         _ when habit.type == HabitType.vow => l10n.markMinus(habit.name),
         _ => l10n.markSlip(habit.name),
       },
-      lit: current == mark,
-      onTap: () => press(mark),
+      lit: this.mark == mark,
+      onTap: () => onChanged(this.mark == mark ? null : mark),
     );
 
     return switch (habit.type) {
@@ -71,6 +100,7 @@ enum _Part { whole, top, bottom }
 class _PlateButton extends StatelessWidget {
   const _PlateButton({
     required this.part,
+    required this.scale,
     required this.icon,
     required this.label,
     required this.lit,
@@ -78,6 +108,7 @@ class _PlateButton extends StatelessWidget {
   });
 
   final _Part part;
+  final double scale;
   final IconData icon;
   final String label;
 
@@ -107,10 +138,12 @@ class _PlateButton extends StatelessWidget {
                   : const Duration(milliseconds: 180),
               curve: Curves.easeInOut,
               builder: (_, t, _) => CustomPaint(
-                painter: _PlatePainter(c, part, t),
+                painter: _PlatePainter(c, part, t, scale),
                 child: SizedBox(
-                  width: 60,
-                  height: part == _Part.whole ? 58 : 46,
+                  width: math.max(48, 60 * scale),
+                  height: part == _Part.whole
+                      ? math.max(48, 58 * scale)
+                      : math.max(36, 46 * scale),
                   child: Align(
                     alignment: switch (part) {
                       _Part.whole => Alignment.center,
@@ -120,7 +153,7 @@ class _PlateButton extends StatelessWidget {
                     },
                     child: Icon(
                       icon,
-                      size: 21,
+                      size: 21 * math.max(scale, 0.8),
                       color: Color.lerp(c.accent, c.panel, t),
                     ),
                   ),
@@ -135,13 +168,14 @@ class _PlateButton extends StatelessWidget {
 }
 
 class _PlatePainter extends CustomPainter {
-  _PlatePainter(this.colors, this.part, this.t);
+  _PlatePainter(this.colors, this.part, this.t, this.scale);
 
   final RelicColors colors;
   final _Part part;
 
   /// 0 belum ditekan, 1 menyala.
   final double t;
+  final double scale;
 
   static Path _plate(Rect r, double cut, _Part part) {
     final top = part == _Part.bottom ? 0.0 : cut;
@@ -161,10 +195,11 @@ class _PlatePainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final c = colors;
-    final Size(width: w, height: h) = size;
+    canvas.scale(scale);
+    final Size(width: w, height: h) = size / scale;
     final box = switch (part) {
       _Part.whole => Rect.fromCenter(
-        center: size.center(Offset.zero),
+        center: Offset(w / 2, h / 2),
         width: 46,
         height: 46,
       ),
@@ -210,5 +245,8 @@ class _PlatePainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_PlatePainter old) =>
-      old.t != t || old.part != part || old.colors != colors;
+      old.t != t ||
+      old.part != part ||
+      old.scale != scale ||
+      old.colors != colors;
 }

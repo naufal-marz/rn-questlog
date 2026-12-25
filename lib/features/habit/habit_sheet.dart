@@ -27,7 +27,6 @@ Future<void> showHabitSheet(
   return showRelicSheet<void>(
     context,
     side: true,
-    covers: true,
     builder: (_) => _HabitForm(
       draft: editing == null
           ? example ?? HabitDraft()

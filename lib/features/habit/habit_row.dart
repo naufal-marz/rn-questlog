@@ -22,20 +22,6 @@ class HabitRow extends StatelessWidget {
 
   final HabitHistory history;
 
-  void _encourage(BuildContext context, HabitMark? mark) {
-    if (mark != HabitMark.minus || history.best == 0 || !context.mounted) {
-      return;
-    }
-    final l10n = AppLocalizations.of(context);
-    ScaffoldMessenger.of(context)
-      ..hideCurrentSnackBar()
-      ..showSnackBar(
-        SnackBar(
-          content: Text('${l10n.streakLostTitle}. ${l10n.streakLostBody}'),
-        ),
-      );
-  }
-
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
@@ -139,7 +125,8 @@ class HabitRow extends StatelessWidget {
                   ? HabitButtons(
                       history: history,
                       day: today,
-                      onMarked: (mark) => _encourage(context, mark),
+                      onMarked: (mark) =>
+                          encourageAfter(context, history, mark),
                     )
                   : null,
             ),
@@ -148,24 +135,58 @@ class HabitRow extends StatelessWidget {
       },
     );
 
-    return ValueListenableBuilder(
-      valueListenable: openedHabit,
-      builder: (_, id, child) => DecoratedBox(
-        decoration: ShapeDecoration(
-          shape: cutCorners(
-            10,
-            color: id == habit.id ? c.accent : c.accent.withValues(alpha: 0),
-            width: 1.6,
-          ),
-        ),
-        child: child,
-      ),
+    return OpenedHabitFrame(
+      id: habit.id,
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
         child: row,
       ),
     );
   }
+}
+
+/// Bingkai biru di sekeliling habit yang sedang dibuka di panel kanan.
+class OpenedHabitFrame extends StatelessWidget {
+  const OpenedHabitFrame({super.key, required this.id, required this.child});
+
+  final String id;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final accent = context.relic.accent;
+    return ValueListenableBuilder(
+      valueListenable: openedHabit,
+      builder: (_, opened, child) => DecoratedBox(
+        decoration: ShapeDecoration(
+          shape: cutCorners(
+            10,
+            color: opened == id ? accent : accent.withValues(alpha: 0),
+            width: 1.6,
+          ),
+        ),
+        child: child,
+      ),
+      child: child,
+    );
+  }
+}
+
+/// Pesan yang menyemangati setelah tombol - memutus streak.
+void encourageAfter(
+  BuildContext context,
+  HabitHistory history,
+  HabitMark? mark,
+) {
+  if (mark != HabitMark.minus || history.best == 0 || !context.mounted) return;
+  final l10n = AppLocalizations.of(context);
+  ScaffoldMessenger.of(context)
+    ..hideCurrentSnackBar()
+    ..showSnackBar(
+      SnackBar(
+        content: Text('${l10n.streakLostTitle}. ${l10n.streakLostBody}'),
+      ),
+    );
 }
 
 class _Streak extends StatelessWidget {

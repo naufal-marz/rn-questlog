@@ -14,6 +14,8 @@ import '../../core/widgets/relic_shapes.dart';
 import '../../core/widgets/relic_steps.dart';
 import '../../core/widgets/two_columns.dart';
 import '../../game/xp.dart';
+import '../habit/habit_recap.dart';
+import '../habit/habit_repository.dart';
 import '../karakter/xp_repository.dart';
 import '../kategori/category_repository.dart';
 import '../tugas/task_labels.dart';
@@ -28,8 +30,7 @@ import 'review_repository.dart';
 import 'week_plan.dart';
 
 /// Layar 10 Review Minggu untuk minggu [monday]. Kalau minggunya sudah
-/// direview, hanya ringkasannya yang tampil. XP, Daily Quest, dan rekap habit
-/// ditambahkan di langkah 9.3 dan 9.5.
+/// direview, hanya ringkasannya yang tampil.
 class ReviewMingguScreen extends ConsumerStatefulWidget {
   const ReviewMingguScreen({super.key, required this.monday});
 
@@ -122,6 +123,8 @@ class _ReviewMingguScreenState extends ConsumerState<ReviewMingguScreen> {
     final range = weekRange(widget.monday, l10n.localeName);
     final anyDone =
         tasks != null && finishedIn(tasks, widget.monday).isNotEmpty;
+    final habits = ref.watch(habitsProvider).value ?? const [];
+    final recap = HabitRecap.hasAny(habits, widget.monday);
     final (question, subtitle) = switch (_step) {
       1 => (
         anyDone ? l10n.reviewDoneQuestion : l10n.reviewWeek,
@@ -130,6 +133,7 @@ class _ReviewMingguScreenState extends ConsumerState<ReviewMingguScreen> {
             : l10n.reviewNoneSubtitle(range),
       ),
       2 => (l10n.pendingQuestion, l10n.pendingSubtitle),
+      _ when recap => (l10n.habitRecapQuestion, l10n.habitRecapSubtitle(range)),
       _ => (l10n.closingQuestion, l10n.closingSubtitle),
     };
 
@@ -188,7 +192,15 @@ class _ReviewMingguScreenState extends ConsumerState<ReviewMingguScreen> {
                         : _fates[task.id] = fate,
                   ),
                 ),
-                _ => _Closing(monday: widget.monday, range: range),
+                _ => Column(
+                  children: [
+                    if (recap) ...[
+                      HabitRecap(habits, monday: widget.monday),
+                      const SizedBox(height: 22),
+                    ],
+                    _Closing(monday: widget.monday, range: range),
+                  ],
+                ),
               },
             ),
           ),
@@ -484,8 +496,7 @@ class _Line extends StatelessWidget {
   }
 }
 
-/// Langkah penutup, dengan bonus XP-nya. Rekap habit ditambahkan di langkah
-/// 9.5.
+/// Penutup, dengan bonus XP-nya.
 class _Closing extends ConsumerWidget {
   const _Closing({required this.monday, required this.range});
 

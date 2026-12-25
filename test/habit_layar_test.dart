@@ -10,12 +10,15 @@ import 'package:rn_questlog/core/sync/sync_service.dart';
 import 'package:rn_questlog/core/time/current_day.dart';
 import 'package:rn_questlog/core/time/dates.dart';
 import 'package:rn_questlog/core/widgets/relic_button.dart';
+import 'package:rn_questlog/core/widgets/relic_panel.dart';
 import 'package:rn_questlog/features/akun/auth_repository.dart';
 import 'package:rn_questlog/features/habit/habit.dart';
 import 'package:rn_questlog/features/habit/habit_buttons.dart';
 import 'package:rn_questlog/features/habit/habit_calendar.dart';
 import 'package:rn_questlog/features/habit/habit_repository.dart';
 import 'package:rn_questlog/features/hari/daily_log_repository.dart';
+import 'package:rn_questlog/features/karakter/character_view.dart';
+import 'package:rn_questlog/features/karakter/level_row.dart';
 import 'package:rn_questlog/features/karakter/xp_repository.dart';
 import 'package:rn_questlog/features/kategori/category.dart';
 import 'package:rn_questlog/features/kategori/category_repository.dart';
@@ -52,15 +55,23 @@ void main() {
   // Hari Jumat, seperti di mockup.
   final day = DateTime(2026, 12, 25);
   late FakeHabits habits;
+  late FakeTasks tasks;
+  late FakeXp xp;
   late GoRouter router;
 
-  setUp(() => habits = FakeHabits());
+  setUp(() {
+    habits = FakeHabits();
+    tasks = FakeTasks();
+    xp = FakeXp();
+  });
 
   Future<void> open(
     WidgetTester tester, {
     Size size = _phone,
     double text = 1,
     Locale locale = const Locale('id'),
+    String path = '/habit',
+    DateTime? on,
   }) async {
     debugPhoneDesign = size.width < 1000;
     addTearDown(() => debugPhoneDesign = null);
@@ -71,7 +82,6 @@ void main() {
     addTearDown(tester.platformDispatcher.clearLocalesTestValue);
     tester.platformDispatcher.textScaleFactorTestValue = text;
     addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
-    final tasks = FakeTasks();
     await tester.pumpWidget(
       ProviderScope(
         key: UniqueKey(),
@@ -80,7 +90,7 @@ void main() {
             FakeAuth(isSignedIn: true)..signedUpAt = DateTime(2020),
           ),
           syncServiceProvider.overrideWith((ref) => FakeSync()),
-          xpRepositoryProvider.overrideWith((ref) => FakeXp()),
+          xpRepositoryProvider.overrideWith((ref) => xp),
           taskRepositoryProvider.overrideWith((ref) => tasks),
           habitRepositoryProvider.overrideWith((ref) => habits),
           reviewRepositoryProvider.overrideWith((ref) => FakeReviews()),
@@ -105,14 +115,13 @@ void main() {
             ]),
           ),
           devicePreferencesProvider.overrideWithValue(DevicePreferences()),
-          currentDayProvider.overrideWith(() => _FixedDay(day)),
+          currentDayProvider.overrideWith(() => _FixedDay(on ?? day)),
         ],
         child: const QuestLogApp(),
       ),
     );
     await tester.pumpAndSettle();
-    router = GoRouter.of(tester.element(find.byType(Scaffold).last))
-      ..go('/habit');
+    router = GoRouter.of(tester.element(find.byType(Scaffold).last))..go(path);
     await tester.pumpAndSettle();
   }
 
@@ -365,6 +374,191 @@ void main() {
         ),
       );
       expect(tester.takeException(), isNull, reason: '$size ubah');
+    }
+  });
+
+  group('Hari Ini', () {
+    testWidgets('HP: habit di bawah tugas, dicatat, dan diciutkan', (
+      tester,
+    ) async {
+      final id = await seed('Membaca', HabitType.training, plus: [1, 2]);
+      await seed('Minum obat', HabitType.vow, plus: [0, 1]);
+      await seed('Lari', HabitType.vow, days: {1});
+      await seed('Begadang', HabitType.temptation);
+      tasks.seed('Beli token', day: day);
+      await open(tester, path: '/hari-ini', size: const Size(390, 1200));
+      expect(find.text('HABIT HARI INI'), findsOneWidget);
+      // Godaan tampil tetapi tidak dihitung, dan Lari bukan jadwalnya.
+      expect(find.text('1 dari 2'), findsOneWidget);
+      expect(find.text('Begadang'), findsOneWidget);
+      expect(find.text('Lari'), findsNothing);
+      expect(
+        tester.getTopLeft(find.text('Membaca')).dy,
+        greaterThan(tester.getTopLeft(find.text('Beli token')).dy),
+      );
+
+      await tap(tester, label('Catat Membaca'));
+      expect(habits.marks[id]![day], HabitMark.plus);
+      expect(find.text('2 dari 2'), findsOneWidget);
+      expect(find.text('Latihan · streak 3'), findsOneWidget);
+
+      await tap(tester, find.text('HABIT HARI INI'));
+      expect(find.text('Membaca'), findsNothing);
+      expect(find.text('2 dari 2'), findsOneWidget);
+      await tap(tester, find.text('HABIT HARI INI'));
+      await tap(tester, find.text('Membaca'));
+      expect(router.state.uri.path, '/habit/$id');
+    });
+
+    testWidgets('HP: tanpa tugas, habitnya di bawah ajakan', (tester) async {
+      await open(tester, path: '/hari-ini');
+      expect(find.text('HABIT HARI INI'), findsNothing);
+      await seed('Membaca', HabitType.training);
+      await tester.pumpAndSettle();
+      expect(find.text('Apa satu hal terpenting hari ini?'), findsOneWidget);
+      expect(find.text('Membaca', skipOffstage: false), findsOneWidget);
+    });
+
+    testWidgets('komputer: bingkai Tugas dan Habit sejajar', (tester) async {
+      Rect frame(String title) => tester.getRect(
+        find
+            .ancestor(
+              of: find.text(title),
+              matching: find.byWidgetPredicate(
+                (widget) => widget is RelicPanel || widget is RelicPanelSliver,
+              ),
+            )
+            .first,
+      );
+      await seed('Membaca', HabitType.training);
+      final focus = tasks.seed('Fokus satu', day: day);
+      await tasks.setFocus(day, [focus]);
+      tasks.seed('Beli token', day: day);
+      await open(tester, path: '/hari-ini', size: _web);
+      expect(find.byType(LevelRow), findsNothing);
+      expect(find.byType(CharacterView), findsOneWidget);
+      final habit = frame('HABIT HARI INI');
+      final heading = tester.getCenter(find.text('TUGAS LAIN')).dy;
+      expect(
+        tester.getCenter(find.text('HABIT HARI INI')).dy,
+        closeTo(heading, 2),
+      );
+      final before = tester.getRect(find.text('Membaca'));
+
+      // Daftarnya panjang: hanya bagian tengah yang bergeser.
+      for (var i = 0; i < 20; i++) {
+        tasks.seed('Tugas $i', day: day);
+      }
+      await tasks.setFocus(day, [focus]);
+      await tester.pumpAndSettle();
+      await tester.drag(find.text('Beli token'), const Offset(0, -300));
+      await tester.pumpAndSettle();
+      expect(tester.getRect(find.text('Membaca')), before);
+      expect(frame('HABIT HARI INI'), habit);
+      expect(find.text('Fokus satu').hitTestable(), findsNothing);
+    });
+
+    testWidgets('komputer: panel menutupi karakter dan habit', (tester) async {
+      await seed('Membaca', HabitType.training);
+      tasks.seed('Beli token', day: day);
+      await open(tester, path: '/hari-ini', size: _web);
+      final task = tester.getRect(find.text('Beli token'));
+      final habit = tester.getRect(find.text('Membaca'));
+      for (final open in [find.text('Beli token'), find.text('Tambah tugas')]) {
+        await tap(tester, open);
+        expect(find.text('Membaca').hitTestable(), findsNothing);
+        expect(tester.getRect(find.text('Beli token').first), task);
+        await tester.tap(find.byTooltip('Tutup'));
+        await tester.pumpAndSettle();
+        expect(tester.getRect(find.text('Membaca')), habit);
+        expect(find.text('Membaca').hitTestable(), findsOneWidget);
+      }
+    });
+
+    testWidgets('komputer: belum ada habit, lalu ditambah', (tester) async {
+      await open(tester, path: '/hari-ini', size: _web);
+      expect(find.text('Belum ada habit'), findsOneWidget);
+      await tap(tester, find.text('Tambah habit'));
+      await tester.enterText(find.byType(TextField), 'Lari');
+      await tester.testTextInput.receiveAction(TextInputAction.done);
+      await tester.pumpAndSettle();
+      expect(find.text('Belum ada habit'), findsNothing);
+      expect(find.text('0 dari 1'), findsOneWidget);
+    });
+  });
+
+  testWidgets('Rencanakan Hari Ini: Ikrar kemarin disimpan saat Lanjut', (
+    tester,
+  ) async {
+    final id = await seed('Minum obat', HabitType.vow, plus: [2, 3]);
+    final other = await seed('Ibadah', HabitType.vow, plus: [2]);
+    await seed('Begadang', HabitType.temptation);
+    await open(tester, path: '/rencana-hari');
+    // Tidak ada sisa tugas, tetapi langkah pertama tetap tampil.
+    expect(find.text('IKRAR BELUM DIISI'), findsOneWidget);
+    expect(find.text('TUGAS BELUM SELESAI'), findsNothing);
+    await tap(tester, label('Catat Minum obat'));
+    expect(habits.marks[id]![addDays(day, -1)], isNull);
+
+    await tap(tester, find.text('Lanjut'));
+    expect(habits.marks[id]![addDays(day, -1)], HabitMark.plus);
+    expect(habits.marks[other]![addDays(day, -1)], isNull);
+    await tap(tester, find.text('Lanjut'));
+    expect(find.text('JANGAN LUPA HABIT HARI INI'), findsOneWidget);
+    expect(find.text('Ibadah'), findsOneWidget);
+    expect(find.text('Begadang'), findsNothing);
+  });
+
+  testWidgets('Review Minggu: rekap habit menurut tipenya', (tester) async {
+    // Hari Minggu.
+    final sunday = addDays(day, 2);
+    await seed('Membaca', HabitType.training, plus: [-1, 0, 2, 9]);
+    await seed('Minum obat', HabitType.vow, plus: [-1, 0, 1, 2, 4], minus: [3]);
+    await seed('Begadang', HabitType.temptation, minus: [1, 8]);
+    for (final size in [_phone, _web]) {
+      await open(
+        tester,
+        size: size,
+        on: sunday,
+        path: '/review-minggu/${toIsoDate(mondayOf(day))}',
+      );
+      await tap(tester, find.text('Lanjut'));
+      expect(find.text('Bagaimana habitmu?'), findsOneWidget);
+      expect(find.text('3 kali'), findsOneWidget);
+      // Hari Minggunya belum diisi, jadi belum ikut dihitung.
+      expect(find.text('5 dari 6 hari'), findsOneWidget);
+      expect(find.text('1 kali'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    }
+  });
+
+  testWidgets('layar lain muat di layar kecil dan huruf besar', (tester) async {
+    await seed(
+      'Merapikan kamar dan meja kerja sebelum tidur setiap malam',
+      HabitType.vow,
+      plus: [2, 3],
+    );
+    await seed('Begadang', HabitType.temptation, minus: [1]);
+    tasks
+      ..seed('Tugas dengan nama yang lumayan panjang sekali', day: day)
+      ..seed('Kemarin', day: addDays(day, -1));
+    for (final (size, text, locale) in [
+      (const Size(320, 640), 2.0, 'id'),
+      (const Size(360, 740), 1.0, 'en'),
+      (const Size(1000, 600), 1.5, 'en'),
+      (const Size(1000, 700), 2.0, 'id'),
+      (const Size(1920, 1080), 1.0, 'id'),
+    ]) {
+      for (final path in ['/hari-ini', '/rencana-hari']) {
+        await open(
+          tester,
+          size: size,
+          text: text,
+          locale: Locale(locale),
+          path: path,
+        );
+        expect(tester.takeException(), isNull, reason: '$size $path');
+      }
     }
   });
 }

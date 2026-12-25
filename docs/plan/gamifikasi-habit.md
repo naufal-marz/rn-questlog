@@ -1,6 +1,6 @@
 # Rencana Tahap 9: Gamifikasi dan Habit Tracker
 
-Status: **disetujui Ryal, 25 Desember 2026**, termasuk aturan tambahan. Langkah 9.0 sampai 9.4 sudah dikerjakan. Langkah 9.5 menunggu Ryal mencoba 9.4.
+Status: **disetujui Ryal, 25 Desember 2026**, termasuk aturan tambahan. Langkah 9.0 sampai 9.5 sudah dikerjakan. Langkah 9.6 menunggu Ryal mencoba 9.5.
 
 Aturan gamenya sudah disetujui dan ada di [fitur.md](../rancangan-aplikasi/fitur.md). Susunan layarnya ada di [daftar-layar.md](../rancangan-aplikasi/daftar-layar.md), gambarnya di `mockup-hi-fi/`. Dokumen ini hanya menjelaskan urutan pengerjaannya.
 
@@ -101,9 +101,9 @@ Satu langkah demi satu langkah. Tiap langkah dicoba dulu sebelum lanjut.
 | 9.2 Aturan game | Hitungan XP, level, Daily Quest, dan Api semangat, terpisah dari tampilan (`lib/game`) | Tiap aturan punya tes otomatis | 27 Des |
 | 9.3 XP di layar | XP saat tugas dicentang, baris level di Hari Ini, popup Naik Level (23), XP dan bonus di Review Minggu | XP bertambah dan bisa ditarik kembali, juga saat offline | 28 Des |
 | 9.4 Habit | Layar Habit (14), Tambah dan Ubah (15), Detail (16), streak, XP habit, isi kemarin | Tiga jenis habit bisa dibuat, dicatat, dan streak-nya benar | 29 Des |
-| 9.5 Habit di layar lain | Hari Ini, Rencanakan Hari Ini (termasuk Ikrar kemarin), rekap di Review Minggu | Catatan habit sama di semua layar | 30 Des |
+| 9.5 Habit di layar lain | Hari Ini (di web tiga bagian, dengan karakter besar), Rencanakan Hari Ini (termasuk Ikrar kemarin), rekap di Review Minggu | Catatan habit sama di semua layar | 30 Des |
 | 9.6 Karakter | Layar 17, Pilih Class (18), Tampilan (17-2), Akun dan Sinkronisasi (20) | Class memberi bonus 20% dan tema bisa diganti | 31 Des |
-| 9.7 Uji dan rilis | Tata letak web layar baru, uji di emulator, Chrome, HP asli, lalu staging | Ryal menyatakan lolos | 1 Jan |
+| 9.7 Uji dan rilis | Latar ikon aplikasi baru, tata letak web layar baru, uji di emulator, Chrome, HP asli, lalu staging | Ryal menyatakan lolos | 1 Jan |
 
 Target ini lebih awal dari [grandplan.md](grandplan.md) (2-3 Januari), supaya ada sisa waktu untuk uji teman sekitar 2 Januari dan uji penuh 4 Januari.
 

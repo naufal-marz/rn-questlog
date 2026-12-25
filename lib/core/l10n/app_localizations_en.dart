@@ -1801,4 +1801,84 @@ class AppLocalizationsEn extends AppLocalizations {
   String markSlip(String name) {
     return 'Log a slip: $name';
   }
+
+  @override
+  String get habitsTodayTitle => 'Today\'s habits';
+
+  @override
+  String habitsCount(int done, int total) {
+    return '$done of $total';
+  }
+
+  @override
+  String habitStreakInfo(String type, int count) {
+    return '$type · streak $count';
+  }
+
+  @override
+  String habitCleanInfo(String type, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'days',
+      one: 'day',
+    );
+    return '$type · $count clean $_temp0';
+  }
+
+  @override
+  String get startSmall => 'Start with one small habit.';
+
+  @override
+  String get noOtherTasks => 'No other tasks today.';
+
+  @override
+  String get orWord => 'or';
+
+  @override
+  String get vowsUnfilled => 'Unfilled vows';
+
+  @override
+  String get vowYesterday => 'Did you keep it yesterday?';
+
+  @override
+  String get vowsNote => 'Days before yesterday can no longer be filled in.';
+
+  @override
+  String get dontForgetHabits => 'Don\'t forget today\'s habits';
+
+  @override
+  String get habitRecapQuestion => 'How were your habits?';
+
+  @override
+  String habitRecapSubtitle(String range) {
+    return 'Recap of $range.';
+  }
+
+  @override
+  String timesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'times',
+      one: 'time',
+    );
+    return '$count $_temp0';
+  }
+
+  @override
+  String keptOfDays(int kept, int due) {
+    String _temp0 = intl.Intl.pluralLogic(
+      due,
+      locale: localeName,
+      other: 'days',
+      one: 'day',
+    );
+    return '$kept of $due $_temp0';
+  }
+
+  @override
+  String xpOfNext(int current, int needed) {
+    return '$current / $needed XP';
+  }
 }

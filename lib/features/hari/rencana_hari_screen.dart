@@ -10,6 +10,10 @@ import '../../core/time/dates.dart';
 import '../../core/widgets/relic_background.dart';
 import '../../core/widgets/relic_footer.dart';
 import '../../core/widgets/relic_steps.dart';
+import '../../game/habit_history.dart';
+import '../habit/habit.dart';
+import '../habit/habit_repository.dart';
+import '../habit/habit_today.dart';
 import '../minggu/review_repository.dart';
 import '../questline/questline_repository.dart';
 import '../questline/questline_view.dart';
@@ -54,6 +58,9 @@ class _RencanaHariScreenState extends ConsumerState<RencanaHariScreen> {
 
   final _verdicts = <String, Verdict>{};
 
+  /// Pilihan untuk Ikrar kemarin yang belum diisi.
+  final _marks = <String, HabitMark>{};
+
   /// Yang centangnya diubah di langkah kedua.
   final _changed = <String, bool>{};
 
@@ -71,8 +78,15 @@ class _RencanaHariScreenState extends ConsumerState<RencanaHariScreen> {
     _ => true,
   };
 
+  List<HabitHistory> _vows() =>
+      unfilledVows(ref.read(habitsProvider).value ?? const []);
+
+  /// Tidak ada tugas atau Ikrar kemarin yang perlu dibereskan.
+  bool _isSettled(List<Task> tasks) =>
+      yesterdayLeftovers(tasks, _today).isEmpty && _vows().isEmpty;
+
   int _stepFor(List<Task> tasks) {
-    final done = yesterdayLeftovers(tasks, _today).isEmpty;
+    final done = _isSettled(tasks);
     // Sisanya bisa habis selama layar ini terbuka, misalnya setelah dibereskan
     // di Review Minggu.
     if (_step == 1 && done && !_saving) _step = 2;
@@ -84,8 +98,10 @@ class _RencanaHariScreenState extends ConsumerState<RencanaHariScreen> {
 
   /// Memilih ulang langkahnya setelah unduhan selesai, selama pilihan di
   /// langkah kedua belum disentuh.
-  void _checkGuess(AsyncValue<List<Task>> tasks) {
-    if (!_guessed || !_downloaded || tasks.isLoading) return;
+  void _checkGuess(AsyncValue<Object?> tasks, AsyncValue<Object?> habits) {
+    if (!_guessed || !_downloaded || tasks.isLoading || habits.isLoading) {
+      return;
+    }
     _guessed = false;
     if (_step == 2 && _changed.isEmpty && !_saving) _step = null;
   }
@@ -133,7 +149,7 @@ class _RencanaHariScreenState extends ConsumerState<RencanaHariScreen> {
     switch (_step) {
       case 3:
         setState(() => _step = 2);
-      case 2 when yesterdayLeftovers(tasks, _today).isNotEmpty:
+      case 2 when !_isSettled(tasks):
         setState(() => _step = 1);
       case _:
         _close();
@@ -192,14 +208,32 @@ class _RencanaHariScreenState extends ConsumerState<RencanaHariScreen> {
     );
   }
 
+  Future<void> _fillVows() async {
+    final left = {for (final history in _vows()) history.habit.id};
+    if (!_marks.keys.any(left.contains)) return;
+    final repository = await ref.read(habitRepositoryProvider.future);
+    for (final MapEntry(key: id, value: mark) in _marks.entries) {
+      if (left.contains(id)) {
+        await repository.mark(id, addDays(_today, -1), mark);
+      }
+    }
+  }
+
   void _next(int step, List<Task> tasks) {
     void go(int next) => setState(() => _step = next);
     switch (step) {
       case 1:
-        _save((r) => _settle(r, tasks), () {
-          _verdicts.clear();
-          go(2);
-        });
+        _save(
+          (r) async {
+            await _settle(r, tasks);
+            await _fillVows();
+          },
+          () {
+            _verdicts.clear();
+            _marks.clear();
+            go(2);
+          },
+        );
       case 2:
         final days = <String, DateTime?>{};
         for (final task in _choices(tasks).all) {
@@ -225,10 +259,12 @@ class _RencanaHariScreenState extends ConsumerState<RencanaHariScreen> {
     final l10n = AppLocalizations.of(context);
     final today = ref.watch(currentDayProvider);
     final latest = ref.watch(tasksProvider);
-    _checkGuess(latest);
+    final habits = ref.watch(habitsProvider);
+    _checkGuess(latest, habits);
     // Setelah langkahnya terpilih, layar ini tidak kembali menunggu.
     final downloading = _downloading && _step == null;
-    final tasks = downloading || _step == null && latest.isLoading
+    final tasks =
+        downloading || _step == null && (latest.isLoading || habits.isLoading)
         ? null
         : latest.value;
     final quests = ref.watch(questlineViewsProvider);
@@ -249,9 +285,7 @@ class _RencanaHariScreenState extends ConsumerState<RencanaHariScreen> {
       _ => (l10n.focusQuestion, l10n.focusSubtitle),
     };
     final isFirst =
-        step == 1 ||
-        step == 2 &&
-            (tasks == null || yesterdayLeftovers(tasks, today).isEmpty);
+        step == 1 || step == 2 && (tasks == null || _isSettled(tasks));
 
     return PopScope(
       canPop: false,
@@ -286,6 +320,11 @@ class _RencanaHariScreenState extends ConsumerState<RencanaHariScreen> {
                         ? _verdicts.remove(task.id)
                         : _verdicts[task.id] = verdict,
                   ),
+                  vows: _vows(),
+                  marks: _marks,
+                  onMarked: (id, mark) => setState(
+                    () => mark == null ? _marks.remove(id) : _marks[id] = mark,
+                  ),
                 ),
               ),
               2 => SliverToBoxAdapter(
@@ -297,10 +336,15 @@ class _RencanaHariScreenState extends ConsumerState<RencanaHariScreen> {
                       setState(() => _changed[task.id] = picked),
                 ),
               ),
-              _ => FocusChoices(
-                choices: plan.focusChoices,
-                picked: _pickedFocus(plan),
-                onPicked: (picked) => setState(() => _focus = picked),
+              _ => SliverMainAxisGroup(
+                slivers: [
+                  FocusChoices(
+                    choices: plan.focusChoices,
+                    picked: _pickedFocus(plan),
+                    onPicked: (picked) => setState(() => _focus = picked),
+                  ),
+                  const SliverToBoxAdapter(child: HabitReminder()),
+                ],
               ),
             },
           ),

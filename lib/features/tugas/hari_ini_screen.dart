@@ -22,10 +22,15 @@ import '../../core/widgets/relic_medallion.dart';
 import '../../core/widgets/relic_page.dart';
 import '../../core/widgets/relic_panel.dart';
 import '../../core/widgets/relic_shapes.dart';
+import '../../core/widgets/sliver_min_extent.dart';
 import '../../core/widgets/sliver_reveal.dart';
 import '../../core/widgets/wide_header.dart';
+import '../../game/habit_history.dart';
 import '../cari/search_button.dart';
+import '../habit/habit_repository.dart';
+import '../habit/habit_today.dart';
 import '../hari/review_notice.dart';
+import '../karakter/character_view.dart';
 import '../karakter/level_row.dart';
 import 'focus_panel.dart';
 import 'quick_add_sheet.dart';
@@ -35,7 +40,28 @@ import 'task_row.dart';
 import 'today_board.dart';
 import 'today_plan.dart';
 
-/// Layar 04 Hari Ini. Habit ditambahkan di langkah 9.5.
+/// Ukuran Hari Ini versi komputer. Bingkai Tugas di tengah dan bingkai Habit
+/// di kanan mulai dan berakhir di garis yang sama.
+class _Measures {
+  _Measures(BuildContext context, {required bool notice}) {
+    focus = 220 * MediaQuery.textScalerOf(context).scale(1).clamp(1.0, 1.4);
+    // Di bawah bingkainya ada baris Selesai dan notifikasi review.
+    final room =
+        MediaQuery.sizeOf(context).height - RelicHeader.heightOf(context) - 14;
+    frame = max(240, room - focus - gap - 96 - (notice ? 56 : 0));
+  }
+
+  /// Tinggi Fokus dengan tiga tugas. Karakter di kanan setinggi ini juga.
+  late final double focus;
+
+  /// Tinggi bingkai Tugas dan Habit.
+  late final double frame;
+
+  static const gap = 18.0;
+}
+
+/// Layar 04 Hari Ini. Di komputer terbagi tiga: menu, tugas, lalu karakter
+/// dan habit. Hanya tugasnya yang digulir.
 class HariIniScreen extends ConsumerWidget {
   const HariIniScreen({super.key});
 
@@ -46,6 +72,14 @@ class HariIniScreen extends ConsumerWidget {
       if (next is AsyncData) ChangeTimer.stopAfterFrame();
     });
     void pickFocus() => context.push('/fokus');
+    final notice = ref.watch(reviewNoticeProvider);
+    final measures = wideLayout(context)
+        ? _Measures(context, notice: notice)
+        : null;
+    final habits = habitsShownOn(
+      ref.watch(habitsProvider).value ?? const [],
+      ref.watch(currentDayProvider),
+    );
 
     return RelicPage(
       tab: 0,
@@ -62,6 +96,21 @@ class HariIniScreen extends ConsumerWidget {
             onPressed: () => context.push('/cari'),
           ),
         ],
+        aside: measures == null
+            ? null
+            : Column(
+                children: [
+                  const SizedBox(height: 6), // sejajar dengan Fokus
+                  SizedBox(
+                    height: measures.focus + _Measures.gap,
+                    child: const Padding(
+                      padding: EdgeInsets.only(bottom: 14),
+                      child: Center(child: CharacterView()),
+                    ),
+                  ),
+                  HabitsTodayPanel(height: measures.frame),
+                ],
+              ),
       ),
       shrinks: phoneDesign,
       title: l10n.tabToday,
@@ -77,22 +126,29 @@ class HariIniScreen extends ConsumerWidget {
               onPressed: () => context.push('/rencana-hari'),
             ),
       trailing: const SearchButton(),
-      floating: ref.watch(reviewNoticeProvider) ? const ReviewNotice() : null,
+      floating: notice ? const ReviewNotice() : null,
       slivers: [
-        const SliverToBoxAdapter(child: LevelRow()),
+        if (measures == null) const SliverToBoxAdapter(child: LevelRow()),
         TasksLoading(
           builder: (plan, _) => TodayBoard(
             plan: plan,
             builder: (_, board) => SliverMainAxisGroup(
               slivers: [
                 SliverToBoxAdapter(
-                  child: _TopPanel(board: board, onPickFocus: pickFocus),
+                  child: _TopPanel(
+                    board: board,
+                    onPickFocus: pickFocus,
+                    measures: measures,
+                  ),
                 ),
                 _FoldingPanel(
-                  gap: 18,
-                  open:
-                      board[TodayPart.overdue].staying > 0 ||
-                      board[TodayPart.others].staying > 0,
+                  gap: _Measures.gap,
+                  minHeight: measures?.frame ?? 0,
+                  open: measures != null
+                      ? !board.isEmpty
+                      : board[TodayPart.overdue].staying > 0 ||
+                            board[TodayPart.others].staying > 0 ||
+                            habits.isNotEmpty,
                   sliver: SliverMainAxisGroup(
                     slivers: [
                       _Section(
@@ -106,6 +162,13 @@ class HariIniScreen extends ConsumerWidget {
                         title: l10n.otherTasksTitle,
                         rows: board[TodayPart.others],
                       ),
+                      if (measures == null)
+                        SliverToBoxAdapter(child: HabitsTodaySection(habits))
+                      else if (board[TodayPart.overdue].isEmpty &&
+                          board[TodayPart.others].isEmpty)
+                        SliverToBoxAdapter(
+                          child: _NothingElse(height: measures.frame - 20),
+                        ),
                     ],
                   ),
                 ),
@@ -122,10 +185,17 @@ class HariIniScreen extends ConsumerWidget {
 /// Panel Fokus, atau ajakan saat tidak ada yang perlu dikerjakan. Keduanya
 /// berganti dengan halus.
 class _TopPanel extends StatelessWidget {
-  const _TopPanel({required this.board, required this.onPickFocus});
+  const _TopPanel({
+    required this.board,
+    required this.onPickFocus,
+    required this.measures,
+  });
 
   final Board board;
   final VoidCallback onPickFocus;
+
+  /// Hanya di komputer.
+  final _Measures? measures;
 
   @override
   Widget build(BuildContext context) {
@@ -151,8 +221,18 @@ class _TopPanel extends StatelessWidget {
           ],
         ),
         child: board.isEmpty
-            ? _EmptyToday(hasDone: board[TodayPart.done].isNotEmpty)
-            : FocusPanel(rows: board[TodayPart.focus], onPick: onPickFocus),
+            ? _EmptyToday(
+                hasDone: board[TodayPart.done].isNotEmpty,
+                height: switch (measures) {
+                  null => null,
+                  final m => m.focus + _Measures.gap + m.frame,
+                },
+              )
+            : FocusPanel(
+                rows: board[TodayPart.focus],
+                onPick: onPickFocus,
+                minHeight: measures?.focus ?? 0,
+              ),
       ),
     );
   }
@@ -163,6 +243,7 @@ class _FoldingPanel extends StatelessWidget {
   const _FoldingPanel({
     required this.open,
     required this.gap,
+    required this.minHeight,
     required this.sliver,
   });
 
@@ -170,6 +251,9 @@ class _FoldingPanel extends StatelessWidget {
 
   /// Jarak ke bagian di atasnya.
   final double gap;
+
+  /// Tinggi panelnya kalau isinya sedikit.
+  final double minHeight;
 
   final Widget sliver;
 
@@ -188,9 +272,30 @@ class _FoldingPanel extends StatelessWidget {
             open: t,
             // Barisnya selebar panel, supaya merah saat digeser sampai tepi.
             padding: const EdgeInsets.only(top: 8, bottom: 12),
-            sliver: sliver,
+            sliver: SliverMinExtent(
+              extent: max(0, minHeight - 20) * t,
+              sliver: sliver,
+            ),
           ),
       ],
+    ),
+  );
+}
+
+/// Isi bingkai Tugas versi komputer saat semuanya ada di Fokus.
+class _NothingElse extends StatelessWidget {
+  const _NothingElse({required this.height});
+
+  final double height;
+
+  @override
+  Widget build(BuildContext context) => SizedBox(
+    height: height,
+    child: Center(
+      child: Text(
+        AppLocalizations.of(context).noOtherTasks,
+        style: TextStyle(color: context.relic.textSecondary, fontSize: 15),
+      ),
     ),
   );
 }
@@ -408,82 +513,128 @@ class _DoneSectionState extends State<_DoneSection> {
 
 /// Layar 04-2, saat tidak ada yang perlu dikerjakan.
 class _EmptyToday extends StatelessWidget {
-  const _EmptyToday({required this.hasDone});
+  const _EmptyToday({required this.hasDone, required this.height});
 
   final bool hasDone;
+
+  /// Mengisi bagian tengah di komputer. Kosong di HP.
+  final double? height;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final c = context.relic;
+    final wide = height != null;
+    final plan = RelicButton(
+      label: l10n.planToday,
+      oneLine: wide,
+      onPressed: () => context.push('/rencana-hari'),
+    );
+    final board = RelicButton(
+      label: l10n.questBoardFrom,
+      primary: false,
+      oneLine: wide,
+      onPressed: () => context.push('/papan-quest'),
+    );
     return RelicPanel(
       padding: const EdgeInsets.fromLTRB(22, 26, 22, 30),
-      child: Column(
-        children: [
-          RelicMedallion(
-            icon: hasDone ? Icons.done_all : Icons.wb_sunny_outlined,
-            size: 100,
-            color: c.accent,
-          ),
-          const SizedBox(height: 18),
-          Text(
-            hasDone ? l10n.allDoneTitle : l10n.emptyTodayTitle,
-            textAlign: TextAlign.center,
-            style: TextStyle(
-              fontFamily: titleFont,
-              color: c.goldTitle,
-              fontSize: 21,
-              height: 1.3,
-              fontWeight: FontWeight.w700,
-            ),
-          ),
-          const SizedBox(height: 18),
-          // Terlihat seperti isian, tetapi membuka Tambah Cepat.
-          Semantics(
-            button: true,
-            child: Material(
-              color: c.background,
-              shape: cutCorners(12, color: c.gold, width: 1.4),
-              clipBehavior: Clip.antiAlias,
-              child: InkWell(
-                onTap: () => showQuickAddSheet(context),
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 16,
-                    vertical: 13,
-                  ),
-                  child: Row(
-                    children: [
-                      Expanded(
-                        child: Text(
-                          l10n.emptyTodayHint,
-                          style: TextStyle(
-                            color: c.textSecondary,
-                            fontSize: 16,
-                          ),
-                        ),
+      child: Container(
+        constraints: BoxConstraints(minHeight: max(0, (height ?? 0) - 56)),
+        alignment: wide ? Alignment.center : null,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 580),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              RelicMedallion(
+                icon: hasDone ? Icons.done_all : Icons.wb_sunny_outlined,
+                size: 100,
+                color: c.accent,
+              ),
+              const SizedBox(height: 18),
+              Text(
+                hasDone ? l10n.allDoneTitle : l10n.emptyTodayTitle,
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  fontFamily: titleFont,
+                  color: c.goldTitle,
+                  fontSize: 21,
+                  height: 1.3,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+              const SizedBox(height: 18),
+              // Terlihat seperti isian, tetapi membuka Tambah Cepat.
+              Semantics(
+                button: true,
+                child: Material(
+                  color: c.background,
+                  shape: cutCorners(12, color: c.gold, width: 1.4),
+                  clipBehavior: Clip.antiAlias,
+                  child: InkWell(
+                    onTap: () => showQuickAddSheet(context),
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 16,
+                        vertical: 13,
                       ),
-                      Icon(Icons.arrow_upward, color: c.goldTitle, size: 22),
-                    ],
+                      child: Row(
+                        children: [
+                          Expanded(
+                            child: Text(
+                              l10n.emptyTodayHint,
+                              style: TextStyle(
+                                color: c.textSecondary,
+                                fontSize: 16,
+                              ),
+                            ),
+                          ),
+                          Icon(
+                            Icons.arrow_upward,
+                            color: c.goldTitle,
+                            size: 22,
+                          ),
+                        ],
+                      ),
+                    ),
                   ),
                 ),
               ),
-            ),
+              if (wide && !hasDone) ...[
+                Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 18),
+                  child: Row(
+                    children: [
+                      Expanded(child: Divider(color: c.goldPale)),
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 16),
+                        child: Text(
+                          l10n.orWord,
+                          style: TextStyle(
+                            color: c.textSecondary,
+                            fontSize: 14,
+                          ),
+                        ),
+                      ),
+                      Expanded(child: Divider(color: c.goldPale)),
+                    ],
+                  ),
+                ),
+                Row(
+                  children: [
+                    Expanded(child: plan),
+                    const SizedBox(width: 10),
+                    Expanded(child: board),
+                  ],
+                ),
+              ] else ...[
+                if (!hasDone) ...[const SizedBox(height: 14), plan],
+                const SizedBox(height: 10),
+                board,
+              ],
+            ],
           ),
-          if (!hasDone) ...[
-            const SizedBox(height: 14),
-            RelicButton(
-              label: l10n.planToday,
-              onPressed: () => context.push('/rencana-hari'),
-            ),
-          ],
-          const SizedBox(height: 10),
-          RelicButton(
-            label: l10n.questBoardFrom,
-            primary: false,
-            onPressed: () => context.push('/papan-quest'),
-          ),
-        ],
+        ),
       ),
     );
   }

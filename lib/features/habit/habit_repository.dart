@@ -170,17 +170,29 @@ final habitRepositoryProvider = FutureProvider<HabitRepository>((ref) async {
   return HabitRepository(service.db, userId!);
 }, retry: (_, _) => null);
 
+/// Unduhan pertama bisa dinyatakan selesai sesaat sebelum daftarnya ikut
+/// diperbarui. Dengan dibaca ulang, daftar lama tidak dikira sudah lengkap.
+void _rereadAfterDownload(Ref ref) =>
+    ref.listen(syncStateProvider, (old, next) {
+      if (old?.value?.loaded == false && (next.value?.loaded ?? false)) {
+        ref.invalidateSelf();
+      }
+    });
+
 final _habitsProvider = StreamProvider.autoDispose<List<Habit>>((ref) async* {
+  _rereadAfterDownload(ref);
   final repository = await ref.watch(habitRepositoryProvider.future);
   yield* repository.watchHabits();
 }, retry: (_, _) => null);
 
 final _marksProvider = StreamProvider.autoDispose<HabitMarks>((ref) async* {
+  _rereadAfterDownload(ref);
   final repository = await ref.watch(habitRepositoryProvider.future);
   yield* repository.watchMarks();
 }, retry: (_, _) => null);
 
 final _openedProvider = StreamProvider.autoDispose<Set<DateTime>>((ref) async* {
+  _rereadAfterDownload(ref);
   final repository = await ref.watch(habitRepositoryProvider.future);
   yield* repository.watchOpened();
 }, retry: (_, _) => null);

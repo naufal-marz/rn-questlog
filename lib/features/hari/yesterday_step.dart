@@ -9,6 +9,10 @@ import '../../core/widgets/relic_button.dart';
 import '../../core/widgets/relic_options.dart';
 import '../../core/widgets/relic_panel.dart';
 import '../../core/widgets/task_and_choices.dart';
+import '../../core/widgets/two_columns.dart';
+import '../../game/habit_history.dart';
+import '../habit/habit.dart';
+import '../habit/habit_today.dart';
 import '../kategori/category_repository.dart';
 import '../tugas/task.dart';
 import '../tugas/task_labels.dart';
@@ -32,11 +36,19 @@ class YesterdayStep extends ConsumerWidget {
     required this.tasks,
     required this.verdicts,
     required this.onChanged,
+    required this.vows,
+    required this.marks,
+    required this.onMarked,
   });
 
   final List<Task> tasks;
   final Map<String, Verdict> verdicts;
   final void Function(Task task, Verdict? verdict) onChanged;
+
+  /// Ikrar kemarin yang belum diisi, dan pilihan sementaranya.
+  final List<HabitHistory> vows;
+  final Map<String, HabitMark> marks;
+  final void Function(String id, HabitMark? mark) onMarked;
 
   Future<void> _move(BuildContext context, Task task, DateTime today) async {
     final l10n = AppLocalizations.of(context);
@@ -71,58 +83,71 @@ class YesterdayStep extends ConsumerWidget {
     final today = ref.watch(currentDayProvider);
     final categories = ref.watch(categoriesProvider).value ?? const [];
 
+    final note = TextStyle(color: c.textSecondary, fontSize: 13.5);
+    final work = tasks.isEmpty
+        ? null
+        : RelicPanel(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                const SizedBox(height: 4),
+                RelicSectionTitle(
+                  l10n.unfinishedTasks,
+                  info: '${tasks.length}',
+                ),
+                for (final (i, task) in tasks.indexed) ...[
+                  if (i > 0) Divider(height: 1, color: c.divider),
+                  const SizedBox(height: 14),
+                  TaskAndChoices(
+                    about: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          task.title,
+                          style: TextStyle(
+                            color: c.text,
+                            fontSize: 15.5,
+                            height: 1.25,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                        Text(
+                          taskInfo(
+                            task,
+                            today: today,
+                            categories: categories,
+                            l10n: l10n,
+                          ),
+                          style: TextStyle(
+                            color: c.textSecondary,
+                            fontSize: 13,
+                            height: 1.25,
+                          ),
+                        ),
+                      ],
+                    ),
+                    choices: _choices(context, task, today),
+                  ),
+                  const SizedBox(height: 6),
+                ],
+              ],
+            ),
+          );
+    final habits = vows.isEmpty
+        ? null
+        : UnfilledVows(vows: vows, marks: marks, onChanged: onMarked);
+
     return Column(
       children: [
-        RelicPanel(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              const SizedBox(height: 4),
-              RelicSectionTitle(l10n.unfinishedTasks, info: '${tasks.length}'),
-              for (final (i, task) in tasks.indexed) ...[
-                if (i > 0) Divider(height: 1, color: c.divider),
-                const SizedBox(height: 14),
-                TaskAndChoices(
-                  about: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        task.title,
-                        style: TextStyle(
-                          color: c.text,
-                          fontSize: 15.5,
-                          height: 1.25,
-                          fontWeight: FontWeight.w700,
-                        ),
-                      ),
-                      Text(
-                        taskInfo(
-                          task,
-                          today: today,
-                          categories: categories,
-                          l10n: l10n,
-                        ),
-                        style: TextStyle(
-                          color: c.textSecondary,
-                          fontSize: 13,
-                          height: 1.25,
-                        ),
-                      ),
-                    ],
-                  ),
-                  choices: _choices(context, task, today),
-                ),
-                const SizedBox(height: 6),
-              ],
-            ],
-          ),
-        ),
+        if ((work, habits) case (final work?, final habits?))
+          TwoColumns(left: work, right: habits)
+        else
+          ?(work ?? habits),
         const SizedBox(height: 14),
-        Text(
-          l10n.undecidedNote,
-          textAlign: TextAlign.center,
-          style: TextStyle(color: c.textSecondary, fontSize: 13.5),
-        ),
+        if (work != null)
+          Text(l10n.undecidedNote, textAlign: TextAlign.center, style: note),
+        if (habits != null)
+          Text(l10n.vowsNote, textAlign: TextAlign.center, style: note),
       ],
     );
   }

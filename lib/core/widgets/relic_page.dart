@@ -85,6 +85,10 @@ class RelicPage extends ConsumerStatefulWidget {
   /// Lebar isi dibatasi supaya tetap nyaman dibaca di web.
   static const maxWidth = 640.0;
 
+  /// Halaman tempat [context] berada punya kolom tetap di kanan.
+  static bool hasAside(BuildContext context) =>
+      context.findAncestorWidgetOfExactType<RelicPage>()?.wide.aside != null;
+
   @override
   ConsumerState<RelicPage> createState() => _RelicPageState();
 }

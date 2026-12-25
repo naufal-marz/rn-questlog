@@ -108,6 +108,26 @@ class HabitHistory {
     return day;
   }
 
+  /// Banyaknya hari di minggu [monday] yang tercapai, dan yang dijadwalkan
+  /// sampai hari ini. Hari ini yang belum diisi tidak ikut. Untuk Godaan,
+  /// [count] adalah berapa kali terlanjur. Kosong kalau habitnya belum ada.
+  ({int count, int due})? recap(DateTime monday) {
+    if (habit.start.isAfter(addDays(monday, 6))) return null;
+    var count = 0;
+    var due = 0;
+    for (var i = 0; i < 7; i++) {
+      final day = addDays(monday, i);
+      final state = on(day);
+      if (habit.type == HabitType.temptation) {
+        if (state == HabitDay.missed) count++;
+      } else if (state == HabitDay.kept) {
+        count++;
+      }
+      if (state != HabitDay.off && state != HabitDay.open) due++;
+    }
+    return (count: count, due: due);
+  }
+
   /// Bonus hanya ditambah atau ditarik sejak hari ini, supaya mengganti jadwal
   /// tidak mengubah XP yang sudah lama didapat. Hari bersih Godaan baru pasti
   /// saat aplikasinya dibuka lagi, jadi hari terakhir dibuka ikut diperiksa.
@@ -135,6 +155,25 @@ class HabitHistory {
   }
   return (kept: kept, due: due);
 }
+
+/// Yang tampil di Hari Ini, berurutan menurut tipenya. Ikrar di luar jadwal
+/// hanya tampil kalau tetap dicatat.
+List<HabitHistory> habitsShownOn(Iterable<HabitHistory> habits, DateTime day) =>
+    [
+      for (final type in HabitType.values)
+        for (final history in habits)
+          if (history.habit.type == type &&
+              (history.isDue(day) || history.marks.containsKey(day)))
+            history,
+    ];
+
+/// Ikrar kemarin yang belum diisi, jadi streaknya terancam putus malam ini.
+List<HabitHistory> unfilledVows(Iterable<HabitHistory> habits) => [
+  for (final history in habits)
+    if (history.habit.type == HabitType.vow &&
+        history.on(history.yesterday) == HabitDay.pending)
+      history,
+];
 
 /// Semua habit hari itu tercapai.
 bool allKeptOn(Iterable<HabitHistory> habits, DateTime day) {

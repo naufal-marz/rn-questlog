@@ -29,10 +29,13 @@ class ClassBadge extends StatelessWidget {
 
 /// Lambang class tanpa bingkai. Novice, yaitu tanpa class, berupa tunas.
 class ClassSymbol extends StatelessWidget {
-  const ClassSymbol(this.questClass, {super.key, this.size = 20});
+  const ClassSymbol(this.questClass, {super.key, this.size = 20, this.color});
 
   final QuestClass? questClass;
   final double size;
+
+  /// Biru kalau kosong. Tunas selalu biru.
+  final Color? color;
 
   @override
   Widget build(BuildContext context) {
@@ -44,10 +47,11 @@ class ClassSymbol extends StatelessWidget {
       // Pedang dan tunas tidak ada di ikon bawaan Flutter.
       QuestClass.warrior || null => null,
     };
-    if (icon != null) return Icon(icon, size: size, color: c.accent);
+    final color = this.color ?? c.accent;
+    if (icon != null) return Icon(icon, size: size, color: color);
     return CustomPaint(
       size: Size.square(size),
-      painter: questClass == null ? _SproutPainter(c) : _SwordPainter(c.accent),
+      painter: questClass == null ? _SproutPainter(c) : _SwordPainter(color),
     );
   }
 }

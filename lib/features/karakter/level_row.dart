@@ -4,7 +4,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/device/phone_design.dart';
-import '../../core/device/wide_layout.dart';
 import '../../core/l10n/app_localizations.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/theme/relic_colors.dart';
@@ -15,7 +14,8 @@ import 'xp_repository.dart';
 /// Baris ringkas di atas Hari Ini: Api semangat, level dan class dengan garis
 /// XP, lalu Daily Quest. Warnanya lembut supaya tugasnya lebih menonjol.
 ///
-/// Di HP memudar saat layarnya mulai digulir.
+/// Di HP memudar saat layarnya mulai digulir. Di komputer digantikan karakter
+/// besar di kolom kanan.
 class LevelRow extends ConsumerWidget {
   const LevelRow({super.key});
 
@@ -24,7 +24,6 @@ class LevelRow extends ConsumerWidget {
     final l10n = AppLocalizations.of(context);
     final c = context.relic;
     final game = ref.watch(gameStateProvider);
-    final wide = wideLayout(context);
     final streak = game?.streak ?? 0;
     final level = game?.level.level ?? 1;
     final done = math.min(game?.doneToday ?? 0, dailyQuestGoal);
@@ -36,7 +35,7 @@ class LevelRow extends ConsumerWidget {
           final scale = MediaQuery.textScalerOf(context).scale(1);
           return Center(
             child: ConstrainedBox(
-              constraints: BoxConstraints(maxWidth: (wide ? 540 : 300) * scale),
+              constraints: BoxConstraints(maxWidth: 300 * scale),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
@@ -63,9 +62,7 @@ class LevelRow extends ConsumerWidget {
                           const SizedBox(width: 9),
                           Flexible(
                             child: ConstrainedBox(
-                              constraints: BoxConstraints(
-                                maxWidth: (wide ? 124 : 86) * scale,
-                              ),
+                              constraints: BoxConstraints(maxWidth: 86 * scale),
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 mainAxisSize: MainAxisSize.min,

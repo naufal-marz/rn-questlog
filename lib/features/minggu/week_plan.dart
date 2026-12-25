@@ -135,22 +135,34 @@ List<Task> focusChoices(List<Task> tasks, DateTime monday) {
   );
 }
 
-/// Hari pertama Review Minggu bisa dipakai, yaitu hari ke-7 setelah akun dibuat.
-/// Sebelum itu belum ada seminggu yang bisa ditinjau. `null` kalau tanggal
-/// daftarnya tidak diketahui.
-DateTime? reviewOpensOn(DateTime? signedUp) =>
-    signedUp == null ? null : addDays(dateOnly(signedUp), 7);
+/// Hari review pertama akun yang dibuat pada [signedUp], yaitu hari Minggu di
+/// minggu pendaftarannya. Yang mendaftar di hari Minggu mulai minggu depannya,
+/// karena belum ada yang bisa ditinjau. `null` kalau tanggalnya tidak diketahui.
+DateTime? firstReviewOn(DateTime? signedUp) => signedUp == null
+    ? null
+    : addDays(
+        dateOnly(signedUp),
+        signedUp.weekday == DateTime.sunday ? 7 : 7 - signedUp.weekday,
+      );
 
-bool reviewLocked(DateTime? signedUp, DateTime today) =>
-    reviewOpensOn(signedUp)?.isAfter(today) ?? false;
+/// Minggu yang bisa direview hari ini. Di hari Minggu, minggu yang sedang
+/// berjalan. Di hari lain, minggu lalu, sampai digantikan hari Minggu nanti.
+DateTime reviewedWeek(DateTime today) => today.weekday == DateTime.sunday
+    ? mondayOf(today)
+    : addDays(mondayOf(today), -7);
 
-/// Minggu yang direview dari minggu [viewed]. Setiap Senin, yang direview
-/// adalah minggu lalu. `null` kalau minggunya belum dijalani, atau sudah lewat.
+/// Minggu yang dibuka tombol Review saat melihat minggu [viewed]. `null` kalau
+/// tombolnya tidak ada: minggu yang belum dijalani, atau yang sudah tergantikan.
 DateTime? reviewWeekFor(DateTime viewed, DateTime today) {
-  final thisWeek = mondayOf(today);
-  final lastWeek = addDays(thisWeek, -7);
-  if (today.weekday == DateTime.monday) {
-    return viewed == thisWeek || viewed == lastWeek ? lastWeek : null;
-  }
-  return viewed == thisWeek ? thisWeek : null;
+  final target = reviewedWeek(today);
+  return viewed == mondayOf(today) || viewed == target ? target : null;
 }
+
+/// Yang perlu diputuskan saat mereview minggu [monday]: semua yang direncanakan
+/// sampai akhir minggu itu dan belum selesai. Selama masih hari Minggu, tugas
+/// untuk hari itu belum ikut, karena masih bisa dikerjakan.
+List<Task> pendingInReview(List<Task> tasks, DateTime monday, DateTime today) =>
+    [
+      for (final task in leftoversBefore(tasks, addDays(monday, 7)))
+        if (task.plannedDate != today) task,
+    ];

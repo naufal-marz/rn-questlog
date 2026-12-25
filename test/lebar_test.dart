@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:rn_questlog/app.dart';
 import 'package:rn_questlog/core/widgets/relic_button.dart';
+import 'package:rn_questlog/features/minggu/review_repository.dart';
 import 'package:rn_questlog/features/tugas/highlighted_task.dart';
 import 'package:rn_questlog/core/device/device_preferences.dart';
 import 'package:rn_questlog/core/device/phone_design.dart';
@@ -22,6 +23,7 @@ import 'package:rn_questlog/features/tugas/task_repository.dart';
 
 import 'fake_auth.dart';
 import 'fake_questlines.dart';
+import 'fake_reviews.dart';
 import 'fake_sync.dart';
 import 'fake_tasks.dart';
 
@@ -38,10 +40,14 @@ class _FixedDay extends CurrentDay {
 void main() {
   final monday = mondayOf(today());
   final wednesday = addDays(monday, 2);
+  late FakeReviews reviews;
   late FakeTasks tasks;
   late GoRouter router;
 
-  setUp(() => tasks = FakeTasks());
+  setUp(() {
+    reviews = FakeReviews();
+    tasks = FakeTasks();
+  });
 
   Future<void> open(
     WidgetTester tester, {
@@ -72,6 +78,7 @@ void main() {
           authRepositoryProvider.overrideWithValue(FakeAuth(isSignedIn: true)),
           syncServiceProvider.overrideWith((ref) => FakeSync()),
           taskRepositoryProvider.overrideWith((ref) => tasks),
+          reviewRepositoryProvider.overrideWith((ref) => reviews),
           questlineRepositoryProvider.overrideWith((ref) => quests),
           categoriesProvider.overrideWith(
             (ref) => Stream.value(const [

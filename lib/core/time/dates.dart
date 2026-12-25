@@ -32,6 +32,10 @@ String shortDate(DateTime day, String locale) => DateFormat(
   locale,
 ).format(day);
 
+/// Misalnya "Minggu, 27 Desember".
+String longDay(DateTime day, String locale) =>
+    DateFormat.MMMMEEEEd(locale).format(day);
+
 /// Rentang tujuh hari sejak [monday], misalnya "21 – 27 Desember" atau
 /// "28 Des – 3 Jan".
 String weekRange(DateTime monday, String locale) {

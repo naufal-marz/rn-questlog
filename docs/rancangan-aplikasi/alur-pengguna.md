@@ -128,7 +128,7 @@ Untuk melengkapi tugas, ketuk tugasnya dan buka Detail Tugas (22). Di sana tugas
 
 **Tujuan:** menutup minggu tanpa tugas yang tercecer.
 
-1. Mulai Sabtu, tombol Review Minggu ditonjolkan di Minggu (8), dan ada ajakan kecil di Hari Ini (4).
+1. Di hari Minggu, tombol Review ditonjolkan di Minggu (8), dan ada ajakan kecil di Hari Ini (4).
 2. Lihat yang selesai.
 3. Putuskan yang tertunda: jadwalkan ulang, simpan, atau hapus.
 4. Lihat rekap habit dan terima bonus XP.
@@ -136,7 +136,7 @@ Untuk melengkapi tugas, ketuk tugasnya dan buka Detail Tugas (22). Di sana tugas
 
 Yang tertunda sudah dibereskan di sini, jadi pertanyaan yang sama tidak muncul lagi di Rencanakan Minggu.
 
-**Kalau minggu lalu terlewat:** review masih bisa diisi sampai hari Senin. Tidak ada hukuman.
+**Kalau minggu lalu terlewat:** ajakannya muncul lagi di hari Senin, dan review masih bisa diisi sampai Sabtu lewat tombol di Weekly. Tidak ada hukuman.
 
 ## Alur 7: Memecah questline
 

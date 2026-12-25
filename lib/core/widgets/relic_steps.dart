@@ -186,13 +186,15 @@ class _Question extends StatelessWidget {
       padding: const EdgeInsets.only(bottom: 18),
       child: Column(
         children: [
-          Semantics(
-            label: AppLocalizations.of(context).stepOf(step, total),
-            child: CustomPaint(
-              size: Size(38 + 66.0 * (total - 1), 40),
-              painter: _StepsPainter(c, step, total),
+          // Kalau hanya satu halaman, tidak ada langkah yang perlu ditunjukkan.
+          if (total > 1)
+            Semantics(
+              label: AppLocalizations.of(context).stepOf(step, total),
+              child: CustomPaint(
+                size: Size(38 + 66.0 * (total - 1), 40),
+                painter: _StepsPainter(c, step, total),
+              ),
             ),
-          ),
           const SizedBox(height: 8),
           Semantics(
             header: true,

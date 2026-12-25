@@ -27,21 +27,37 @@ Permintaan Ryal, 25 Desember 2026. Dikerjakan paling dulu (langkah 9.0).
 - Sisa dari minggu lalu tidak lagi ikut tampil di sini. Itu dibereskan lewat Review Minggu atau langkah pertama Rencanakan Minggu.
 - Daftar pilihan di Rencanakan Minggu dan Rencanakan Hari Ini **tidak diubah**, karena di sana pengguna memang sedang memilih tugas.
 
-### R3. Review Minggu baru terbuka setelah 7 hari
+### R3. Review Minggu dilakukan di hari Minggu
 
-- **Sekarang:** akun baru sudah bisa menekan Review.
-- **Menjadi:** Review terbuka mulai hari ke-7 setelah akun dibuat. Misalnya daftar 1 Januari, Review terbuka 8 Januari.
-- Sebelum itu tombolnya redup dengan tulisan "Review terbuka mulai (tanggal)". Rencanakan Minggu tetap bisa dipakai.
-- Ajakan review di Hari Ini (Sabtu dan Minggu) tidak muncul, dan kartu hari Senin langsung mengajak membuat rencana.
-- **Perlu diperhatikan saat penilaian:** akun yang baru dibuat dosen tidak bisa mencoba Review. Sediakan akun demo yang umurnya sudah lebih dari seminggu.
+Aturan ini disetujui Ryal pada 25 Desember 2026, dan menggantikan aturan "terbuka setelah 7 hari" serta ajakan di hari Sabtu.
 
-**Kapan ajakan mingguan muncul** (sudah jalan sejak tahap 8):
+- Yang dinilai adalah satu minggu utuh, dari Senin sampai Minggu.
+- Tombol Review di Weekly selalu bisa ditekan. Di hari Minggu isinya review minggu ini. Dari Senin sampai Sabtu isinya review minggu lalu, sampai tergantikan di hari Minggu berikutnya.
+- Minggu yang sudah direview hanya menampilkan ringkasannya saat dibuka lagi.
+- Bonus 50 XP didapat sekali untuk tiap minggu, dan masih bisa diambil sampai Sabtu.
+
+**Kapan ajakan mingguan muncul:**
 
 | Hari | Tempat | Isi |
 | --- | --- | --- |
-| Sabtu dan Minggu | Hari Ini | Ajakan menutup minggu (Review, lalu rencana minggu depan). Hilang setelah minggu depan punya fokus atau ditutup dengan X |
-| Senin | Rencanakan Hari Ini | Kartu ajakan, selama minggu ini belum punya fokus. Menuju Review dulu kalau minggu lalu masih menyisakan tugas |
+| Minggu | Hari Ini | Ajakan review. Hilang setelah minggu ini direview, atau ditutup dengan X |
+| Senin | Rencanakan Hari Ini | Ajakan review minggu lalu kalau belum dilakukan. Kalau sudah, ajakan merencanakan minggu ini selama belum punya fokus |
 | Selasa sampai Minggu | Rencanakan Hari Ini | Cukup tautan "Rencanakan minggu dulu", selama belum punya fokus |
+
+**Pengguna baru:**
+
+- Daftar Senin sampai Sabtu: review pertamanya di hari Minggu itu juga, dengan data sejak ia mendaftar.
+- Daftar di hari Minggu: review pertamanya di hari Minggu berikutnya. Hari Senin besoknya ia hanya diajak merencanakan.
+- Sebelum review pertama, tombolnya redup dengan tulisan "Review pertamamu hari Minggu, 27 Desember" (tanggalnya menyesuaikan).
+- **Saat penilaian:** akun yang baru dibuat dosen belum tentu bisa mencoba Review. Sediakan akun demo yang sudah melewati satu hari Minggu.
+
+**Kalau review dilakukan Minggu pagi:**
+
+- Tugas untuk hari Minggu itu tidak ditanyakan sebagai "belum selesai", karena masih bisa dikerjakan.
+- Tugas yang selesai sore atau malamnya tetap dihitung. Di layarnya tertulis "Tugas yang kamu selesaikan sampai malam ini tetap dihitung."
+- Kalau ada tugas yang selesai setelah review, hari Senin muncul satu baris hasil akhirnya, misalnya "Minggu lalu: 14 tugas selesai".
+
+**Supaya tidak dobel:** tanda "sudah direview" disimpan sebagai baris bonus di `xp_events`. ID-nya dibentuk dari akun dan tanggal Senin minggunya, jadi HP dan web yang sama-sama offline tetap menghasilkan satu catatan.
 
 ### R4. Tarik dan lepas tugas di Weekly versi HP
 
@@ -63,6 +79,7 @@ Permintaan Ryal, 25 Desember 2026. Dikerjakan paling dulu (langkah 9.0).
 - **Sekarang:** keduanya masih ikon bawaan Flutter.
 - **Menjadi:** memakai ikon yang sudah dibuat di `mockup-hi-fi/ikon-aplikasi/` ([logo.md](../rancangan-aplikasi/logo.md)).
 - Android: ikon adaptif (depan, belakang, dan monokrom) untuk berbagai bentuk ikon HP.
+- Ikon tab browser diberi latar gading dan bingkai emas, supaya tetap terlihat di tab gelap (permintaan Ryal, 25 Desember 2026).
 - Web: ikon tab browser, ikon saat dipasang di layar utama, dan ikon Apple.
 - Animasi splash screen tetap di tahap 10.
 

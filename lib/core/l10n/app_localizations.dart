@@ -1151,7 +1151,7 @@ abstract class AppLocalizations {
   /// No description provided for @reviewNoneSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Week of {range}. That\'s fine, start fresh next week.'**
+  /// **'Week of {range}. That\'s fine, let\'s start fresh.'**
   String reviewNoneSubtitle(String range);
 
   /// No description provided for @tasksDoneLabel.
@@ -1165,6 +1165,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'See {count} more'**
   String seeMore(int count);
+
+  /// No description provided for @nothingDoneThen.
+  ///
+  /// In en, this message translates to:
+  /// **'No tasks were finished that week.'**
+  String get nothingDoneThen;
 
   /// No description provided for @nothingDone.
   ///
@@ -2486,11 +2492,35 @@ abstract class AppLocalizations {
   /// **'Pack your bag for Monday'**
   String get prepBag;
 
-  /// No description provided for @reviewOpens.
+  /// No description provided for @firstReview.
   ///
   /// In en, this message translates to:
-  /// **'Review opens on {date}'**
-  String reviewOpens(String date);
+  /// **'Your first review is on {date}'**
+  String firstReview(String date);
+
+  /// No description provided for @reviewStillCounting.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasks you finish by tonight still count.'**
+  String get reviewStillCounting;
+
+  /// No description provided for @lastWeekResult.
+  ///
+  /// In en, this message translates to:
+  /// **'Last week: {count, plural, =1{1 task done} other{{count} tasks done}}'**
+  String lastWeekResult(int count);
+
+  /// No description provided for @reviewDueTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Last week isn\'t reviewed yet'**
+  String get reviewDueTitle;
+
+  /// No description provided for @reviewDueBody.
+  ///
+  /// In en, this message translates to:
+  /// **'See what you got done first.'**
+  String get reviewDueBody;
 
   /// No description provided for @saveTask.
   ///

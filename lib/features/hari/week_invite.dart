@@ -10,15 +10,14 @@ import '../../core/time/dates.dart';
 import '../../core/widgets/fold.dart';
 import '../../core/widgets/relic_badge.dart';
 import '../../core/widgets/relic_shapes.dart';
-import '../akun/auth_repository.dart';
-import '../minggu/week_plan.dart';
+import '../minggu/review_repository.dart';
 import '../questline/questline_repository.dart';
 import '../tugas/task_repository.dart';
 import 'day_choices.dart';
 
-/// Ajakan mingguan di Hari Ini, setiap Sabtu dan Minggu: menutup minggu ini,
-/// lalu langsung merencanakan minggu depan. Hilang setelah minggu depan punya
-/// fokus, atau setelah disembunyikan.
+/// Ajakan mingguan di Hari Ini, setiap hari Minggu: menutup minggu ini, lalu
+/// langsung merencanakan minggu depan. Hilang setelah minggunya direview, atau
+/// setelah disembunyikan.
 class WeekendInvite extends ConsumerStatefulWidget {
   const WeekendInvite({super.key});
 
@@ -33,16 +32,13 @@ class _WeekendInviteState extends ConsumerState<WeekendInvite> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final today = ref.watch(currentDayProvider);
-    final monday = mondayOf(today);
-    final tasks = ref.watch(tasksProvider).value;
-    final quests = ref.watch(questlineViewsProvider);
+    final review = ref.watch(reviewStateProvider);
+    final monday = review.monday;
     final preferences = ref.watch(devicePreferencesProvider);
     final visible =
-        tasks != null &&
-        today.weekday >= DateTime.saturday &&
-        !reviewLocked(ref.watch(authRepositoryProvider).signedUpAt, today) &&
-        !preferences.read(_key).contains(toIsoDate(monday)) &&
-        !hasWeekFocus(tasks, quests, addDays(monday, 7));
+        today.weekday == DateTime.sunday &&
+        review.due &&
+        !preferences.read(_key).contains(toIsoDate(monday));
 
     return Fold(
       visible: visible,
@@ -62,6 +58,10 @@ class _WeekendInviteState extends ConsumerState<WeekendInvite> {
 
 /// Ajakan di Rencanakan Hari Ini selama minggu ini belum punya fokus. Hari
 /// Senin berupa kartu, hari lain cukup satu baris tautan.
+///
+/// Hari Senin juga menjadi pengingat terakhir untuk Review minggu lalu. Kalau
+/// sudah direview dan ada tugas yang selesai setelahnya, hasil akhirnya
+/// disebutkan.
 class PlanWeekInvite extends ConsumerWidget {
   const PlanWeekInvite({super.key});
 
@@ -73,36 +73,55 @@ class PlanWeekInvite extends ConsumerWidget {
     final monday = mondayOf(today);
     final tasks = ref.watch(tasksProvider).value;
     final quests = ref.watch(questlineViewsProvider);
-    if (tasks == null || hasWeekFocus(tasks, quests, monday)) {
-      return const SizedBox.shrink();
-    }
+    if (tasks == null) return const SizedBox.shrink();
+    final planned = hasWeekFocus(tasks, quests, monday);
+
+    Widget link(String label, IconData icon, String path) => Center(
+      child: TextButton.icon(
+        onPressed: () => context.push(path),
+        style: TextButton.styleFrom(foregroundColor: c.accent),
+        icon: Icon(icon, size: 17),
+        label: Text(label),
+      ),
+    );
 
     if (today.weekday != DateTime.monday) {
-      return Center(
-        child: TextButton.icon(
-          onPressed: () => context.push('/rencana-minggu/${toIsoDate(monday)}'),
-          style: TextButton.styleFrom(foregroundColor: c.accent),
-          icon: const Icon(Icons.calendar_today_outlined, size: 17),
-          label: Text(l10n.planWeekFirst),
-        ),
-      );
+      return planned
+          ? const SizedBox.shrink()
+          : link(
+              l10n.planWeekFirst,
+              Icons.calendar_today_outlined,
+              '/rencana-minggu/${toIsoDate(monday)}',
+            );
     }
-    // Kalau minggu lalu masih menyisakan tugas, ditutup dulu lewat Review,
-    // yang langsung menuju rencana minggu ini.
-    final review =
-        leftoversBefore(tasks, monday).isNotEmpty &&
-        !reviewLocked(ref.watch(authRepositoryProvider).signedUpAt, today);
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 14),
-      child: InviteCard(
-        title: l10n.newWeekTitle,
-        body: review ? l10n.newWeekReviewBody : l10n.newWeekBody,
-        onTap: () => context.push(
-          review
-              ? '/review-minggu/${toIsoDate(addDays(monday, -7))}'
-              : '/rencana-minggu/${toIsoDate(monday)}',
-        ),
-      ),
+    final review = ref.watch(reviewStateProvider);
+    final reviewPath = '/review-minggu/${toIsoDate(review.monday)}';
+    return Column(
+      children: [
+        if (review.finishedLater > 0)
+          link(
+            l10n.lastWeekResult(review.finishedLater),
+            Icons.check,
+            reviewPath,
+          ),
+        if (review.due || !planned)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 14),
+            child: InviteCard(
+              title: planned ? l10n.reviewDueTitle : l10n.newWeekTitle,
+              body: planned
+                  ? l10n.reviewDueBody
+                  : review.due
+                  ? l10n.newWeekReviewBody
+                  : l10n.newWeekBody,
+              onTap: () => context.push(
+                review.due
+                    ? reviewPath
+                    : '/rencana-minggu/${toIsoDate(monday)}',
+              ),
+            ),
+          ),
+      ],
     );
   }
 }

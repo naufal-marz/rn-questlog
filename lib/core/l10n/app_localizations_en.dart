@@ -605,7 +605,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String reviewNoneSubtitle(String range) {
-    return 'Week of $range. That\'s fine, start fresh next week.';
+    return 'Week of $range. That\'s fine, let\'s start fresh.';
   }
 
   @override
@@ -615,6 +615,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String seeMore(int count) {
     return 'See $count more';
   }
+
+  @override
+  String get nothingDoneThen => 'No tasks were finished that week.';
 
   @override
   String get nothingDone =>
@@ -1427,9 +1430,29 @@ class AppLocalizationsEn extends AppLocalizations {
   String get prepBag => 'Pack your bag for Monday';
 
   @override
-  String reviewOpens(String date) {
-    return 'Review opens on $date';
+  String firstReview(String date) {
+    return 'Your first review is on $date';
   }
+
+  @override
+  String get reviewStillCounting => 'Tasks you finish by tonight still count.';
+
+  @override
+  String lastWeekResult(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tasks done',
+      one: '1 task done',
+    );
+    return 'Last week: $_temp0';
+  }
+
+  @override
+  String get reviewDueTitle => 'Last week isn\'t reviewed yet';
+
+  @override
+  String get reviewDueBody => 'See what you got done first.';
 
   @override
   String get saveTask => 'Save task';

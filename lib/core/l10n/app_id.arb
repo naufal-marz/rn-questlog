@@ -316,7 +316,7 @@
       }
     }
   },
-  "reviewNoneSubtitle": "Minggu {range}. Tidak apa-apa, minggu depan mulai lagi.",
+  "reviewNoneSubtitle": "Minggu {range}. Tidak apa-apa, kita mulai lagi.",
   "@reviewNoneSubtitle": {
     "placeholders": {
       "range": {
@@ -333,6 +333,7 @@
       }
     }
   },
+  "nothingDoneThen": "Tidak ada tugas yang selesai di minggu itu.",
   "nothingDone": "Belum ada tugas yang selesai minggu ini. Pilih satu yang kecil untuk memulai.",
   "pendingQuestion": "Mau diapakan yang tertunda?",
   "pendingSubtitle": "Pilih yang masih penting, lepaskan sisanya.",
@@ -816,8 +817,13 @@
   "prepRoom": "Bersihkan kamar",
   "prepShopping": "Belanja kebutuhan minggu depan",
   "prepBag": "Siapkan tas untuk Senin",
-  "reviewOpens": "Review terbuka mulai {date}",
-  "@reviewOpens": {"placeholders": {"date": {"type": "String"}}},
+  "firstReview": "Review pertamamu hari {date}",
+  "@firstReview": {"placeholders": {"date": {"type": "String"}}},
+  "reviewStillCounting": "Tugas yang kamu selesaikan sampai malam ini tetap dihitung.",
+  "lastWeekResult": "Minggu lalu: {count} tugas selesai",
+  "@lastWeekResult": {"placeholders": {"count": {"type": "int"}}},
+  "reviewDueTitle": "Minggu lalu belum direview",
+  "reviewDueBody": "Lihat dulu apa yang sudah kamu bereskan.",
   "saveTask": "Simpan tugas",
   "dropUnscheduled": "Lepaskan di sini kalau harinya belum dipilih",
   "showDayTasks": "Tampilkan tugas hari ini"

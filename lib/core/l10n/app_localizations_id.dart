@@ -581,7 +581,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String reviewNoneSubtitle(String range) {
-    return 'Minggu $range. Tidak apa-apa, minggu depan mulai lagi.';
+    return 'Minggu $range. Tidak apa-apa, kita mulai lagi.';
   }
 
   @override
@@ -591,6 +591,9 @@ class AppLocalizationsId extends AppLocalizations {
   String seeMore(int count) {
     return 'Lihat $count lainnya';
   }
+
+  @override
+  String get nothingDoneThen => 'Tidak ada tugas yang selesai di minggu itu.';
 
   @override
   String get nothingDone =>
@@ -1347,9 +1350,24 @@ class AppLocalizationsId extends AppLocalizations {
   String get prepBag => 'Siapkan tas untuk Senin';
 
   @override
-  String reviewOpens(String date) {
-    return 'Review terbuka mulai $date';
+  String firstReview(String date) {
+    return 'Review pertamamu hari $date';
   }
+
+  @override
+  String get reviewStillCounting =>
+      'Tugas yang kamu selesaikan sampai malam ini tetap dihitung.';
+
+  @override
+  String lastWeekResult(int count) {
+    return 'Minggu lalu: $count tugas selesai';
+  }
+
+  @override
+  String get reviewDueTitle => 'Minggu lalu belum direview';
+
+  @override
+  String get reviewDueBody => 'Lihat dulu apa yang sudah kamu bereskan.';
 
   @override
   String get saveTask => 'Simpan tugas';

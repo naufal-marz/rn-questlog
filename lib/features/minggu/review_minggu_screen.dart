@@ -22,10 +22,12 @@ import '../questline/questline_view.dart';
 import '../tugas/task.dart';
 import '../tugas/task_repository.dart';
 import 'leftovers_step.dart';
+import 'review_repository.dart';
 import 'week_plan.dart';
 
-/// Layar 10 Review Minggu untuk minggu [monday]. XP, Daily Quest, dan rekap
-/// habit ditambahkan di tahap 9.
+/// Layar 10 Review Minggu untuk minggu [monday]. Kalau minggunya sudah
+/// direview, hanya ringkasannya yang tampil. XP, Daily Quest, dan rekap habit
+/// ditambahkan di langkah 9.3 dan 9.5.
 class ReviewMingguScreen extends ConsumerStatefulWidget {
   const ReviewMingguScreen({super.key, required this.monday});
 
@@ -40,10 +42,14 @@ class _ReviewMingguScreenState extends ConsumerState<ReviewMingguScreen> {
   var _saving = false;
   final _fates = <String, Fate>{};
 
+  /// Sudah direview sebelum layarnya dibuka. Kosong sampai catatannya terbaca,
+  /// lalu tidak berubah lagi, supaya review yang sedang berjalan tetap utuh.
+  bool? _summary;
+
   DateTime get _next => addDays(widget.monday, 7);
 
-  /// Semua yang direncanakan sampai akhir minggu ini dan belum selesai.
-  List<Task> _pending(List<Task> tasks) => leftoversBefore(tasks, _next);
+  List<Task> _pending(List<Task> tasks) =>
+      pendingInReview(tasks, widget.monday, ref.read(currentDayProvider));
 
   void _close() => context.canPop() ? context.pop() : context.go('/weekly');
 
@@ -54,9 +60,9 @@ class _ReviewMingguScreenState extends ConsumerState<ReviewMingguScreen> {
   };
 
   Future<void> _forward(List<Task> tasks) async {
-    if (_step == 1) {
-      // Kalau semuanya beres, tidak ada yang perlu diputuskan.
-      return setState(() => _step = _pending(tasks).isEmpty ? 3 : 2);
+    if (_summary ?? false) return _close();
+    if (_step == 1 && _pending(tasks).isNotEmpty) {
+      return setState(() => _step = 2);
     }
     if (_step == 3) {
       context.pushReplacement('/rencana-minggu/${toIsoDate(_next)}');
@@ -65,16 +71,20 @@ class _ReviewMingguScreenState extends ConsumerState<ReviewMingguScreen> {
     if (_saving) return;
     setState(() => _saving = true);
     try {
-      final left = {for (final task in _pending(tasks)) task.id};
-      await applyFates(
-        context,
-        ref,
-        toWeek: _next,
-        fates: {
-          for (final MapEntry(:key, :value) in _fates.entries)
-            if (left.contains(key)) key: value,
-        },
-      );
+      // Kalau semuanya beres, tidak ada yang perlu diputuskan.
+      if (_step == 2) {
+        final left = {for (final task in _pending(tasks)) task.id};
+        await applyFates(
+          context,
+          ref,
+          toWeek: _next,
+          fates: {
+            for (final MapEntry(:key, :value) in _fates.entries)
+              if (left.contains(key)) key: value,
+          },
+        );
+      }
+      await _markReviewed();
       if (mounted) {
         setState(() {
           _fates.clear();
@@ -86,11 +96,25 @@ class _ReviewMingguScreenState extends ConsumerState<ReviewMingguScreen> {
     }
   }
 
+  /// Hanya untuk minggu yang memang bisa direview sekarang, bukan minggu lain
+  /// yang dibuka lewat alamatnya.
+  Future<void> _markReviewed() async {
+    final review = ref.read(reviewStateProvider);
+    if (review.monday != widget.monday || review.opensOn != null) return;
+    await (await ref.read(reviewRepositoryProvider.future))
+        .finish(widget.monday);
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final today = ref.watch(currentDayProvider);
-    final tasks = ref.watch(tasksProvider).value;
+    final reviewed = ref.watch(reviewedAtProvider(widget.monday));
+    if (!reviewed.isLoading) _summary ??= reviewed.value != null;
+    final summary = _summary ?? false;
+    // Selama masih minggunya, hasilnya belum final.
+    final running = today.isBefore(_next);
+    final tasks = _summary == null ? null : ref.watch(tasksProvider).value;
     final quests = ref.watch(questlineViewsProvider);
     final nextIsNow = _next == mondayOf(today);
     final range = weekRange(widget.monday, l10n.localeName);
@@ -115,6 +139,8 @@ class _ReviewMingguScreenState extends ConsumerState<ReviewMingguScreen> {
       child: RelicSteps(
         title: l10n.reviewWeek,
         step: _step,
+        total: summary ? 1 : 3,
+        skipLabel: summary ? l10n.close : null,
         question: question,
         subtitle: subtitle,
         onBack: () => _back(tasks ?? const []),
@@ -126,7 +152,9 @@ class _ReviewMingguScreenState extends ConsumerState<ReviewMingguScreen> {
             _ => l10n.done,
           },
           onSecondary: _step == 3 ? _close : () => _back(tasks ?? const []),
-          label: _step < 3
+          label: summary
+              ? l10n.done
+              : _step < 3
               ? l10n.next
               : nextIsNow
               ? l10n.planThisWeek
@@ -138,6 +166,7 @@ class _ReviewMingguScreenState extends ConsumerState<ReviewMingguScreen> {
             builder: (_, tasks) => SliverToBoxAdapter(
               child: switch (_step) {
                 1 => _Finished(
+                  running: running,
                   quests: focusQuests(quests, widget.monday),
                   focus: [
                     for (final task in tasks)
@@ -169,11 +198,14 @@ class _ReviewMingguScreenState extends ConsumerState<ReviewMingguScreen> {
 /// Langkah pertama: angka besar, fokus minggu itu, lalu tugas lain.
 class _Finished extends ConsumerStatefulWidget {
   const _Finished({
+    required this.running,
     required this.quests,
     required this.focus,
     required this.finished,
   });
 
+  /// Minggunya belum selesai, jadi angkanya masih bisa bertambah.
+  final bool running;
   final List<QuestlineView> quests;
   final List<Task> focus;
   final List<Task> finished;
@@ -286,7 +318,7 @@ class _FinishedState extends ConsumerState<_Finished> {
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
             child: Text(
-              l10n.nothingDone,
+              (widget.running ? l10n.nothingDone : l10n.nothingDoneThen),
               textAlign: TextAlign.center,
               style: TextStyle(color: c.text, fontSize: 16),
             ),
@@ -298,6 +330,14 @@ class _FinishedState extends ConsumerState<_Finished> {
               label: l10n.tasksDoneLabel,
             ),
           ),
+        if (widget.running) ...[
+          const SizedBox(height: 10),
+          Text(
+            l10n.reviewStillCounting,
+            textAlign: TextAlign.center,
+            style: TextStyle(color: c.textSecondary, fontSize: 13.5),
+          ),
+        ],
         const SizedBox(height: 20),
         if (focus != null && rest != null)
           TwoColumns(left: focus, right: rest)

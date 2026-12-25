@@ -57,6 +57,6 @@ Kondisi berikut hanya dijelaskan dengan tulisan. Saat dikerjakan, pakai bentuk p
 - **Pesan salah atau gagal:** email atau password salah, email sudah terdaftar, dan tidak ada internet saat masuk.
 - **Keadaan kosong:** Questline tanpa isi (terlihat sebagian di balik petunjuk 11-2), dan pencarian yang tidak menemukan hasil.
 - **Pilih Class sebelum level 5.**
-- **Ajakan kecil:** Review Minggu di Hari Ini mulai Sabtu, dan "Rencanakan minggu dulu" di 05-2.
+- **Tautan "Rencanakan minggu dulu"** di 05-2, untuk hari Selasa sampai Minggu. Kartu ajakan Sabtu, Minggu, dan Senin sudah digambar: `04-12`, `04-12-2`, `05-1-2`, dan `05-2-2` di `section-b`.
 - **Pesan singkat di bawah layar:** saat offline. Bentuknya mengikuti pesan "Tugas dihapus" di `04-6-2`.
 - **Web:** versi gelap semua layar.

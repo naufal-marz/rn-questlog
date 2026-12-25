@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/device/phone_design.dart';
 import '../../core/device/wide_layout.dart';
 import '../../core/l10n/app_localizations.dart';
 import '../../core/sync/change_timer.dart';
@@ -88,6 +89,7 @@ class MingguScreen extends ConsumerWidget {
           ],
         ],
       ),
+      shrinks: phoneDesign,
       title: l10n.tabWeekly,
       subtitle: showsWeek
           ? weekRange(monday, l10n.localeName)
@@ -217,9 +219,9 @@ class _Buttons extends ConsumerWidget {
             children: [
               if (canPlan)
                 Expanded(
-                  flex: 3,
                   child: RelicButton(
                     label: l10n.planWeek,
+                    oneLine: true,
                     primary: review == null || !reviewFirst,
                     onPressed: () =>
                         context.push('/rencana-minggu/${toIsoDate(monday)}'),
@@ -228,8 +230,8 @@ class _Buttons extends ConsumerWidget {
               if (canPlan && review != null) const SizedBox(width: 4),
               if (review != null)
                 Expanded(
-                  flex: 2,
                   child: RelicButton(
+                    oneLine: true,
                     label: canPlan && review != monday
                         ? l10n.reviewLastWeek
                         : l10n.review,

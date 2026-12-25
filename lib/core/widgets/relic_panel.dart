@@ -185,14 +185,28 @@ class RelicSectionTitle extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = context.relic;
     final infoStyle = TextStyle(color: c.textSecondary, fontSize: 13);
+    final titleStyle = TextStyle(
+      fontFamily: titleFont,
+      color: danger ? c.danger : c.goldTitle,
+      fontSize: 13,
+      fontWeight: FontWeight.w700,
+      letterSpacing: 1.2,
+    );
     return LayoutBuilder(
       builder: (context, box) {
         // Sisa lebar setelah titik, jarak, dan garis terpendek. Keterangannya
-        // memakai lebarnya sendiri, dan judulnya mendapat sisanya.
+        // memakai lebarnya sendiri, dan judulnya mendapat sisanya. Kalau
+        // keduanya tidak muat, keterangannya paling banyak 45%.
         final free = box.maxWidth - (collapsed == null ? 52 : 78);
         final infoWidth = info == null
             ? 0.0
-            : math.min(_widthOf(context, info!, infoStyle), free * 0.45);
+            : math.min(
+                _widthOf(context, info!, infoStyle),
+                math.max(
+                  free - _widthOf(context, title.toUpperCase(), titleStyle),
+                  free * 0.45,
+                ),
+              );
         return Row(
           children: [
             Container(
@@ -215,16 +229,7 @@ class RelicSectionTitle extends StatelessWidget {
               constraints: BoxConstraints(maxWidth: free - infoWidth),
               child: Semantics(
                 header: true,
-                child: Text(
-                  title.toUpperCase(),
-                  style: TextStyle(
-                    fontFamily: titleFont,
-                    color: danger ? c.danger : c.goldTitle,
-                    fontSize: 13,
-                    fontWeight: FontWeight.w700,
-                    letterSpacing: 1.2,
-                  ),
-                ),
+                child: Text(title.toUpperCase(), style: titleStyle),
               ),
             ),
             const SizedBox(width: 10),

@@ -15,12 +15,14 @@ import 'relic_shapes.dart';
 /// terbuka, [footer] disembunyikan supaya isinya tidak terlalu sempit.
 ///
 /// Di tampilan komputer, lembarnya menjadi kotak di tengah layar. Kalau [side],
-/// menjadi panel di kanan, dan halaman di sebelahnya tetap bisa dipakai.
+/// menjadi panel di kanan, dan halaman di sebelahnya tetap bisa dipakai. Kalau
+/// [covers], panelnya menunggu kolom kanan halaman itu memudar dulu.
 Future<T?> showRelicSheet<T>(
   BuildContext context, {
   required WidgetBuilder builder,
   WidgetBuilder? footer,
   bool side = false,
+  bool covers = false,
 }) {
   final body = Builder(builder: builder);
   final bottom = footer == null ? null : Builder(builder: footer);
@@ -39,7 +41,7 @@ Future<T?> showRelicSheet<T>(
     );
   }
   final box = _RelicBox(footer: bottom, child: body);
-  if (side) return _openSidePanel(context, box);
+  if (side) return _openSidePanel(context, box, covers: covers);
   return showDialog<T>(
     context: context,
     builder: (_) => Dialog(
@@ -92,11 +94,16 @@ class SidePanelDismisser extends StatelessWidget {
   );
 }
 
-Future<T?> _openSidePanel<T>(BuildContext context, Widget child) {
+Future<T?> _openSidePanel<T>(
+  BuildContext context,
+  Widget child, {
+  required bool covers,
+}) {
   closeSidePanel();
   final navigator = Navigator.of(context, rootNavigator: true);
   return navigator.push(
     _SidePanelRoute<T>(
+      covers: covers,
       child: InheritedTheme.captureAll(context, child, to: navigator.context),
       duration: MediaQuery.disableAnimationsOf(context)
           ? Duration.zero
@@ -107,9 +114,14 @@ Future<T?> _openSidePanel<T>(BuildContext context, Widget child) {
 
 /// Panel yang tidak menutupi halaman di belakangnya.
 class _SidePanelRoute<T> extends ModalRoute<T> {
-  _SidePanelRoute({required this.child, required this.duration});
+  _SidePanelRoute({
+    required this.child,
+    required this.duration,
+    required this.covers,
+  });
 
   final Widget child;
+  final bool covers;
   final Duration duration;
 
   @override
@@ -198,7 +210,12 @@ class _SidePanelRoute<T> extends ModalRoute<T> {
     Animation<double> secondaryAnimation,
     Widget child,
   ) {
-    final curved = CurvedAnimation(parent: animation, curve: Curves.easeInOut);
+    final curved = CurvedAnimation(
+      parent: animation,
+      curve: covers
+          ? const Interval(0.4, 1, curve: Curves.easeInOut)
+          : Curves.easeInOut,
+    );
     return FadeTransition(
       opacity: curved,
       child: SlideTransition(

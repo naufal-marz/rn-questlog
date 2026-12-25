@@ -310,9 +310,11 @@ class _RelicPageState extends ConsumerState<RelicPage> {
                 bottom: 0,
                 width: sidePanelWidth,
                 child: MovingPart(
-                  child: SingleChildScrollView(
-                    padding: const EdgeInsets.fromLTRB(6, 14, 26, 24),
-                    child: aside,
+                  child: _Aside(
+                    child: SingleChildScrollView(
+                      padding: const EdgeInsets.fromLTRB(6, 14, 26, 24),
+                      child: aside,
+                    ),
                   ),
                 ),
               ),
@@ -346,4 +348,34 @@ class _RelicPageState extends ConsumerState<RelicPage> {
       ),
     );
   }
+}
+
+/// Kolom kanan yang memudar selama ada panel yang menutupinya. Saat panelnya
+/// ditutup, kolomnya baru muncul lagi setelah panelnya hampir hilang.
+class _Aside extends StatelessWidget {
+  const _Aside({required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => ValueListenableBuilder(
+    valueListenable: sidePanelOpen,
+    builder: (_, covered, child) => IgnorePointer(
+      ignoring: covered,
+      child: ExcludeSemantics(
+        excluding: covered,
+        child: AnimatedOpacity(
+          opacity: covered ? 0 : 1,
+          duration: MediaQuery.disableAnimationsOf(context)
+              ? Duration.zero
+              : const Duration(milliseconds: 250),
+          curve: covered
+              ? const Interval(0, 0.5, curve: Curves.easeInOut)
+              : const Interval(0.5, 1, curve: Curves.easeInOut),
+          child: child,
+        ),
+      ),
+    ),
+    child: child,
+  );
 }

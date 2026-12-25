@@ -6,6 +6,7 @@ import '../../features/akun/auth_repository.dart';
 import '../../features/akun/daftar_screen.dart';
 import '../../features/akun/masuk_screen.dart';
 import '../../features/cari/cari_screen.dart';
+import '../../features/habit/habit_detail.dart';
 import '../../features/habit/habit_screen.dart';
 import '../../features/hari/daily_plan_opener.dart';
 import '../../features/hari/rencana_hari_screen.dart';
@@ -111,6 +112,15 @@ final routerProvider = Provider<GoRouter>((ref) {
           context,
           state,
           DetailQuestlineScreen(id: state.pathParameters['id']!),
+          entrance: PageEntrance.right,
+        ),
+      ),
+      GoRoute(
+        path: '/habit/:id',
+        pageBuilder: (context, state) => motionPage(
+          context,
+          state,
+          HabitDetailScreen(id: state.pathParameters['id']!),
           entrance: PageEntrance.right,
         ),
       ),

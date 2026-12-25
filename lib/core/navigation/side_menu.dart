@@ -42,6 +42,7 @@ class SideMenu extends ConsumerWidget {
     final c = context.relic;
     final small = ref.watch(sideMenuSmallProvider);
     void add() => openAdd(context, ref, tab: tab);
+    final addLabel = tab == 2 ? l10n.addHabit : l10n.addTask;
 
     return MediaQuery.withClampedTextScaling(
       maxScaleFactor: 1.3,
@@ -66,11 +67,11 @@ class SideMenu extends ConsumerWidget {
                       child: small
                           ? RelicSquareButton(
                               icon: Icons.add,
-                              tooltip: l10n.addTask,
+                              tooltip: addLabel,
                               onPressed: add,
                             )
                           : RelicButton(
-                              label: tab == 2 ? l10n.addButton : l10n.addTask,
+                              label: addLabel,
                               icon: Icons.add,
                               onPressed: add,
                             ),

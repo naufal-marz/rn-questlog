@@ -25,9 +25,6 @@ class AppLocalizationsId extends AppLocalizations {
   String get addButton => 'Tambah';
 
   @override
-  String get comingSoon => 'Segera hadir.';
-
-  @override
   String get emptyPage => 'Halaman ini belum dibuat.';
 
   @override
@@ -1435,4 +1432,251 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get showDayTasks => 'Tampilkan tugas hari ini';
+
+  @override
+  String get addHabit => 'Tambah habit';
+
+  @override
+  String get editHabit => 'Ubah habit';
+
+  @override
+  String get saveHabit => 'Simpan habit';
+
+  @override
+  String get habitDetail => 'Detail habit';
+
+  @override
+  String get habitMenu => 'Menu habit';
+
+  @override
+  String get habitTraining => 'Latihan';
+
+  @override
+  String get habitVow => 'Ikrar';
+
+  @override
+  String get habitTemptation => 'Godaan';
+
+  @override
+  String get habitTrainingInfo => 'Kebiasaan yang ingin diperbanyak.';
+
+  @override
+  String get habitVowInfo => 'Janji yang ditepati sesuai jadwal.';
+
+  @override
+  String get habitTemptationInfo => 'Kebiasaan yang ingin dikurangi.';
+
+  @override
+  String get habitTrainingHint => 'Tekan + saat dilakukan';
+
+  @override
+  String get habitVowHint => 'Tekan + atau − setiap jadwal';
+
+  @override
+  String get habitTemptationHint => 'Tekan − jika terlanjur';
+
+  @override
+  String habitsToday(int done, int total) {
+    return 'Hari ini $done dari $total habit';
+  }
+
+  @override
+  String get habitsNoneToday => 'Tidak ada yang perlu dicatat hari ini';
+
+  @override
+  String habitsLeft(int count) {
+    return 'Tinggal $count lagi.';
+  }
+
+  @override
+  String get habitsAllDone => 'Semua habit hari ini tercapai!';
+
+  @override
+  String get longestStreak => 'Streak terpanjang';
+
+  @override
+  String longestStreakOf(String name, int count) {
+    return 'Streak terpanjang: $name, $count hari';
+  }
+
+  @override
+  String longestStreakTimesOf(String name, int count) {
+    return 'Streak terpanjang: $name, $count kali';
+  }
+
+  @override
+  String get noStreakYet => 'Belum ada streak. Mulai dari satu hari.';
+
+  @override
+  String get habitSummary => 'Ringkasan';
+
+  @override
+  String get allHabitsDone => 'Semua habit hari itu selesai';
+
+  @override
+  String get streakWord => 'streak';
+
+  @override
+  String get cleanDays => 'hari bersih';
+
+  @override
+  String get daysInRow => 'hari beruntun';
+
+  @override
+  String get timesInRow => 'kali beruntun';
+
+  @override
+  String bestDays(int count) {
+    return 'Rekor $count hari';
+  }
+
+  @override
+  String bestTimes(int count) {
+    return 'Rekor $count kali';
+  }
+
+  @override
+  String get fillYesterday => 'Isi kemarin';
+
+  @override
+  String nextHabitDay(String day) {
+    return 'Berikutnya $day';
+  }
+
+  @override
+  String get noHabits => 'Belum ada habit';
+
+  @override
+  String get noHabitsPhone => 'Pilih contoh di bawah atau tekan +.';
+
+  @override
+  String get noHabitsWide => 'Pilih contoh di samping atau buat sendiri.';
+
+  @override
+  String get habitExamples => 'Contoh untuk memulai';
+
+  @override
+  String get exampleReading => 'Membaca';
+
+  @override
+  String get exampleMedicine => 'Minum obat';
+
+  @override
+  String get exampleLateNight => 'Begadang';
+
+  @override
+  String get iconAndName => 'Ikon dan nama';
+
+  @override
+  String get habitName => 'Nama habit';
+
+  @override
+  String get pickIcon => 'Pilih ikon';
+
+  @override
+  String get fieldType => 'Tipe';
+
+  @override
+  String get typeLocked => 'Tipe tidak bisa diganti setelah habit dibuat.';
+
+  @override
+  String inClass(String category, String questClass) {
+    return '$category masuk ke class $questClass.';
+  }
+
+  @override
+  String get fieldSchedule => 'Jadwal';
+
+  @override
+  String get everyDay => 'Setiap hari';
+
+  @override
+  String get certainDays => 'Hari tertentu';
+
+  @override
+  String get scheduleNote => 'Hari di luar jadwal tidak memutus streak.';
+
+  @override
+  String scheduleStreakDrop(int count, int goal) {
+    return 'Dengan jadwal ini, streak $count menjadi $goal.';
+  }
+
+  @override
+  String toNextBonus(int count, int xp, int goal) {
+    return '$count lagi ke bonus $xp XP di streak ke-$goal';
+  }
+
+  @override
+  String get allBonuses => 'Semua bonus di streak ini sudah didapat.';
+
+  @override
+  String get markKept => 'Dijalankan';
+
+  @override
+  String get markClean => 'Bersih';
+
+  @override
+  String get markMissed => 'Terlewat';
+
+  @override
+  String get markSlipped => 'Terlanjur';
+
+  @override
+  String get markPending => 'Belum diisi';
+
+  @override
+  String get yesterdayUnfilled => 'Kemarin belum diisi';
+
+  @override
+  String get yesterdayFilled => 'Kemarin sudah diisi';
+
+  @override
+  String get yesterdayClean => 'Kemarin tercatat bersih';
+
+  @override
+  String get yesterdayNote => 'Bisa diisi sampai malam ini.';
+
+  @override
+  String get yesterdayFilledNote => 'Masih bisa diubah sampai malam ini.';
+
+  @override
+  String get yesterdayCleanNote => 'Tekan − kalau ternyata terlanjur.';
+
+  @override
+  String get comebackTitle => 'Bangkit lagi, hebat!';
+
+  @override
+  String get comebackBody => 'Pernah putus, sekarang jalan lagi.';
+
+  @override
+  String get streakLostTitle => 'Tidak apa-apa';
+
+  @override
+  String get streakLostBody =>
+      'Rekormu tetap tersimpan. Mulai lagi pelan-pelan.';
+
+  @override
+  String get habitDeleteTitle => 'Hapus habit?';
+
+  @override
+  String get habitDeleteNote =>
+      'Semua catatannya ikut terhapus. XP yang sudah didapat tetap ada.';
+
+  @override
+  String get habitDeleteConfirm => 'Hapus habit';
+
+  @override
+  String markPlus(String name) {
+    return 'Catat $name';
+  }
+
+  @override
+  String markMinus(String name) {
+    return 'Catat $name tidak dijalankan';
+  }
+
+  @override
+  String markSlip(String name) {
+    return 'Catat terlanjur: $name';
+  }
 }

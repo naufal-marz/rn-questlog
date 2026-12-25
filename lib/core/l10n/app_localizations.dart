@@ -128,12 +128,6 @@ abstract class AppLocalizations {
   /// **'Add'**
   String get addButton;
 
-  /// No description provided for @comingSoon.
-  ///
-  /// In en, this message translates to:
-  /// **'Coming soon.'**
-  String get comingSoon;
-
   /// No description provided for @emptyPage.
   ///
   /// In en, this message translates to:
@@ -2641,6 +2635,444 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Show today\'s tasks'**
   String get showDayTasks;
+
+  /// No description provided for @addHabit.
+  ///
+  /// In en, this message translates to:
+  /// **'Add habit'**
+  String get addHabit;
+
+  /// No description provided for @editHabit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit habit'**
+  String get editHabit;
+
+  /// No description provided for @saveHabit.
+  ///
+  /// In en, this message translates to:
+  /// **'Save habit'**
+  String get saveHabit;
+
+  /// No description provided for @habitDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'Habit details'**
+  String get habitDetail;
+
+  /// No description provided for @habitMenu.
+  ///
+  /// In en, this message translates to:
+  /// **'Habit menu'**
+  String get habitMenu;
+
+  /// No description provided for @habitTraining.
+  ///
+  /// In en, this message translates to:
+  /// **'Training'**
+  String get habitTraining;
+
+  /// No description provided for @habitVow.
+  ///
+  /// In en, this message translates to:
+  /// **'Vow'**
+  String get habitVow;
+
+  /// No description provided for @habitTemptation.
+  ///
+  /// In en, this message translates to:
+  /// **'Temptation'**
+  String get habitTemptation;
+
+  /// No description provided for @habitTrainingInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'A habit you want to do more often.'**
+  String get habitTrainingInfo;
+
+  /// No description provided for @habitVowInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'A promise you keep on schedule.'**
+  String get habitVowInfo;
+
+  /// No description provided for @habitTemptationInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'A habit you want to cut down.'**
+  String get habitTemptationInfo;
+
+  /// No description provided for @habitTrainingHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap + when you do it'**
+  String get habitTrainingHint;
+
+  /// No description provided for @habitVowHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap + or − when it is due'**
+  String get habitVowHint;
+
+  /// No description provided for @habitTemptationHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap − if you slip'**
+  String get habitTemptationHint;
+
+  /// No description provided for @habitsToday.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {total} habits today'**
+  String habitsToday(int done, int total);
+
+  /// No description provided for @habitsNoneToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to log today'**
+  String get habitsNoneToday;
+
+  /// No description provided for @habitsLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} to go.'**
+  String habitsLeft(int count);
+
+  /// No description provided for @habitsAllDone.
+  ///
+  /// In en, this message translates to:
+  /// **'All of today’s habits are done!'**
+  String get habitsAllDone;
+
+  /// No description provided for @longestStreak.
+  ///
+  /// In en, this message translates to:
+  /// **'Longest streak'**
+  String get longestStreak;
+
+  /// No description provided for @longestStreakOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Longest streak: {name}, {count} {count, plural, =1{day} other{days}}'**
+  String longestStreakOf(String name, int count);
+
+  /// No description provided for @longestStreakTimesOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Longest streak: {name}, {count} in a row'**
+  String longestStreakTimesOf(String name, int count);
+
+  /// No description provided for @noStreakYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No streak yet. Start with one day.'**
+  String get noStreakYet;
+
+  /// No description provided for @habitSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Summary'**
+  String get habitSummary;
+
+  /// No description provided for @allHabitsDone.
+  ///
+  /// In en, this message translates to:
+  /// **'All habits done that day'**
+  String get allHabitsDone;
+
+  /// No description provided for @streakWord.
+  ///
+  /// In en, this message translates to:
+  /// **'streak'**
+  String get streakWord;
+
+  /// No description provided for @cleanDays.
+  ///
+  /// In en, this message translates to:
+  /// **'clean days'**
+  String get cleanDays;
+
+  /// No description provided for @daysInRow.
+  ///
+  /// In en, this message translates to:
+  /// **'days in a row'**
+  String get daysInRow;
+
+  /// No description provided for @timesInRow.
+  ///
+  /// In en, this message translates to:
+  /// **'in a row'**
+  String get timesInRow;
+
+  /// No description provided for @bestDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Best: {count} {count, plural, =1{day} other{days}}'**
+  String bestDays(int count);
+
+  /// No description provided for @bestTimes.
+  ///
+  /// In en, this message translates to:
+  /// **'Best: {count} in a row'**
+  String bestTimes(int count);
+
+  /// No description provided for @fillYesterday.
+  ///
+  /// In en, this message translates to:
+  /// **'Fill in yesterday'**
+  String get fillYesterday;
+
+  /// No description provided for @nextHabitDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Next: {day}'**
+  String nextHabitDay(String day);
+
+  /// No description provided for @noHabits.
+  ///
+  /// In en, this message translates to:
+  /// **'No habits yet'**
+  String get noHabits;
+
+  /// No description provided for @noHabitsPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick an example below or tap +.'**
+  String get noHabitsPhone;
+
+  /// No description provided for @noHabitsWide.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick an example on the side or make your own.'**
+  String get noHabitsWide;
+
+  /// No description provided for @habitExamples.
+  ///
+  /// In en, this message translates to:
+  /// **'Examples to start with'**
+  String get habitExamples;
+
+  /// No description provided for @exampleReading.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading'**
+  String get exampleReading;
+
+  /// No description provided for @exampleMedicine.
+  ///
+  /// In en, this message translates to:
+  /// **'Take medicine'**
+  String get exampleMedicine;
+
+  /// No description provided for @exampleLateNight.
+  ///
+  /// In en, this message translates to:
+  /// **'Staying up late'**
+  String get exampleLateNight;
+
+  /// No description provided for @iconAndName.
+  ///
+  /// In en, this message translates to:
+  /// **'Icon and name'**
+  String get iconAndName;
+
+  /// No description provided for @habitName.
+  ///
+  /// In en, this message translates to:
+  /// **'Habit name'**
+  String get habitName;
+
+  /// No description provided for @pickIcon.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose an icon'**
+  String get pickIcon;
+
+  /// No description provided for @fieldType.
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get fieldType;
+
+  /// No description provided for @typeLocked.
+  ///
+  /// In en, this message translates to:
+  /// **'The type can’t be changed after the habit is created.'**
+  String get typeLocked;
+
+  /// No description provided for @inClass.
+  ///
+  /// In en, this message translates to:
+  /// **'{category} belongs to the {questClass} class.'**
+  String inClass(String category, String questClass);
+
+  /// No description provided for @fieldSchedule.
+  ///
+  /// In en, this message translates to:
+  /// **'Schedule'**
+  String get fieldSchedule;
+
+  /// No description provided for @everyDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Every day'**
+  String get everyDay;
+
+  /// No description provided for @certainDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Certain days'**
+  String get certainDays;
+
+  /// No description provided for @scheduleNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Days off schedule don’t break your streak.'**
+  String get scheduleNote;
+
+  /// No description provided for @scheduleStreakDrop.
+  ///
+  /// In en, this message translates to:
+  /// **'With this schedule, your streak of {count} becomes {goal}.'**
+  String scheduleStreakDrop(int count, int goal);
+
+  /// No description provided for @toNextBonus.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} more to the {xp} XP bonus at streak {goal}'**
+  String toNextBonus(int count, int xp, int goal);
+
+  /// No description provided for @allBonuses.
+  ///
+  /// In en, this message translates to:
+  /// **'You’ve earned every bonus on this streak.'**
+  String get allBonuses;
+
+  /// No description provided for @markKept.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get markKept;
+
+  /// No description provided for @markClean.
+  ///
+  /// In en, this message translates to:
+  /// **'Clean'**
+  String get markClean;
+
+  /// No description provided for @markMissed.
+  ///
+  /// In en, this message translates to:
+  /// **'Missed'**
+  String get markMissed;
+
+  /// No description provided for @markSlipped.
+  ///
+  /// In en, this message translates to:
+  /// **'Slipped'**
+  String get markSlipped;
+
+  /// No description provided for @markPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Not filled in'**
+  String get markPending;
+
+  /// No description provided for @yesterdayUnfilled.
+  ///
+  /// In en, this message translates to:
+  /// **'Yesterday isn’t filled in'**
+  String get yesterdayUnfilled;
+
+  /// No description provided for @yesterdayFilled.
+  ///
+  /// In en, this message translates to:
+  /// **'Yesterday is filled in'**
+  String get yesterdayFilled;
+
+  /// No description provided for @yesterdayClean.
+  ///
+  /// In en, this message translates to:
+  /// **'Yesterday counts as clean'**
+  String get yesterdayClean;
+
+  /// No description provided for @yesterdayNote.
+  ///
+  /// In en, this message translates to:
+  /// **'You can fill it in until tonight.'**
+  String get yesterdayNote;
+
+  /// No description provided for @yesterdayFilledNote.
+  ///
+  /// In en, this message translates to:
+  /// **'You can change it until tonight.'**
+  String get yesterdayFilledNote;
+
+  /// No description provided for @yesterdayCleanNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap − if you slipped.'**
+  String get yesterdayCleanNote;
+
+  /// No description provided for @comebackTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Back on track, well done!'**
+  String get comebackTitle;
+
+  /// No description provided for @comebackBody.
+  ///
+  /// In en, this message translates to:
+  /// **'It broke before, and now it’s going again.'**
+  String get comebackBody;
+
+  /// No description provided for @streakLostTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'That’s okay'**
+  String get streakLostTitle;
+
+  /// No description provided for @streakLostBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your best streak is still saved. Ease back in.'**
+  String get streakLostBody;
+
+  /// No description provided for @habitDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this habit?'**
+  String get habitDeleteTitle;
+
+  /// No description provided for @habitDeleteNote.
+  ///
+  /// In en, this message translates to:
+  /// **'All its records will be deleted too. The XP you earned stays.'**
+  String get habitDeleteNote;
+
+  /// No description provided for @habitDeleteConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete habit'**
+  String get habitDeleteConfirm;
+
+  /// No description provided for @markPlus.
+  ///
+  /// In en, this message translates to:
+  /// **'Log {name}'**
+  String markPlus(String name);
+
+  /// No description provided for @markMinus.
+  ///
+  /// In en, this message translates to:
+  /// **'Log {name} as missed'**
+  String markMinus(String name);
+
+  /// No description provided for @markSlip.
+  ///
+  /// In en, this message translates to:
+  /// **'Log a slip: {name}'**
+  String markSlip(String name);
 }
 
 class _AppLocalizationsDelegate

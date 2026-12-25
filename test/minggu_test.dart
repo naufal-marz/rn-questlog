@@ -1,13 +1,16 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:rn_questlog/app.dart';
 import 'package:rn_questlog/core/device/device_preferences.dart';
+import 'package:rn_questlog/core/device/phone_design.dart';
 import 'package:rn_questlog/core/sync/sync_service.dart';
 import 'package:rn_questlog/core/time/current_day.dart';
 import 'package:rn_questlog/core/time/dates.dart';
 import 'package:rn_questlog/core/widgets/relic_button.dart';
+import 'package:rn_questlog/core/widgets/relic_header.dart';
 import 'package:rn_questlog/features/akun/auth_repository.dart';
 import 'package:rn_questlog/features/kategori/category_repository.dart';
 import 'package:rn_questlog/features/minggu/review_repository.dart';
@@ -302,6 +305,59 @@ void main() {
     await tap(tester, find.text('Review minggu lalu'));
     expect(find.text('Lanjut'), findsNothing);
     expect(find.text('Selesai'), findsOneWidget);
+  });
+
+  testWidgets('HP: tulisan kedua tombol satu baris, headernya mengecil', (
+    tester,
+  ) async {
+    debugPhoneDesign = true;
+    addTearDown(() => debugPhoneDesign = null);
+    for (var i = 0; i < 7; i++) {
+      tasks.seed('Tugas $i', day: addDays(monday, i));
+    }
+    for (final (width, locale) in [
+      (390.0, 'en'),
+      (320.0, 'en'),
+      (390.0, 'id'),
+    ]) {
+      for (final day in [wednesday, addDays(monday, 6)]) {
+        await open(
+          tester,
+          day: day,
+          size: Size(width, 700),
+          locale: Locale(locale),
+        );
+        for (final button in tester.widgetList<RelicButton>(
+          find.byType(RelicButton),
+        )) {
+          final text = find.descendant(
+            of: find.byWidget(button),
+            matching: find.text(button.label),
+          );
+          final lines = tester
+              .renderObject<RenderParagraph>(
+                find.descendant(of: text, matching: find.byType(RichText)),
+              )
+              .getBoxesForSelection(
+                TextSelection(baseOffset: 0, extentOffset: button.label.length),
+              )
+              .map((box) => box.top)
+              .toSet();
+          expect(lines, hasLength(1), reason: '${button.label} $width');
+        }
+      }
+    }
+    double height() => tester.getSize(find.byType(RelicHeader).last).height;
+    final full = height();
+    await tester.drag(
+      find.byType(CustomScrollView).last,
+      const Offset(0, -300),
+    );
+    await tester.pumpAndSettle();
+    expect(full - height(), 30);
+    await tester.drag(find.byType(CustomScrollView).last, const Offset(0, 400));
+    await tester.pumpAndSettle();
+    expect(height(), full);
   });
 
   testWidgets('tombol yang ditonjolkan mengikuti hari', (tester) async {

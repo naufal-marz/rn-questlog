@@ -6,6 +6,7 @@ import '../../core/sync/sync_service.dart';
 import '../../core/time/current_day.dart';
 import '../../core/time/dates.dart';
 import '../../game/daily_quest.dart';
+import '../../game/habit_history.dart';
 import '../../game/level.dart';
 import '../../game/xp.dart';
 import '../kategori/category.dart';
@@ -85,6 +86,61 @@ class XpLedger {
         'DELETE FROM xp_events WHERE source_type = ? AND earned_on = ? '
         'AND source_id IS ?',
         [event.source.key, toIsoDate(event.day), event.sourceId],
+      );
+    }
+  }
+
+  static String _habitOrigin(String habitId, DateTime day) =>
+      '$habitId/${toIsoDate(day)}';
+
+  /// Memberi XP untuk catatan + di hari [day].
+  Future<void> rewardHabit(String habitId, DateTime day) async {
+    final rows = await _tx.getAll(
+      'SELECT * FROM xp_events WHERE earned_on = ?',
+      [toIsoDate(day)],
+    );
+    await add(
+      XpEvent(
+        source: XpSource.habit,
+        sourceId: habitId,
+        day: day,
+        amount: withinDailyCap(habitXp, _eventsFrom(rows), day),
+      ),
+      origin: _habitOrigin(habitId, day),
+    );
+  }
+
+  /// Menarik XP catatan + di hari [day] yang dibatalkan atau diganti -.
+  Future<void> takeBackHabit(String habitId, DateTime day) => _tx.execute(
+    'DELETE FROM xp_events WHERE id = ?',
+    [idOf(_userId, XpSource.habit, _habitOrigin(habitId, day))],
+  );
+
+  /// Menyamakan bonus streak sejak [from] dengan [bonuses].
+  Future<void> settleHabit(
+    String habitId,
+    Map<DateTime, int> bonuses, {
+    required DateTime from,
+  }) async {
+    final rows = await _tx.getAll(
+      'SELECT id, earned_on FROM xp_events WHERE source_type = ? '
+      'AND source_id = ? AND earned_on >= ?',
+      [XpSource.habitBonus.key, habitId, toIsoDate(from)],
+    );
+    for (final row in rows) {
+      if (bonuses.containsKey(parseIsoDate(row['earned_on']))) continue;
+      await _tx.execute('DELETE FROM xp_events WHERE id = ?', [row['id']]);
+    }
+    for (final MapEntry(key: day, value: amount) in bonuses.entries) {
+      if (day.isBefore(from)) continue;
+      await add(
+        XpEvent(
+          source: XpSource.habitBonus,
+          sourceId: habitId,
+          day: day,
+          amount: amount,
+        ),
+        origin: _habitOrigin(habitId, day),
       );
     }
   }

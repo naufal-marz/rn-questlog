@@ -25,9 +25,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get addButton => 'Add';
 
   @override
-  String get comingSoon => 'Coming soon.';
-
-  @override
   String get emptyPage => 'This page is not built yet.';
 
   @override
@@ -1545,4 +1542,263 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get showDayTasks => 'Show today\'s tasks';
+
+  @override
+  String get addHabit => 'Add habit';
+
+  @override
+  String get editHabit => 'Edit habit';
+
+  @override
+  String get saveHabit => 'Save habit';
+
+  @override
+  String get habitDetail => 'Habit details';
+
+  @override
+  String get habitMenu => 'Habit menu';
+
+  @override
+  String get habitTraining => 'Training';
+
+  @override
+  String get habitVow => 'Vow';
+
+  @override
+  String get habitTemptation => 'Temptation';
+
+  @override
+  String get habitTrainingInfo => 'A habit you want to do more often.';
+
+  @override
+  String get habitVowInfo => 'A promise you keep on schedule.';
+
+  @override
+  String get habitTemptationInfo => 'A habit you want to cut down.';
+
+  @override
+  String get habitTrainingHint => 'Tap + when you do it';
+
+  @override
+  String get habitVowHint => 'Tap + or − when it is due';
+
+  @override
+  String get habitTemptationHint => 'Tap − if you slip';
+
+  @override
+  String habitsToday(int done, int total) {
+    return '$done of $total habits today';
+  }
+
+  @override
+  String get habitsNoneToday => 'Nothing to log today';
+
+  @override
+  String habitsLeft(int count) {
+    return '$count to go.';
+  }
+
+  @override
+  String get habitsAllDone => 'All of today’s habits are done!';
+
+  @override
+  String get longestStreak => 'Longest streak';
+
+  @override
+  String longestStreakOf(String name, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'days',
+      one: 'day',
+    );
+    return 'Longest streak: $name, $count $_temp0';
+  }
+
+  @override
+  String longestStreakTimesOf(String name, int count) {
+    return 'Longest streak: $name, $count in a row';
+  }
+
+  @override
+  String get noStreakYet => 'No streak yet. Start with one day.';
+
+  @override
+  String get habitSummary => 'Summary';
+
+  @override
+  String get allHabitsDone => 'All habits done that day';
+
+  @override
+  String get streakWord => 'streak';
+
+  @override
+  String get cleanDays => 'clean days';
+
+  @override
+  String get daysInRow => 'days in a row';
+
+  @override
+  String get timesInRow => 'in a row';
+
+  @override
+  String bestDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'days',
+      one: 'day',
+    );
+    return 'Best: $count $_temp0';
+  }
+
+  @override
+  String bestTimes(int count) {
+    return 'Best: $count in a row';
+  }
+
+  @override
+  String get fillYesterday => 'Fill in yesterday';
+
+  @override
+  String nextHabitDay(String day) {
+    return 'Next: $day';
+  }
+
+  @override
+  String get noHabits => 'No habits yet';
+
+  @override
+  String get noHabitsPhone => 'Pick an example below or tap +.';
+
+  @override
+  String get noHabitsWide => 'Pick an example on the side or make your own.';
+
+  @override
+  String get habitExamples => 'Examples to start with';
+
+  @override
+  String get exampleReading => 'Reading';
+
+  @override
+  String get exampleMedicine => 'Take medicine';
+
+  @override
+  String get exampleLateNight => 'Staying up late';
+
+  @override
+  String get iconAndName => 'Icon and name';
+
+  @override
+  String get habitName => 'Habit name';
+
+  @override
+  String get pickIcon => 'Choose an icon';
+
+  @override
+  String get fieldType => 'Type';
+
+  @override
+  String get typeLocked =>
+      'The type can’t be changed after the habit is created.';
+
+  @override
+  String inClass(String category, String questClass) {
+    return '$category belongs to the $questClass class.';
+  }
+
+  @override
+  String get fieldSchedule => 'Schedule';
+
+  @override
+  String get everyDay => 'Every day';
+
+  @override
+  String get certainDays => 'Certain days';
+
+  @override
+  String get scheduleNote => 'Days off schedule don’t break your streak.';
+
+  @override
+  String scheduleStreakDrop(int count, int goal) {
+    return 'With this schedule, your streak of $count becomes $goal.';
+  }
+
+  @override
+  String toNextBonus(int count, int xp, int goal) {
+    return '$count more to the $xp XP bonus at streak $goal';
+  }
+
+  @override
+  String get allBonuses => 'You’ve earned every bonus on this streak.';
+
+  @override
+  String get markKept => 'Done';
+
+  @override
+  String get markClean => 'Clean';
+
+  @override
+  String get markMissed => 'Missed';
+
+  @override
+  String get markSlipped => 'Slipped';
+
+  @override
+  String get markPending => 'Not filled in';
+
+  @override
+  String get yesterdayUnfilled => 'Yesterday isn’t filled in';
+
+  @override
+  String get yesterdayFilled => 'Yesterday is filled in';
+
+  @override
+  String get yesterdayClean => 'Yesterday counts as clean';
+
+  @override
+  String get yesterdayNote => 'You can fill it in until tonight.';
+
+  @override
+  String get yesterdayFilledNote => 'You can change it until tonight.';
+
+  @override
+  String get yesterdayCleanNote => 'Tap − if you slipped.';
+
+  @override
+  String get comebackTitle => 'Back on track, well done!';
+
+  @override
+  String get comebackBody => 'It broke before, and now it’s going again.';
+
+  @override
+  String get streakLostTitle => 'That’s okay';
+
+  @override
+  String get streakLostBody => 'Your best streak is still saved. Ease back in.';
+
+  @override
+  String get habitDeleteTitle => 'Delete this habit?';
+
+  @override
+  String get habitDeleteNote =>
+      'All its records will be deleted too. The XP you earned stays.';
+
+  @override
+  String get habitDeleteConfirm => 'Delete habit';
+
+  @override
+  String markPlus(String name) {
+    return 'Log $name';
+  }
+
+  @override
+  String markMinus(String name) {
+    return 'Log $name as missed';
+  }
+
+  @override
+  String markSlip(String name) {
+    return 'Log a slip: $name';
+  }
 }

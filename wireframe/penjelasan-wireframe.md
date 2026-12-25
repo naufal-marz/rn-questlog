@@ -912,7 +912,7 @@ Mockup: [tanpa panel](../mockup-hi-fi/section-b/w04-1-web-hari-ini.png), [dengan
 
 - **Fungsi:** sama dengan 04-1, dengan ruang yang lebih luas.
 - **Fokus:** daftar fokus di tengah dan detail tugas di kanan, terlihat bersamaan.
-- **Isi:** menu di kiri, kartu karakter, tugas, habit, dan panel Detail Tugas.
+- **Isi:** menu di kiri, fokus dan tugas di tengah, lalu karakter dan habit di kanan. Panel Detail Tugas menutupi bagian kanan.
 - **Alur:** klik tugas di tengah, rinciannya muncul di panel kanan.
 - **Koneksi:** Weekly ke W08, label Skripsi dan baris Questline ke W13.
 - **Kondisi khusus:** status sinkron selalu terlihat di kiri bawah. Tombol refresh di sebelahnya menggantikan gerakan tarik ke bawah di HP, dan ada di semua layar web.

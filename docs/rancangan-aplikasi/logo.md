@@ -47,6 +47,8 @@ Efek kilat tebasannya sendiri, tanpa logo, boleh dipakai saat naik level.
 
 - **Android:** gambar depan dan belakang dipisah, karena tiap HP memotong ikon dengan bentuk berbeda. Versi monokrom dipakai saat pengguna menyalakan ikon bertema.
 - **Web:** ikon tab browser, ikon saat dipasang di layar utama, dan ikon Apple.
+- **Latar:** "Cahaya dari tengah" (dipilih Ryal, 26 Desember 2026, menggantikan latar putih). Birunya paling kuat di sekitar lambang (`#7EC4EC`), lalu melembut perlahan sampai biru muda di tepi (`#C0E2F5`). Tepinya sengaja tidak dibuat putih, supaya gradasinya halus dan batas ikon tetap jelas di wallpaper terang.
+- Latar ini dipakai di ikon Android, Play Store, ikon web di layar utama, dan ikon Apple. Ikon tab browser, versi monokrom, dan splash screen tidak berubah.
 
 ## Splash screen (`mockup-hi-fi/splash-screen/`)
 

@@ -27,7 +27,7 @@ Status: semua layar HP sudah digambar pada 24 Desember 2026, dan disetujui Ryal 
 - Detail Questline versi web (`w13`, `w13-2`) pindah dari `section-f` ke `section-d`.
 - Gambar di `easter-egg` dan `loading` masih memperlihatkan Hari Ini dengan bingkai level yang lama. Yang berlaku adalah gambar di `section-b`.
 - Hari Ini, Tambah Cepat, dan Detail Tugas versi web sudah mengikuti desain baru HP dan disetujui Ryal, 25 Desember 2026. Gambar di halaman home web (`w00`) dan `loading` masih memakai yang lama.
-- Hari Ini versi web berubah menjadi tiga bagian (Ryal, 25 Desember 2026). Yang berlaku untuk susunannya adalah [w04-1 tiga bagian](../../mockup-hi-fi/section-b/w04-1-web-hari-ini-tiga-bagian.png) dan [w21 tiga bagian](../../mockup-hi-fi/section-b/w21-web-tambah-cepat-tiga-bagian.png). Gambar `w04`, `w21`, dan `w22` lainnya masih memakai susunan lama.
+- Hari Ini versi web berubah menjadi tiga bagian (Ryal, 25 Desember 2026). Semua gambar `w04`, `w21`, `w22`, dan `w23` sudah digambar ulang dengan susunan ini, 26 Desember 2026.
 - Habit versi web juga menjadi tiga bagian (Ryal, 25 Desember 2026). Gambar `w14`, `w14-2`, `w15`, dan `w16` sudah diganti dengan susunan baru, dengan nama file yang sama.
 - Web baru digambar versi terang. Versi gelapnya memakai warna gelap yang sama dengan HP.
 

@@ -101,7 +101,7 @@ Masuk (1) <-> Daftar (2) -> Selamat Datang (3)
 
 Untuk melengkapi tugas, ketuk tugasnya dan buka Detail Tugas (22). Di sana tugas juga bisa dipecah menjadi sub-tugas, misalnya "Buat laporan" menjadi "cari referensi", "tulis draf", dan "rapikan". Perubahan tersimpan otomatis. Ketuk **Simpan** untuk menutup lembarnya.
 
-**Kalau ingin menghapus tugas:** di HP, geser kartu tugas ke kiri sampai mentok lalu lepas. Di web, klik ikon tempat sampah di sisi kanan tugas. Keduanya juga bisa lewat tombol hapus di Detail Tugas. Ada pilihan "Urungkan" beberapa detik.
+**Kalau ingin menghapus tugas:** di HP, geser kartu tugas ke kiri sampai mentok lalu lepas. Di web, arahkan mouse ke tugasnya, lalu klik ikon tempat sampah yang muncul di sisi kanan. Keduanya juga bisa lewat tombol hapus di Detail Tugas. Ada pilihan "Urungkan" beberapa detik.
 
 ## Alur 4: Menyelesaikan tugas dan mendapat hadiah
 

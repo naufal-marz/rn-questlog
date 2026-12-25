@@ -90,6 +90,23 @@ void main() {
     expect(task.difficulty, Difficulty.hard);
   });
 
+  test('quest dari paket tersimpan sesuai urutannya', () async {
+    final day = DateTime(2026, 12, 28);
+    await tasks.addAll([
+      for (final title in ['C', 'A', 'B'])
+        (
+          title: title,
+          day: day,
+          categoryId: null,
+          difficulty: Difficulty.medium,
+        ),
+    ]);
+    final all = await tasks.watchAll().first;
+    expect([for (final task in all) task.title], ['C', 'A', 'B']);
+    expect(all.first.plannedDate, day);
+    expect(all.first.difficulty, Difficulty.medium);
+  });
+
   test('dari Weekly, tugas masuk ke minggu itu tanpa hari', () async {
     await tasks.add('Laporan', plannedWeek: DateTime(2026, 12, 21));
     final task = (await tasks.watchAll().first).single;

@@ -13,8 +13,12 @@ import '../../core/widgets/relic_medallion.dart';
 import '../../core/widgets/relic_panel.dart';
 import '../../core/widgets/relic_shapes.dart';
 import '../../core/widgets/relic_steps.dart';
+import '../../core/widgets/two_columns.dart';
 import '../kategori/category_repository.dart';
 import '../tugas/hari_ini_screen.dart';
+import '../questline/questline_labels.dart';
+import '../questline/questline_repository.dart';
+import '../questline/questline_view.dart';
 import '../tugas/task.dart';
 import '../tugas/task_repository.dart';
 import 'leftovers_step.dart';
@@ -87,6 +91,7 @@ class _ReviewMingguScreenState extends ConsumerState<ReviewMingguScreen> {
     final l10n = AppLocalizations.of(context);
     final today = ref.watch(currentDayProvider);
     final tasks = ref.watch(tasksProvider).value;
+    final quests = ref.watch(questlineViewsProvider);
     final nextIsNow = _next == mondayOf(today);
     final range = weekRange(widget.monday, l10n.localeName);
     final anyDone =
@@ -133,6 +138,7 @@ class _ReviewMingguScreenState extends ConsumerState<ReviewMingguScreen> {
             builder: (_, tasks) => SliverToBoxAdapter(
               child: switch (_step) {
                 1 => _Finished(
+                  quests: focusQuests(quests, widget.monday),
                   focus: [
                     for (final task in tasks)
                       if (task.focusWeek == widget.monday) task,
@@ -162,8 +168,13 @@ class _ReviewMingguScreenState extends ConsumerState<ReviewMingguScreen> {
 
 /// Langkah pertama: angka besar, fokus minggu itu, lalu tugas lain.
 class _Finished extends ConsumerStatefulWidget {
-  const _Finished({required this.focus, required this.finished});
+  const _Finished({
+    required this.quests,
+    required this.focus,
+    required this.finished,
+  });
 
+  final List<QuestlineView> quests;
   final List<Task> focus;
   final List<Task> finished;
 
@@ -194,50 +205,44 @@ class _FinishedState extends ConsumerState<_Finished> {
             ?.label(l10n) ??
         '';
 
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        if (widget.finished.isEmpty)
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
-            child: Text(
-              l10n.nothingDone,
-              textAlign: TextAlign.center,
-              style: TextStyle(color: c.text, fontSize: 16),
-            ),
-          )
-        else
-          Center(
-            child: _BigNumber(
-              number: widget.finished.length,
-              label: l10n.tasksDoneLabel,
-            ),
-          ),
-        const SizedBox(height: 20),
-        if (widget.focus.isNotEmpty) ...[
-          RelicPanel(
+    final focus = widget.focus.isEmpty && widget.quests.isEmpty
+        ? null
+        : RelicPanel(
             child: Column(
               children: [
                 const SizedBox(height: 4),
                 RelicSectionTitle(
                   l10n.weekFocus,
                   info: l10n.focusDone(
-                    widget.focus.where((task) => task.isDone).length,
-                    widget.focus.length,
+                    widget.focus.where((task) => task.isDone).length +
+                        widget.quests.where((view) => view.isFinished).length,
+                    widget.focus.length + widget.quests.length,
                   ),
                 ),
                 const SizedBox(height: 4),
-                for (final (i, task) in widget.focus.indexed) ...[
+                for (final (i, view) in widget.quests.indexed) ...[
                   if (i > 0) Divider(height: 1, indent: 32, color: c.divider),
-                  _Line(task, info: category(task)),
+                  _Line(
+                    title: view.focusTitle,
+                    isDone: view.isFinished,
+                    info: view.isFinished ? l10n.done : view.focusCount(l10n),
+                  ),
+                ],
+                for (final (i, task) in widget.focus.indexed) ...[
+                  if (i + widget.quests.length > 0)
+                    Divider(height: 1, indent: 32, color: c.divider),
+                  _Line(
+                    title: task.title,
+                    isDone: task.isDone,
+                    info: task.questlineName ?? category(task),
+                  ),
                 ],
               ],
             ),
-          ),
-          const SizedBox(height: 18),
-        ],
-        if (others.isNotEmpty)
-          RelicPanel(
+          );
+    final rest = others.isEmpty
+        ? null
+        : RelicPanel(
             child: Column(
               children: [
                 const SizedBox(height: 4),
@@ -250,7 +255,8 @@ class _FinishedState extends ConsumerState<_Finished> {
                     in (_all ? others : others.take(_short)).indexed) ...[
                   if (i > 0) Divider(height: 1, indent: 32, color: c.divider),
                   _Line(
-                    task,
+                    title: task.title,
+                    isDone: task.isDone,
                     info: DateFormat.E(l10n.localeName)
                         .format(task.completedDay!),
                   ),
@@ -271,7 +277,32 @@ class _FinishedState extends ConsumerState<_Finished> {
                 ],
               ],
             ),
+          );
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (widget.finished.isEmpty)
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+            child: Text(
+              l10n.nothingDone,
+              textAlign: TextAlign.center,
+              style: TextStyle(color: c.text, fontSize: 16),
+            ),
+          )
+        else
+          Center(
+            child: _BigNumber(
+              number: widget.finished.length,
+              label: l10n.tasksDoneLabel,
+            ),
           ),
+        const SizedBox(height: 20),
+        if (focus != null && rest != null)
+          TwoColumns(left: focus, right: rest)
+        else
+          ?focus ?? rest,
       ],
     );
   }
@@ -326,9 +357,10 @@ class _BigNumber extends StatelessWidget {
 
 /// Satu tugas dengan centang tipis. Yang belum selesai bergaris putus samar.
 class _Line extends StatelessWidget {
-  const _Line(this.task, {required this.info});
+  const _Line({required this.title, required this.isDone, required this.info});
 
-  final Task task;
+  final String title;
+  final bool isDone;
   final String info;
 
   @override
@@ -339,19 +371,18 @@ class _Line extends StatelessWidget {
       child: Row(
         children: [
           Icon(
-            task.isDone ? Icons.check : Icons.remove,
+            isDone ? Icons.check : Icons.remove,
             size: 20,
-            color: task.isDone ? c.accent : c.gold,
+            color: isDone ? c.accent : c.gold,
           ),
           const SizedBox(width: 12),
           Expanded(
-            flex: 3,
             child: Text(
-              task.title,
+              title,
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
               style: TextStyle(
-                color: task.isDone ? c.text : c.textSecondary,
+                color: isDone ? c.text : c.textSecondary,
                 fontSize: 15.5,
                 height: 1.2,
                 fontWeight: FontWeight.w700,
@@ -359,7 +390,8 @@ class _Line extends StatelessWidget {
             ),
           ),
           const SizedBox(width: 10),
-          Expanded(
+          ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 124),
             child: Text(
               info,
               textAlign: TextAlign.end,

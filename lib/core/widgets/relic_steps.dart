@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../device/wide_layout.dart';
 import '../l10n/app_localizations.dart';
 import '../navigation/page_transitions.dart';
 import '../theme/app_theme.dart';
@@ -9,8 +10,9 @@ import 'relic_background.dart';
 import 'relic_header.dart';
 import 'relic_page.dart';
 import 'relic_shapes.dart';
+import 'wide_header.dart';
 
-/// Panduan tiga langkah selayar penuh: satu pertanyaan per langkah. Saat
+/// Panduan beberapa langkah selayar penuh: satu pertanyaan per langkah. Saat
 /// berpindah langkah, isinya memudar sambil bergeser.
 class RelicSteps extends StatefulWidget {
   const RelicSteps({
@@ -23,9 +25,18 @@ class RelicSteps extends StatefulWidget {
     required this.footer,
     required this.onBack,
     required this.onSkip,
+    this.total = 3,
+    this.skipLabel,
   });
 
-  static const total = 3;
+  /// Lebar isinya di tampilan komputer, cukup untuk dua kolom.
+  static const wideWidth = 940.0;
+
+  /// Banyaknya langkah.
+  final int total;
+
+  /// Tulisan tombol di kanan atas. Kosong berarti "Lewati".
+  final String? skipLabel;
 
   final String title;
 
@@ -61,8 +72,14 @@ class _RelicStepsState extends State<RelicSteps> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final c = context.relic;
-    final side = (MediaQuery.sizeOf(context).width - RelicPage.maxWidth) / 2;
+    final wide = wideLayout(context);
+    final maxWidth = wide ? RelicSteps.wideWidth : RelicPage.maxWidth;
+    final side = (MediaQuery.sizeOf(context).width - maxWidth) / 2;
+    final skip = HeaderButton(
+      label: widget.skipLabel ?? l10n.skip,
+      height: wide ? 38 : 32,
+      onPressed: widget.onSkip,
+    );
     final key = ValueKey(widget.step);
 
     return AnnotatedRegion<SystemUiOverlayStyle>(
@@ -111,6 +128,7 @@ class _RelicStepsState extends State<RelicSteps> {
                             SliverToBoxAdapter(
                               child: _Question(
                                 step: widget.step,
+                                total: widget.total,
                                 question: widget.question,
                                 subtitle: widget.subtitle,
                               ),
@@ -128,35 +146,18 @@ class _RelicStepsState extends State<RelicSteps> {
               top: 0,
               left: 0,
               right: 0,
-              child: RelicHeader(
-                title: widget.title,
-                titleSize: 18.5,
-                leading: RelicRoundButton(
-                  icon: Icons.chevron_left,
-                  tooltip: l10n.back,
-                  onPressed: widget.onBack,
-                ),
-                trailing: OutlinedButton(
-                  onPressed: widget.onSkip,
-                  style: OutlinedButton.styleFrom(
-                    minimumSize: const Size(0, 32),
-                    padding: const EdgeInsets.symmetric(horizontal: 11),
-                    foregroundColor: c.headerTitle,
-                    backgroundColor: Colors.white.withValues(alpha: 0.08),
-                    side: BorderSide(
-                      color: c.headerTitle.withValues(alpha: 0.6),
-                      width: 1.1,
+              child: wide
+                  ? WideHeader(title: widget.title, actions: [skip])
+                  : RelicHeader(
+                      title: widget.title,
+                      titleSize: 18.5,
+                      leading: RelicRoundButton(
+                        icon: Icons.chevron_left,
+                        tooltip: l10n.back,
+                        onPressed: widget.onBack,
+                      ),
+                      trailing: skip,
                     ),
-                    shape: cutCorners(8),
-                    textStyle: const TextStyle(
-                      fontFamily: bodyFont,
-                      fontSize: 13.5,
-                      fontWeight: FontWeight.w500,
-                    ),
-                  ),
-                  child: Text(l10n.skip),
-                ),
-              ),
             ),
           ],
         ),
@@ -168,11 +169,13 @@ class _RelicStepsState extends State<RelicSteps> {
 class _Question extends StatelessWidget {
   const _Question({
     required this.step,
+    required this.total,
     required this.question,
     required this.subtitle,
   });
 
   final int step;
+  final int total;
   final String question;
   final String subtitle;
 
@@ -184,10 +187,10 @@ class _Question extends StatelessWidget {
       child: Column(
         children: [
           Semantics(
-            label: AppLocalizations.of(context).stepOf(step, RelicSteps.total),
+            label: AppLocalizations.of(context).stepOf(step, total),
             child: CustomPaint(
-              size: const Size(170, 40),
-              painter: _StepsPainter(c, step),
+              size: Size(38 + 66.0 * (total - 1), 40),
+              painter: _StepsPainter(c, step, total),
             ),
           ),
           const SizedBox(height: 8),
@@ -199,7 +202,7 @@ class _Question extends StatelessWidget {
               style: TextStyle(
                 fontFamily: titleFont,
                 color: c.goldTitle,
-                fontSize: 18.5,
+                fontSize: wideLayout(context) ? 25 : 18.5,
                 height: 1.25,
                 fontWeight: FontWeight.w700,
               ),
@@ -217,13 +220,14 @@ class _Question extends StatelessWidget {
   }
 }
 
-/// Tiga segi delapan yang disambung garis: yang sudah lewat bercentang, yang
+/// Segi delapan yang disambung garis: yang sudah lewat bercentang, yang
 /// sekarang lebih besar.
 class _StepsPainter extends CustomPainter {
-  _StepsPainter(this.colors, this.step);
+  _StepsPainter(this.colors, this.step, this.total);
 
   final RelicColors colors;
   final int step;
+  final int total;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -237,13 +241,13 @@ class _StepsPainter extends CustomPainter {
       ..strokeWidth = width
       ..color = color;
 
-    canvas.drawLine(at(1), at(RelicSteps.total), stroke(c.goldPale, 3));
+    canvas.drawLine(at(1), at(total), stroke(c.goldPale, 3));
     if (step > 1) {
       canvas
         ..drawLine(at(1), at(step), stroke(c.glow, 7))
         ..drawLine(at(1), at(step), stroke(c.accent, 2.4));
     }
-    for (var n = 1; n <= RelicSteps.total; n++) {
+    for (var n = 1; n <= total; n++) {
       final center = at(n);
       final now = n == step;
       final lit = n <= step;
@@ -284,5 +288,5 @@ class _StepsPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_StepsPainter old) =>
-      old.step != step || old.colors != colors;
+      old.step != step || old.total != total || old.colors != colors;
 }

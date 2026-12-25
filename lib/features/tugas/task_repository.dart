@@ -18,6 +18,14 @@ class DeletedTask {
 /// Paling banyak tugas yang bisa menjadi fokus dalam satu hari.
 const maxFocus = 3;
 
+/// Tugas baru yang ditambahkan sekaligus, misalnya dari Papan Quest.
+typedef NewTask = ({
+  String title,
+  DateTime day,
+  String? categoryId,
+  Difficulty difficulty,
+});
+
 /// Membaca dan mengubah tugas di database perangkat. Tidak pernah menunggu
 /// internet; pengiriman ke server diurus PowerSync.
 class TaskRepository {
@@ -28,11 +36,13 @@ class TaskRepository {
 
   Stream<List<Task>> watchAll() => _db
       .watch(
-        'SELECT t.*, s.done AS subtasks_done, s.total AS subtasks_total '
-        'FROM tasks t LEFT JOIN ('
+        'SELECT t.*, s.done AS subtasks_done, s.total AS subtasks_total, '
+        'q.name AS questline_name, q.shape AS questline_shape '
+        'FROM tasks t LEFT JOIN questlines q ON q.id = t.questline_id '
+        'LEFT JOIN ('
         'SELECT task_id, count(*) AS total, count(completed_at) AS done '
         'FROM subtasks GROUP BY task_id'
-        ') s ON s.task_id = t.id ORDER BY t.created_at, t.id',
+        ') s ON s.task_id = t.id ORDER BY t.created_at, t.position, t.id',
       )
       .map((rows) => [for (final row in rows) Task.fromRow(row)]);
 
@@ -57,11 +67,13 @@ class TaskRepository {
     String? categoryId,
     Priority? priority,
     Difficulty difficulty = Difficulty.easy,
+    String? questlineId,
+    String? sectionId,
   }) => _db.execute(
     'INSERT INTO tasks (id, user_id, title, planned_date, planned_week, '
-    'due_date, category_id, priority, difficulty, position, '
-    'reschedule_count, created_at) '
-    'VALUES (uuid(), ?, ?, ?, ?, ?, ?, ?, ?, 0, 0, ?)',
+    'due_date, category_id, priority, difficulty, questline_id, section_id, '
+    'position, reschedule_count, created_at) '
+    'VALUES (uuid(), ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, $_nextPosition, 0, ?)',
     [
       _userId,
       title.trim(),
@@ -72,9 +84,37 @@ class TaskRepository {
       categoryId,
       priority?.name,
       difficulty.name,
+      questlineId,
+      questlineId == null ? null : sectionId,
+      questlineId,
       _now(),
     ],
   );
+
+  /// Semuanya tersimpan, atau tidak sama sekali. Urutannya sesuai [tasks].
+  Future<void> addAll(List<NewTask> tasks) => _db.writeTransaction((tx) async {
+    final now = DateTime.now().toUtc();
+    for (final (index, task) in tasks.indexed) {
+      await tx.execute(
+        'INSERT INTO tasks (id, user_id, title, planned_date, category_id, '
+        'difficulty, position, reschedule_count, created_at) '
+        'VALUES (uuid(), ?, ?, ?, ?, ?, 0, 0, ?)',
+        [
+          _userId,
+          task.title,
+          _date(task.day),
+          task.categoryId,
+          task.difficulty.name,
+          now.add(Duration(milliseconds: index)).toIso8601String(),
+        ],
+      );
+    }
+  });
+
+  /// Urutan paling akhir di questline-nya, atau 0 di luar questline.
+  static const _nextPosition =
+      '(SELECT coalesce(max(position), -1) + 1 FROM tasks '
+      'WHERE questline_id = ?)';
 
   Future<void> rename(String id, String title) =>
       _set(id, 'title', title.trim());
@@ -98,6 +138,26 @@ class TaskRepository {
 
   Future<void> setCategory(String id, String? categoryId) =>
       _set(id, 'category_id', categoryId);
+
+  /// Memasukkan tugas ke questline, atau mengeluarkannya kalau kosong. Tugas
+  /// tanpa kategori mengikuti kategori questline-nya.
+  Future<void> setQuestline(
+    String id, {
+    String? questlineId,
+    String? sectionId,
+  }) => _db.execute(
+    'UPDATE tasks SET questline_id = ?, section_id = ?, '
+    'position = $_nextPosition, '
+    'category_id = coalesce(category_id, '
+    '(SELECT category_id FROM questlines WHERE id = ?)) WHERE id = ?',
+    [
+      questlineId,
+      questlineId == null ? null : sectionId,
+      questlineId,
+      questlineId,
+      id,
+    ],
+  );
 
   /// Menjadikan [ids] fokus di hari [day], sesuai urutannya. Fokus lain di
   /// hari itu dilepas.
@@ -156,23 +216,33 @@ class TaskRepository {
   });
 
   /// Menjadikan [ids] fokus minggu [week]. Fokus lain di minggu itu dilepas,
-  /// dan yang belum punya rencana ikut masuk ke minggu itu.
-  Future<void> setWeekFocus(DateTime week, List<String> ids) {
-    if (ids.length > maxFocus) {
+  /// dan yang belum punya rencana ikut masuk ke minggu itu. [questlines]
+  /// dihitung bersama tugasnya.
+  Future<void> setWeekFocus(
+    DateTime week,
+    List<String> ids, {
+    List<String> questlines = const [],
+  }) {
+    if (ids.length + questlines.length > maxFocus) {
       throw ArgumentError.value(ids, 'ids', 'paling banyak $maxFocus');
     }
     final date = _date(week);
     return _db.writeTransaction((tx) async {
-      await tx.execute(
-        'UPDATE tasks SET focus_week = NULL WHERE focus_week = ? '
-        'AND id NOT IN (${List.filled(ids.length, '?').join(', ')})',
-        [date, ...ids],
-      );
-      for (final id in ids) {
+      for (final (table, ids) in [('tasks', ids), ('questlines', questlines)]) {
         await tx.execute(
-          'UPDATE tasks SET focus_week = ? WHERE id = ? AND focus_week IS NOT ?',
-          [date, id, date],
+          'UPDATE $table SET focus_week = NULL WHERE focus_week = ? '
+          'AND id NOT IN (${List.filled(ids.length, '?').join(', ')})',
+          [date, ...ids],
         );
+        for (final id in ids) {
+          await tx.execute(
+            'UPDATE $table SET focus_week = ? '
+            'WHERE id = ? AND focus_week IS NOT ?',
+            [date, id, date],
+          );
+        }
+      }
+      for (final id in ids) {
         await tx.execute(
           'UPDATE tasks SET planned_week = ? WHERE id = ? '
           'AND planned_date IS NULL AND planned_week IS NOT ? '
@@ -250,7 +320,18 @@ class TaskRepository {
   Future<void> restoreAll(List<DeletedTask> all) =>
       _db.writeTransaction((tx) async {
         for (final deleted in all) {
-          final (sql, values) = _insert('tasks', deleted._task);
+          // Questline atau milestone-nya bisa saja terhapus sementara itu.
+          final home = await tx.getOptional(
+            'SELECT q.id, s.id AS section FROM questlines q '
+            'LEFT JOIN questline_sections s '
+            'ON s.questline_id = q.id AND s.id = ? WHERE q.id = ?',
+            [deleted._task['section_id'], deleted._task['questline_id']],
+          );
+          final (sql, values) = _insert('tasks', {
+            ...deleted._task,
+            'questline_id': home?['id'],
+            'section_id': home?['section'],
+          });
           await tx.execute(sql, values);
           for (final row in deleted._subtasks) {
             final (sql, values) = _insert('subtasks', row);

@@ -136,10 +136,12 @@ void main() {
     expect(find.textContaining('Selesai ('), findsNothing);
 
     // Dibuka lagi: pilihan sebelumnya masih ada. Kembali tidak menyimpan.
-    await tap(tester, find.byTooltip('Pilih fokus'));
+    await tap(tester, find.byTooltip('Rencanakan Hari Ini'));
+    await tap(tester, find.text('Lanjut'));
     expect(find.text('3 dari 3 dipilih'), findsOneWidget);
     await tap(tester, find.text('D4'));
     await tap(tester, find.text('Kembali'));
+    await tap(tester, find.text('Lewati'));
     expect(inFocus('1 / 3'), findsOneWidget);
   });
 
@@ -416,7 +418,7 @@ void main() {
     addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
     await open(tester, size: const Size(320, 640));
     expect(tester.takeException(), isNull);
-    await tap(tester, find.byTooltip('Pilih fokus'));
+    await tap(tester, find.byTooltip('Rencanakan Hari Ini'));
     expect(tester.takeException(), isNull);
   });
 }

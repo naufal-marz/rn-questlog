@@ -46,7 +46,9 @@ class WeekPlan {
     }
 
     bool isUnscheduled(Task task) {
-      if (task.isDone || task.plannedDate != null) return false;
+      if (task.isDone || task.plannedDate != null || task.waitsInQuestline) {
+        return false;
+      }
       final week = task.plannedWeek;
       if (monday.isBefore(thisWeek)) return week == monday;
       // Yang tertinggal dari minggu lalu ikut tampil di minggu ini.
@@ -133,7 +135,9 @@ List<Task> focusChoices(List<Task> tasks, DateTime monday) {
           task.focusWeek == monday ||
           !task.isDone &&
               (task.isInWeek(monday) ||
-                  task.plannedDate == null && task.plannedWeek == null),
+                  task.plannedDate == null &&
+                      task.plannedWeek == null &&
+                      !task.waitsInQuestline),
     ),
     (a, b) {
       final byRank = rank(a).compareTo(rank(b));

@@ -104,7 +104,11 @@ Layar pembuka. Menjawab: "Apa yang harus aku kerjakan sekarang?" Urutan dari ata
 - **Warna lingkaran tugas** mengikuti prioritas: Tinggi merah muda, Sedang kuning jingga. Rendah dan tanpa prioritas tidak mengubah apa-apa.
 - **Saat dicentang**, nama tugas tercoret dengan animasi. Tugas di luar Fokus lalu pindah ke Selesai dengan halus.
 - Warna, ukuran, dan lama semua gerakan di atas ada di [tema-ui.md](tema-ui.md), bagian "Gerakan di Hari Ini".
-- **Di web**, halaman ini masih memakai tampilan lama: bingkai level besar, dan ikon tempat sampah samar yang menjadi terang saat mouse berada di atasnya. Penyesuaiannya ditunda (keputusan Ryal, 25 Desember 2026).
+- **Di web**, desainnya sama dengan HP. Yang berbeda (25 Desember 2026):
+  - Satu bingkai itu dibagi dua kolom: Terlambat dan Tugas lain di kiri, Habit hari ini di kanan. Saat panel Tambah Cepat atau Detail Tugas terbuka, isinya tersusun ke bawah seperti di HP.
+  - Menghapus tugas memakai ikon tempat sampah yang hanya muncul saat mouse berada di atas barisnya, karena di komputer tidak ada geser. Pesan "Tugas dihapus" dengan **Urungkan** tetap sama.
+  - Header tetap diam saat digulir, karena sudah tipis. Baris level ikut tergulir bersama isinya.
+  - Tugas yang sedang dibuka di panel, atau yang baru ditambahkan, diberi bingkai biru.
 - **Saat kosong:** "Apa satu hal terpenting hari ini?" dengan tombol Rencanakan Hari Ini dan Ambil dari Papan Quest.
 
 ### 5. Rencanakan Hari Ini

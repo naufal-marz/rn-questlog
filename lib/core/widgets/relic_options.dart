@@ -5,6 +5,7 @@ import '../theme/relic_colors.dart';
 import '../time/dates.dart';
 import 'relic_button.dart';
 import 'relic_sheet.dart';
+import 'relic_text_box.dart';
 
 /// Baris rincian: nama di kiri, isinya di kanan, dan panah kecil.
 class RelicDetailRow extends StatelessWidget {
@@ -76,11 +77,13 @@ class RelicDetailRow extends StatelessWidget {
 
 /// Lembar kecil untuk memilih satu dari beberapa pilihan. Hasilnya `null`
 /// kalau ditutup tanpa memilih, jadi pilihan kosong tetap bisa dibedakan.
+/// [action] adalah tautan di bawah pilihannya, yang menutup lembarnya dulu.
 Future<({T value})?> showRelicOptions<T>(
   BuildContext context, {
   required String title,
   required List<(T, String)> options,
   required T? selected,
+  ({String label, VoidCallback onTap})? action,
 }) => showRelicSheet<({T value})>(
   context,
   builder: (context) => Column(
@@ -106,6 +109,17 @@ Future<({T value})?> showRelicOptions<T>(
             ),
         ],
       ),
+      if (action case (:final label, :final onTap)?)
+        Align(
+          alignment: Alignment.centerLeft,
+          child: TextButton(
+            onPressed: () {
+              Navigator.pop(context);
+              onTap();
+            },
+            child: Text(label),
+          ),
+        ),
     ],
   ),
 );
@@ -166,4 +180,120 @@ Future<({DateTime? value})?> showRelicDateOptions(
       final day = await pickRelicDate(context, initial: selected);
       return day == null ? null : (value: day);
   }
+}
+
+/// Lembar kecil berisi daftar tindakan. Hasilnya `null` kalau ditutup.
+Future<T?> showRelicMenu<T>(
+  BuildContext context, {
+  required String title,
+  required List<({T value, IconData icon, String label, bool danger})> items,
+}) => showRelicSheet<T>(
+  context,
+  builder: (context) {
+    final c = context.relic;
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Semantics(
+          header: true,
+          child: Text(
+            title,
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+            style: TextStyle(color: c.textSecondary, fontSize: 14),
+          ),
+        ),
+        const SizedBox(height: 6),
+        for (final item in items)
+          Semantics(
+            button: true,
+            child: InkWell(
+              onTap: () => Navigator.pop(context, item.value),
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(minHeight: 50),
+                child: Row(
+                  children: [
+                    Icon(
+                      item.icon,
+                      size: 21,
+                      color: item.danger ? c.danger : c.accent,
+                    ),
+                    const SizedBox(width: 14),
+                    Expanded(
+                      child: Text(
+                        item.label,
+                        style: TextStyle(
+                          color: item.danger ? c.danger : c.text,
+                          fontSize: 16,
+                          fontWeight: FontWeight.w500,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+      ],
+    );
+  },
+);
+
+/// Lembar kecil berisi satu isian. Hasilnya tulisan yang disimpan, atau `null`
+/// kalau ditutup atau dikosongkan.
+Future<String?> showRelicTextSheet(
+  BuildContext context, {
+  required String label,
+  String initial = '',
+}) => showRelicSheet<String>(
+  context,
+  builder: (_) => _TextSheet(label: label, initial: initial),
+);
+
+class _TextSheet extends StatefulWidget {
+  const _TextSheet({required this.label, required this.initial});
+
+  final String label;
+  final String initial;
+
+  @override
+  State<_TextSheet> createState() => _TextSheetState();
+}
+
+class _TextSheetState extends State<_TextSheet> {
+  late final _text = TextEditingController(text: widget.initial);
+
+  @override
+  void dispose() {
+    _text.dispose();
+    super.dispose();
+  }
+
+  void _save() {
+    final text = _text.text.trim();
+    if (text.isNotEmpty) Navigator.pop(context, text);
+  }
+
+  @override
+  Widget build(BuildContext context) => Column(
+    mainAxisSize: MainAxisSize.min,
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      RelicTextBox(
+        controller: _text,
+        label: widget.label,
+        autofocus: true,
+        onSubmitted: _save,
+      ),
+      const SizedBox(height: 14),
+      ListenableBuilder(
+        listenable: _text,
+        builder: (context, _) => RelicButton(
+          label: AppLocalizations.of(context).save,
+          onPressed: _text.text.trim().isEmpty ? null : _save,
+        ),
+      ),
+    ],
+  );
 }

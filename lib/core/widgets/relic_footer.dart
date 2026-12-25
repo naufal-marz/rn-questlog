@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../device/wide_layout.dart';
 import '../navigation/page_transitions.dart';
 import '../theme/relic_colors.dart';
 import 'relic_button.dart';
@@ -29,11 +30,22 @@ class RelicFooter extends StatelessWidget {
       child: SafeArea(
         top: false,
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(20, 8, 20, 12),
+          padding: EdgeInsets.fromLTRB(
+            20,
+            8,
+            20,
+            wideLayout(context) ? 26 : 12,
+          ),
           child: Center(
             heightFactor: 1,
             child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: RelicPage.maxWidth),
+              constraints: BoxConstraints(
+                maxWidth: !wideLayout(context)
+                    ? RelicPage.maxWidth
+                    : secondaryLabel == null
+                    ? 250
+                    : 420,
+              ),
               child: Row(
                 children: [
                   if (secondaryLabel case final secondary?) ...[

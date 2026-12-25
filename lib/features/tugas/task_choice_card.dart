@@ -2,19 +2,20 @@ import 'package:flutter/material.dart';
 
 import '../../core/theme/relic_colors.dart';
 import '../../core/widgets/relic_shapes.dart';
-import 'task.dart';
 
-/// Satu tugas yang bisa dipilih, dengan nomor fokusnya di kanan.
-class TaskChoiceCard extends StatelessWidget {
-  const TaskChoiceCard({
+/// Satu tugas atau questline yang bisa dipilih, dengan nomor fokusnya di kanan.
+class ChoiceCard extends StatelessWidget {
+  const ChoiceCard({
     super.key,
-    required this.task,
+    required this.title,
+    this.isDone = false,
     required this.info,
     required this.number,
     required this.onTap,
   });
 
-  final Task task;
+  final String title;
+  final bool isDone;
 
   /// Keterangan di bawah namanya.
   final String info;
@@ -63,15 +64,15 @@ class TaskChoiceCard extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            task.title,
+                            title,
                             maxLines: 2,
                             overflow: TextOverflow.ellipsis,
                             style: TextStyle(
-                              color: task.isDone ? c.textSecondary : c.text,
+                              color: isDone ? c.textSecondary : c.text,
                               fontSize: 15.5,
                               height: 1.25,
                               fontWeight: FontWeight.w700,
-                              decoration: task.isDone
+                              decoration: isDone
                                   ? TextDecoration.lineThrough
                                   : null,
                             ),

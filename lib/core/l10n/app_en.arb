@@ -349,5 +349,471 @@
         "type": "int"
       }
     }
-  }
+  },
+  "questlinesActive": "In progress",
+  "shapeStaged": "Staged",
+  "shapeList": "List",
+  "shapeStagedInfo": "In order, like the chapters of a thesis.",
+  "shapeListInfo": "No order, like assignments per course.",
+  "questTasks": "{done} of {total} tasks",
+  "@questTasks": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "questTasksDone": "{done} of {total} tasks done",
+  "@questTasksDone": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "countOf": "{done} of {total}",
+  "@countOf": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "sectionsFinished": "{done} of {total} done",
+  "@sectionsFinished": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "nextUp": "Next:",
+  "nearestDue": "Due soon:",
+  "nextStepTitle": "Next step",
+  "newQuestline": "New Questline",
+  "createQuestline": "Create questline",
+  "questlineEmptyTitle": "Got something big to do?",
+  "questlineEmptyBody": "Break it into small steps inside one questline, such as \"Thesis\" or \"Final exams\".",
+  "goalQuestion": "What is the end result?",
+  "goalSubtitle": "Write it as if it's done, so the direction is clear.",
+  "questlineName": "Questline name",
+  "questlineNameHint": "For example: Thesis",
+  "goalLabel": "End result",
+  "goalHint": "Optional",
+  "goalExample": "Example: all final assignments handed in",
+  "shapeTitle": "Shape",
+  "pickOne": "Pick one",
+  "dueQuestion": "When is it due?",
+  "dueSubtitle": "Leave it empty if you don't know yet.",
+  "weeksLeft": "{count, plural, =1{1 week to go} other{{count} weeks to go}}",
+  "@weeksLeft": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "daysLeft": "{count, plural, =1{1 day to go} other{{count} days to go}}",
+  "@daysLeft": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "previousMonth": "Previous month",
+  "followingMonth": "Next month",
+  "milestoneQuestion": "What are the big parts?",
+  "milestoneSubtitle": "Write 2 to 5 milestones, starting with the first.",
+  "milestone": "Milestone",
+  "addMilestoneHere": "Write another milestone",
+  "firstMilestoneHere": "Write the first milestone",
+  "milestoneTipTitle": "What is a milestone?",
+  "milestoneTip": "A big stage with a result you can see, such as one chapter handed in.",
+  "groupQuestion": "How do you want to group it?",
+  "groupSubtitle": "There's no order, so you can start anywhere.",
+  "group": "Group",
+  "groupCount": "{count, plural, =1{1 group} other{{count} groups}}",
+  "@groupCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "addGroupHere": "Write another group",
+  "firstGroupHere": "Write the first group",
+  "groupTipTitle": "Example groups",
+  "groupTip": "Courses during finals, or rooms when cleaning the house.",
+  "firstTasksQuestion": "What is the first step?",
+  "firstTasksSubtitle": "Write small tasks you can finish in a day.",
+  "groupTasksQuestion": "What are the tasks?",
+  "groupTasksSubtitle": "Write the tasks and due dates, one group at a time.",
+  "countTasks": "{count, plural, =1{1 task} other{{count} tasks}}",
+  "@countTasks": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "addNextTask": "Write the next task",
+  "otherMilestones": "Other milestones",
+  "otherGroups": "Other groups",
+  "fillLater": "Can be filled later",
+  "removeItem": "Remove {name}",
+  "@removeItem": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "moveItem": "Reorder {name}",
+  "@moveItem": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "discardTitle": "Discard this draft?",
+  "discardBody": "The unfinished questline won't be saved.",
+  "discard": "Discard",
+  "keepEditing": "Keep editing",
+  "goalLine": "End result: {goal}",
+  "@goalLine": {
+    "placeholders": {
+      "goal": {
+        "type": "String"
+      }
+    }
+  },
+  "sendToWeek": "{count, plural, =1{Send 1 task to this week} other{Send {count} tasks to this week}}",
+  "@sendToWeek": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sentToWeek": "{count, plural, =1{1 task added to Not scheduled in Weekly.} other{{count} tasks added to Not scheduled in Weekly.}}",
+  "@sentToWeek": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "milestoneDone": "{name} is done!",
+  "@milestoneDone": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "fillNext": "Now add tasks for {name}.",
+  "@fillNext": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "fillFirst": "Start with the first task for {name}.",
+  "@fillFirst": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "addTaskHere": "Add task",
+  "addMilestone": "Add milestone",
+  "addGroup": "Add group",
+  "allTasksDoneTitle": "All tasks are done",
+  "allTasksDoneBody": "Is this questline complete? If something is missing, add it below.",
+  "markQuestlineDone": "Mark as done",
+  "reopen": "Reopen",
+  "edit": "Edit",
+  "editQuestline": "Edit questline",
+  "questlineMenu": "Questline menu",
+  "sectionMenu": "Menu for {name}",
+  "@sectionMenu": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "rename": "Rename",
+  "moveUp": "Move up",
+  "moveDown": "Move down",
+  "deleteName": "Delete {name}",
+  "@deleteName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteWithTasks": "{count, plural, =1{and the task inside?} other{and the {count} tasks inside?}}",
+  "@deleteWithTasks": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "deleteEmpty": "There are no tasks inside.",
+  "deleteKeepsXp": "You keep the XP you earned, and your level stays.",
+  "deleteTasksButton": "{count, plural, =1{Delete 1 task} other{Delete {count} tasks}}",
+  "@deleteTasksButton": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "withoutSection": "Other tasks",
+  "openQuestline": "Open questline",
+  "noQuestline": "No questline",
+  "weekFocusSubtitleQuest": "Pick 1 to 3. Tasks and questlines both work.",
+  "questlineChoose": "Choose",
+  "sectionPick": "Which part does it go in?",
+  "deleteQuestlineOnly": "Delete questline",
+  "deleteSectionOnly": "Delete",
+  "questlineDoneInfo": "Questline done",
+  "savedChanges": "Save changes",
+  "planToday": "Plan Today",
+  "yesterdayQuestion": "Clear up yesterday",
+  "yesterdaySubtitle": "Decide on what's unfinished, so nothing slips through.",
+  "unfinishedTasks": "Unfinished tasks",
+  "moveDay": "Another day",
+  "moveDayTitle": "Move to which day?",
+  "undecidedNote": "Undecided tasks stay in Overdue.",
+  "todayQuestion": "What will you do today?",
+  "todaySubtitle": "Pick just enough. The rest stays safe in the week plan.",
+  "fromWeekPlan": "From this week's plan",
+  "dueSoonTitle": "Due soon",
+  "pickedOf": "{done} of {total}",
+  "@pickedOf": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "nothingToPick": "Nothing to pick yet. Write the one thing that matters most today.",
+  "addNewTask": "Add a new task",
+  "tasksForToday": "{count, plural, =1{1 task for today} other{{count} tasks for today}}",
+  "@tasksForToday": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "planWeekFirst": "Plan the week first",
+  "newWeekTitle": "New week. Plan it first?",
+  "newWeekBody": "Pick this week's focus, then come back to your day.",
+  "newWeekReviewBody": "Close last week first, then pick this week's focus.",
+  "closeWeekTitle": "Close this week, then plan the next",
+  "closeWeekBody": "About 5 minutes, so Monday starts clear.",
+  "hideInvite": "Hide this invitation",
+  "search": "Search",
+  "searchHint": "Search tasks",
+  "clearSearch": "Clear search",
+  "clearFilters": "Clear filters",
+  "filterTitle": "Filters",
+  "filterStatus": "Status",
+  "filterAll": "All",
+  "statusOpen": "Not done",
+  "statusDone": "Done",
+  "recentSearches": "Recent searches",
+  "clearRecent": "Clear",
+  "searchIntro": "Type part of a task name, or use the filters above.",
+  "searchIntroWide": "Type part of a task name, or use the filters beside.",
+  "nothingFound": "Nothing found",
+  "nothingFoundInfo": "Try another word, or loosen the filters.",
+  "infoDue": "due",
+  "infoDone": "done {day}",
+  "@infoDone": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "categoriesTitle": "Categories",
+  "categoriesIntro": "Tasks in your class's categories earn 20% bonus XP.",
+  "defaultCategories": "Built in",
+  "ownCategories": "Your own",
+  "addCategory": "Add category",
+  "editCategory": "Edit category",
+  "deleteCategory": "Delete category",
+  "defaultCategoriesNote": "Built-in categories can't be deleted.",
+  "categoryName": "Category name",
+  "categoryNameHint": "For example: Volunteering",
+  "categoryClass": "Matching class",
+  "classLabel": "{name} class",
+  "@classLabel": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "categoryMoves": "Everything in it moves to {category}. No tasks are deleted.",
+  "@categoryMoves": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "categoryDeleteAsk": "This category will be gone from all your devices.",
+  "manageCategories": "Manage categories",
+  "collapseMenu": "Collapse menu",
+  "expandMenu": "Expand menu",
+  "prepPack": "Prep Pack",
+  "dragHint": "Drag to one of the days",
+  "moreTasks": "{x, plural, one{1 more task} other{{x} more tasks}}",
+  "@moreTasks": {
+    "placeholders": {
+      "x": {
+        "type": "int"
+      }
+    }
+  },
+  "spreadSubtitleWide": "Drag a task to its day, or click a task and then its day.",
+  "questBoard": "Quest Board",
+  "questBoardFrom": "Pick from the Quest Board",
+  "dailyPack": "Daily pack",
+  "yourQuests": "Your quests",
+  "questsPicked": "{x} quests picked",
+  "@questsPicked": {
+    "placeholders": {
+      "x": {
+        "type": "int"
+      }
+    }
+  },
+  "questsGoToday": "They go into today's tasks.",
+  "noQuestPicked": "No quests picked yet.",
+  "takeQuests": "Take {x} quests",
+  "@takeQuests": {
+    "placeholders": {
+      "x": {
+        "type": "int"
+      }
+    }
+  },
+  "rewardIfDone": "Reward if you finish them all",
+  "xpReward": "+{x} XP",
+  "@xpReward": {
+    "placeholders": {
+      "x": {
+        "type": "int"
+      }
+    }
+  },
+  "xpAmount": "{x} XP",
+  "@xpAmount": {
+    "placeholders": {
+      "x": {
+        "type": "int"
+      }
+    }
+  },
+  "startDay": "Start",
+  "startWhich": "Which day to start?",
+  "change": "Change",
+  "spreadOver": "Spread over {x} days",
+  "@spreadOver": {
+    "placeholders": {
+      "x": {
+        "type": "int"
+      }
+    }
+  },
+  "questCount": "{x} quests",
+  "@questCount": {
+    "placeholders": {
+      "x": {
+        "type": "int"
+      }
+    }
+  },
+  "addQuests": "Add {x} quests",
+  "@addQuests": {
+    "placeholders": {
+      "x": {
+        "type": "int"
+      }
+    }
+  },
+  "uncheckHint": "Uncheck the quests you don't need.",
+  "questsAdded": "{x} quests added",
+  "@questsAdded": {
+    "placeholders": {
+      "x": {
+        "type": "int"
+      }
+    }
+  },
+  "packLight": "Light Quests",
+  "packStudy": "Study Buddy",
+  "packHome": "Tidy Home",
+  "packExam": "Exam Week",
+  "packDeadline": "Deadline Week",
+  "packWeekend": "Weekend",
+  "questDesk": "Tidy your desk for 10 minutes",
+  "questWalk": "Walk for 15 minutes",
+  "questRead": "Read 5 pages",
+  "questReply": "Reply to waiting messages",
+  "questClothes": "Lay out tomorrow's clothes",
+  "questIdea": "Write down one idea",
+  "questNotes": "Reread your class notes",
+  "questFocus25": "Study with focus for 25 minutes",
+  "questSummary": "Write a one-page summary",
+  "questPractice": "Do 5 practice questions",
+  "questMaterials": "Organise your class files",
+  "questAsk": "Note one thing you don't get yet",
+  "questBed": "Make your bed",
+  "questDishes": "Wash the dishes",
+  "questSweep": "Sweep one room",
+  "questTrash": "Take out the trash",
+  "questFold": "Fold clean clothes",
+  "questFridge": "Check the fridge",
+  "prepCollect": "Collect your class notes",
+  "prepSummarise": "Summarise each chapter",
+  "prepExercises": "Do practice questions",
+  "prepRepeat": "Go over the hard parts",
+  "prepTools": "Prepare your exam kit",
+  "prepSplit": "Split the work into small parts",
+  "prepHardest": "Do the hardest part",
+  "prepContinue": "Continue with the next part",
+  "prepCheck": "Check and improve the result",
+  "prepSubmit": "Submit the final result",
+  "prepLaundry": "Do the week's laundry",
+  "prepRoom": "Clean your room",
+  "prepShopping": "Shop for next week",
+  "prepBag": "Pack your bag for Monday"
 }

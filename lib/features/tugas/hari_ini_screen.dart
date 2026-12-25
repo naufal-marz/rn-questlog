@@ -7,6 +7,7 @@ import 'package:intl/intl.dart';
 
 import '../../core/device/device_preferences.dart';
 import '../../core/device/phone_design.dart';
+import '../../core/device/wide_layout.dart';
 import '../../core/l10n/app_localizations.dart';
 import '../../core/sync/change_timer.dart';
 import '../../core/sync/sync_service.dart';
@@ -15,12 +16,16 @@ import '../../core/theme/relic_colors.dart';
 import '../../core/time/current_day.dart';
 import '../../core/widgets/fold.dart';
 import '../../core/widgets/loading/loading_area.dart';
+import '../../core/widgets/relic_button.dart';
 import '../../core/widgets/relic_header.dart';
 import '../../core/widgets/relic_medallion.dart';
 import '../../core/widgets/relic_page.dart';
 import '../../core/widgets/relic_panel.dart';
 import '../../core/widgets/relic_shapes.dart';
 import '../../core/widgets/sliver_reveal.dart';
+import '../../core/widgets/wide_header.dart';
+import '../cari/search_button.dart';
+import '../hari/week_invite.dart';
 import 'focus_panel.dart';
 import 'quick_add_sheet.dart';
 import 'task.dart';
@@ -42,18 +47,37 @@ class HariIniScreen extends ConsumerWidget {
     void pickFocus() => context.push('/fokus');
 
     return RelicPage(
+      tab: 0,
+      wide: WidePage(
+        maxWidth: 860,
+        actions: [
+          HeaderButton(
+            label: l10n.planToday,
+            onPressed: () => context.push('/rencana-hari'),
+          ),
+          HeaderButton(
+            label: l10n.search,
+            icon: Icons.search,
+            onPressed: () => context.push('/cari'),
+          ),
+        ],
+      ),
       shrinks: phoneDesign,
       title: l10n.tabToday,
       subtitle: DateFormat(
         'EEEE, d MMMM',
         l10n.localeName,
       ).format(ref.watch(currentDayProvider)),
-      leading: RelicRoundButton(
-        icon: Icons.checklist,
-        tooltip: l10n.pickFocus,
-        onPressed: pickFocus,
-      ),
+      leading: wideLayout(context)
+          ? null
+          : RelicRoundButton(
+              icon: Icons.checklist,
+              tooltip: l10n.planToday,
+              onPressed: () => context.push('/rencana-hari'),
+            ),
+      trailing: const SearchButton(),
       slivers: [
+        const SliverToBoxAdapter(child: WeekendInvite()),
         TasksLoading(
           builder: (plan, _) => TodayBoard(
             plan: plan,
@@ -391,8 +415,7 @@ class _DoneSectionState extends State<_DoneSection> {
   }
 }
 
-/// Layar 04-2, saat tidak ada yang perlu dikerjakan. Tombol Rencanakan Hari Ini
-/// dan Ambil dari Papan Quest ditambahkan di langkah 8.6 dan 8.8.
+/// Layar 04-2, saat tidak ada yang perlu dikerjakan.
 class _EmptyToday extends StatelessWidget {
   const _EmptyToday({required this.hasDone});
 
@@ -455,6 +478,19 @@ class _EmptyToday extends StatelessWidget {
                 ),
               ),
             ),
+          ),
+          if (!hasDone) ...[
+            const SizedBox(height: 14),
+            RelicButton(
+              label: l10n.planToday,
+              onPressed: () => context.push('/rencana-hari'),
+            ),
+          ],
+          const SizedBox(height: 10),
+          RelicButton(
+            label: l10n.questBoardFrom,
+            primary: false,
+            onPressed: () => context.push('/papan-quest'),
           ),
         ],
       ),

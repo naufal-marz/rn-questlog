@@ -13,6 +13,13 @@ DateTime addDays(DateTime day, int days) =>
 /// Hari Senin di minggu yang sama. Database hanya menerima Senin.
 DateTime mondayOf(DateTime day) => addDays(day, 1 - day.weekday);
 
+/// Jumlah hari dari [from] sampai [to], tidak terpengaruh pergantian jam.
+int daysBetween(DateTime from, DateTime to) => DateTime.utc(
+  to.year,
+  to.month,
+  to.day,
+).difference(DateTime.utc(from.year, from.month, from.day)).inDays;
+
 /// Bentuk yang disimpan di database, misalnya 2026-12-24.
 String toIsoDate(DateTime day) => day.toIso8601String().substring(0, 10);
 

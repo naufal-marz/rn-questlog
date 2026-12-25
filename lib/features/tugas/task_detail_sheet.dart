@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../core/device/phone_design.dart';
 import '../../core/l10n/app_localizations.dart';
@@ -16,6 +17,8 @@ import '../../core/widgets/relic_panel.dart';
 import '../../core/widgets/relic_progress_line.dart';
 import '../../core/widgets/relic_sheet.dart';
 import '../kategori/category_repository.dart';
+import '../questline/quest_home.dart';
+import '../questline/questline_repository.dart';
 import 'delete_task.dart';
 import 'subtask.dart';
 import 'subtask_done.dart';
@@ -30,6 +33,7 @@ Future<void> showTaskDetailSheet(BuildContext context, String taskId) {
     context,
     builder: (_) => _TaskDetail(taskId: taskId, messenger: messenger),
     footer: (_) => _SaveButton(taskId),
+    side: true,
   );
 }
 
@@ -157,10 +161,28 @@ class _TaskDetailState extends ConsumerState<_TaskDetail> {
         (null, l10n.noCategory),
       ],
       selected: task.categoryId,
+      action: (
+        label: l10n.manageCategories,
+        onTap: () => context.push('/kategori'),
+      ),
     );
     if (choice != null) {
       await _change(ref, (r) => r.setCategory(_id, choice.value));
     }
+  }
+
+  Future<void> _pickQuestline(Task task) async {
+    final selected = task.home;
+    final choice = await pickQuestHome(context, ref, selected: selected);
+    if (choice == null || choice.value == selected) return;
+    await _change(
+      ref,
+      (r) => r.setQuestline(
+        _id,
+        questlineId: choice.value?.questlineId,
+        sectionId: choice.value?.sectionId,
+      ),
+    );
   }
 
   Future<void> _editNotes(Task task) => showRelicSheet<void>(
@@ -181,7 +203,9 @@ class _TaskDetailState extends ConsumerState<_TaskDetail> {
     final c = context.relic;
     final task = _last = ref.watch(taskProvider(_id)).value ?? _last;
     final categories = ref.watch(categoriesProvider).value ?? const [];
+    final questlines = ref.watch(questlinesProvider).value ?? const [];
     if (task == null) return const SizedBox(height: 240);
+    final quest = questHomeLabel(questlines, task.home);
 
     final category = categories
         .where((category) => category.id == task.categoryId)
@@ -293,6 +317,13 @@ class _TaskDetailState extends ConsumerState<_TaskDetail> {
             filled: category != null,
             onTap: () => _pickCategory(task),
           ),
+          if (questlines.isNotEmpty)
+            RelicDetailRow(
+              label: l10n.tabQuestline,
+              value: quest ?? l10n.noQuestline,
+              filled: quest != null,
+              onTap: () => _pickQuestline(task),
+            ),
           RelicDetailRow(
             label: l10n.fieldNotes,
             value: task.notes ?? l10n.noNotes,

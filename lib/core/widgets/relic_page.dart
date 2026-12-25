@@ -1,15 +1,42 @@
+import 'dart:math' as math;
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../device/wide_layout.dart';
 import '../l10n/app_localizations.dart';
 import '../navigation/page_transitions.dart';
+import '../navigation/side_menu.dart';
 import '../sync/sync_service.dart';
 import 'pull_to_sync.dart';
 import 'relic_background.dart';
 import 'relic_header.dart';
+import 'relic_sheet.dart';
 import 'sync_status_line.dart';
+import 'wide_header.dart';
+
+/// Bagian [RelicPage] yang berbeda di tampilan komputer.
+class WidePage {
+  const WidePage({
+    this.maxWidth = RelicPage.maxWidth,
+    this.beside,
+    this.actions = const [],
+    this.aside,
+  });
+
+  final double maxWidth;
+
+  /// Di sebelah judul, misalnya pilihan `Minggu | Questline`.
+  final Widget? beside;
+
+  /// Tombol di kanan header.
+  final List<Widget> actions;
+
+  /// Kolom tetap di kanan, digulir sendiri.
+  final Widget? aside;
+}
 
 /// Kerangka layar utama: latar, header, tarik untuk menyinkronkan, dan tanda
 /// offline. Dipakai keempat tab.
@@ -23,6 +50,9 @@ class RelicPage extends ConsumerStatefulWidget {
     this.trailing,
     this.footer,
     this.shrinks = false,
+    this.headerBox,
+    this.tab,
+    this.wide = const WidePage(),
   });
 
   final String title;
@@ -30,6 +60,16 @@ class RelicPage extends ConsumerStatefulWidget {
   final Widget? leading;
   final Widget? trailing;
   final List<Widget> slivers;
+
+  /// Menggantikan judul di header, misalnya kotak pencarian.
+  final Widget? headerBox;
+
+  /// Tab yang menyala di menu samping. Diisi untuk halaman yang tetap
+  /// menampilkan menu itu di tampilan komputer.
+  final int? tab;
+
+  /// Susunan di tampilan komputer.
+  final WidePage wide;
 
   /// Tetap di bawah layar, misalnya tombol simpan.
   final Widget? footer;
@@ -99,6 +139,9 @@ class _RelicPageState extends ConsumerState<RelicPage> {
       _ => null,
     };
     final offline = sync?.offline ?? false;
+    if (widget.tab case final tab? when wideLayout(context)) {
+      return _wide(context, tab);
+    }
     final side = (MediaQuery.sizeOf(context).width - RelicPage.maxWidth) / 2;
 
     return AnnotatedRegion<SystemUiOverlayStyle>(
@@ -121,6 +164,7 @@ class _RelicPageState extends ConsumerState<RelicPage> {
                   pull: pull,
                   syncing: syncing,
                   shrink: _shrink,
+                  middle: widget.headerBox,
                 ),
               ),
               bodyBuilder: (physics) => MovingPart(
@@ -154,6 +198,106 @@ class _RelicPageState extends ConsumerState<RelicPage> {
                     ),
                   ],
                 ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _wide(BuildContext context, int tab) {
+    final small = ref.watch(sideMenuSmallProvider);
+    final menu = sideMenuWidth(small: small);
+    final top = RelicHeader.heightOf(context);
+    final wide = widget.wide;
+    final time = MediaQuery.disableAnimationsOf(context)
+        ? Duration.zero
+        : const Duration(milliseconds: 250);
+
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: SystemUiOverlayStyle.light,
+      child: Scaffold(
+        body: Stack(
+          children: [
+            const Positioned.fill(child: RelicBackground()),
+            // Isinya menyempit selama ada panel di kanan.
+            Positioned.fill(
+              child: ValueListenableBuilder(
+                valueListenable: sidePanelOpen,
+                builder: (_, panel, child) => AnimatedPadding(
+                  duration: time,
+                  curve: Curves.easeInOut,
+                  padding: EdgeInsets.only(
+                    left: menu,
+                    right: panel || wide.aside != null ? sidePanelWidth : 0,
+                  ),
+                  child: child,
+                ),
+                child: MovingPart(
+                  child: LayoutBuilder(
+                    builder: (_, box) {
+                      final side = math.max(
+                        26.0,
+                        (box.maxWidth - wide.maxWidth) / 2,
+                      );
+                      return CustomScrollView(
+                        controller: _scroll,
+                        slivers: [
+                          SliverPadding(
+                            padding: EdgeInsets.fromLTRB(
+                              side,
+                              top + 14,
+                              side,
+                              36,
+                            ),
+                            sliver: SliverMainAxisGroup(
+                              slivers: widget.slivers,
+                            ),
+                          ),
+                        ],
+                      );
+                    },
+                  ),
+                ),
+              ),
+            ),
+            if (wide.aside case final aside?)
+              Positioned(
+                top: top - 6,
+                right: 0,
+                bottom: 0,
+                width: sidePanelWidth,
+                child: MovingPart(
+                  child: SingleChildScrollView(
+                    padding: const EdgeInsets.fromLTRB(6, 14, 26, 24),
+                    child: aside,
+                  ),
+                ),
+              ),
+            Positioned(
+              top: top - 24,
+              left: 0,
+              bottom: 0,
+              width: menu + 13,
+              child: SideMenu(
+                tab: tab,
+                refreshing: _refreshing,
+                onRefresh: _refresh,
+              ),
+            ),
+            Positioned(
+              top: 0,
+              left: 0,
+              right: 0,
+              child: WideHeader(
+                title: widget.title,
+                subtitle: widget.subtitle,
+                leading: widget.leading,
+                beside: widget.headerBox ?? wide.beside,
+                actions: wide.actions,
+                menuWidth: menu,
+                smallLogo: small,
               ),
             ),
           ],

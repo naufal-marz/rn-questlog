@@ -11,6 +11,7 @@ class RelicButton extends StatelessWidget {
     required this.label,
     required this.onPressed,
     this.primary = true,
+    this.danger = false,
     this.icon,
   });
 
@@ -19,12 +20,19 @@ class RelicButton extends StatelessWidget {
   /// Kosong berarti tombol belum bisa ditekan.
   final VoidCallback? onPressed;
   final bool primary;
+
+  /// Tulisannya merah, untuk menghapus.
+  final bool danger;
   final IconData? icon;
 
   @override
   Widget build(BuildContext context) {
     final c = context.relic;
-    final color = primary ? c.onButton : c.accent;
+    final color = danger
+        ? c.danger
+        : primary
+        ? c.onButton
+        : c.accent;
 
     return Opacity(
       opacity: onPressed == null ? 0.5 : 1,

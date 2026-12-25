@@ -22,6 +22,11 @@ class Task {
     this.focusOrder,
     this.focusWeek,
     this.moves = 0,
+    this.questlineId,
+    this.sectionId,
+    this.position = 0,
+    this.questlineName,
+    this.inStages = false,
     this.subtasksDone = 0,
     this.subtasksTotal = 0,
   });
@@ -42,6 +47,11 @@ class Task {
       focusOrder = row['focus_order'] as int?,
       focusWeek = parseIsoDate(row['focus_week']),
       moves = row['reschedule_count'] as int? ?? 0,
+      questlineId = row['questline_id'] as String?,
+      sectionId = row['section_id'] as String?,
+      position = row['position'] as int? ?? 0,
+      questlineName = row['questline_name'] as String?,
+      inStages = row['questline_shape'] == 'staged',
       subtasksDone = row['subtasks_done'] as int? ?? 0,
       subtasksTotal = row['subtasks_total'] as int? ?? 0;
 
@@ -70,11 +80,30 @@ class Task {
   /// Berapa kali dipindah ke hari atau minggu yang lebih akhir.
   final int moves;
 
-  /// Hanya terisi kalau tugasnya dibaca sebagai daftar.
+  final String? questlineId;
+
+  /// Milestone atau kelompok di dalam questline-nya.
+  final String? sectionId;
+
+  /// Urutan di dalam milestone atau kelompoknya.
+  final int position;
+
+  /// Hanya terisi kalau tugasnya dibaca sebagai daftar, seperti hitungan
+  /// sub-tugas di bawah.
+  final String? questlineName;
+
+  /// Bagian dari questline bertahap.
+  final bool inStages;
+
   final int subtasksDone;
   final int subtasksTotal;
 
   bool get isDone => completedAt != null;
+
+  /// Masih menunggu di questline bertahap, belum dikirim ke minggu mana pun.
+  /// Tugas seperti ini tidak ikut memenuhi Belum dijadwalkan.
+  bool get waitsInQuestline =>
+      inStages && plannedDate == null && plannedWeek == null;
 
   /// Hari diselesaikannya menurut jam perangkat. Yang tersimpan adalah UTC.
   DateTime? get completedDay => switch (DateTime.tryParse(completedAt ?? '')) {

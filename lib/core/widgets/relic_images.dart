@@ -10,6 +10,8 @@ const _names = [
   'header-lebar-gelap.webp',
   'logo-terang.webp',
   'logo-gelap.webp',
+  'logo-header.webp',
+  'lambang-header.webp',
 ];
 
 /// Menyiapkan gambar latar, header, dan logo sebelum layar pertama tampil.

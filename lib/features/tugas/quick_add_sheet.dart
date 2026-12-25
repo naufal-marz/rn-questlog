@@ -11,6 +11,9 @@ import '../../core/widgets/relic_options.dart';
 import '../../core/widgets/relic_shapes.dart';
 import '../../core/widgets/relic_sheet.dart';
 import '../kategori/category_repository.dart';
+import '../questline/quest_home.dart';
+import '../questline/questline.dart';
+import '../questline/questline_repository.dart';
 import 'task.dart';
 import 'task_labels.dart';
 import 'task_repository.dart';
@@ -18,18 +21,33 @@ import 'task_repository.dart';
 /// Layar 21 Tambah Cepat.
 ///
 /// Harinya terisi "Hari ini". Kalau [week] diisi (hari Senin), tugasnya masuk
-/// ke minggu itu dan harinya dibiarkan kosong.
-Future<void> showQuickAddSheet(BuildContext context, {DateTime? week}) =>
-    showRelicSheet<void>(context, builder: (_) => _QuickAdd(week: week));
+/// ke minggu itu dan harinya dibiarkan kosong. Dari sebuah questline, tugasnya
+/// masuk ke [sectionId] dan juga belum punya hari.
+Future<void> showQuickAddSheet(
+  BuildContext context, {
+  DateTime? week,
+  String? questlineId,
+  String? sectionId,
+}) => showRelicSheet<void>(
+  context,
+  side: true,
+  builder: (_) => _QuickAdd(
+    week: week,
+    home: questlineId == null
+        ? null
+        : (questlineId: questlineId, sectionId: sectionId),
+  ),
+);
 
 /// Disimpan sebagai pilihan, bukan tanggal, supaya "Hari ini" tetap benar
 /// kalau lembarnya masih terbuka saat hari berganti.
 enum _Day { today, tomorrow, custom }
 
 class _QuickAdd extends ConsumerStatefulWidget {
-  const _QuickAdd({this.week});
+  const _QuickAdd({this.week, this.home});
 
   final DateTime? week;
+  final QuestHome? home;
 
   @override
   ConsumerState<_QuickAdd> createState() => _QuickAddState();
@@ -38,7 +56,10 @@ class _QuickAdd extends ConsumerStatefulWidget {
 class _QuickAddState extends ConsumerState<_QuickAdd> {
   final _title = TextEditingController();
   final _focus = FocusNode();
-  late _Day? _day = widget.week == null ? _Day.today : null;
+  late _Day? _day = widget.week == null && widget.home == null
+      ? _Day.today
+      : null;
+  late QuestHome? _home = widget.home;
   DateTime? _customDay;
   DateTime? _dueDate;
   String? _categoryId;
@@ -61,6 +82,7 @@ class _QuickAddState extends ConsumerState<_QuickAdd> {
     ChangeTimer.start();
     try {
       final repository = await ref.read(taskRepositoryProvider.future);
+      final home = _home;
       await repository.add(
         title,
         plannedDate: switch (_day) {
@@ -71,9 +93,11 @@ class _QuickAddState extends ConsumerState<_QuickAdd> {
         },
         plannedWeek: widget.week,
         dueDate: _dueDate,
-        categoryId: _categoryId,
+        categoryId: _categoryId ?? _questline?.categoryId,
         priority: _priority,
         difficulty: _difficulty,
+        questlineId: home?.questlineId,
+        sectionId: home?.sectionId,
       );
       if (!mounted) return;
       // Pilihannya dipertahankan, supaya tugas sejenis cepat dicatat.
@@ -96,6 +120,17 @@ class _QuickAddState extends ConsumerState<_QuickAdd> {
     setState(() => _day = day);
   }
 
+  Questline? get _questline => ref
+      .read(questlinesProvider)
+      .value
+      ?.where((questline) => questline.id == _home?.questlineId)
+      .firstOrNull;
+
+  Future<void> _pickQuestline() async {
+    final choice = await pickQuestHome(context, ref, selected: _home);
+    if (choice != null && mounted) setState(() => _home = choice.value);
+  }
+
   Future<void> _pickDueDate() async {
     if (_dueDate != null) return setState(() => _dueDate = null);
     final picked = await pickRelicDate(context);
@@ -107,6 +142,7 @@ class _QuickAddState extends ConsumerState<_QuickAdd> {
     final l10n = AppLocalizations.of(context);
     final c = context.relic;
     final categories = ref.watch(categoriesProvider).value ?? const [];
+    final questlines = ref.watch(questlinesProvider).value ?? const [];
     final locale = l10n.localeName;
 
     return Column(
@@ -233,6 +269,25 @@ class _QuickAddState extends ConsumerState<_QuickAdd> {
               ),
           ],
         ),
+        if (questlines.any((q) => !q.isDone) || _home != null)
+          _ChoiceRow(
+            label: l10n.tabQuestline,
+            chips: [
+              RelicChip(
+                label: l10n.noQuestline,
+                selected: _home == null,
+                onTap: () => setState(() => _home = null),
+              ),
+              RelicChip(
+                label: _home == null
+                    ? l10n.questlineChoose
+                    : questHomeLabel(questlines, _home) ?? l10n.questlineChoose,
+                oneLine: true,
+                selected: _home != null,
+                onTap: _pickQuestline,
+              ),
+            ],
+          ),
         const SizedBox(height: 8),
         Semantics(
           liveRegion: true,

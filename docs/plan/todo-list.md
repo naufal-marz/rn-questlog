@@ -1,6 +1,6 @@
 # Rencana Tahap 8: To-Do List
 
-Status: **langkah 8.1 sampai 8.3 dan loading selesai. Langkah 8.4 selesai dibuat dan diuji, menunggu tinjauan Ryal.** Berikutnya 8.5. Susunan langkah disetujui Ryal, 24 Desember 2026. Branch kerja: `build-todo-list`.
+Status: **langkah 8.1 sampai 8.4 selesai. Langkah 8.5 sampai 8.8 sudah dibuat dan diuji di emulator dan Chrome, menunggu Ryal mencoba dan commit.** Sisanya: uji akhir di HP asli dan rilis ke staging, bersama Ryal. Susunan langkah disetujui Ryal, 24 Desember 2026. Branch kerja: `build-todo-list`.
 
 Target di [grandplan.md](grandplan.md): selesai 1 Januari 2027. Fondasi sudah selesai, jadi tahap ini bisa dimulai lebih awal.
 
@@ -47,7 +47,8 @@ Target di atas padat dan bergantung pada seberapa cepat tiap langkah bisa dicoba
 
 - **8.6 Rencanakan Hari Ini:** pada hari pendaftaran, yang tampil cukup halaman Selamat Datang. Rencanakan Hari Ini baru muncul otomatis mulai besoknya (Ryal, 25 Desember 2026).
 - **Ajakan mingguan:** Review Minggu dan Rencanakan Minggu tidak terbuka otomatis, cukup berupa ajakan (Ryal, 25 Desember 2026).
-- **Review dan rencana berdekatan:** setelah review selesai, pengguna langsung diarahkan merencanakan minggu berikutnya, supaya yang terlewat bisa langsung dijadwalkan (Ryal, 25 Desember 2026). Bentuk ajakannya dirinci di 8.6.
+- **Review dan rencana berdekatan:** setelah review selesai, pengguna langsung diarahkan merencanakan minggu berikutnya, supaya yang terlewat bisa langsung dijadwalkan (Ryal, 25 Desember 2026). Ajakannya hanya satu untuk keduanya, karena satu rangkaian, dan dikerjakan di 8.6 (diputuskan Ryal, 25 Desember 2026).
+- **8.5 sampai 8.8 dikerjakan berurutan tanpa menunggu persetujuan per langkah** (Ryal, 25 Desember 2026). Uji akhir dan rilis ke staging menunggu Ryal. Laporannya per langkah, lengkap dengan cara mengetes.
 
 ## Animasi (permintaan Ryal, 24 Desember 2026)
 
@@ -113,5 +114,9 @@ Jika mockup nanti diubah setelah kodenya jadi, yang diubah hanya tampilannya. Da
 - [Loading](loading.md)
 - [8.3 Hari Ini](todo-list-8-3.md) (selesai)
 - [8.4 Weekly, dan desain baru Hari Ini](todo-list-8-4.md)
+- [8.5 Questline](todo-list-8-5.md)
+- [8.6 Rencanakan Hari Ini dan ajakan mingguan](todo-list-8-6.md)
+- [8.7 Cari, Filter, dan Kategori](todo-list-8-7.md)
+- [8.8 Tampilan komputer, Papan Quest, dan Paket Persiapan](todo-list-8-8.md)
 
 Semua commit, push, dan merge tetap dikerjakan Ryal.

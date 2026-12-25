@@ -5,6 +5,7 @@ import 'package:intl/intl.dart';
 import '../../core/device/phone_design.dart';
 import '../../core/l10n/app_localizations.dart';
 import '../../core/theme/relic_colors.dart';
+import '../../core/time/dates.dart';
 import '../kategori/category.dart';
 import 'task.dart';
 
@@ -35,12 +36,7 @@ extension DifficultyLabel on Difficulty {
 
 /// Tanggal singkat di dalam kalimat: "kemarin", "besok", "Jum", atau "3 Jan".
 String relativeDay(DateTime day, DateTime today, AppLocalizations l10n) {
-  final distance = DateTime.utc(
-    day.year,
-    day.month,
-    day.day,
-  ).difference(DateTime.utc(today.year, today.month, today.day)).inDays;
-  return switch (distance) {
+  return switch (daysBetween(today, day)) {
     -1 => l10n.dayYesterdayInline,
     0 => l10n.dayTodayInline,
     1 => l10n.dayTomorrowInline,

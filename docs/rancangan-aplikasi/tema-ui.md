@@ -101,7 +101,7 @@ Setelah tugas selesai, lingkarannya terisi warna aksen seperti biasa. Di bagian 
 | Keadaan tombol habit | Terisi biru berarti sudah ditekan hari ini. Terang dengan garis emas berarti belum |
 | Tombol dropdown sub-tugas (HP) | Kotak kecil bersudut potong berisi panah, di sisi kanan tugas yang punya sub-tugas. Panah ke bawah berarti tertutup. Sub-tugasnya berupa daftar polos tanpa latar warna |
 | Judul bagian (HP) | Nama bagian, garis, jumlah, dan panah kecil. Bisa diketuk untuk menciutkan isinya |
-| Tombol hapus di tugas | Hanya di web. Ikon tempat sampah kecil yang samar di sisi kanan tugas. Ikonnya menjadi terang saat mouse berada di atasnya |
+| Tombol hapus di tugas | Hanya di web, dan hanya muncul saat mouse berada di atas baris tugasnya. Latar barisnya `#EEF4F6`. Ikon tempat sampahnya merah tua `#8C241A` di atas kotak merah muda pucat |
 | Tombol tambah | Lingkaran di tengah menu bawah |
 | Tombol Lewati | Bingkai tipis bersudut potong tanpa warna isi, di kanan header. Terlihat bisa ditekan, tetapi tidak menyaingi tombol Lanjut |
 | Menu bawah | Warna panel, bukan warna header. Tab aktif ditandai garis dan titik menyala |
@@ -213,9 +213,9 @@ Permintaan Ryal, 25 Desember 2026: tugas yang dicentang tercoret dulu dengan ani
 
 Ketiga angka ini ditetapkan Ryal dan menggantikan angka lama di kode (0,35, 0,6, dan 0,3 detik). [Contoh gerakannya](../../mockup-hi-fi/section-b/04-11-tugas-selesai-animasi.gif) dibuat sebelum angka ini ditetapkan, jadi belum memperlihatkan jedanya.
 
-## Gerakan di Hari Ini (HP)
+## Gerakan di Hari Ini
 
-Disetujui Ryal, 25 Desember 2026. Kalau animasi dimatikan di perangkat, semuanya langsung berubah tanpa gerak.
+Disetujui Ryal, 25 Desember 2026. Kalau animasi dimatikan di perangkat, semuanya langsung berubah tanpa gerak. Di web, menciutkan bagian dan coretan tugas selesai sama seperti di HP. Geser untuk hapus dan header yang mengecil hanya ada di HP.
 
 ### Geser untuk hapus
 

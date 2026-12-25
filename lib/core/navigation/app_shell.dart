@@ -3,16 +3,16 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../features/minggu/viewed_week.dart';
-import '../../features/tugas/quick_add_sheet.dart';
+import '../device/wide_layout.dart';
 import '../l10n/app_localizations.dart';
 import '../sync/sync_service.dart';
 import '../theme/relic_colors.dart';
-import '../time/dates.dart';
 import '../widgets/loading/loading_gate.dart';
 import '../widgets/loading/loading_screen.dart';
 import '../widgets/loading/page_progress.dart'
     if (dart.library.js_interop) '../widgets/loading/page_progress_web.dart';
+import 'add_button.dart';
+import 'side_menu.dart';
 
 /// Kerangka yang selalu tampil: isi tab, menu bawah, dan tombol tambah.
 ///
@@ -25,29 +25,18 @@ class AppShell extends ConsumerWidget {
 
   final StatefulNavigationShell shell;
 
-  /// Minggu yang sedang dilihat, kecuali minggu itu sudah lewat.
-  static DateTime _weekToAddTo(WidgetRef ref) {
-    final viewed = ref.read(viewedWeekProvider);
-    final thisWeek = mondayOf(today());
-    return viewed.isBefore(thisWeek) ? thisWeek : viewed;
-  }
-
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final c = context.relic;
 
-    final tabs = [
-      (Icons.wb_sunny_outlined, l10n.tabToday),
-      (Icons.calendar_today_outlined, l10n.tabWeekly),
-      (Icons.autorenew, l10n.tabHabit),
-      (Icons.person_outline, l10n.tabCharacter),
-    ];
+    final tabs = appTabs(l10n);
+    final wide = wideLayout(context); // Menunya ada di RelicPage.
 
     Widget item(int index) => Expanded(
       child: _TabItem(
-        icon: tabs[index].$1,
-        label: tabs[index].$2,
+        icon: tabs[index].icon,
+        label: tabs[index].label,
         selected: shell.currentIndex == index,
         onTap: () =>
             shell.goBranch(index, initialLocation: index == shell.currentIndex),
@@ -63,46 +52,44 @@ class AppShell extends ConsumerWidget {
     final page = Scaffold(
       body: shell,
       floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
-      floatingActionButton: _AddButton(
-        tooltip: l10n.addButton,
-        onPressed: () => switch (shell.currentIndex) {
-          1 => showQuickAddSheet(context, week: _weekToAddTo(ref)),
-          // Tambah Habit dibuat di tahap 9.
-          2 =>
-            ScaffoldMessenger.of(context)
-              ..hideCurrentSnackBar()
-              ..showSnackBar(SnackBar(content: Text(l10n.comingSoon))),
-          _ => showQuickAddSheet(context),
-        },
-      ),
-      bottomNavigationBar: DecoratedBox(
-        decoration: BoxDecoration(
-          color: c.panel,
-          border: Border(top: BorderSide(color: c.gold, width: 1.2)),
-        ),
-        child: Container(
-          margin: const EdgeInsets.only(top: 4),
-          decoration: BoxDecoration(
-            border: Border(top: BorderSide(color: c.goldPale, width: 0.8)),
-          ),
-          child: SafeArea(
-            top: false,
-            // Tinggi mengikuti isi, supaya huruf besar tidak terpotong.
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(minHeight: 64),
-              child: Row(
-                children: [
-                  item(0),
-                  item(1),
-                  const SizedBox(width: 72), // tempat tombol tambah
-                  item(2),
-                  item(3),
-                ],
+      floatingActionButton: wide
+          ? null
+          : _AddButton(
+              tooltip: l10n.addButton,
+              onPressed: () => openAdd(context, ref, tab: shell.currentIndex),
+            ),
+      bottomNavigationBar: wide
+          ? null
+          : DecoratedBox(
+              decoration: BoxDecoration(
+                color: c.panel,
+                border: Border(top: BorderSide(color: c.gold, width: 1.2)),
+              ),
+              child: Container(
+                margin: const EdgeInsets.only(top: 4),
+                decoration: BoxDecoration(
+                  border: Border(
+                    top: BorderSide(color: c.goldPale, width: 0.8),
+                  ),
+                ),
+                child: SafeArea(
+                  top: false,
+                  // Tinggi mengikuti isi, supaya huruf besar tidak terpotong.
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(minHeight: 64),
+                    child: Row(
+                      children: [
+                        item(0),
+                        item(1),
+                        const SizedBox(width: 72), // tempat tombol tambah
+                        item(2),
+                        item(3),
+                      ],
+                    ),
+                  ),
+                ),
               ),
             ),
-          ),
-        ),
-      ),
     );
 
     // Di web, melanjutkan loading dari web/index.html.

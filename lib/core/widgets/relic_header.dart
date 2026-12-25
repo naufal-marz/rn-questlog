@@ -24,6 +24,7 @@ class RelicHeader extends StatelessWidget {
     this.syncing = false,
     this.shrink = 0,
     this.titleSize = 28,
+    this.middle,
   });
 
   final String title;
@@ -40,6 +41,9 @@ class RelicHeader extends StatelessWidget {
 
   /// Judul panduan langkah lebih kecil, karena di kanannya ada tombol Lewati.
   final double titleSize;
+
+  /// Menggantikan judulnya, misalnya kotak pencarian. Tidak bisa mengecil.
+  final Widget? middle;
 
   /// Jarak turun selama menyinkronkan.
   static const syncExtent = 48.0;
@@ -83,9 +87,11 @@ class RelicHeader extends StatelessWidget {
                   leading: _centered(leading),
                   trailing: _centered(trailing),
                   middleSpacing: 8,
-                  middle: small == 0
-                      ? MovingPart(child: _title(c))
-                      : const SizedBox.expand(),
+                  middle: switch (middle) {
+                    final middle? => middle,
+                    _ when small == 0 => MovingPart(child: _title(c)),
+                    _ => const SizedBox.expand(),
+                  },
                 ),
               ),
             ),

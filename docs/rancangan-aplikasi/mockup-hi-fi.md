@@ -25,7 +25,7 @@ Status: semua layar HP sudah digambar pada 24 Desember 2026, dan disetujui Ryal 
 - Weekly versi web pindah dari `section-f` ke `section-c`, termasuk satu contoh menu samping yang diperkecil.
 - Detail Questline versi web (`w13`, `w13-2`) pindah dari `section-f` ke `section-d`.
 - Gambar di `easter-egg` dan `loading` masih memperlihatkan Hari Ini dengan bingkai level yang lama. Yang berlaku adalah gambar di `section-b`.
-- Hari Ini, Tambah Cepat, dan Detail Tugas versi web belum mengikuti perubahan HP tanggal 25 Desember 2026. Ryal menundanya.
+- Hari Ini, Tambah Cepat, dan Detail Tugas versi web sudah mengikuti desain baru HP dan disetujui Ryal, 25 Desember 2026. Gambar di halaman home web (`w00`) dan `loading` masih memakai yang lama.
 - Web baru digambar versi terang. Versi gelapnya memakai warna gelap yang sama dengan HP.
 
 ## Yang berbeda dari wireframe
@@ -59,4 +59,4 @@ Kondisi berikut hanya dijelaskan dengan tulisan. Saat dikerjakan, pakai bentuk p
 - **Pilih Class sebelum level 5.**
 - **Ajakan kecil:** Review Minggu di Hari Ini mulai Sabtu, dan "Rencanakan minggu dulu" di 05-2.
 - **Pesan singkat di bawah layar:** saat offline. Bentuknya mengikuti pesan "Tugas dihapus" di `04-6-2`.
-- **Web:** versi gelap semua layar, serta Hari Ini, Tambah Cepat, dan Detail Tugas dengan desain baru tanggal 25 Desember 2026.
+- **Web:** versi gelap semua layar.

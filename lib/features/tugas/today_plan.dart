@@ -61,6 +61,15 @@ class TodayPlan {
   /// Yang diselesaikan hari ini, selain fokus. Terbaru di atas.
   final List<Task> done;
 
+  /// Semua yang bisa menjadi fokus hari ini.
+  List<Task> get focusChoices => [...focus, ...overdue, ...others];
+
+  /// [ids] tanpa tugas yang sementara itu dihapus atau dipindah ke hari lain.
+  List<String> pickedFocus(List<String> ids) {
+    final available = {for (final task in focusChoices) task.id};
+    return [...ids.where(available.contains)];
+  }
+
   /// Tidak ada lagi yang perlu dikerjakan atau dipilih.
   bool get isEmpty => focus.isEmpty && overdue.isEmpty && others.isEmpty;
 }

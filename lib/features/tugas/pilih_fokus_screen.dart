@@ -10,17 +10,13 @@ import '../../core/time/current_day.dart';
 import '../../core/widgets/relic_footer.dart';
 import '../../core/widgets/relic_header.dart';
 import '../../core/widgets/relic_page.dart';
-import '../../core/widgets/relic_panel.dart';
-import '../kategori/category_repository.dart';
 import 'hari_ini_screen.dart';
-import 'task.dart';
-import 'task_choice_card.dart';
-import 'task_labels.dart';
+import 'focus_choices.dart';
 import 'task_repository.dart';
 import 'today_plan.dart';
 
-/// Layar 05-3, memilih paling banyak tiga fokus. Nanti menjadi langkah ketiga
-/// Rencanakan Hari Ini (langkah 8.6).
+/// Langkah 05-3 yang dibuka langsung dari panel Fokus, tanpa dua langkah
+/// sebelumnya.
 class PilihFokusScreen extends ConsumerStatefulWidget {
   const PilihFokusScreen({super.key});
 
@@ -34,29 +30,8 @@ class _PilihFokusScreenState extends ConsumerState<PilihFokusScreen> {
   List<String>? _picked;
   var _saving = false;
 
-  static List<Task> _choices(TodayPlan plan) => [
-    ...plan.focus,
-    ...plan.overdue,
-    ...plan.others,
-  ];
-
-  /// Tanpa tugas yang sementara itu dihapus atau dipindah ke hari lain.
-  List<String> _pickedIn(TodayPlan plan) {
-    final available = {for (final task in _choices(plan)) task.id};
-    return [
-      for (final id in _picked ?? [for (final task in plan.focus) task.id])
-        if (available.contains(id)) id,
-    ];
-  }
-
-  void _toggle(TodayPlan plan, String id) {
-    final picked = _pickedIn(plan);
-    if (!picked.remove(id)) {
-      if (picked.length >= maxFocus) return;
-      picked.add(id);
-    }
-    setState(() => _picked = picked);
-  }
+  List<String> _pickedIn(TodayPlan plan) =>
+      plan.pickedFocus(_picked ?? [for (final task in plan.focus) task.id]);
 
   void _close() => context.canPop() ? context.pop() : context.go('/hari-ini');
 
@@ -78,10 +53,8 @@ class _PilihFokusScreenState extends ConsumerState<PilihFokusScreen> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final c = context.relic;
-    final today = ref.watch(currentDayProvider);
-    final categories = ref.watch(categoriesProvider).value ?? const [];
     final hasChoices = switch (ref.watch(todayPlanProvider).value) {
-      final plan? => _choices(plan).isNotEmpty,
+      final plan? => plan.focusChoices.isNotEmpty,
       null => false,
     };
 
@@ -101,8 +74,6 @@ class _PilihFokusScreenState extends ConsumerState<PilihFokusScreen> {
       slivers: [
         TasksLoading(
           builder: (plan, _) {
-            final picked = _pickedIn(plan);
-            final choices = _choices(plan);
             return SliverMainAxisGroup(
               slivers: [
                 SliverToBoxAdapter(
@@ -133,58 +104,10 @@ class _PilihFokusScreenState extends ConsumerState<PilihFokusScreen> {
                     ),
                   ),
                 ),
-                RelicPanelSliver(
-                  sliver: SliverPadding(
-                    padding: const EdgeInsets.only(top: 6, right: 8),
-                    sliver: SliverMainAxisGroup(
-                      slivers: [
-                        SliverToBoxAdapter(
-                          child: RelicSectionTitle(
-                            l10n.todayTasksTitle,
-                            info: l10n.focusPicked(picked.length, maxFocus),
-                          ),
-                        ),
-                        const SliverPadding(padding: EdgeInsets.only(top: 6)),
-                        if (choices.isEmpty)
-                          SliverToBoxAdapter(
-                            child: Padding(
-                              padding: const EdgeInsets.symmetric(vertical: 28),
-                              child: Text(
-                                l10n.noTasksToday,
-                                textAlign: TextAlign.center,
-                                style: TextStyle(
-                                  color: c.textSecondary,
-                                  fontSize: 15,
-                                ),
-                              ),
-                            ),
-                          ),
-                        SliverList.builder(
-                          itemCount: choices.length,
-                          itemBuilder: (_, index) {
-                            final task = choices[index];
-                            final number = picked.indexOf(task.id) + 1;
-                            final available =
-                                number > 0 || picked.length < maxFocus;
-                            return TaskChoiceCard(
-                              key: ValueKey(task.id),
-                              task: task,
-                              info: taskInfo(
-                                task,
-                                today: today,
-                                categories: categories,
-                                l10n: l10n,
-                              ),
-                              number: number,
-                              onTap: available
-                                  ? () => _toggle(plan, task.id)
-                                  : null,
-                            );
-                          },
-                        ),
-                      ],
-                    ),
-                  ),
+                FocusChoices(
+                  choices: plan.focusChoices,
+                  picked: _pickedIn(plan),
+                  onPicked: (picked) => setState(() => _picked = picked),
                 ),
               ],
             );

@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../core/l10n/app_localizations.dart';
 import '../../core/sync/sync_service.dart';
@@ -10,6 +11,7 @@ import '../../core/widgets/relic_page.dart';
 import '../../core/widgets/relic_panel.dart';
 import '../../core/widgets/sync_status_line.dart';
 import '../akun/auth_repository.dart';
+import '../cari/task_search.dart';
 
 /// Sementara hanya berisi akun dan tombol Keluar. Isi lengkapnya di tahap 9.
 class KarakterScreen extends ConsumerWidget {
@@ -28,6 +30,7 @@ class KarakterScreen extends ConsumerWidget {
     final showStatus = !kIsWeb && !(sync?.offline ?? false);
 
     return RelicPage(
+      tab: 3,
       title: l10n.tabCharacter,
       slivers: [
         SliverToBoxAdapter(
@@ -55,6 +58,13 @@ class KarakterScreen extends ConsumerWidget {
                   SyncStatusLine(state: sync),
                 ],
                 const SizedBox(height: 16),
+                RelicButton(
+                  label: l10n.categoriesTitle,
+                  icon: Icons.label_outline,
+                  primary: false,
+                  onPressed: () => context.push('/kategori'),
+                ),
+                const SizedBox(height: 4),
                 RelicButton(
                   label: l10n.signOut,
                   icon: Icons.logout,
@@ -86,6 +96,7 @@ class KarakterScreen extends ConsumerWidget {
       }
       await sync.clear();
     }
+    ref.read(recentSearchesProvider.notifier).clear();
     // Urungkan milik akun ini tidak berlaku lagi setelah keluar.
     if (context.mounted) ScaffoldMessenger.of(context).clearSnackBars();
     await auth.signOut();

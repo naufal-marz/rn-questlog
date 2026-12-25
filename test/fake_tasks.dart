@@ -10,15 +10,18 @@ import 'package:rn_questlog/features/tugas/task_repository.dart';
 class FakeTasks implements TaskRepository {
   final tasks = <String, Map<String, Object?>>{};
   final steps = <String, Map<String, Object?>>{};
+
+  /// Diisi lewat FakeQuestlines.
+  final questlines = <String, Map<String, Object?>>{};
   final _changed = StreamController<void>.broadcast();
   var _nextId = 0;
 
-  Stream<T> _watch<T>(T Function() read) async* {
+  Stream<T> watching<T>(T Function() read) async* {
     yield read();
     yield* _changed.stream.map((_) => read());
   }
 
-  void _write(void Function() change) {
+  void write(void Function() change) {
     change();
     _changed.add(null);
   }
@@ -27,6 +30,8 @@ class FakeTasks implements TaskRepository {
     for (final row in tasks.values)
       Task.fromRow({
         ...row,
+        'questline_name': questlines[row['questline_id']]?['name'],
+        'questline_shape': questlines[row['questline_id']]?['shape'],
         'subtasks_total': stepsOf(row['id']! as String).length,
         'subtasks_done': stepsOf(row['id']! as String)
             .where((step) => step.isDone)
@@ -37,7 +42,7 @@ class FakeTasks implements TaskRepository {
   /// Tanpa [day], tugasnya untuk hari ini.
   String seed(String title, {DateTime? day, List<String> subtasks = const []}) {
     final id = 't${_nextId++}';
-    _write(
+    write(
       () => tasks[id] = {
         'id': id,
         'title': title,
@@ -52,10 +57,10 @@ class FakeTasks implements TaskRepository {
   }
 
   @override
-  Stream<List<Task>> watchAll() => _watch(() => all);
+  Stream<List<Task>> watchAll() => watching(() => all);
 
   @override
-  Stream<Task?> watch(String id) => _watch(
+  Stream<Task?> watch(String id) => watching(
     () => switch (tasks[id]) {
       final row? => Task.fromRow(row),
       null => null,
@@ -69,7 +74,7 @@ class FakeTasks implements TaskRepository {
 
   @override
   Stream<List<Subtask>> watchSubtasks(String taskId) =>
-      _watch(() => stepsOf(taskId));
+      watching(() => stepsOf(taskId));
 
   @override
   Future<void> add(
@@ -80,9 +85,11 @@ class FakeTasks implements TaskRepository {
     String? categoryId,
     Priority? priority,
     Difficulty difficulty = Difficulty.easy,
+    String? questlineId,
+    String? sectionId,
   }) async {
     final id = 't${_nextId++}';
-    _write(
+    write(
       () => tasks[id] = {
         'id': id,
         'title': title,
@@ -92,12 +99,27 @@ class FakeTasks implements TaskRepository {
         'category_id': categoryId,
         'priority': priority?.name,
         'difficulty': difficulty.name,
+        'questline_id': questlineId,
+        'section_id': sectionId,
+        'position': tasks.length,
       },
     );
   }
 
+  @override
+  Future<void> addAll(List<NewTask> tasks) async {
+    for (final task in tasks) {
+      await add(
+        task.title,
+        plannedDate: task.day,
+        categoryId: task.categoryId,
+        difficulty: task.difficulty,
+      );
+    }
+  }
+
   Future<void> _set(String id, String column, Object? value) async =>
-      _write(() => tasks[id]![column] = value);
+      write(() => tasks[id]![column] = value);
 
   @override
   Future<void> rename(String id, String title) => _set(id, 'title', title);
@@ -107,7 +129,7 @@ class FakeTasks implements TaskRepository {
       _set(id, 'completed_at', done ? DateTime.now().toIso8601String() : null);
 
   @override
-  Future<void> setFocus(DateTime day, List<String> ids) async => _write(() {
+  Future<void> setFocus(DateTime day, List<String> ids) async => write(() {
     for (final row in tasks.values) {
       final order = ids.indexOf(row['id']! as String);
       row['focus_date'] = order < 0 ? null : day.toIso8601String();
@@ -121,7 +143,7 @@ class FakeTasks implements TaskRepository {
 
   @override
   Future<void> setPlannedDate(String id, DateTime? day) async =>
-      _write(() => _plan(id, day, null));
+      write(() => _plan(id, day, null));
 
   void _plan(String id, DateTime? day, DateTime? week) {
     tasks[id]!['planned_date'] = day?.toIso8601String();
@@ -130,7 +152,7 @@ class FakeTasks implements TaskRepository {
 
   @override
   Future<void> planDays(DateTime week, Map<String, DateTime?> days) async =>
-      _write(() => days.forEach((id, day) => _plan(id, day, week)));
+      write(() => days.forEach((id, day) => _plan(id, day, week)));
 
   @override
   Future<List<DeletedTask>> settle(
@@ -139,7 +161,7 @@ class FakeTasks implements TaskRepository {
     List<String> toLater = const [],
     List<String> remove = const [],
   }) async {
-    _write(() {
+    write(() {
       for (final id in toWeek) {
         _plan(id, null, week);
       }
@@ -151,16 +173,23 @@ class FakeTasks implements TaskRepository {
   }
 
   @override
-  Future<void> setWeekFocus(DateTime week, List<String> ids) async =>
-      _write(() {
-        final date = week.toIso8601String();
-        for (final MapEntry(key: id, value: row) in tasks.entries) {
-          if (row['focus_week'] == date) row['focus_week'] = null;
-          if (!ids.contains(id)) continue;
-          row['focus_week'] = date;
-          if (row['planned_date'] == null) row['planned_week'] = date;
-        }
-      });
+  Future<void> setWeekFocus(
+    DateTime week,
+    List<String> ids, {
+    List<String> questlines = const [],
+  }) async => write(() {
+    final date = week.toIso8601String();
+    for (final MapEntry(key: id, value: row) in tasks.entries) {
+      if (row['focus_week'] == date) row['focus_week'] = null;
+      if (!ids.contains(id)) continue;
+      row['focus_week'] = date;
+      if (row['planned_date'] == null) row['planned_week'] = date;
+    }
+    for (final MapEntry(key: id, value: row) in this.questlines.entries) {
+      if (row['focus_week'] == date) row['focus_week'] = null;
+      if (questlines.contains(id)) row['focus_week'] = date;
+    }
+  });
 
   @override
   Future<void> setDueDate(String id, DateTime? day) =>
@@ -179,10 +208,20 @@ class FakeTasks implements TaskRepository {
       _set(id, 'category_id', categoryId);
 
   @override
+  Future<void> setQuestline(
+    String id, {
+    String? questlineId,
+    String? sectionId,
+  }) async => write(() {
+    tasks[id]!['questline_id'] = questlineId;
+    tasks[id]!['section_id'] = sectionId;
+  });
+
+  @override
   Future<DeletedTask?> delete(String id) async {
     if (!tasks.containsKey(id)) return null;
     late final _Deleted deleted;
-    _write(() {
+    write(() {
       deleted = _Deleted(tasks.remove(id)!, {
         for (final MapEntry(:key, :value) in steps.entries)
           if (value['task_id'] == id) key: value,
@@ -196,7 +235,7 @@ class FakeTasks implements TaskRepository {
   Future<void> restore(DeletedTask deleted) => restoreAll([deleted]);
 
   @override
-  Future<void> restoreAll(List<DeletedTask> all) async => _write(() {
+  Future<void> restoreAll(List<DeletedTask> all) async => write(() {
     for (final deleted in all.cast<_Deleted>()) {
       tasks[deleted.task['id']! as String] = deleted.task;
       steps.addAll(deleted.steps);
@@ -206,22 +245,22 @@ class FakeTasks implements TaskRepository {
   @override
   Future<void> addSubtask(String taskId, String title) async {
     final id = 's${_nextId++}';
-    _write(() => steps[id] = {'id': id, 'task_id': taskId, 'title': title});
+    write(() => steps[id] = {'id': id, 'task_id': taskId, 'title': title});
   }
 
   @override
   Future<void> renameSubtask(String id, String title) async =>
-      _write(() => steps[id]!['title'] = title);
+      write(() => steps[id]!['title'] = title);
 
   @override
   Future<void> setSubtaskDone(String id, {required bool done}) async =>
-      _write(() => steps[id]!['completed_at'] = done ? 'x' : null);
+      write(() => steps[id]!['completed_at'] = done ? 'x' : null);
 
   @override
-  Future<void> deleteSubtask(String id) async => _write(() => steps.remove(id));
+  Future<void> deleteSubtask(String id) async => write(() => steps.remove(id));
 
   @override
-  Future<void> reorderSubtasks(List<String> ids) async => _write(() {
+  Future<void> reorderSubtasks(List<String> ids) async => write(() {
     final moved = {for (final id in ids) id: steps.remove(id)!};
     steps.addAll(moved);
   });

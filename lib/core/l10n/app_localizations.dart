@@ -1207,6 +1207,1284 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Step {step} of {total}'**
   String stepOf(int step, int total);
+
+  /// No description provided for @questlinesActive.
+  ///
+  /// In en, this message translates to:
+  /// **'In progress'**
+  String get questlinesActive;
+
+  /// No description provided for @shapeStaged.
+  ///
+  /// In en, this message translates to:
+  /// **'Staged'**
+  String get shapeStaged;
+
+  /// No description provided for @shapeList.
+  ///
+  /// In en, this message translates to:
+  /// **'List'**
+  String get shapeList;
+
+  /// No description provided for @shapeStagedInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'In order, like the chapters of a thesis.'**
+  String get shapeStagedInfo;
+
+  /// No description provided for @shapeListInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'No order, like assignments per course.'**
+  String get shapeListInfo;
+
+  /// No description provided for @questTasks.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {total} tasks'**
+  String questTasks(int done, int total);
+
+  /// No description provided for @questTasksDone.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {total} tasks done'**
+  String questTasksDone(int done, int total);
+
+  /// No description provided for @countOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {total}'**
+  String countOf(int done, int total);
+
+  /// No description provided for @sectionsFinished.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {total} done'**
+  String sectionsFinished(int done, int total);
+
+  /// No description provided for @nextUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Next:'**
+  String get nextUp;
+
+  /// No description provided for @nearestDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Due soon:'**
+  String get nearestDue;
+
+  /// No description provided for @nextStepTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Next step'**
+  String get nextStepTitle;
+
+  /// No description provided for @newQuestline.
+  ///
+  /// In en, this message translates to:
+  /// **'New Questline'**
+  String get newQuestline;
+
+  /// No description provided for @createQuestline.
+  ///
+  /// In en, this message translates to:
+  /// **'Create questline'**
+  String get createQuestline;
+
+  /// No description provided for @questlineEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Got something big to do?'**
+  String get questlineEmptyTitle;
+
+  /// No description provided for @questlineEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Break it into small steps inside one questline, such as \"Thesis\" or \"Final exams\".'**
+  String get questlineEmptyBody;
+
+  /// No description provided for @goalQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'What is the end result?'**
+  String get goalQuestion;
+
+  /// No description provided for @goalSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Write it as if it\'s done, so the direction is clear.'**
+  String get goalSubtitle;
+
+  /// No description provided for @questlineName.
+  ///
+  /// In en, this message translates to:
+  /// **'Questline name'**
+  String get questlineName;
+
+  /// No description provided for @questlineNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'For example: Thesis'**
+  String get questlineNameHint;
+
+  /// No description provided for @goalLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'End result'**
+  String get goalLabel;
+
+  /// No description provided for @goalHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional'**
+  String get goalHint;
+
+  /// No description provided for @goalExample.
+  ///
+  /// In en, this message translates to:
+  /// **'Example: all final assignments handed in'**
+  String get goalExample;
+
+  /// No description provided for @shapeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Shape'**
+  String get shapeTitle;
+
+  /// No description provided for @pickOne.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick one'**
+  String get pickOne;
+
+  /// No description provided for @dueQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'When is it due?'**
+  String get dueQuestion;
+
+  /// No description provided for @dueSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave it empty if you don\'t know yet.'**
+  String get dueSubtitle;
+
+  /// No description provided for @weeksLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 week to go} other{{count} weeks to go}}'**
+  String weeksLeft(int count);
+
+  /// No description provided for @daysLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 day to go} other{{count} days to go}}'**
+  String daysLeft(int count);
+
+  /// No description provided for @previousMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous month'**
+  String get previousMonth;
+
+  /// No description provided for @followingMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Next month'**
+  String get followingMonth;
+
+  /// No description provided for @milestoneQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'What are the big parts?'**
+  String get milestoneQuestion;
+
+  /// No description provided for @milestoneSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Write 2 to 5 milestones, starting with the first.'**
+  String get milestoneSubtitle;
+
+  /// No description provided for @milestone.
+  ///
+  /// In en, this message translates to:
+  /// **'Milestone'**
+  String get milestone;
+
+  /// No description provided for @addMilestoneHere.
+  ///
+  /// In en, this message translates to:
+  /// **'Write another milestone'**
+  String get addMilestoneHere;
+
+  /// No description provided for @firstMilestoneHere.
+  ///
+  /// In en, this message translates to:
+  /// **'Write the first milestone'**
+  String get firstMilestoneHere;
+
+  /// No description provided for @milestoneTipTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What is a milestone?'**
+  String get milestoneTipTitle;
+
+  /// No description provided for @milestoneTip.
+  ///
+  /// In en, this message translates to:
+  /// **'A big stage with a result you can see, such as one chapter handed in.'**
+  String get milestoneTip;
+
+  /// No description provided for @groupQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'How do you want to group it?'**
+  String get groupQuestion;
+
+  /// No description provided for @groupSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'There\'s no order, so you can start anywhere.'**
+  String get groupSubtitle;
+
+  /// No description provided for @group.
+  ///
+  /// In en, this message translates to:
+  /// **'Group'**
+  String get group;
+
+  /// No description provided for @groupCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 group} other{{count} groups}}'**
+  String groupCount(int count);
+
+  /// No description provided for @addGroupHere.
+  ///
+  /// In en, this message translates to:
+  /// **'Write another group'**
+  String get addGroupHere;
+
+  /// No description provided for @firstGroupHere.
+  ///
+  /// In en, this message translates to:
+  /// **'Write the first group'**
+  String get firstGroupHere;
+
+  /// No description provided for @groupTipTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Example groups'**
+  String get groupTipTitle;
+
+  /// No description provided for @groupTip.
+  ///
+  /// In en, this message translates to:
+  /// **'Courses during finals, or rooms when cleaning the house.'**
+  String get groupTip;
+
+  /// No description provided for @firstTasksQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'What is the first step?'**
+  String get firstTasksQuestion;
+
+  /// No description provided for @firstTasksSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Write small tasks you can finish in a day.'**
+  String get firstTasksSubtitle;
+
+  /// No description provided for @groupTasksQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'What are the tasks?'**
+  String get groupTasksQuestion;
+
+  /// No description provided for @groupTasksSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Write the tasks and due dates, one group at a time.'**
+  String get groupTasksSubtitle;
+
+  /// No description provided for @countTasks.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 task} other{{count} tasks}}'**
+  String countTasks(int count);
+
+  /// No description provided for @addNextTask.
+  ///
+  /// In en, this message translates to:
+  /// **'Write the next task'**
+  String get addNextTask;
+
+  /// No description provided for @otherMilestones.
+  ///
+  /// In en, this message translates to:
+  /// **'Other milestones'**
+  String get otherMilestones;
+
+  /// No description provided for @otherGroups.
+  ///
+  /// In en, this message translates to:
+  /// **'Other groups'**
+  String get otherGroups;
+
+  /// No description provided for @fillLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Can be filled later'**
+  String get fillLater;
+
+  /// No description provided for @removeItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {name}'**
+  String removeItem(String name);
+
+  /// No description provided for @moveItem.
+  ///
+  /// In en, this message translates to:
+  /// **'Reorder {name}'**
+  String moveItem(String name);
+
+  /// No description provided for @discardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard this draft?'**
+  String get discardTitle;
+
+  /// No description provided for @discardBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The unfinished questline won\'t be saved.'**
+  String get discardBody;
+
+  /// No description provided for @discard.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard'**
+  String get discard;
+
+  /// No description provided for @keepEditing.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep editing'**
+  String get keepEditing;
+
+  /// No description provided for @goalLine.
+  ///
+  /// In en, this message translates to:
+  /// **'End result: {goal}'**
+  String goalLine(String goal);
+
+  /// No description provided for @sendToWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Send 1 task to this week} other{Send {count} tasks to this week}}'**
+  String sendToWeek(int count);
+
+  /// No description provided for @sentToWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 task added to Not scheduled in Weekly.} other{{count} tasks added to Not scheduled in Weekly.}}'**
+  String sentToWeek(int count);
+
+  /// No description provided for @milestoneDone.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is done!'**
+  String milestoneDone(String name);
+
+  /// No description provided for @fillNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Now add tasks for {name}.'**
+  String fillNext(String name);
+
+  /// No description provided for @fillFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Start with the first task for {name}.'**
+  String fillFirst(String name);
+
+  /// No description provided for @addTaskHere.
+  ///
+  /// In en, this message translates to:
+  /// **'Add task'**
+  String get addTaskHere;
+
+  /// No description provided for @addMilestone.
+  ///
+  /// In en, this message translates to:
+  /// **'Add milestone'**
+  String get addMilestone;
+
+  /// No description provided for @addGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'Add group'**
+  String get addGroup;
+
+  /// No description provided for @allTasksDoneTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'All tasks are done'**
+  String get allTasksDoneTitle;
+
+  /// No description provided for @allTasksDoneBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Is this questline complete? If something is missing, add it below.'**
+  String get allTasksDoneBody;
+
+  /// No description provided for @markQuestlineDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as done'**
+  String get markQuestlineDone;
+
+  /// No description provided for @reopen.
+  ///
+  /// In en, this message translates to:
+  /// **'Reopen'**
+  String get reopen;
+
+  /// No description provided for @edit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get edit;
+
+  /// No description provided for @editQuestline.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit questline'**
+  String get editQuestline;
+
+  /// No description provided for @questlineMenu.
+  ///
+  /// In en, this message translates to:
+  /// **'Questline menu'**
+  String get questlineMenu;
+
+  /// No description provided for @sectionMenu.
+  ///
+  /// In en, this message translates to:
+  /// **'Menu for {name}'**
+  String sectionMenu(String name);
+
+  /// No description provided for @rename.
+  ///
+  /// In en, this message translates to:
+  /// **'Rename'**
+  String get rename;
+
+  /// No description provided for @moveUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Move up'**
+  String get moveUp;
+
+  /// No description provided for @moveDown.
+  ///
+  /// In en, this message translates to:
+  /// **'Move down'**
+  String get moveDown;
+
+  /// No description provided for @deleteName.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete {name}'**
+  String deleteName(String name);
+
+  /// No description provided for @deleteWithTasks.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{and the task inside?} other{and the {count} tasks inside?}}'**
+  String deleteWithTasks(int count);
+
+  /// No description provided for @deleteEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'There are no tasks inside.'**
+  String get deleteEmpty;
+
+  /// No description provided for @deleteKeepsXp.
+  ///
+  /// In en, this message translates to:
+  /// **'You keep the XP you earned, and your level stays.'**
+  String get deleteKeepsXp;
+
+  /// No description provided for @deleteTasksButton.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Delete 1 task} other{Delete {count} tasks}}'**
+  String deleteTasksButton(int count);
+
+  /// No description provided for @withoutSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Other tasks'**
+  String get withoutSection;
+
+  /// No description provided for @openQuestline.
+  ///
+  /// In en, this message translates to:
+  /// **'Open questline'**
+  String get openQuestline;
+
+  /// No description provided for @noQuestline.
+  ///
+  /// In en, this message translates to:
+  /// **'No questline'**
+  String get noQuestline;
+
+  /// No description provided for @weekFocusSubtitleQuest.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick 1 to 3. Tasks and questlines both work.'**
+  String get weekFocusSubtitleQuest;
+
+  /// No description provided for @questlineChoose.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose'**
+  String get questlineChoose;
+
+  /// No description provided for @sectionPick.
+  ///
+  /// In en, this message translates to:
+  /// **'Which part does it go in?'**
+  String get sectionPick;
+
+  /// No description provided for @deleteQuestlineOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete questline'**
+  String get deleteQuestlineOnly;
+
+  /// No description provided for @deleteSectionOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get deleteSectionOnly;
+
+  /// No description provided for @questlineDoneInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Questline done'**
+  String get questlineDoneInfo;
+
+  /// No description provided for @savedChanges.
+  ///
+  /// In en, this message translates to:
+  /// **'Save changes'**
+  String get savedChanges;
+
+  /// No description provided for @planToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan Today'**
+  String get planToday;
+
+  /// No description provided for @yesterdayQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear up yesterday'**
+  String get yesterdayQuestion;
+
+  /// No description provided for @yesterdaySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Decide on what\'s unfinished, so nothing slips through.'**
+  String get yesterdaySubtitle;
+
+  /// No description provided for @unfinishedTasks.
+  ///
+  /// In en, this message translates to:
+  /// **'Unfinished tasks'**
+  String get unfinishedTasks;
+
+  /// No description provided for @moveDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Another day'**
+  String get moveDay;
+
+  /// No description provided for @moveDayTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Move to which day?'**
+  String get moveDayTitle;
+
+  /// No description provided for @undecidedNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Undecided tasks stay in Overdue.'**
+  String get undecidedNote;
+
+  /// No description provided for @todayQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'What will you do today?'**
+  String get todayQuestion;
+
+  /// No description provided for @todaySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick just enough. The rest stays safe in the week plan.'**
+  String get todaySubtitle;
+
+  /// No description provided for @fromWeekPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'From this week\'s plan'**
+  String get fromWeekPlan;
+
+  /// No description provided for @dueSoonTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Due soon'**
+  String get dueSoonTitle;
+
+  /// No description provided for @pickedOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {total}'**
+  String pickedOf(int done, int total);
+
+  /// No description provided for @nothingToPick.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to pick yet. Write the one thing that matters most today.'**
+  String get nothingToPick;
+
+  /// No description provided for @addNewTask.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a new task'**
+  String get addNewTask;
+
+  /// No description provided for @tasksForToday.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 task for today} other{{count} tasks for today}}'**
+  String tasksForToday(int count);
+
+  /// No description provided for @planWeekFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan the week first'**
+  String get planWeekFirst;
+
+  /// No description provided for @newWeekTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'New week. Plan it first?'**
+  String get newWeekTitle;
+
+  /// No description provided for @newWeekBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick this week\'s focus, then come back to your day.'**
+  String get newWeekBody;
+
+  /// No description provided for @newWeekReviewBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Close last week first, then pick this week\'s focus.'**
+  String get newWeekReviewBody;
+
+  /// No description provided for @closeWeekTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Close this week, then plan the next'**
+  String get closeWeekTitle;
+
+  /// No description provided for @closeWeekBody.
+  ///
+  /// In en, this message translates to:
+  /// **'About 5 minutes, so Monday starts clear.'**
+  String get closeWeekBody;
+
+  /// No description provided for @hideInvite.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide this invitation'**
+  String get hideInvite;
+
+  /// No description provided for @search.
+  ///
+  /// In en, this message translates to:
+  /// **'Search'**
+  String get search;
+
+  /// No description provided for @searchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search tasks'**
+  String get searchHint;
+
+  /// No description provided for @clearSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear search'**
+  String get clearSearch;
+
+  /// No description provided for @clearFilters.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear filters'**
+  String get clearFilters;
+
+  /// No description provided for @filterTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Filters'**
+  String get filterTitle;
+
+  /// No description provided for @filterStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Status'**
+  String get filterStatus;
+
+  /// No description provided for @filterAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get filterAll;
+
+  /// No description provided for @statusOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Not done'**
+  String get statusOpen;
+
+  /// No description provided for @statusDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get statusDone;
+
+  /// No description provided for @recentSearches.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent searches'**
+  String get recentSearches;
+
+  /// No description provided for @clearRecent.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get clearRecent;
+
+  /// No description provided for @searchIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Type part of a task name, or use the filters above.'**
+  String get searchIntro;
+
+  /// No description provided for @searchIntroWide.
+  ///
+  /// In en, this message translates to:
+  /// **'Type part of a task name, or use the filters beside.'**
+  String get searchIntroWide;
+
+  /// No description provided for @nothingFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing found'**
+  String get nothingFound;
+
+  /// No description provided for @nothingFoundInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Try another word, or loosen the filters.'**
+  String get nothingFoundInfo;
+
+  /// No description provided for @infoDue.
+  ///
+  /// In en, this message translates to:
+  /// **'due'**
+  String get infoDue;
+
+  /// No description provided for @infoDone.
+  ///
+  /// In en, this message translates to:
+  /// **'done {day}'**
+  String infoDone(String day);
+
+  /// No description provided for @categoriesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Categories'**
+  String get categoriesTitle;
+
+  /// No description provided for @categoriesIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasks in your class\'s categories earn 20% bonus XP.'**
+  String get categoriesIntro;
+
+  /// No description provided for @defaultCategories.
+  ///
+  /// In en, this message translates to:
+  /// **'Built in'**
+  String get defaultCategories;
+
+  /// No description provided for @ownCategories.
+  ///
+  /// In en, this message translates to:
+  /// **'Your own'**
+  String get ownCategories;
+
+  /// No description provided for @addCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Add category'**
+  String get addCategory;
+
+  /// No description provided for @editCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit category'**
+  String get editCategory;
+
+  /// No description provided for @deleteCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete category'**
+  String get deleteCategory;
+
+  /// No description provided for @defaultCategoriesNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Built-in categories can\'t be deleted.'**
+  String get defaultCategoriesNote;
+
+  /// No description provided for @categoryName.
+  ///
+  /// In en, this message translates to:
+  /// **'Category name'**
+  String get categoryName;
+
+  /// No description provided for @categoryNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'For example: Volunteering'**
+  String get categoryNameHint;
+
+  /// No description provided for @categoryClass.
+  ///
+  /// In en, this message translates to:
+  /// **'Matching class'**
+  String get categoryClass;
+
+  /// No description provided for @classLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} class'**
+  String classLabel(String name);
+
+  /// No description provided for @categoryMoves.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything in it moves to {category}. No tasks are deleted.'**
+  String categoryMoves(String category);
+
+  /// No description provided for @categoryDeleteAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'This category will be gone from all your devices.'**
+  String get categoryDeleteAsk;
+
+  /// No description provided for @manageCategories.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage categories'**
+  String get manageCategories;
+
+  /// No description provided for @collapseMenu.
+  ///
+  /// In en, this message translates to:
+  /// **'Collapse menu'**
+  String get collapseMenu;
+
+  /// No description provided for @expandMenu.
+  ///
+  /// In en, this message translates to:
+  /// **'Expand menu'**
+  String get expandMenu;
+
+  /// No description provided for @prepPack.
+  ///
+  /// In en, this message translates to:
+  /// **'Prep Pack'**
+  String get prepPack;
+
+  /// No description provided for @dragHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Drag to one of the days'**
+  String get dragHint;
+
+  /// No description provided for @moreTasks.
+  ///
+  /// In en, this message translates to:
+  /// **'{x, plural, one{1 more task} other{{x} more tasks}}'**
+  String moreTasks(int x);
+
+  /// No description provided for @spreadSubtitleWide.
+  ///
+  /// In en, this message translates to:
+  /// **'Drag a task to its day, or click a task and then its day.'**
+  String get spreadSubtitleWide;
+
+  /// No description provided for @questBoard.
+  ///
+  /// In en, this message translates to:
+  /// **'Quest Board'**
+  String get questBoard;
+
+  /// No description provided for @questBoardFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick from the Quest Board'**
+  String get questBoardFrom;
+
+  /// No description provided for @dailyPack.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily pack'**
+  String get dailyPack;
+
+  /// No description provided for @yourQuests.
+  ///
+  /// In en, this message translates to:
+  /// **'Your quests'**
+  String get yourQuests;
+
+  /// No description provided for @questsPicked.
+  ///
+  /// In en, this message translates to:
+  /// **'{x} quests picked'**
+  String questsPicked(int x);
+
+  /// No description provided for @questsGoToday.
+  ///
+  /// In en, this message translates to:
+  /// **'They go into today\'s tasks.'**
+  String get questsGoToday;
+
+  /// No description provided for @noQuestPicked.
+  ///
+  /// In en, this message translates to:
+  /// **'No quests picked yet.'**
+  String get noQuestPicked;
+
+  /// No description provided for @takeQuests.
+  ///
+  /// In en, this message translates to:
+  /// **'Take {x} quests'**
+  String takeQuests(int x);
+
+  /// No description provided for @rewardIfDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Reward if you finish them all'**
+  String get rewardIfDone;
+
+  /// No description provided for @xpReward.
+  ///
+  /// In en, this message translates to:
+  /// **'+{x} XP'**
+  String xpReward(int x);
+
+  /// No description provided for @xpAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'{x} XP'**
+  String xpAmount(int x);
+
+  /// No description provided for @startDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get startDay;
+
+  /// No description provided for @startWhich.
+  ///
+  /// In en, this message translates to:
+  /// **'Which day to start?'**
+  String get startWhich;
+
+  /// No description provided for @change.
+  ///
+  /// In en, this message translates to:
+  /// **'Change'**
+  String get change;
+
+  /// No description provided for @spreadOver.
+  ///
+  /// In en, this message translates to:
+  /// **'Spread over {x} days'**
+  String spreadOver(int x);
+
+  /// No description provided for @questCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{x} quests'**
+  String questCount(int x);
+
+  /// No description provided for @addQuests.
+  ///
+  /// In en, this message translates to:
+  /// **'Add {x} quests'**
+  String addQuests(int x);
+
+  /// No description provided for @uncheckHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Uncheck the quests you don\'t need.'**
+  String get uncheckHint;
+
+  /// No description provided for @questsAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'{x} quests added'**
+  String questsAdded(int x);
+
+  /// No description provided for @packLight.
+  ///
+  /// In en, this message translates to:
+  /// **'Light Quests'**
+  String get packLight;
+
+  /// No description provided for @packStudy.
+  ///
+  /// In en, this message translates to:
+  /// **'Study Buddy'**
+  String get packStudy;
+
+  /// No description provided for @packHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Tidy Home'**
+  String get packHome;
+
+  /// No description provided for @packExam.
+  ///
+  /// In en, this message translates to:
+  /// **'Exam Week'**
+  String get packExam;
+
+  /// No description provided for @packDeadline.
+  ///
+  /// In en, this message translates to:
+  /// **'Deadline Week'**
+  String get packDeadline;
+
+  /// No description provided for @packWeekend.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekend'**
+  String get packWeekend;
+
+  /// No description provided for @questDesk.
+  ///
+  /// In en, this message translates to:
+  /// **'Tidy your desk for 10 minutes'**
+  String get questDesk;
+
+  /// No description provided for @questWalk.
+  ///
+  /// In en, this message translates to:
+  /// **'Walk for 15 minutes'**
+  String get questWalk;
+
+  /// No description provided for @questRead.
+  ///
+  /// In en, this message translates to:
+  /// **'Read 5 pages'**
+  String get questRead;
+
+  /// No description provided for @questReply.
+  ///
+  /// In en, this message translates to:
+  /// **'Reply to waiting messages'**
+  String get questReply;
+
+  /// No description provided for @questClothes.
+  ///
+  /// In en, this message translates to:
+  /// **'Lay out tomorrow\'s clothes'**
+  String get questClothes;
+
+  /// No description provided for @questIdea.
+  ///
+  /// In en, this message translates to:
+  /// **'Write down one idea'**
+  String get questIdea;
+
+  /// No description provided for @questNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Reread your class notes'**
+  String get questNotes;
+
+  /// No description provided for @questFocus25.
+  ///
+  /// In en, this message translates to:
+  /// **'Study with focus for 25 minutes'**
+  String get questFocus25;
+
+  /// No description provided for @questSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Write a one-page summary'**
+  String get questSummary;
+
+  /// No description provided for @questPractice.
+  ///
+  /// In en, this message translates to:
+  /// **'Do 5 practice questions'**
+  String get questPractice;
+
+  /// No description provided for @questMaterials.
+  ///
+  /// In en, this message translates to:
+  /// **'Organise your class files'**
+  String get questMaterials;
+
+  /// No description provided for @questAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'Note one thing you don\'t get yet'**
+  String get questAsk;
+
+  /// No description provided for @questBed.
+  ///
+  /// In en, this message translates to:
+  /// **'Make your bed'**
+  String get questBed;
+
+  /// No description provided for @questDishes.
+  ///
+  /// In en, this message translates to:
+  /// **'Wash the dishes'**
+  String get questDishes;
+
+  /// No description provided for @questSweep.
+  ///
+  /// In en, this message translates to:
+  /// **'Sweep one room'**
+  String get questSweep;
+
+  /// No description provided for @questTrash.
+  ///
+  /// In en, this message translates to:
+  /// **'Take out the trash'**
+  String get questTrash;
+
+  /// No description provided for @questFold.
+  ///
+  /// In en, this message translates to:
+  /// **'Fold clean clothes'**
+  String get questFold;
+
+  /// No description provided for @questFridge.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the fridge'**
+  String get questFridge;
+
+  /// No description provided for @prepCollect.
+  ///
+  /// In en, this message translates to:
+  /// **'Collect your class notes'**
+  String get prepCollect;
+
+  /// No description provided for @prepSummarise.
+  ///
+  /// In en, this message translates to:
+  /// **'Summarise each chapter'**
+  String get prepSummarise;
+
+  /// No description provided for @prepExercises.
+  ///
+  /// In en, this message translates to:
+  /// **'Do practice questions'**
+  String get prepExercises;
+
+  /// No description provided for @prepRepeat.
+  ///
+  /// In en, this message translates to:
+  /// **'Go over the hard parts'**
+  String get prepRepeat;
+
+  /// No description provided for @prepTools.
+  ///
+  /// In en, this message translates to:
+  /// **'Prepare your exam kit'**
+  String get prepTools;
+
+  /// No description provided for @prepSplit.
+  ///
+  /// In en, this message translates to:
+  /// **'Split the work into small parts'**
+  String get prepSplit;
+
+  /// No description provided for @prepHardest.
+  ///
+  /// In en, this message translates to:
+  /// **'Do the hardest part'**
+  String get prepHardest;
+
+  /// No description provided for @prepContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue with the next part'**
+  String get prepContinue;
+
+  /// No description provided for @prepCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'Check and improve the result'**
+  String get prepCheck;
+
+  /// No description provided for @prepSubmit.
+  ///
+  /// In en, this message translates to:
+  /// **'Submit the final result'**
+  String get prepSubmit;
+
+  /// No description provided for @prepLaundry.
+  ///
+  /// In en, this message translates to:
+  /// **'Do the week\'s laundry'**
+  String get prepLaundry;
+
+  /// No description provided for @prepRoom.
+  ///
+  /// In en, this message translates to:
+  /// **'Clean your room'**
+  String get prepRoom;
+
+  /// No description provided for @prepShopping.
+  ///
+  /// In en, this message translates to:
+  /// **'Shop for next week'**
+  String get prepShopping;
+
+  /// No description provided for @prepBag.
+  ///
+  /// In en, this message translates to:
+  /// **'Pack your bag for Monday'**
+  String get prepBag;
 }
 
 class _AppLocalizationsDelegate

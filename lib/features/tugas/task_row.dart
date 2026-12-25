@@ -9,6 +9,7 @@ import '../../core/time/current_day.dart';
 import '../../core/widgets/fold.dart';
 import '../../core/widgets/relic_checkbox.dart';
 import '../../core/widgets/relic_shapes.dart';
+import '../../core/widgets/relic_tag.dart';
 import '../../core/widgets/strike_text.dart';
 import '../../core/widgets/swipe_to_delete.dart';
 import '../kategori/category_repository.dart';
@@ -147,6 +148,14 @@ class _TaskRowState extends ConsumerState<TaskRow>
             ),
           ),
         ),
+        if (task.questlineName case final quest? when !task.isDone)
+          Padding(
+            padding: const EdgeInsets.only(left: 6),
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 96),
+              child: RelicTag(quest),
+            ),
+          ),
         if (!phoneDesign)
           _DeleteButton(
             label: l10n.deleteTask,

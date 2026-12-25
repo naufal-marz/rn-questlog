@@ -615,4 +615,734 @@ class AppLocalizationsId extends AppLocalizations {
   String stepOf(int step, int total) {
     return 'Langkah $step dari $total';
   }
+
+  @override
+  String get questlinesActive => 'Sedang berjalan';
+
+  @override
+  String get shapeStaged => 'Bertahap';
+
+  @override
+  String get shapeList => 'Daftar';
+
+  @override
+  String get shapeStagedInfo => 'Berurutan, seperti bab demi bab skripsi.';
+
+  @override
+  String get shapeListInfo => 'Tanpa urutan, seperti tugas per mata kuliah.';
+
+  @override
+  String questTasks(int done, int total) {
+    return '$done dari $total tugas';
+  }
+
+  @override
+  String questTasksDone(int done, int total) {
+    return '$done dari $total tugas selesai';
+  }
+
+  @override
+  String countOf(int done, int total) {
+    return '$done dari $total';
+  }
+
+  @override
+  String sectionsFinished(int done, int total) {
+    return '$done dari $total selesai';
+  }
+
+  @override
+  String get nextUp => 'Berikutnya:';
+
+  @override
+  String get nearestDue => 'Tenggat dekat:';
+
+  @override
+  String get nextStepTitle => 'Langkah berikutnya';
+
+  @override
+  String get newQuestline => 'Buat Questline';
+
+  @override
+  String get createQuestline => 'Buat questline';
+
+  @override
+  String get questlineEmptyTitle => 'Punya pekerjaan besar?';
+
+  @override
+  String get questlineEmptyBody =>
+      'Pecah jadi langkah kecil di dalam satu questline, misalnya \"Skripsi\" atau \"UAS Semester 5\".';
+
+  @override
+  String get goalQuestion => 'Apa hasil akhirnya?';
+
+  @override
+  String get goalSubtitle =>
+      'Tulis seperti sudah selesai, supaya arahnya jelas.';
+
+  @override
+  String get questlineName => 'Nama questline';
+
+  @override
+  String get questlineNameHint => 'Misalnya: Skripsi';
+
+  @override
+  String get goalLabel => 'Hasil akhir';
+
+  @override
+  String get goalHint => 'Boleh dikosongkan';
+
+  @override
+  String get goalExample => 'Contoh hasil akhir: semua UAS terkumpul';
+
+  @override
+  String get shapeTitle => 'Bentuk';
+
+  @override
+  String get pickOne => 'Pilih satu';
+
+  @override
+  String get dueQuestion => 'Kapan harus selesai?';
+
+  @override
+  String get dueSubtitle => 'Boleh dikosongkan kalau belum tahu.';
+
+  @override
+  String weeksLeft(int count) {
+    return '$count minggu lagi';
+  }
+
+  @override
+  String daysLeft(int count) {
+    return '$count hari lagi';
+  }
+
+  @override
+  String get previousMonth => 'Bulan sebelumnya';
+
+  @override
+  String get followingMonth => 'Bulan berikutnya';
+
+  @override
+  String get milestoneQuestion => 'Apa saja bagian besarnya?';
+
+  @override
+  String get milestoneSubtitle =>
+      'Tulis 2 sampai 5 milestone, urut dari yang pertama.';
+
+  @override
+  String get milestone => 'Milestone';
+
+  @override
+  String get addMilestoneHere => 'Tulis milestone lain';
+
+  @override
+  String get firstMilestoneHere => 'Tulis milestone pertama';
+
+  @override
+  String get milestoneTipTitle => 'Apa itu milestone?';
+
+  @override
+  String get milestoneTip =>
+      'Tahap besar yang hasilnya bisa dilihat, misalnya satu bab yang sudah dikumpulkan.';
+
+  @override
+  String get groupQuestion => 'Mau dikelompokkan apa?';
+
+  @override
+  String get groupSubtitle =>
+      'Urutannya bebas, jadi boleh dikerjakan dari mana saja.';
+
+  @override
+  String get group => 'Kelompok';
+
+  @override
+  String groupCount(int count) {
+    return '$count kelompok';
+  }
+
+  @override
+  String get addGroupHere => 'Tulis kelompok lain';
+
+  @override
+  String get firstGroupHere => 'Tulis kelompok pertama';
+
+  @override
+  String get groupTipTitle => 'Contoh kelompok';
+
+  @override
+  String get groupTip =>
+      'Mata kuliah saat musim UAS, atau nama ruangan saat bersih-bersih rumah.';
+
+  @override
+  String get firstTasksQuestion => 'Apa langkah pertamanya?';
+
+  @override
+  String get firstTasksSubtitle =>
+      'Tulis tugas kecil yang bisa selesai dalam 1 hari.';
+
+  @override
+  String get groupTasksQuestion => 'Apa saja tugasnya?';
+
+  @override
+  String get groupTasksSubtitle =>
+      'Tulis tugas dan tenggatnya, satu kelompok demi satu.';
+
+  @override
+  String countTasks(int count) {
+    return '$count tugas';
+  }
+
+  @override
+  String get addNextTask => 'Tulis tugas berikutnya';
+
+  @override
+  String get otherMilestones => 'Milestone lain';
+
+  @override
+  String get otherGroups => 'Kelompok lain';
+
+  @override
+  String get fillLater => 'Boleh diisi nanti';
+
+  @override
+  String removeItem(String name) {
+    return 'Hapus $name';
+  }
+
+  @override
+  String moveItem(String name) {
+    return 'Ubah urutan $name';
+  }
+
+  @override
+  String get discardTitle => 'Buang isian ini?';
+
+  @override
+  String get discardBody =>
+      'Questline yang belum selesai dibuat tidak akan disimpan.';
+
+  @override
+  String get discard => 'Buang';
+
+  @override
+  String get keepEditing => 'Lanjut mengisi';
+
+  @override
+  String goalLine(String goal) {
+    return 'Hasil akhir: $goal';
+  }
+
+  @override
+  String sendToWeek(int count) {
+    return 'Kirim $count tugas ke minggu ini';
+  }
+
+  @override
+  String sentToWeek(int count) {
+    return '$count tugas masuk ke Belum dijadwalkan di Weekly.';
+  }
+
+  @override
+  String milestoneDone(String name) {
+    return '$name selesai!';
+  }
+
+  @override
+  String fillNext(String name) {
+    return 'Sekarang isi tugas untuk $name.';
+  }
+
+  @override
+  String fillFirst(String name) {
+    return 'Mulai dari tugas pertama untuk $name.';
+  }
+
+  @override
+  String get addTaskHere => 'Tambah tugas';
+
+  @override
+  String get addMilestone => 'Tambah milestone';
+
+  @override
+  String get addGroup => 'Tambah kelompok';
+
+  @override
+  String get allTasksDoneTitle => 'Semua tugas selesai';
+
+  @override
+  String get allTasksDoneBody =>
+      'Questline ini sudah tuntas? Kalau masih ada yang kurang, tambah tugasnya di bawah.';
+
+  @override
+  String get markQuestlineDone => 'Tandai selesai';
+
+  @override
+  String get reopen => 'Buka lagi';
+
+  @override
+  String get edit => 'Ubah';
+
+  @override
+  String get editQuestline => 'Ubah questline';
+
+  @override
+  String get questlineMenu => 'Menu questline';
+
+  @override
+  String sectionMenu(String name) {
+    return 'Menu $name';
+  }
+
+  @override
+  String get rename => 'Ganti nama';
+
+  @override
+  String get moveUp => 'Pindah ke atas';
+
+  @override
+  String get moveDown => 'Pindah ke bawah';
+
+  @override
+  String deleteName(String name) {
+    return 'Hapus $name';
+  }
+
+  @override
+  String deleteWithTasks(int count) {
+    return 'beserta $count tugas di dalamnya?';
+  }
+
+  @override
+  String get deleteEmpty => 'Belum ada tugas di dalamnya.';
+
+  @override
+  String get deleteKeepsXp =>
+      'XP yang sudah kamu dapat tetap ada, dan level tidak turun.';
+
+  @override
+  String deleteTasksButton(int count) {
+    return 'Hapus $count tugas';
+  }
+
+  @override
+  String get withoutSection => 'Tugas lain';
+
+  @override
+  String get openQuestline => 'Buka questline';
+
+  @override
+  String get noQuestline => 'Tanpa questline';
+
+  @override
+  String get weekFocusSubtitleQuest =>
+      'Pilih 1 sampai 3 fokus. Boleh tugas, boleh questline.';
+
+  @override
+  String get questlineChoose => 'Pilih';
+
+  @override
+  String get sectionPick => 'Masuk ke bagian mana?';
+
+  @override
+  String get deleteQuestlineOnly => 'Hapus questline';
+
+  @override
+  String get deleteSectionOnly => 'Hapus';
+
+  @override
+  String get questlineDoneInfo => 'Questline selesai';
+
+  @override
+  String get savedChanges => 'Simpan perubahan';
+
+  @override
+  String get planToday => 'Rencanakan Hari Ini';
+
+  @override
+  String get yesterdayQuestion => 'Bereskan sisa kemarin';
+
+  @override
+  String get yesterdaySubtitle =>
+      'Tentukan dulu yang belum selesai, supaya tidak tercecer.';
+
+  @override
+  String get unfinishedTasks => 'Tugas belum selesai';
+
+  @override
+  String get moveDay => 'Pindah hari';
+
+  @override
+  String get moveDayTitle => 'Pindah ke hari apa?';
+
+  @override
+  String get undecidedNote => 'Yang belum diputuskan tetap ada di Terlambat.';
+
+  @override
+  String get todayQuestion => 'Apa yang dikerjakan hari ini?';
+
+  @override
+  String get todaySubtitle =>
+      'Pilih secukupnya. Sisanya tetap aman di rencana minggu.';
+
+  @override
+  String get fromWeekPlan => 'Dari rencana minggu ini';
+
+  @override
+  String get dueSoonTitle => 'Tenggat dekat';
+
+  @override
+  String pickedOf(int done, int total) {
+    return '$done dari $total';
+  }
+
+  @override
+  String get nothingToPick =>
+      'Belum ada tugas untuk dipilih. Tulis satu yang paling penting hari ini.';
+
+  @override
+  String get addNewTask => 'Tambah tugas baru';
+
+  @override
+  String tasksForToday(int count) {
+    return '$count tugas untuk hari ini';
+  }
+
+  @override
+  String get planWeekFirst => 'Rencanakan minggu dulu';
+
+  @override
+  String get newWeekTitle => 'Minggu baru, rencanakan dulu?';
+
+  @override
+  String get newWeekBody =>
+      'Pilih fokus minggu ini, lalu kembali ke rencana harimu.';
+
+  @override
+  String get newWeekReviewBody =>
+      'Tutup dulu minggu lalu, lalu pilih fokus minggu ini.';
+
+  @override
+  String get closeWeekTitle => 'Tutup minggu ini, lalu rencanakan minggu depan';
+
+  @override
+  String get closeWeekBody =>
+      'Sekitar 5 menit, supaya hari Senin langsung jelas.';
+
+  @override
+  String get hideInvite => 'Sembunyikan ajakan';
+
+  @override
+  String get search => 'Cari';
+
+  @override
+  String get searchHint => 'Cari tugas';
+
+  @override
+  String get clearSearch => 'Hapus pencarian';
+
+  @override
+  String get clearFilters => 'Hapus filter';
+
+  @override
+  String get filterTitle => 'Filter';
+
+  @override
+  String get filterStatus => 'Status';
+
+  @override
+  String get filterAll => 'Semua';
+
+  @override
+  String get statusOpen => 'Belum selesai';
+
+  @override
+  String get statusDone => 'Selesai';
+
+  @override
+  String get recentSearches => 'Pencarian terakhir';
+
+  @override
+  String get clearRecent => 'Hapus';
+
+  @override
+  String get searchIntro =>
+      'Ketik sebagian nama tugas, atau pakai filter di atas.';
+
+  @override
+  String get searchIntroWide =>
+      'Ketik sebagian nama tugas, atau pakai filter di samping.';
+
+  @override
+  String get nothingFound => 'Tidak ketemu';
+
+  @override
+  String get nothingFoundInfo => 'Coba kata lain, atau longgarkan filternya.';
+
+  @override
+  String get infoDue => 'tenggat';
+
+  @override
+  String infoDone(String day) {
+    return 'selesai $day';
+  }
+
+  @override
+  String get categoriesTitle => 'Kategori';
+
+  @override
+  String get categoriesIntro =>
+      'Tugas di kategori class-mu dapat bonus XP 20%.';
+
+  @override
+  String get defaultCategories => 'Bawaan';
+
+  @override
+  String get ownCategories => 'Buatan sendiri';
+
+  @override
+  String get addCategory => 'Tambah kategori';
+
+  @override
+  String get editCategory => 'Ubah kategori';
+
+  @override
+  String get deleteCategory => 'Hapus kategori';
+
+  @override
+  String get defaultCategoriesNote => 'Kategori bawaan tidak bisa dihapus.';
+
+  @override
+  String get categoryName => 'Nama kategori';
+
+  @override
+  String get categoryNameHint => 'Misalnya: Organisasi';
+
+  @override
+  String get categoryClass => 'Class pasangannya';
+
+  @override
+  String classLabel(String name) {
+    return 'Class $name';
+  }
+
+  @override
+  String categoryMoves(String category) {
+    return 'Isinya pindah ke $category. Tidak ada tugas yang terhapus.';
+  }
+
+  @override
+  String get categoryDeleteAsk =>
+      'Kategori ini akan hilang dari semua perangkatmu.';
+
+  @override
+  String get manageCategories => 'Atur kategori';
+
+  @override
+  String get collapseMenu => 'Perkecil menu';
+
+  @override
+  String get expandMenu => 'Lebarkan menu';
+
+  @override
+  String get prepPack => 'Paket Persiapan';
+
+  @override
+  String get dragHint => 'Tarik ke salah satu hari';
+
+  @override
+  String moreTasks(int x) {
+    return '$x tugas lagi';
+  }
+
+  @override
+  String get spreadSubtitleWide =>
+      'Tarik tugas ke harinya, atau klik tugas lalu klik harinya.';
+
+  @override
+  String get questBoard => 'Papan Quest';
+
+  @override
+  String get questBoardFrom => 'Ambil dari Papan Quest';
+
+  @override
+  String get dailyPack => 'Paket harian';
+
+  @override
+  String get yourQuests => 'Quest pilihanmu';
+
+  @override
+  String questsPicked(int x) {
+    return '$x quest dipilih';
+  }
+
+  @override
+  String get questsGoToday => 'Masuk ke tugas hari ini.';
+
+  @override
+  String get noQuestPicked => 'Belum ada quest yang dipilih.';
+
+  @override
+  String takeQuests(int x) {
+    return 'Ambil $x quest';
+  }
+
+  @override
+  String get rewardIfDone => 'Hadiah kalau semua selesai';
+
+  @override
+  String xpReward(int x) {
+    return '+$x XP';
+  }
+
+  @override
+  String xpAmount(int x) {
+    return '$x XP';
+  }
+
+  @override
+  String get startDay => 'Mulai';
+
+  @override
+  String get startWhich => 'Mulai hari apa?';
+
+  @override
+  String get change => 'Ubah';
+
+  @override
+  String spreadOver(int x) {
+    return 'Tersebar ke $x hari';
+  }
+
+  @override
+  String questCount(int x) {
+    return '$x quest';
+  }
+
+  @override
+  String addQuests(int x) {
+    return 'Tambahkan $x quest';
+  }
+
+  @override
+  String get uncheckHint => 'Quest yang tidak perlu bisa dihapus centangnya.';
+
+  @override
+  String questsAdded(int x) {
+    return '$x quest ditambahkan';
+  }
+
+  @override
+  String get packLight => 'Quest Ringan';
+
+  @override
+  String get packStudy => 'Teman Belajar';
+
+  @override
+  String get packHome => 'Rapikan Rumah';
+
+  @override
+  String get packExam => 'Minggu Ujian';
+
+  @override
+  String get packDeadline => 'Minggu Deadline';
+
+  @override
+  String get packWeekend => 'Akhir Pekan';
+
+  @override
+  String get questDesk => 'Rapikan meja 10 menit';
+
+  @override
+  String get questWalk => 'Jalan kaki 15 menit';
+
+  @override
+  String get questRead => 'Baca 5 halaman';
+
+  @override
+  String get questReply => 'Balas pesan yang tertunda';
+
+  @override
+  String get questClothes => 'Siapkan baju untuk besok';
+
+  @override
+  String get questIdea => 'Catat satu ide';
+
+  @override
+  String get questNotes => 'Baca ulang catatan kuliah';
+
+  @override
+  String get questFocus25 => 'Belajar fokus 25 menit';
+
+  @override
+  String get questSummary => 'Tulis ringkasan satu halaman';
+
+  @override
+  String get questPractice => 'Kerjakan 5 soal latihan';
+
+  @override
+  String get questMaterials => 'Rapikan file kuliah';
+
+  @override
+  String get questAsk => 'Catat satu hal yang belum paham';
+
+  @override
+  String get questBed => 'Rapikan tempat tidur';
+
+  @override
+  String get questDishes => 'Cuci piring';
+
+  @override
+  String get questSweep => 'Sapu satu ruangan';
+
+  @override
+  String get questTrash => 'Buang sampah';
+
+  @override
+  String get questFold => 'Lipat baju bersih';
+
+  @override
+  String get questFridge => 'Cek isi kulkas';
+
+  @override
+  String get prepCollect => 'Kumpulkan catatan kuliah';
+
+  @override
+  String get prepSummarise => 'Buat ringkasan tiap bab';
+
+  @override
+  String get prepExercises => 'Kerjakan latihan soal';
+
+  @override
+  String get prepRepeat => 'Ulangi bagian yang sulit';
+
+  @override
+  String get prepTools => 'Siapkan alat ujian';
+
+  @override
+  String get prepSplit => 'Pecah tugas jadi bagian kecil';
+
+  @override
+  String get prepHardest => 'Kerjakan bagian tersulit';
+
+  @override
+  String get prepContinue => 'Lanjutkan bagian berikutnya';
+
+  @override
+  String get prepCheck => 'Periksa dan perbaiki hasilnya';
+
+  @override
+  String get prepSubmit => 'Kumpulkan hasil akhirnya';
+
+  @override
+  String get prepLaundry => 'Cuci baju seminggu';
+
+  @override
+  String get prepRoom => 'Bersihkan kamar';
+
+  @override
+  String get prepShopping => 'Belanja kebutuhan minggu depan';
+
+  @override
+  String get prepBag => 'Siapkan tas untuk Senin';
 }

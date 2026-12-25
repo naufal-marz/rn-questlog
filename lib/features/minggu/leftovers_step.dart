@@ -6,6 +6,7 @@ import '../../core/sync/change_timer.dart';
 import '../../core/theme/relic_colors.dart';
 import '../../core/widgets/relic_button.dart';
 import '../../core/widgets/relic_panel.dart';
+import '../../core/widgets/task_and_choices.dart';
 import '../kategori/category_repository.dart';
 import '../tugas/delete_task.dart';
 import '../tugas/task.dart';
@@ -64,40 +65,47 @@ class LeftoversPanel extends ConsumerWidget {
               for (final (i, task) in tasks.indexed) ...[
                 if (i > 0) Divider(height: 1, color: c.divider),
                 const SizedBox(height: 14),
-                Text(
-                  task.title,
-                  style: TextStyle(
-                    color: c.text,
-                    fontSize: 15.5,
-                    height: 1.25,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-                Text(
-                  info(task),
-                  style: TextStyle(
-                    color: c.textSecondary,
-                    fontSize: 13,
-                    height: 1.25,
-                  ),
-                ),
-                Wrap(
-                  spacing: 8,
-                  children: [
-                    for (final (fate, label) in [
-                      (Fate.bring, bringLabel),
-                      (Fate.later, l10n.keepForLater),
-                      (Fate.delete, l10n.deleteChoice),
-                    ])
-                      RelicChip(
-                        label: label,
-                        selected: fates[task.id] == fate,
-                        onTap: () => onChanged(
-                          task,
-                          fates[task.id] == fate ? null : fate,
+                TaskAndChoices(
+                  about: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        task.title,
+                        style: TextStyle(
+                          color: c.text,
+                          fontSize: 15.5,
+                          height: 1.25,
+                          fontWeight: FontWeight.w700,
                         ),
                       ),
-                  ],
+                      Text(
+                        info(task),
+                        style: TextStyle(
+                          color: c.textSecondary,
+                          fontSize: 13,
+                          height: 1.25,
+                        ),
+                      ),
+                    ],
+                  ),
+                  choices: Wrap(
+                    spacing: 8,
+                    children: [
+                      for (final (fate, label) in [
+                        (Fate.bring, bringLabel),
+                        (Fate.later, l10n.keepForLater),
+                        (Fate.delete, l10n.deleteChoice),
+                      ])
+                        RelicChip(
+                          label: label,
+                          selected: fates[task.id] == fate,
+                          onTap: () => onChanged(
+                            task,
+                            fates[task.id] == fate ? null : fate,
+                          ),
+                        ),
+                    ],
+                  ),
                 ),
                 const SizedBox(height: 6),
               ],

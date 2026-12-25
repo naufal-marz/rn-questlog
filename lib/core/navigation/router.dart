@@ -5,14 +5,23 @@ import 'package:go_router/go_router.dart';
 import '../../features/akun/auth_repository.dart';
 import '../../features/akun/daftar_screen.dart';
 import '../../features/akun/masuk_screen.dart';
+import '../../features/cari/cari_screen.dart';
 import '../../features/habit/habit_screen.dart';
+import '../../features/hari/daily_plan_opener.dart';
+import '../../features/hari/rencana_hari_screen.dart';
 import '../../features/karakter/karakter_screen.dart';
+import '../../features/kategori/kategori_screen.dart';
 import '../../features/minggu/minggu_screen.dart';
 import '../../features/minggu/rencana_minggu_screen.dart';
 import '../../features/minggu/review_minggu_screen.dart';
+import '../../features/papan/paket_persiapan_screen.dart';
+import '../../features/papan/papan_quest_screen.dart';
+import '../../features/questline/buat_questline_screen.dart';
+import '../../features/questline/detail_questline_screen.dart';
 import '../../features/tugas/hari_ini_screen.dart';
 import '../../features/tugas/pilih_fokus_screen.dart';
 import '../time/dates.dart';
+import '../widgets/relic_sheet.dart';
 import 'app_shell.dart';
 import 'page_transitions.dart';
 
@@ -78,6 +87,44 @@ final routerProvider = Provider<GoRouter>((ref) {
           entrance: PageEntrance.right,
         ),
       ),
+      GoRoute(
+        path: '/rencana-hari',
+        pageBuilder: (context, state) => motionPage(
+          context,
+          state,
+          const RencanaHariScreen(),
+          entrance: PageEntrance.right,
+        ),
+      ),
+      GoRoute(
+        path: '/buat-questline',
+        pageBuilder: (context, state) => motionPage(
+          context,
+          state,
+          const BuatQuestlineScreen(),
+          entrance: PageEntrance.right,
+        ),
+      ),
+      GoRoute(
+        path: '/questline/:id',
+        pageBuilder: (context, state) => motionPage(
+          context,
+          state,
+          DetailQuestlineScreen(id: state.pathParameters['id']!),
+          entrance: PageEntrance.right,
+        ),
+      ),
+      for (final (path, page) in const [
+        ('/cari', CariScreen()),
+        ('/kategori', KategoriScreen()),
+        ('/papan-quest', PapanQuestScreen()),
+        ('/paket-persiapan', PaketPersiapanScreen()),
+      ])
+        GoRoute(
+          path: path,
+          pageBuilder: (context, state) =>
+              motionPage(context, state, page, entrance: PageEntrance.right),
+        ),
       for (final (path, builder) in [
         (
           '/rencana-minggu/:minggu',
@@ -101,7 +148,7 @@ final routerProvider = Provider<GoRouter>((ref) {
         pageBuilder: (context, state, shell) => motionPage(
           context,
           state,
-          AppShell(shell: shell),
+          DailyPlanOpener(child: AppShell(shell: shell)),
           entrance: PageEntrance.bottom,
         ),
         navigatorContainerBuilder: (context, shell, children) =>
@@ -115,8 +162,20 @@ final routerProvider = Provider<GoRouter>((ref) {
       ),
     ],
   );
+  // Panel di kanan milik halaman tempat ia dibuka, juga saat halamannya
+  // berganti lewat tombol Kembali di browser.
+  var path = router.routeInformationProvider.value.uri.path;
+  void closePanel() {
+    final next = router.routeInformationProvider.value.uri.path;
+    if (next == path) return;
+    path = next;
+    closeSidePanel();
+  }
+
+  router.routeInformationProvider.addListener(closePanel);
   ref.onDispose(() {
     subscription.cancel();
+    router.routeInformationProvider.removeListener(closePanel);
     router.dispose();
     authChanged.dispose();
   });

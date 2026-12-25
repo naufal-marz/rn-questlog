@@ -18,6 +18,10 @@ class FakeAuth implements AuthRepository {
 
   /// Kalau diisi, percobaan berikutnya gagal dengan alasan ini.
   AuthFailure? failWith;
+
+  /// Baru mendaftar hari ini, jadi Rencanakan Hari Ini tidak terbuka sendiri.
+  @override
+  DateTime? signedUpAt = DateTime.now();
   int calls = 0;
   final _changes = StreamController<void>.broadcast();
 

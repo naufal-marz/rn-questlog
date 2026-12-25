@@ -14,6 +14,7 @@ class PlaceholderPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return RelicPage(
+      tab: 2, // Baru dipakai Habit.
       title: title,
       slivers: [
         SliverToBoxAdapter(

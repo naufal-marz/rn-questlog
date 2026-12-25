@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:rn_questlog/app.dart';
+import 'package:rn_questlog/core/widgets/relic_header.dart';
 import 'package:rn_questlog/core/sync/sync_service.dart';
 import 'package:rn_questlog/features/akun/account_rules.dart';
 import 'package:rn_questlog/features/akun/auth_repository.dart';
@@ -62,7 +63,7 @@ void main() {
     await type(tester, 1, 'apa saja');
     await tester.tap(button('Masuk'));
     await tester.pumpAndSettle();
-    expect(find.widgetWithText(AppBar, 'Hari Ini'), findsOneWidget);
+    expect(find.widgetWithText(RelicHeader, 'Hari Ini'), findsOneWidget);
 
     await tester.tap(find.text('Karakter'));
     await tester.pumpAndSettle();
@@ -94,7 +95,7 @@ void main() {
     await tester.tap(find.text('Coba lagi'));
     await tester.pumpAndSettle();
     expect(auth.calls, 2);
-    expect(find.widgetWithText(AppBar, 'Hari Ini'), findsOneWidget);
+    expect(find.widgetWithText(RelicHeader, 'Hari Ini'), findsOneWidget);
   });
 
   testWidgets('popup password muncul setelah pindah kolom', (tester) async {
@@ -131,7 +132,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(auth.calls, 1);
     expect(auth.characterName, 'Arka');
-    expect(find.widgetWithText(AppBar, 'Hari Ini'), findsOneWidget);
+    expect(find.widgetWithText(RelicHeader, 'Hari Ini'), findsOneWidget);
   });
 
   testWidgets('huruf besar di HP kecil tidak meluap', (tester) async {

@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:rn_questlog/app.dart';
 import 'package:rn_questlog/core/sync/sync_service.dart';
+import 'package:rn_questlog/core/time/dates.dart';
 import 'package:rn_questlog/features/akun/auth_repository.dart';
 import 'package:rn_questlog/features/tugas/task.dart';
 import 'package:rn_questlog/features/tugas/task_repository.dart';
@@ -28,7 +29,9 @@ void main() {
             return sync;
           }),
           tasksProvider.overrideWith(
-            (ref) => Stream.value(const [Task(id: '1', title: 'Belajar')]),
+            (ref) => Stream.value([
+              Task(id: '1', title: 'Belajar', plannedDate: today()),
+            ]),
           ),
         ],
         child: const QuestLogApp(),
@@ -44,9 +47,12 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  testWidgets('status mengikuti keadaan sinkron', (tester) async {
+  testWidgets('saat online, statusnya hanya ada di Karakter', (tester) async {
     await open(tester, FakeSync());
     expect(find.text('Belajar'), findsOneWidget);
+    expect(find.text('Semua tersimpan'), findsNothing);
+    await tester.tap(find.text('Karakter'));
+    await tester.pumpAndSettle();
     expect(find.text('Semua tersimpan'), findsOneWidget);
   });
 
@@ -101,7 +107,7 @@ void main() {
     await tester.enterText(find.byType(TextField).at(1), 'apa saja');
     await tester.tap(find.widgetWithText(FilledButton, 'Masuk'));
     await tester.pumpAndSettle();
-    expect(find.text('Semua tersimpan'), findsOneWidget);
+    expect(find.text('Belajar'), findsOneWidget);
     expect(opened, 2);
   });
 
@@ -123,7 +129,13 @@ void main() {
           }),
           tasksProvider.overrideWith((ref) async* {
             final sync = await ref.watch(syncServiceProvider.future);
-            yield [Task(id: '1', title: 'Milik ${owners[sync]}')];
+            yield [
+              Task(
+                id: '1',
+                title: 'Milik ${owners[sync]}',
+                plannedDate: today(),
+              ),
+            ];
           }),
         ],
         child: const QuestLogApp(),

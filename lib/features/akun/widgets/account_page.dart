@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 
 import '../../../core/l10n/app_localizations.dart';
+import '../../../core/navigation/page_transitions.dart';
 import '../../../core/theme/relic_colors.dart';
+import '../../../core/widgets/loading/loading_dots.dart';
 import '../auth_repository.dart';
 
 /// Kerangka layar Masuk dan Daftar. Isinya bisa digulir, dan lebarnya dibatasi
@@ -14,16 +16,18 @@ class AccountPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: SafeArea(
-        child: Center(
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.all(24),
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 400),
-              child: AutofillGroup(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: children,
+      body: MovingPart(
+        child: SafeArea(
+          child: Center(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.all(24),
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 400),
+                child: AutofillGroup(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: children,
+                  ),
                 ),
               ),
             ),
@@ -111,7 +115,7 @@ class FailureBox extends StatelessWidget {
   }
 }
 
-/// Tombol utama yang menampilkan putaran selama menunggu server.
+/// Tombol utama yang bertuliskan "Sedang memuat" selama menunggu server.
 class SubmitButton extends StatelessWidget {
   const SubmitButton({
     super.key,
@@ -126,14 +130,15 @@ class SubmitButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
     return FilledButton(
+      // Selama menunggu, tombolnya mati tetapi warnanya tidak memudar.
+      style: FilledButton.styleFrom(
+        disabledBackgroundColor: colors.primary,
+        disabledForegroundColor: colors.onPrimary,
+      ),
       onPressed: busy ? null : onPressed,
-      child: busy
-          ? const SizedBox.square(
-              dimension: 20,
-              child: CircularProgressIndicator(strokeWidth: 2),
-            )
-          : Text(label),
+      child: busy ? const LoadingDots() : Text(label),
     );
   }
 }

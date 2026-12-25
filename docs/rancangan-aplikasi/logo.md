@@ -12,7 +12,7 @@ Tulisannya dibuat dari Cinzel, font judul aplikasi, lalu beberapa hurufnya digam
 
 | Berkas (`mockup-hi-fi/logo/`) | Dipakai untuk |
 |---|---|
-| `logo-utama` | Header web, dokumen, laporan |
+| `logo-utama` | Header web (termasuk halaman home), dokumen, laporan |
 | `logo-judul-di-bawah` | Tempat yang tinggi dan sempit |
 | `tulisan-utama` | Tempat yang sudah menampilkan lambang |
 | `logo-tebasan` | Momen istimewa, lihat daftar di bawah |
@@ -28,7 +28,7 @@ Tebasan dipakai **saat pengguna baru bertemu aplikasi atau memulai sesuatu**, da
 | Pakai tebasan | Jangan pakai tebasan |
 |---|---|
 | Splash screen (dengan animasi) | Header web dan menu |
-| Halaman masuk dan daftar | Ikon aplikasi dan tab browser |
+| Halaman masuk | Ikon aplikasi dan tab browser |
 | Layar pertama pengenalan aplikasi | Dokumen dan laporan panjang |
 | Halaman "Tentang aplikasi" | Email dan pemberitahuan |
 | Sampul GitHub, Play Store, dan presentasi | Ukuran kecil, lebar di bawah 300 piksel |
@@ -55,7 +55,7 @@ Efek kilat tebasannya sendiri, tanpa logo, boleh dipakai saat naik level.
 3. **Tebasan pedang** melintasi tulisan, lalu aplikasi terbuka.
 
 - Tahap 2 dan 3 sekitar satu detik. Jangan menahan pengguna demi animasi.
-- Garis cahaya hanya muncul kalau data masih dimuat.
+- Garis cahaya di bawah logo hanya muncul kalau data masih dimuat. Rinciannya di [tema-ui.md](tema-ui.md), bagian Loading.
 - Kalau pengguna mematikan animasi di HP, langsung tampilkan gambar akhirnya.
 - Warnanya mengikuti tema terang atau gelap.
 

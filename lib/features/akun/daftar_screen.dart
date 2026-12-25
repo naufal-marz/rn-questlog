@@ -72,6 +72,7 @@ class _DaftarScreenState extends ConsumerState<DaftarScreen> {
     if (!_Field.values.every(_isValid)) return;
 
     setState(() => _busy = true);
+    var signedIn = false;
     try {
       await ref
           .read(authRepositoryProvider)
@@ -80,11 +81,13 @@ class _DaftarScreenState extends ConsumerState<DaftarScreen> {
             email: _text(_Field.email).trim(),
             password: _text(_Field.password),
           );
+      signedIn = true;
       TextInput.finishAutofillContext();
     } on AuthFailureException catch (error) {
       if (mounted) setState(() => _failure = error.reason);
     } finally {
-      if (mounted) setState(() => _busy = false);
+      // Kalau berhasil, tombolnya tetap memuat sampai halamannya berganti.
+      if (mounted && !signedIn) setState(() => _busy = false);
     }
   }
 

@@ -30,6 +30,9 @@ abstract class AuthRepository {
   /// Memberi kabar setiap kali pengguna masuk atau keluar.
   Stream<void> get changes;
 
+  /// Kapan akunnya dibuat. `null` kalau tidak diketahui.
+  DateTime? get signedUpAt;
+
   Future<void> signIn({required String email, required String password});
 
   Future<void> signUp({
@@ -58,6 +61,10 @@ class SupabaseAuthRepository implements AuthRepository {
   @override
   String? get characterName =>
       _auth.currentUser?.userMetadata?['character_name'] as String?;
+
+  @override
+  DateTime? get signedUpAt =>
+      DateTime.tryParse(_auth.currentUser?.createdAt ?? '')?.toLocal();
 
   @override
   Stream<void> get changes =>

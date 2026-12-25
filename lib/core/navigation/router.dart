@@ -5,14 +5,34 @@ import 'package:go_router/go_router.dart';
 import '../../features/akun/auth_repository.dart';
 import '../../features/akun/daftar_screen.dart';
 import '../../features/akun/masuk_screen.dart';
+import '../../features/cari/cari_screen.dart';
 import '../../features/habit/habit_screen.dart';
+import '../../features/hari/daily_plan_opener.dart';
+import '../../features/hari/rencana_hari_screen.dart';
 import '../../features/karakter/karakter_screen.dart';
+import '../../features/kategori/kategori_screen.dart';
 import '../../features/minggu/minggu_screen.dart';
+import '../../features/minggu/rencana_minggu_screen.dart';
+import '../../features/minggu/review_minggu_screen.dart';
+import '../../features/papan/paket_persiapan_screen.dart';
+import '../../features/papan/papan_quest_screen.dart';
+import '../../features/questline/buat_questline_screen.dart';
+import '../../features/questline/detail_questline_screen.dart';
 import '../../features/tugas/hari_ini_screen.dart';
+import '../../features/tugas/pilih_fokus_screen.dart';
+import '../time/dates.dart';
+import '../widgets/relic_sheet.dart';
 import 'app_shell.dart';
+import 'page_transitions.dart';
 
 /// Halaman yang hanya untuk pengguna yang belum masuk.
 const _accountPages = {'/masuk', '/daftar'};
+
+/// Alamatnya bisa diketik sendiri di web, jadi yang salah dianggap minggu ini.
+DateTime _mondayIn(GoRouterState state) {
+  final day = DateTime.tryParse(state.pathParameters['minggu'] ?? '');
+  return mondayOf(day ?? today());
+}
 
 /// Meminta router memeriksa ulang apakah pengguna sudah masuk.
 class _ChangeSignal extends ChangeNotifier {
@@ -38,10 +58,101 @@ final routerProvider = Provider<GoRouter>((ref) {
       return onAccountPage ? '/hari-ini' : null;
     },
     routes: [
-      GoRoute(path: '/masuk', builder: (_, _) => const MasukScreen()),
-      GoRoute(path: '/daftar', builder: (_, _) => const DaftarScreen()),
-      StatefulShellRoute.indexedStack(
-        builder: (context, state, shell) => AppShell(shell: shell),
+      GoRoute(
+        path: '/masuk',
+        pageBuilder: (context, state) =>
+            // Muncul setelah Keluar. Daftar yang masuk di atasnya dari kanan.
+            motionPage(
+              context,
+              state,
+              const MasukScreen(),
+              entrance: PageEntrance.bottom,
+            ),
+      ),
+      GoRoute(
+        path: '/daftar',
+        pageBuilder: (context, state) => motionPage(
+          context,
+          state,
+          const DaftarScreen(),
+          entrance: PageEntrance.right,
+        ),
+      ),
+      GoRoute(
+        path: '/fokus',
+        pageBuilder: (context, state) => motionPage(
+          context,
+          state,
+          const PilihFokusScreen(),
+          entrance: PageEntrance.right,
+        ),
+      ),
+      GoRoute(
+        path: '/rencana-hari',
+        pageBuilder: (context, state) => motionPage(
+          context,
+          state,
+          const RencanaHariScreen(),
+          entrance: PageEntrance.right,
+        ),
+      ),
+      GoRoute(
+        path: '/buat-questline',
+        pageBuilder: (context, state) => motionPage(
+          context,
+          state,
+          const BuatQuestlineScreen(),
+          entrance: PageEntrance.right,
+        ),
+      ),
+      GoRoute(
+        path: '/questline/:id',
+        pageBuilder: (context, state) => motionPage(
+          context,
+          state,
+          DetailQuestlineScreen(id: state.pathParameters['id']!),
+          entrance: PageEntrance.right,
+        ),
+      ),
+      for (final (path, page) in const [
+        ('/cari', CariScreen()),
+        ('/kategori', KategoriScreen()),
+        ('/papan-quest', PapanQuestScreen()),
+        ('/paket-persiapan', PaketPersiapanScreen()),
+      ])
+        GoRoute(
+          path: path,
+          pageBuilder: (context, state) =>
+              motionPage(context, state, page, entrance: PageEntrance.right),
+        ),
+      for (final (path, builder) in [
+        (
+          '/rencana-minggu/:minggu',
+          (DateTime monday) => RencanaMingguScreen(monday: monday),
+        ),
+        (
+          '/review-minggu/:minggu',
+          (DateTime monday) => ReviewMingguScreen(monday: monday),
+        ),
+      ])
+        GoRoute(
+          path: path,
+          pageBuilder: (context, state) => motionPage(
+            context,
+            state,
+            builder(_mondayIn(state)),
+            entrance: PageEntrance.right,
+          ),
+        ),
+      StatefulShellRoute(
+        pageBuilder: (context, state, shell) => motionPage(
+          context,
+          state,
+          DailyPlanOpener(child: AppShell(shell: shell)),
+          entrance: PageEntrance.bottom,
+        ),
+        navigatorContainerBuilder: (context, shell, children) =>
+            SlidingTabs(index: shell.currentIndex, children: children),
         branches: [
           branch('/hari-ini', (_, _) => const HariIniScreen()),
           branch('/weekly', (_, _) => const MingguScreen()),
@@ -51,8 +162,20 @@ final routerProvider = Provider<GoRouter>((ref) {
       ),
     ],
   );
+  // Panel di kanan milik halaman tempat ia dibuka, juga saat halamannya
+  // berganti lewat tombol Kembali di browser.
+  var path = router.routeInformationProvider.value.uri.path;
+  void closePanel() {
+    final next = router.routeInformationProvider.value.uri.path;
+    if (next == path) return;
+    path = next;
+    closeSidePanel();
+  }
+
+  router.routeInformationProvider.addListener(closePanel);
   ref.onDispose(() {
     subscription.cancel();
+    router.routeInformationProvider.removeListener(closePanel);
     router.dispose();
     authChanged.dispose();
   });

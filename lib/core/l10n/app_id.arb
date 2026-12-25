@@ -37,16 +37,12 @@
   "errorUnknown": "Ada yang tidak beres. Coba lagi, ya.",
   "retry": "Coba lagi",
   "addTask": "Tambah tugas",
-  "editTask": "Ubah tugas",
   "taskTitleLabel": "Nama tugas",
-  "save": "Simpan",
   "cancel": "Batal",
   "deleteTask": "Hapus tugas",
-  "noTasks": "Belum ada tugas. Ketuk + untuk menambah.",
-  "loadingTasks": "Memuat tugasmu...",
-  "loadFailed": "Datamu tidak bisa dibuka. Tutup aplikasi, lalu buka lagi.",
   "refresh": "Muat ulang",
   "syncSaved": "Semua tersimpan",
+  "accountTitle": "Akun",
   "syncing": "Menyinkronkan...",
   "offline": "Offline",
   "refreshOffline": "Server tidak terjangkau. Datamu tetap tersimpan di perangkat ini.",
@@ -67,5 +63,757 @@
         "type": "int"
       }
     }
-  }
+  },
+  "tasksDone": "{done} dari {total}",
+  "@tasksDone": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "categoryStudy": "Kuliah",
+  "categoryWork": "Kerja",
+  "categorySelf": "Diri",
+  "categoryHobby": "Hobi",
+  "fieldDay": "Hari",
+  "fieldPlannedDate": "Hari dikerjakan",
+  "fieldDueDate": "Tenggat",
+  "fieldCategory": "Kategori",
+  "fieldDifficulty": "Kesulitan",
+  "fieldPriority": "Prioritas",
+  "fieldNotes": "Catatan",
+  "dayToday": "Hari ini",
+  "dayTomorrow": "Besok",
+  "pickDate": "Pilih tanggal",
+  "noDay": "Tanpa hari",
+  "thisWeek": "Minggu ini",
+  "noDueDate": "Tanpa tenggat",
+  "noCategory": "Tanpa kategori",
+  "noPriority": "Tanpa prioritas",
+  "priorityHigh": "Tinggi",
+  "priorityMedium": "Sedang",
+  "priorityLow": "Rendah",
+  "difficultyEasy": "Mudah",
+  "difficultyMedium": "Sedang",
+  "difficultyHard": "Sulit",
+  "quickAddHint": "Hanya judul yang wajib. Kotak tetap terbuka setelah simpan.",
+  "taskDetail": "Detail tugas",
+  "subtasksTitle": "Sub-tugas",
+  "detailsTitle": "Rincian",
+  "addSubtask": "Tambah sub-tugas",
+  "deleteSubtask": "Hapus sub-tugas",
+  "moveSubtask": "Ubah urutan",
+  "notesHint": "Tulis catatan",
+  "noNotes": "Belum ada",
+  "markDone": "Tandai selesai",
+  "save": "Simpan",
+  "allStepsDoneTitle": "Semua sub-tugas selesai",
+  "allStepsDoneBody": "Tandai tugas ini selesai juga?",
+  "notYet": "Nanti saja",
+  "done": "Selesai",
+  "undo": "Urungkan",
+  "close": "Tutup",
+  "taskAdded": "\"{title}\" ditambahkan.",
+  "@taskAdded": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "taskDeleted": "\"{title}\" dihapus.",
+  "@taskDeleted": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "loading": "Memuat",
+  "loadingButton": "Sedang memuat",
+  "loadFailedTitle": "Belum bisa dimuat",
+  "loadFailedBody": "Periksa internetmu, lalu coba lagi. Data di perangkat ini tetap aman.",
+  "back": "Kembali",
+  "focusTitle": "Fokus",
+  "focusEmpty": "Pilih sampai 3 tugas yang paling penting hari ini.",
+  "pickFocus": "Pilih fokus",
+  "focusQuestion": "Mana 3 yang paling penting?",
+  "focusSubtitle": "Fokus tampil paling atas di Hari Ini.",
+  "focusPicked": "{count} dari {max} dipilih",
+  "@focusPicked": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "todayTasksTitle": "Tugas hari ini",
+  "noTasksToday": "Belum ada tugas untuk hari ini.",
+  "startToday": "Mulai hari ini",
+  "overdueTitle": "Terlambat",
+  "otherTasksTitle": "Tugas lain",
+  "doneCount": "Selesai ({count})",
+  "@doneCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "emptyTodayTitle": "Apa satu hal terpenting hari ini?",
+  "emptyTodayHint": "Tulis satu tugas...",
+  "allDoneTitle": "Semua tugas hari ini selesai",
+  "subtaskCount": "Sub-tugas {done}/{total}",
+  "@subtaskCount": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "dueDay": "tenggat {day}",
+  "@dueDay": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "plannedDay": "rencana {day}",
+  "@plannedDay": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "dayTodayInline": "hari ini",
+  "dayTomorrowInline": "besok",
+  "dayYesterdayInline": "kemarin",
+  "taskDeletedShort": "Tugas dihapus",
+  "priorityNone": "Tanpa",
+  "nextWeek": "Minggu depan",
+  "showSubtasks": "Lihat sub-tugas",
+  "hideSubtasks": "Tutup sub-tugas",
+  "tabWeek": "Minggu",
+  "tabQuestline": "Questline",
+  "weekFocus": "Fokus minggu ini",
+  "nextWeekFocus": "Fokus minggu depan",
+  "otherWeekFocus": "Fokus minggu itu",
+  "toThisWeek": "Ke minggu ini",
+  "previousWeek": "Minggu sebelumnya",
+  "followingWeek": "Minggu berikutnya",
+  "focusDone": "{done} dari {total} beres",
+  "@focusDone": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "notPlannedTitle": "Belum direncanakan",
+  "notPlannedBody": "Pilih 1 sampai 3 fokus dulu.",
+  "planWeek": "Rencanakan Minggu",
+  "planThisWeek": "Rencanakan minggu ini",
+  "planNextWeek": "Rencanakan minggu depan",
+  "review": "Review",
+  "reviewLastWeek": "Review minggu lalu",
+  "reviewWeek": "Review Minggu",
+  "noTasksYet": "Belum ada tugas",
+  "noTasksThatDay": "Tidak ada tugas",
+  "countDone": "{count} selesai",
+  "@countDone": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "countOpen": "{count} belum",
+  "@countOpen": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "andOthers": "{title}, dan {count} lainnya",
+  "@andOthers": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "unscheduled": "Belum dijadwalkan",
+  "unscheduledInline": "belum dijadwalkan",
+  "moreCount": "+{count} lainnya",
+  "@moreCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "showLess": "Ciutkan",
+  "skip": "Lewati",
+  "next": "Lanjut",
+  "leftoverQuestion": "Bereskan sisa minggu lalu",
+  "leftoverSubtitle": "Putuskan satu per satu, supaya minggu ini mulai bersih.",
+  "unfinished": "Belum selesai",
+  "keepForLater": "Simpan dulu",
+  "deleteChoice": "Hapus",
+  "keepForLaterNote": "Simpan dulu: pindah ke Belum dijadwalkan.",
+  "movedTimes": "sudah {count} kali dipindah",
+  "@movedTimes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "noDueDateInline": "tanpa tenggat",
+  "tasksDeletedCount": "{count} tugas dihapus",
+  "@tasksDeletedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "weekFocusQuestion": "Apa yang harus beres?",
+  "weekFocusSubtitle": "Pilih 1 sampai 3 tugas yang paling penting.",
+  "tasksTitle": "Tugas",
+  "writeNewTask": "Tulis tugas baru",
+  "noTasksToPick": "Belum ada tugas yang bisa dipilih. Tulis satu dulu.",
+  "spreadQuestion": "Kapan mau dikerjakan?",
+  "spreadSubtitle": "Pilih tugas, lalu ketuk harinya.",
+  "putHere": "Taruh di sini",
+  "allScheduled": "Semua tugas sudah punya hari.",
+  "savePlan": "Simpan rencana",
+  "reviewDoneQuestion": "Ini yang sudah kamu bereskan",
+  "reviewDoneSubtitle": "Minggu {range}. Kerja bagus!",
+  "@reviewDoneSubtitle": {
+    "placeholders": {
+      "range": {
+        "type": "String"
+      }
+    }
+  },
+  "reviewNoneSubtitle": "Minggu {range}. Tidak apa-apa, minggu depan mulai lagi.",
+  "@reviewNoneSubtitle": {
+    "placeholders": {
+      "range": {
+        "type": "String"
+      }
+    }
+  },
+  "tasksDoneLabel": "tugas selesai",
+  "seeMore": "Lihat {count} lainnya",
+  "@seeMore": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "nothingDone": "Belum ada tugas yang selesai minggu ini. Pilih satu yang kecil untuk memulai.",
+  "pendingQuestion": "Mau diapakan yang tertunda?",
+  "pendingSubtitle": "Pilih yang masih penting, lepaskan sisanya.",
+  "closingQuestion": "Satu minggu lagi beres",
+  "closingSubtitle": "Siap merencanakan minggu berikutnya?",
+  "reviewFinished": "Review selesai",
+  "stepOf": "Langkah {step} dari {total}",
+  "@stepOf": {
+    "placeholders": {
+      "step": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "questlinesActive": "Sedang berjalan",
+  "shapeStaged": "Bertahap",
+  "shapeList": "Daftar",
+  "shapeStagedInfo": "Berurutan, seperti bab demi bab skripsi.",
+  "shapeListInfo": "Tanpa urutan, seperti tugas per mata kuliah.",
+  "questTasks": "{done} dari {total} tugas",
+  "@questTasks": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "questTasksDone": "{done} dari {total} tugas selesai",
+  "@questTasksDone": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "countOf": "{done} dari {total}",
+  "@countOf": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "sectionsFinished": "{done} dari {total} selesai",
+  "@sectionsFinished": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "nextUp": "Berikutnya:",
+  "nearestDue": "Tenggat dekat:",
+  "nextStepTitle": "Langkah berikutnya",
+  "newQuestline": "Buat Questline",
+  "createQuestline": "Buat questline",
+  "questlineEmptyTitle": "Punya pekerjaan besar?",
+  "questlineEmptyBody": "Pecah jadi langkah kecil di dalam satu questline, misalnya \"Skripsi\" atau \"UAS Semester 5\".",
+  "goalQuestion": "Apa hasil akhirnya?",
+  "goalSubtitle": "Tulis seperti sudah selesai, supaya arahnya jelas.",
+  "questlineName": "Nama questline",
+  "questlineNameHint": "Misalnya: Skripsi",
+  "goalLabel": "Hasil akhir",
+  "goalHint": "Boleh dikosongkan",
+  "goalExample": "Contoh hasil akhir: semua UAS terkumpul",
+  "shapeTitle": "Bentuk",
+  "pickOne": "Pilih satu",
+  "dueQuestion": "Kapan harus selesai?",
+  "dueSubtitle": "Boleh dikosongkan kalau belum tahu.",
+  "weeksLeft": "{count} minggu lagi",
+  "@weeksLeft": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "daysLeft": "{count} hari lagi",
+  "@daysLeft": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "previousMonth": "Bulan sebelumnya",
+  "followingMonth": "Bulan berikutnya",
+  "milestoneQuestion": "Apa saja bagian besarnya?",
+  "milestoneSubtitle": "Tulis 2 sampai 5 milestone, urut dari yang pertama.",
+  "milestone": "Milestone",
+  "addMilestoneHere": "Tulis milestone lain",
+  "firstMilestoneHere": "Tulis milestone pertama",
+  "milestoneTipTitle": "Apa itu milestone?",
+  "milestoneTip": "Tahap besar yang hasilnya bisa dilihat, misalnya satu bab yang sudah dikumpulkan.",
+  "groupQuestion": "Mau dikelompokkan apa?",
+  "groupSubtitle": "Urutannya bebas, jadi boleh dikerjakan dari mana saja.",
+  "group": "Kelompok",
+  "groupCount": "{count} kelompok",
+  "@groupCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "addGroupHere": "Tulis kelompok lain",
+  "firstGroupHere": "Tulis kelompok pertama",
+  "groupTipTitle": "Contoh kelompok",
+  "groupTip": "Mata kuliah saat musim UAS, atau nama ruangan saat bersih-bersih rumah.",
+  "firstTasksQuestion": "Apa langkah pertamanya?",
+  "firstTasksSubtitle": "Tulis tugas kecil yang bisa selesai dalam 1 hari.",
+  "groupTasksQuestion": "Apa saja tugasnya?",
+  "groupTasksSubtitle": "Tulis tugas dan tenggatnya, satu kelompok demi satu.",
+  "countTasks": "{count} tugas",
+  "@countTasks": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "addNextTask": "Tulis tugas berikutnya",
+  "otherMilestones": "Milestone lain",
+  "otherGroups": "Kelompok lain",
+  "fillLater": "Boleh diisi nanti",
+  "removeItem": "Hapus {name}",
+  "@removeItem": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "moveItem": "Ubah urutan {name}",
+  "@moveItem": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "discardTitle": "Buang isian ini?",
+  "discardBody": "Questline yang belum selesai dibuat tidak akan disimpan.",
+  "discard": "Buang",
+  "keepEditing": "Lanjut mengisi",
+  "goalLine": "Hasil akhir: {goal}",
+  "@goalLine": {
+    "placeholders": {
+      "goal": {
+        "type": "String"
+      }
+    }
+  },
+  "sendToWeek": "Kirim {count} tugas ke minggu ini",
+  "@sendToWeek": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sentToWeek": "{count} tugas masuk ke Belum dijadwalkan di Weekly.",
+  "@sentToWeek": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "milestoneDone": "{name} selesai!",
+  "@milestoneDone": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "fillNext": "Sekarang isi tugas untuk {name}.",
+  "@fillNext": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "fillFirst": "Mulai dari tugas pertama untuk {name}.",
+  "@fillFirst": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "addTaskHere": "Tambah tugas",
+  "addMilestone": "Tambah milestone",
+  "addGroup": "Tambah kelompok",
+  "allTasksDoneTitle": "Semua tugas selesai",
+  "allTasksDoneBody": "Questline ini sudah tuntas? Kalau masih ada yang kurang, tambah tugasnya di bawah.",
+  "markQuestlineDone": "Tandai selesai",
+  "reopen": "Buka lagi",
+  "edit": "Ubah",
+  "editQuestline": "Ubah questline",
+  "questlineMenu": "Menu questline",
+  "sectionMenu": "Menu {name}",
+  "@sectionMenu": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "rename": "Ganti nama",
+  "moveUp": "Pindah ke atas",
+  "moveDown": "Pindah ke bawah",
+  "deleteName": "Hapus {name}",
+  "@deleteName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteWithTasks": "beserta {count} tugas di dalamnya?",
+  "@deleteWithTasks": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "deleteEmpty": "Belum ada tugas di dalamnya.",
+  "deleteKeepsXp": "XP yang sudah kamu dapat tetap ada, dan level tidak turun.",
+  "deleteTasksButton": "Hapus {count} tugas",
+  "@deleteTasksButton": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "withoutSection": "Tugas lain",
+  "openQuestline": "Buka questline",
+  "noQuestline": "Tanpa questline",
+  "weekFocusSubtitleQuest": "Pilih 1 sampai 3 fokus. Boleh tugas, boleh questline.",
+  "questlineChoose": "Pilih",
+  "sectionPick": "Masuk ke bagian mana?",
+  "deleteQuestlineOnly": "Hapus questline",
+  "deleteSectionOnly": "Hapus",
+  "questlineDoneInfo": "Questline selesai",
+  "savedChanges": "Simpan perubahan",
+  "planToday": "Rencanakan Hari Ini",
+  "yesterdayQuestion": "Bereskan sisa kemarin",
+  "yesterdaySubtitle": "Tentukan dulu yang belum selesai, supaya tidak tercecer.",
+  "unfinishedTasks": "Tugas belum selesai",
+  "moveDay": "Pindah hari",
+  "moveDayTitle": "Pindah ke hari apa?",
+  "undecidedNote": "Yang belum diputuskan tetap ada di Terlambat.",
+  "todayQuestion": "Apa yang dikerjakan hari ini?",
+  "todaySubtitle": "Pilih secukupnya. Sisanya tetap aman di rencana minggu.",
+  "fromWeekPlan": "Dari rencana minggu ini",
+  "dueSoonTitle": "Tenggat dekat",
+  "pickedOf": "{done} dari {total}",
+  "@pickedOf": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "nothingToPick": "Belum ada tugas untuk dipilih. Tulis satu yang paling penting hari ini.",
+  "addNewTask": "Tambah tugas baru",
+  "tasksForToday": "{count} tugas untuk hari ini",
+  "@tasksForToday": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "planWeekFirst": "Rencanakan minggu dulu",
+  "newWeekTitle": "Minggu baru, rencanakan dulu?",
+  "newWeekBody": "Pilih fokus minggu ini, lalu kembali ke rencana harimu.",
+  "newWeekReviewBody": "Tutup dulu minggu lalu, lalu pilih fokus minggu ini.",
+  "closeWeekTitle": "Tutup minggu ini, lalu rencanakan minggu depan",
+  "closeWeekBody": "Sekitar 5 menit, supaya hari Senin langsung jelas.",
+  "hideInvite": "Sembunyikan ajakan",
+  "search": "Cari",
+  "searchHint": "Cari tugas",
+  "clearSearch": "Hapus pencarian",
+  "clearFilters": "Hapus filter",
+  "filterTitle": "Filter",
+  "filterStatus": "Status",
+  "filterAll": "Semua",
+  "statusOpen": "Belum selesai",
+  "statusDone": "Selesai",
+  "recentSearches": "Pencarian terakhir",
+  "clearRecent": "Hapus",
+  "searchIntro": "Ketik sebagian nama tugas, atau pakai filter di atas.",
+  "searchIntroWide": "Ketik sebagian nama tugas, atau pakai filter di samping.",
+  "nothingFound": "Tidak ketemu",
+  "nothingFoundInfo": "Coba kata lain, atau longgarkan filternya.",
+  "infoDue": "tenggat",
+  "infoDone": "selesai {day}",
+  "@infoDone": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "categoriesTitle": "Kategori",
+  "categoriesIntro": "Tugas di kategori class-mu dapat bonus XP 20%.",
+  "defaultCategories": "Bawaan",
+  "ownCategories": "Buatan sendiri",
+  "addCategory": "Tambah kategori",
+  "editCategory": "Ubah kategori",
+  "deleteCategory": "Hapus kategori",
+  "defaultCategoriesNote": "Kategori bawaan tidak bisa dihapus.",
+  "categoryName": "Nama kategori",
+  "categoryNameHint": "Misalnya: Organisasi",
+  "categoryClass": "Class pasangannya",
+  "classLabel": "Class {name}",
+  "@classLabel": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "categoryMoves": "Isinya pindah ke {category}. Tidak ada tugas yang terhapus.",
+  "@categoryMoves": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "categoryDeleteAsk": "Kategori ini akan hilang dari semua perangkatmu.",
+  "manageCategories": "Atur kategori",
+  "collapseMenu": "Perkecil menu",
+  "expandMenu": "Lebarkan menu",
+  "prepPack": "Paket Persiapan",
+  "dragHint": "Tarik ke salah satu hari",
+  "moreTasks": "{x} tugas lagi",
+  "@moreTasks": {
+    "placeholders": {
+      "x": {
+        "type": "int"
+      }
+    }
+  },
+  "spreadSubtitleWide": "Tarik tugas ke harinya, atau klik tugas lalu klik harinya.",
+  "questBoard": "Papan Quest",
+  "questBoardFrom": "Ambil dari Papan Quest",
+  "dailyPack": "Paket harian",
+  "yourQuests": "Quest pilihanmu",
+  "questsPicked": "{x} quest dipilih",
+  "@questsPicked": {
+    "placeholders": {
+      "x": {
+        "type": "int"
+      }
+    }
+  },
+  "questsGoToday": "Masuk ke tugas hari ini.",
+  "noQuestPicked": "Belum ada quest yang dipilih.",
+  "takeQuests": "Ambil {x} quest",
+  "@takeQuests": {
+    "placeholders": {
+      "x": {
+        "type": "int"
+      }
+    }
+  },
+  "rewardIfDone": "Hadiah kalau semua selesai",
+  "xpReward": "+{x} XP",
+  "@xpReward": {
+    "placeholders": {
+      "x": {
+        "type": "int"
+      }
+    }
+  },
+  "xpAmount": "{x} XP",
+  "@xpAmount": {
+    "placeholders": {
+      "x": {
+        "type": "int"
+      }
+    }
+  },
+  "startDay": "Mulai",
+  "startWhich": "Mulai hari apa?",
+  "change": "Ubah",
+  "spreadOver": "Tersebar ke {x} hari",
+  "@spreadOver": {
+    "placeholders": {
+      "x": {
+        "type": "int"
+      }
+    }
+  },
+  "questCount": "{x} quest",
+  "@questCount": {
+    "placeholders": {
+      "x": {
+        "type": "int"
+      }
+    }
+  },
+  "addQuests": "Tambahkan {x} quest",
+  "@addQuests": {
+    "placeholders": {
+      "x": {
+        "type": "int"
+      }
+    }
+  },
+  "uncheckHint": "Quest yang tidak perlu bisa dihapus centangnya.",
+  "questsAdded": "{x} quest ditambahkan",
+  "@questsAdded": {
+    "placeholders": {
+      "x": {
+        "type": "int"
+      }
+    }
+  },
+  "packLight": "Quest Ringan",
+  "packStudy": "Teman Belajar",
+  "packHome": "Rapikan Rumah",
+  "packExam": "Minggu Ujian",
+  "packDeadline": "Minggu Deadline",
+  "packWeekend": "Akhir Pekan",
+  "questDesk": "Rapikan meja 10 menit",
+  "questWalk": "Jalan kaki 15 menit",
+  "questRead": "Baca 5 halaman",
+  "questReply": "Balas pesan yang tertunda",
+  "questClothes": "Siapkan baju untuk besok",
+  "questIdea": "Catat satu ide",
+  "questNotes": "Baca ulang catatan kuliah",
+  "questFocus25": "Belajar fokus 25 menit",
+  "questSummary": "Tulis ringkasan satu halaman",
+  "questPractice": "Kerjakan 5 soal latihan",
+  "questMaterials": "Rapikan file kuliah",
+  "questAsk": "Catat satu hal yang belum paham",
+  "questBed": "Rapikan tempat tidur",
+  "questDishes": "Cuci piring",
+  "questSweep": "Sapu satu ruangan",
+  "questTrash": "Buang sampah",
+  "questFold": "Lipat baju bersih",
+  "questFridge": "Cek isi kulkas",
+  "prepCollect": "Kumpulkan catatan kuliah",
+  "prepSummarise": "Buat ringkasan tiap bab",
+  "prepExercises": "Kerjakan latihan soal",
+  "prepRepeat": "Ulangi bagian yang sulit",
+  "prepTools": "Siapkan alat ujian",
+  "prepSplit": "Pecah tugas jadi bagian kecil",
+  "prepHardest": "Kerjakan bagian tersulit",
+  "prepContinue": "Lanjutkan bagian berikutnya",
+  "prepCheck": "Periksa dan perbaiki hasilnya",
+  "prepSubmit": "Kumpulkan hasil akhirnya",
+  "prepLaundry": "Cuci baju seminggu",
+  "prepRoom": "Bersihkan kamar",
+  "prepShopping": "Belanja kebutuhan minggu depan",
+  "prepBag": "Siapkan tas untuk Senin"
 }

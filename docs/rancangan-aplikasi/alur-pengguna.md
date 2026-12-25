@@ -128,13 +128,17 @@ Untuk melengkapi tugas, ketuk tugasnya dan buka Detail Tugas (22). Di sana tugas
 
 **Tujuan:** menutup minggu tanpa tugas yang tercecer.
 
-1. Di hari Minggu, tombol Review ditonjolkan di Minggu (8), dan ada ajakan kecil di Hari Ini (4).
+1. Di hari Minggu, tombol Review ditonjolkan di Minggu (8), ada baris info di Rencanakan Hari Ini (5), dan ada notifikasi di Hari Ini (4). Tombol "Review" di keduanya langsung membuka langkah 2.
 2. Lihat yang selesai.
 3. Putuskan yang tertunda: jadwalkan ulang, simpan, atau hapus.
 4. Lihat rekap habit dan terima bonus XP.
 5. Lanjut ke Rencanakan minggu depan (9), atau berhenti di sini.
 
 Yang tertunda sudah dibereskan di sini, jadi pertanyaan yang sama tidak muncul lagi di Rencanakan Minggu.
+
+**Gambar alurnya per halaman:** [hari Minggu](../../mockup-hi-fi/alur/alur-hari-minggu.png) dan [hari Senin](../../mockup-hi-fi/alur/alur-hari-senin.png).
+
+**Urutan hari Senin:** halaman pembuka "Minggu baru dimulai!", Review Minggu (10), Rencanakan Minggu (9), Rencanakan Hari Ini (5), lalu Hari Ini (4). "Nanti saja" langsung menuju Rencanakan Hari Ini.
 
 **Kalau minggu lalu terlewat:** ajakannya muncul lagi di hari Senin, dan review masih bisa diisi sampai Sabtu lewat tombol di Weekly. Tidak ada hukuman.
 

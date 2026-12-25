@@ -9,17 +9,18 @@ Status: semua layar HP sudah digambar pada 24 Desember 2026, dan disetujui Ryal 
 | Folder | Isi | Layar HP |
 |---|---|---|
 | `section-a` | Perkenalan (dengan animasi GIF), Masuk, Daftar | 8 |
-| `section-b` | Hari Ini, Rencanakan Hari Ini, Tambah Cepat, Detail Tugas | 20, ditambah 4 animasi GIF |
-| `section-c` | Weekly, Rencanakan Minggu, Review Minggu | 8 |
+| `section-b` | Hari Ini, Rencanakan Hari Ini, Tambah Cepat, Detail Tugas | 25, ditambah 4 animasi GIF |
+| `section-c` | Weekly, Rencanakan Minggu, Review Minggu | 9 |
 | `section-d` | Questline | 11 |
 | `section-e` | Habit, Karakter, Tampilan, Tentang Aplikasi | 6 |
 | `section-f` | Papan Quest, Cari, Detail Habit, Class, Kategori, Akun, Naik Level | 12 |
+| `alur` | Flowchart halaman Review dan Rencana, [hari Minggu](../../mockup-hi-fi/alur/alur-hari-minggu.png) dan [hari Senin](../../mockup-hi-fi/alur/alur-hari-senin.png) | - |
 | `loading` | Loading layar penuh (HP dan web), area isi, dalam tombol, dan gagal memuat. Aturannya di [tema-ui.md](tema-ui.md) | - |
 | `easter-egg` | Siluet dan Balon Peta Tersesat, gambar diam dan animasi (GIF). Aturannya di [tema-ui.md](tema-ui.md) | - |
 | `logo`, `ikon-aplikasi`, `splash-screen`, `sampul` | Logo dan turunannya. Aturannya di [logo.md](logo.md) | - |
 
 - Versi gelap ada di folder `gelap/` di dalam tiap section, juga di `loading` dan `easter-egg`.
-- `section-b` juga memuat satu contoh berbahasa Inggris.
+- `section-b` juga memuat dua contoh berbahasa Inggris: `04-12-en` dan `05-1-en`.
 - Gambar web namanya diawali `w`, misalnya `w01-web-masuk.png`, dan disimpan bersama gambar HP. Ryal meminta semua layar web digambar per section, tema terang saja (24 Desember 2026). Section A sampai D sudah disetujui. Section E sudah digambar, dan Karakter versi web dicukupkan dulu oleh Ryal. Section F disetujui Ryal, 25 Desember 2026.
 - Hari Ini versi web pindah dari `section-f` ke `section-b`: `w04-1` tanpa panel, dan `w22` dengan panel Detail Tugas.
 - Weekly versi web pindah dari `section-f` ke `section-c`, termasuk satu contoh menu samping yang diperkecil.
@@ -35,6 +36,8 @@ Status: semua layar HP sudah digambar pada 24 Desember 2026, dan disetujui Ryal 
 | 08, 08-2 Weekly | Judul bulan diganti rentang tanggal di header, dan tombol Review Minggu ditulis "Review" | Layar tidak penuh |
 | Semua layar | Warna hitam di wireframe menjadi warna aksen: biru di tema terang, hijau giok di tema gelap | Mengikuti tema |
 | 04 Hari Ini | Bingkai level besar diganti satu baris pendek di bawah header. Terlambat, Tugas lain, dan Habit hari ini menjadi satu bingkai dan bisa diciutkan. Menghapus dengan menggeser kartu, dan header mengecil saat digulir. Gambar tambahannya `04-5` sampai `04-11` | Permintaan Ryal, supaya fokus ke tugas |
+| 04, 05 Ajakan mingguan | Hari Minggu: notifikasi mengambang di Hari Ini (`04-12`) dan baris info di Rencanakan Hari Ini (`05-0-3`). Hari Senin: halaman pembuka (`05-0`, `05-0-2`). Disetujui Ryal, 25 Desember 2026 | Permintaan Ryal |
+| 10-1 Review Minggu | Hari Minggu ada tulisan bahwa tugas sampai malam tetap dihitung (`10-1-2`) | Minggunya belum selesai |
 | 21 Tambah Cepat | Ada gambar tambahan `21-2`, saat tugas baru saja ditambahkan. Tulisannya di tengah. Ada pilihan Prioritas | Permintaan Ryal |
 | 22 Detail Tugas | Tombol besar di bawah menjadi Simpan. Tugas diselesaikan lewat lingkaran di kiri judul. Setelah selesai, tombolnya menjadi Selesai berwarna putih (`22-2`) | Permintaan Ryal |
 | 04-3 Tarik refresh | "Menyinkronkan..." masuk dari atas layar ke dalam header, bukan di bawah judul | Permintaan Ryal |
@@ -57,6 +60,7 @@ Kondisi berikut hanya dijelaskan dengan tulisan. Saat dikerjakan, pakai bentuk p
 - **Pesan salah atau gagal:** email atau password salah, email sudah terdaftar, dan tidak ada internet saat masuk.
 - **Keadaan kosong:** Questline tanpa isi (terlihat sebagian di balik petunjuk 11-2), dan pencarian yang tidak menemukan hasil.
 - **Pilih Class sebelum level 5.**
-- **Tautan "Rencanakan minggu dulu"** di 05-2, untuk hari Selasa sampai Minggu. Kartu ajakan Sabtu, Minggu, dan Senin sudah digambar: `04-12`, `04-12-2`, `05-1-2`, dan `05-2-2` di `section-b`.
+- **Tautan "Rencanakan minggu dulu"** di 05-2, untuk hari Selasa sampai Minggu.
+- **Halaman pembuka hari Senin saat minggu ini sudah punya fokus tetapi minggu lalu belum di-review,** dan baris hasil akhir "Minggu lalu: 14 tugas selesai".
 - **Pesan singkat di bawah layar:** saat offline. Bentuknya mengikuti pesan "Tugas dihapus" di `04-6-2`.
 - **Web:** versi gelap semua layar.

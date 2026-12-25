@@ -109,7 +109,7 @@ Layar pembuka. Menjawab: "Apa yang harus aku kerjakan sekarang?" Urutan dari ata
   - Menghapus tugas memakai ikon tempat sampah yang hanya muncul saat mouse berada di atas barisnya, karena di komputer tidak ada geser. Pesan "Tugas dihapus" dengan **Urungkan** tetap sama.
   - Header tetap diam saat digulir, karena sudah tipis. Baris level ikut tergulir bersama isinya.
   - Tugas yang sedang dibuka di panel, atau yang baru ditambahkan, diberi bingkai biru.
-- **Sabtu dan Minggu**, di antara baris level dan Fokus ada kartu ajakan biru muda: "Tutup minggu ini, lalu rencanakan minggu depan". Ada tombol X untuk menyembunyikannya. Gambarnya: [HP](../../mockup-hi-fi/section-b/04-12-ajakan-sabtu.png), [web](../../mockup-hi-fi/section-b/w04-12-web-ajakan-sabtu.png). Aturan kapan munculnya ada di [gamifikasi-habit.md](../plan/gamifikasi-habit.md).
+- **Hari Minggu**, ada notifikasi mengambang berisi judul "Review minggumu sudah siap!", ajakan "Yuk, lihat performamu minggu ini.", dan tombol kecil "Review" (permintaan Ryal, 25 Desember 2026). Letaknya tepat di atas tombol tambah, dan di web di tengah bawah. Tombol "Review" atau bagian mana pun dari kartunya membuka Review Minggu (10). Tidak ada tanda X: notifikasi ditutup dengan digeser ke kiri atau ke kanan, dan makin pudar selama digeser. Di web, geser dengan mouse. Notifikasinya tidak ikut tergulir, jadi daftar diberi ruang kosong di bawah supaya isi terakhirnya tidak tertutup. Saat pesan "Tugas dihapus" muncul, pesan itu menggantikannya sementara. Gambarnya: [HP](../../mockup-hi-fi/section-b/04-12-ajakan-minggu.png), [saat digeser](../../mockup-hi-fi/section-b/04-12-2-ajakan-minggu-digeser.png), [web](../../mockup-hi-fi/section-b/w04-12-web-ajakan-minggu.png). Aturan kapan munculnya ada di [gamifikasi-habit.md](../plan/gamifikasi-habit.md).
 - **Saat kosong:** "Apa satu hal terpenting hari ini?" dengan tombol Rencanakan Hari Ini dan Ambil dari Papan Quest.
 
 ### 5. Rencanakan Hari Ini
@@ -118,7 +118,13 @@ Terbuka sendiri saat aplikasi pertama dibuka tiap hari. Tiga langkah:
 2. **Pilih tugas hari ini:** dari rencana minggu ini dan yang tenggatnya dekat. Bisa menambah tugas baru.
 3. **Pilih fokus:** maksimal 3 tugas. Habit hari ini ditampilkan sebagai pengingat.
 
-Hari Senin, selama minggunya belum punya fokus, ada kartu ajakan "Minggu baru, rencanakan dulu?" di atas isi langkah pertama yang terbuka. Kalau masih ada sisa kemarin, letaknya di langkah 1 ([gambar](../../mockup-hi-fi/section-b/05-1-2-ajakan-senin.png)). Kalau tidak ada, di langkah 2 ([gambar](../../mockup-hi-fi/section-b/05-2-2-ajakan-senin-tanpa-sisa.png)).
+Hari Minggu, selama minggu ini belum di-review, ada **baris info** di atas langkah yang pertama terbuka: "Review minggumu sudah siap!", "Boleh sekarang atau nanti malam.", dan tombol "Review" (ide Ryal, 25 Desember 2026). Tombolnya dibuat bergaris saja supaya "Lanjut" tetap menjadi tombol utama. Setelah review selesai, pengguna kembali ke Rencanakan Hari Ini dan baris infonya hilang. Gambarnya: [HP](../../mockup-hi-fi/section-b/05-0-3-info-review-minggu.png), [web](../../mockup-hi-fi/section-b/w05-0-3-web-info-review-minggu.png).
+
+Hari Senin, selama minggu lalu belum di-review atau minggu ini belum punya fokus, ada **halaman pembuka** sebelum langkah pertama (permintaan Ryal, 25 Desember 2026: jangan berupa notifikasi, supaya pengguna tahu langkah ini sebaiknya tidak dilewati). Judulnya "Minggu baru dimulai!", lalu alasan singkat, urutan yang akan dijalani, dan satu tombol besar.
+
+- **Minggu lalu belum di-review:** tombolnya "Mulai review" dan membuka Review Minggu. Kalimatnya memakai jumlah tugas pengguna yang sebenarnya. Gambarnya: [HP](../../mockup-hi-fi/section-b/05-0-ajakan-senin.png), [web](../../mockup-hi-fi/section-b/w05-0-web-ajakan-senin.png).
+- **Tidak ada yang perlu di-review, tetapi minggu ini belum punya fokus:** tombolnya "Rencanakan minggu ini" dan membuka Rencanakan Minggu. Gambarnya: [HP](../../mockup-hi-fi/section-b/05-0-2-ajakan-senin-tanpa-review.png), [web](../../mockup-hi-fi/section-b/w05-0-2-web-ajakan-senin-tanpa-review.png).
+- **"Nanti saja, langsung ke hari ini"** adalah tautan kecil di bawah tombol. Tautan ini langsung membuka langkah 1, jadi pengguna tidak pernah terkunci.
 
 ### 6. Template Quest
 - Daftar quest siap pakai, dengan dua jenis paket: **Paket Harian** untuk hari ini dan **Paket Persiapan** untuk beberapa hari.
@@ -142,7 +148,7 @@ Menjawab: "Bagaimana mingguku?"
 - Daftar hari Senin sampai Minggu dengan tugasnya.
 - **Belum dijadwalkan:** tugas yang direncanakan untuk minggu itu, tetapi harinya belum dipilih (revisi Ryal, 25 Desember 2026, sudah dikodekan).
 - Tugas bisa ditekan, ditahan, lalu diseret ke hari lain, juga di HP (revisi Ryal, 25 Desember 2026, sudah dikodekan).
-- **Akun baru:** Review baru terbuka mulai hari ke-7 (revisi Ryal, 25 Desember 2026, sudah dikodekan).
+- **Tombol Review** berisi minggu ini di hari Minggu, dan minggu lalu di hari lain. Pengguna baru melihatnya redup sampai hari Minggu pertamanya. Aturan lengkapnya di [gamifikasi-habit.md](../plan/gamifikasi-habit.md), bagian R3.
 - Tombol **Rencanakan Minggu** (9) dan **Review** (10). Yang ditonjolkan menyesuaikan waktu.
 - **Saat kosong:** ajakan Rencanakan Minggu.
 
@@ -154,9 +160,11 @@ Tiga langkah:
 
 ### 10. Review Minggu
 Tiga langkah, tanpa grafik:
-1. **Yang selesai:** jumlah dan daftar tugas, serta XP yang didapat.
+1. **Yang selesai:** jumlah dan daftar tugas, serta XP yang didapat. Sepanjang hari Minggu ada tulisan "Tugas yang kamu selesaikan sampai malam ini tetap dihitung." di bawah angkanya ([gambar](../../mockup-hi-fi/section-c/10-1-2-yang-selesai-hari-minggu.png)). Mulai Senin tulisannya hilang.
 2. **Yang tertunda:** jadwalkan ulang, simpan ke "Belum dijadwalkan", atau hapus.
 3. **Rekap habit** menurut tipenya, misalnya "Membaca 5 kali", "Begadang 1 kali", "Minum obat 6 dari 7 hari". Ditutup dengan bonus XP dan tombol **Rencanakan minggu depan** (9).
+
+Kalau minggunya sudah direview, yang tampil hanya ringkasannya (langkah 1) dengan tombol **Selesai**.
 
 ### 11. Questline
 - Pilihan `Minggu | Questline` di atas. Tab Weekly mengingat pilihan terakhir.

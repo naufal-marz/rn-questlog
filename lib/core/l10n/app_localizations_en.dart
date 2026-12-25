@@ -1090,21 +1090,84 @@ class AppLocalizationsEn extends AppLocalizations {
   String get planWeekFirst => 'Plan the week first';
 
   @override
-  String get newWeekTitle => 'New week. Plan it first?';
+  String get reviewReadyTitle => 'Your weekly review is ready!';
 
   @override
-  String get newWeekBody =>
-      'Pick this week\'s focus, then come back to your day.';
+  String get reviewReadyBody => 'See how you did this week.';
 
   @override
-  String get newWeekReviewBody =>
-      'Close last week first, then pick this week\'s focus.';
+  String get reviewNowOrLater => 'Now or later tonight.';
 
   @override
-  String get closeWeekTitle => 'Close this week, then plan the next';
+  String get newWeekStarts => 'A new week begins!';
 
   @override
-  String get closeWeekBody => 'About 5 minutes, so Monday starts clear.';
+  String lastWeekDone(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tasks',
+      one: '1 task',
+    );
+    return 'You finished $_temp0 last week.';
+  }
+
+  @override
+  String lastWeekLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tasks are',
+      one: '1 task is',
+    );
+    return '$_temp0 still open from last week.';
+  }
+
+  @override
+  String lastWeekDoneLeft(int done, int left) {
+    String _temp0 = intl.Intl.pluralLogic(
+      done,
+      locale: localeName,
+      other: '$done tasks',
+      one: '1 task',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      left,
+      locale: localeName,
+      other: '$left are',
+      one: '1 is',
+    );
+    return 'You finished $_temp0 last week, and $_temp1 still open.';
+  }
+
+  @override
+  String get lastWeekClear => 'Clear them first, so they don\'t pile up.';
+
+  @override
+  String get lastWeekLook =>
+      'Look back at last week before you start this one.';
+
+  @override
+  String get newWeekFocus =>
+      'Pick this week\'s focus first, so you know what to do each day.';
+
+  @override
+  String get startReview => 'Start review';
+
+  @override
+  String get straightToToday => 'Not now, go to today';
+
+  @override
+  String get planShort => 'Plan';
+
+  @override
+  String get lastWeekShort => 'last week';
+
+  @override
+  String get thisWeekShort => 'this week';
+
+  @override
+  String get todayShort => 'today';
 
   @override
   String get hideInvite => 'Hide this invitation';
@@ -1447,12 +1510,6 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return 'Last week: $_temp0';
   }
-
-  @override
-  String get reviewDueTitle => 'Last week isn\'t reviewed yet';
-
-  @override
-  String get reviewDueBody => 'See what you got done first.';
 
   @override
   String get saveTask => 'Save task';

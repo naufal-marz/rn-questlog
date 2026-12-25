@@ -1015,22 +1015,60 @@ class AppLocalizationsId extends AppLocalizations {
   String get planWeekFirst => 'Rencanakan minggu dulu';
 
   @override
-  String get newWeekTitle => 'Minggu baru, rencanakan dulu?';
+  String get reviewReadyTitle => 'Review minggumu sudah siap!';
 
   @override
-  String get newWeekBody =>
-      'Pilih fokus minggu ini, lalu kembali ke rencana harimu.';
+  String get reviewReadyBody => 'Yuk, lihat performamu minggu ini.';
 
   @override
-  String get newWeekReviewBody =>
-      'Tutup dulu minggu lalu, lalu pilih fokus minggu ini.';
+  String get reviewNowOrLater => 'Boleh sekarang atau nanti malam.';
 
   @override
-  String get closeWeekTitle => 'Tutup minggu ini, lalu rencanakan minggu depan';
+  String get newWeekStarts => 'Minggu baru dimulai!';
 
   @override
-  String get closeWeekBody =>
-      'Sekitar 5 menit, supaya hari Senin langsung jelas.';
+  String lastWeekDone(int count) {
+    return 'Minggu lalu kamu menyelesaikan $count tugas.';
+  }
+
+  @override
+  String lastWeekLeft(int count) {
+    return 'Masih ada $count tugas yang tertinggal dari minggu lalu.';
+  }
+
+  @override
+  String lastWeekDoneLeft(int done, int left) {
+    return 'Minggu lalu kamu menyelesaikan $done tugas, dan masih ada $left yang tertinggal.';
+  }
+
+  @override
+  String get lastWeekClear => 'Bereskan dulu, supaya tidak menumpuk.';
+
+  @override
+  String get lastWeekLook =>
+      'Lihat dulu hasil minggu lalu, sebelum memulai minggu ini.';
+
+  @override
+  String get newWeekFocus =>
+      'Pilih dulu fokus minggu ini, supaya setiap hari kamu tahu apa yang perlu dikerjakan.';
+
+  @override
+  String get startReview => 'Mulai review';
+
+  @override
+  String get straightToToday => 'Nanti saja, langsung ke hari ini';
+
+  @override
+  String get planShort => 'Rencana';
+
+  @override
+  String get lastWeekShort => 'minggu lalu';
+
+  @override
+  String get thisWeekShort => 'minggu ini';
+
+  @override
+  String get todayShort => 'hari ini';
 
   @override
   String get hideInvite => 'Sembunyikan ajakan';
@@ -1362,12 +1400,6 @@ class AppLocalizationsId extends AppLocalizations {
   String lastWeekResult(int count) {
     return 'Minggu lalu: $count tugas selesai';
   }
-
-  @override
-  String get reviewDueTitle => 'Minggu lalu belum direview';
-
-  @override
-  String get reviewDueBody => 'Lihat dulu apa yang sudah kamu bereskan.';
 
   @override
   String get saveTask => 'Simpan tugas';

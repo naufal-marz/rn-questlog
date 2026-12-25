@@ -16,6 +16,7 @@ import 'package:rn_questlog/core/time/dates.dart';
 import 'package:rn_questlog/features/akun/auth_repository.dart';
 import 'package:rn_questlog/features/cari/search_result.dart';
 import 'package:rn_questlog/features/kategori/category.dart';
+import 'package:rn_questlog/features/hari/review_notice.dart';
 import 'package:rn_questlog/features/kategori/category_repository.dart';
 import 'package:rn_questlog/features/questline/questline.dart';
 import 'package:rn_questlog/features/questline/questline_repository.dart';
@@ -53,6 +54,7 @@ void main() {
     WidgetTester tester, {
     Size size = const Size(1280, 800),
     double text = 1,
+    DateTime? day,
   }) async {
     debugPhoneDesign = false;
     addTearDown(() => debugPhoneDesign = null);
@@ -87,7 +89,7 @@ void main() {
             ]),
           ),
           devicePreferencesProvider.overrideWithValue(DevicePreferences()),
-          currentDayProvider.overrideWith(() => _FixedDay(wednesday)),
+          currentDayProvider.overrideWith(() => _FixedDay(day ?? wednesday)),
         ],
         child: const QuestLogApp(),
       ),
@@ -304,6 +306,33 @@ void main() {
     expect(find.byType(SearchResultCard), findsOneWidget);
     await tap(tester, find.text('Hapus filter'));
     expect(find.byType(SearchResultCard), findsNothing);
+  });
+
+  testWidgets('ajakan review: digeser dengan mouse, dan halaman hari Senin', (
+    tester,
+  ) async {
+    for (final size in const [Size(1000, 640), Size(1600, 900)]) {
+      for (final text in [1.0, 1.6]) {
+        await open(tester, day: addDays(monday, 6), size: size, text: text);
+        await show(tester, '/hari-ini');
+        final notice = find.byType(ReviewNotice);
+        expect(notice, findsOneWidget);
+        final width = tester.getSize(notice).width;
+        await tester.drag(
+          notice,
+          Offset(-0.7 * width, 0),
+          kind: PointerDeviceKind.mouse,
+        );
+        await tester.pumpAndSettle();
+        expect(notice, findsNothing);
+        await tester.pumpWidget(const SizedBox());
+
+        await open(tester, day: monday, size: size, text: text);
+        await show(tester, '/rencana-hari');
+        expect(find.text('Minggu baru dimulai!'), findsOneWidget);
+        await tester.pumpWidget(const SizedBox());
+      }
+    }
   });
 
   testWidgets('semua layar muat, juga dengan huruf besar', (tester) async {

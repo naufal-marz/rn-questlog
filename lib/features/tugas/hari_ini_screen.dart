@@ -25,7 +25,7 @@ import '../../core/widgets/relic_shapes.dart';
 import '../../core/widgets/sliver_reveal.dart';
 import '../../core/widgets/wide_header.dart';
 import '../cari/search_button.dart';
-import '../hari/week_invite.dart';
+import '../hari/review_notice.dart';
 import 'focus_panel.dart';
 import 'quick_add_sheet.dart';
 import 'task.dart';
@@ -76,8 +76,8 @@ class HariIniScreen extends ConsumerWidget {
               onPressed: () => context.push('/rencana-hari'),
             ),
       trailing: const SearchButton(),
+      floating: ref.watch(reviewNoticeProvider) ? const ReviewNotice() : null,
       slivers: [
-        const SliverToBoxAdapter(child: WeekendInvite()),
         TasksLoading(
           builder: (plan, _) => TodayBoard(
             plan: plan,

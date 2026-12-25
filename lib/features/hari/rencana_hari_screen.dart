@@ -6,8 +6,10 @@ import '../../core/l10n/app_localizations.dart';
 import '../../core/sync/change_timer.dart';
 import '../../core/time/current_day.dart';
 import '../../core/time/dates.dart';
+import '../../core/widgets/relic_background.dart';
 import '../../core/widgets/relic_footer.dart';
 import '../../core/widgets/relic_steps.dart';
+import '../minggu/review_repository.dart';
 import '../questline/questline_repository.dart';
 import '../questline/questline_view.dart';
 import '../tugas/delete_task.dart';
@@ -17,6 +19,7 @@ import '../tugas/task.dart';
 import '../tugas/task_repository.dart';
 import '../tugas/today_plan.dart';
 import 'day_choices.dart';
+import 'new_week_page.dart';
 import 'pick_tasks_step.dart';
 import 'week_invite.dart';
 import 'yesterday_step.dart';
@@ -37,6 +40,13 @@ class _RencanaHariScreenState extends ConsumerState<RencanaHariScreen> {
   int? _step;
   var _saving = false;
 
+  /// Halaman pembuka hari Senin sudah dilewati atau tidak diperlukan, jadi
+  /// tidak muncul lagi di tengah langkah.
+  var _started = false;
+
+  /// Halaman pembukanya sempat tampil, jadi hasil minggu lalu sudah terbaca.
+  var _opened = false;
+
   final _verdicts = <String, Verdict>{};
 
   /// Yang centangnya diubah di langkah kedua.
@@ -47,8 +57,35 @@ class _RencanaHariScreenState extends ConsumerState<RencanaHariScreen> {
 
   DateTime get _today => ref.read(currentDayProvider);
 
-  int _stepFor(List<Task> tasks) =>
-      _step ??= yesterdayLeftovers(tasks, _today).isEmpty ? 2 : 1;
+  int _stepFor(List<Task> tasks) {
+    final done = yesterdayLeftovers(tasks, _today).isEmpty;
+    // Sisanya bisa habis selama layar ini terbuka, misalnya setelah dibereskan
+    // di Review Minggu.
+    if (_step == 1 && done && !_saving) _step = 2;
+    return _step ??= done ? 2 : 1;
+  }
+
+  /// Halaman pembuka hari Senin, selama minggu lalu belum direview atau minggu
+  /// ini belum punya fokus. Kosong kalau tidak diperlukan.
+  Widget? _opening(List<Task>? tasks, List<QuestlineView>? quests) {
+    if (_started || _today.weekday != DateTime.monday) return null;
+    final review = ref.watch(reviewStateProvider);
+    if (tasks == null || quests == null || review.loading) {
+      return const Scaffold(body: RelicBackground());
+    }
+    final planned = hasWeekFocus(tasks, quests, _today);
+    if (!review.due && planned) {
+      _started = true;
+      return null;
+    }
+    _opened = true;
+    return NewWeekPage(
+      today: _today,
+      tasks: tasks,
+      planned: planned,
+      onLater: () => setState(() => _started = true),
+    );
+  }
 
   bool _isLocked(Task task) => task.dueDate == _today;
 
@@ -163,19 +200,26 @@ class _RencanaHariScreenState extends ConsumerState<RencanaHariScreen> {
     final l10n = AppLocalizations.of(context);
     final today = ref.watch(currentDayProvider);
     final tasks = ref.watch(tasksProvider).value;
-    ref.watch(questlineViewsProvider);
+    final quests = ref.watch(questlineViewsProvider);
+    if (_opening(tasks, quests) case final opening?) {
+      return PopScope(
+        canPop: false,
+        onPopInvokedWithResult: (didPop, _) {
+          if (!didPop) _close();
+        },
+        child: opening,
+      );
+    }
     final step = tasks == null ? 1 : _stepFor(tasks);
     final (question, subtitle) = switch (step) {
       1 => (l10n.yesterdayQuestion, l10n.yesterdaySubtitle),
       2 => (l10n.todayQuestion, l10n.todaySubtitle),
       _ => (l10n.focusQuestion, l10n.focusSubtitle),
     };
-    // Ajakan hari Senin tampil di langkah yang pertama kali terbuka.
     final isFirst =
         step == 1 ||
         step == 2 &&
             (tasks == null || yesterdayLeftovers(tasks, today).isEmpty);
-    final invite = today.weekday == DateTime.monday ? isFirst : step == 2;
 
     return PopScope(
       canPop: false,
@@ -196,7 +240,9 @@ class _RencanaHariScreenState extends ConsumerState<RencanaHariScreen> {
           onPressed: tasks == null || _saving ? null : () => _next(step, tasks),
         ),
         slivers: [
-          if (invite) const SliverToBoxAdapter(child: PlanWeekInvite()),
+          SliverToBoxAdapter(
+            child: WeekInfo(isFirst: isFirst, step: step, showResult: !_opened),
+          ),
           TasksLoading(
             builder: (plan, tasks) => switch (step) {
               1 => SliverToBoxAdapter(

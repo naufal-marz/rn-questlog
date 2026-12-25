@@ -1886,35 +1886,101 @@ abstract class AppLocalizations {
   /// **'Plan the week first'**
   String get planWeekFirst;
 
-  /// No description provided for @newWeekTitle.
+  /// No description provided for @reviewReadyTitle.
   ///
   /// In en, this message translates to:
-  /// **'New week. Plan it first?'**
-  String get newWeekTitle;
+  /// **'Your weekly review is ready!'**
+  String get reviewReadyTitle;
 
-  /// No description provided for @newWeekBody.
+  /// No description provided for @reviewReadyBody.
   ///
   /// In en, this message translates to:
-  /// **'Pick this week\'s focus, then come back to your day.'**
-  String get newWeekBody;
+  /// **'See how you did this week.'**
+  String get reviewReadyBody;
 
-  /// No description provided for @newWeekReviewBody.
+  /// No description provided for @reviewNowOrLater.
   ///
   /// In en, this message translates to:
-  /// **'Close last week first, then pick this week\'s focus.'**
-  String get newWeekReviewBody;
+  /// **'Now or later tonight.'**
+  String get reviewNowOrLater;
 
-  /// No description provided for @closeWeekTitle.
+  /// No description provided for @newWeekStarts.
   ///
   /// In en, this message translates to:
-  /// **'Close this week, then plan the next'**
-  String get closeWeekTitle;
+  /// **'A new week begins!'**
+  String get newWeekStarts;
 
-  /// No description provided for @closeWeekBody.
+  /// No description provided for @lastWeekDone.
   ///
   /// In en, this message translates to:
-  /// **'About 5 minutes, so Monday starts clear.'**
-  String get closeWeekBody;
+  /// **'You finished {count, plural, =1{1 task} other{{count} tasks}} last week.'**
+  String lastWeekDone(int count);
+
+  /// No description provided for @lastWeekLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 task is} other{{count} tasks are}} still open from last week.'**
+  String lastWeekLeft(int count);
+
+  /// No description provided for @lastWeekDoneLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'You finished {done, plural, =1{1 task} other{{done} tasks}} last week, and {left, plural, =1{1 is} other{{left} are}} still open.'**
+  String lastWeekDoneLeft(int done, int left);
+
+  /// No description provided for @lastWeekClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear them first, so they don\'t pile up.'**
+  String get lastWeekClear;
+
+  /// No description provided for @lastWeekLook.
+  ///
+  /// In en, this message translates to:
+  /// **'Look back at last week before you start this one.'**
+  String get lastWeekLook;
+
+  /// No description provided for @newWeekFocus.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick this week\'s focus first, so you know what to do each day.'**
+  String get newWeekFocus;
+
+  /// No description provided for @startReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Start review'**
+  String get startReview;
+
+  /// No description provided for @straightToToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now, go to today'**
+  String get straightToToday;
+
+  /// No description provided for @planShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan'**
+  String get planShort;
+
+  /// No description provided for @lastWeekShort.
+  ///
+  /// In en, this message translates to:
+  /// **'last week'**
+  String get lastWeekShort;
+
+  /// No description provided for @thisWeekShort.
+  ///
+  /// In en, this message translates to:
+  /// **'this week'**
+  String get thisWeekShort;
+
+  /// No description provided for @todayShort.
+  ///
+  /// In en, this message translates to:
+  /// **'today'**
+  String get todayShort;
 
   /// No description provided for @hideInvite.
   ///
@@ -2509,18 +2575,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Last week: {count, plural, =1{1 task done} other{{count} tasks done}}'**
   String lastWeekResult(int count);
-
-  /// No description provided for @reviewDueTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Last week isn\'t reviewed yet'**
-  String get reviewDueTitle;
-
-  /// No description provided for @reviewDueBody.
-  ///
-  /// In en, this message translates to:
-  /// **'See what you got done first.'**
-  String get reviewDueBody;
 
   /// No description provided for @saveTask.
   ///

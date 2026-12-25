@@ -49,6 +49,7 @@ class RelicPage extends ConsumerStatefulWidget {
     this.leading,
     this.trailing,
     this.footer,
+    this.floating,
     this.shrinks = false,
     this.headerBox,
     this.tab,
@@ -73,6 +74,10 @@ class RelicPage extends ConsumerStatefulWidget {
 
   /// Tetap di bawah layar, misalnya tombol simpan.
   final Widget? footer;
+
+  /// Mengambang di bawah, tepat di atas tombol tambah. Isinya mendapat ruang
+  /// kosong tambahan supaya yang terakhir tidak tertutup.
+  final Widget? floating;
 
   /// Headernya mengecil mengikuti 90 dp pertama saat isinya digulir.
   final bool shrinks;
@@ -131,6 +136,33 @@ class _RelicPageState extends ConsumerState<RelicPage> {
       );
   }
 
+  /// Ruang di bawah isi untuk [RelicPage.floating].
+  double _floatingSpace(BuildContext context) => widget.floating == null
+      ? 0
+      : 20 + MediaQuery.textScalerOf(context).scale(48);
+
+  /// [bottom] adalah jaraknya dari tepi bawah.
+  Widget _floating(BuildContext context, {required double bottom}) =>
+      Positioned(
+        left: 20,
+        right: 20,
+        bottom: bottom,
+        child: Center(
+          heightFactor: 1,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 448),
+            child: AnimatedSwitcher(
+              duration: MediaQuery.disableAnimationsOf(context)
+                  ? Duration.zero
+                  : const Duration(milliseconds: 250),
+              switchInCurve: Curves.easeInOut,
+              switchOutCurve: Curves.easeInOut,
+              child: widget.floating,
+            ),
+          ),
+        ),
+      );
+
   @override
   Widget build(BuildContext context) {
     // Hanya nilai yang sudah pasti milik sesi ini, bukan sisa sesi sebelumnya.
@@ -177,7 +209,8 @@ class _RelicPageState extends ConsumerState<RelicPage> {
                         side > 16 ? side : 16,
                         RelicHeader.heightOf(context) + 8,
                         side > 16 ? side : 16,
-                        48, // supaya isi terakhir tidak tertutup tombol tambah
+                        // Supaya isi terakhir tidak tertutup tombol tambah.
+                        48 + _floatingSpace(context),
                       ),
                       sliver: SliverMainAxisGroup(
                         slivers: [
@@ -200,6 +233,7 @@ class _RelicPageState extends ConsumerState<RelicPage> {
                 ),
               ),
             ),
+            _floating(context, bottom: 38),
           ],
         ),
       ),
@@ -234,31 +268,38 @@ class _RelicPageState extends ConsumerState<RelicPage> {
                   ),
                   child: child,
                 ),
-                child: MovingPart(
-                  child: LayoutBuilder(
-                    builder: (_, box) {
-                      final side = math.max(
-                        26.0,
-                        (box.maxWidth - wide.maxWidth) / 2,
-                      );
-                      return CustomScrollView(
-                        controller: _scroll,
-                        slivers: [
-                          SliverPadding(
-                            padding: EdgeInsets.fromLTRB(
-                              side,
-                              top + 14,
-                              side,
-                              36,
-                            ),
-                            sliver: SliverMainAxisGroup(
-                              slivers: widget.slivers,
-                            ),
-                          ),
-                        ],
-                      );
-                    },
-                  ),
+                child: Stack(
+                  children: [
+                    Positioned.fill(
+                      child: MovingPart(
+                        child: LayoutBuilder(
+                          builder: (_, box) {
+                            final side = math.max(
+                              26.0,
+                              (box.maxWidth - wide.maxWidth) / 2,
+                            );
+                            return CustomScrollView(
+                              controller: _scroll,
+                              slivers: [
+                                SliverPadding(
+                                  padding: EdgeInsets.fromLTRB(
+                                    side,
+                                    top + 14,
+                                    side,
+                                    36 + _floatingSpace(context),
+                                  ),
+                                  sliver: SliverMainAxisGroup(
+                                    slivers: widget.slivers,
+                                  ),
+                                ),
+                              ],
+                            );
+                          },
+                        ),
+                      ),
+                    ),
+                    _floating(context, bottom: 8),
+                  ],
                 ),
               ),
             ),

@@ -1,0 +1,97 @@
+# Rencana Tahap 9: Gamifikasi dan Habit Tracker
+
+Status: **usulan, menunggu persetujuan Ryal** (25 Desember 2026). Belum ada kode.
+
+Aturan gamenya sudah disetujui dan ada di [fitur.md](../rancangan-aplikasi/fitur.md). Susunan layarnya ada di [daftar-layar.md](../rancangan-aplikasi/daftar-layar.md), gambarnya di `mockup-hi-fi/`. Dokumen ini hanya menjelaskan urutan pengerjaannya.
+
+## Hasil akhir tahap ini
+
+Menyelesaikan tugas memberi XP dan level naik. Daily Quest dan Api semangat jalan. Habit bisa dibuat dan dicatat. Tab Karakter lengkap. Semuanya jalan di Android dan web, termasuk saat offline.
+
+## Empat revisi dari tahap sebelumnya
+
+Permintaan Ryal, 25 Desember 2026. Dikerjakan paling dulu (langkah 9.0).
+
+### R1. Panel Tambah Cepat di web ikut tertutup saat klik area kosong
+
+- **Sekarang:** hanya tombol Esc yang menutup panel kanan.
+- **Menjadi:** klik di area kosong halaman juga menutupnya. Perilakunya sama dengan Esc.
+- Klik pada tombol, kotak centang, atau menu tetap menjalankan fungsinya dan tidak menutup panel.
+- Usulan: berlaku juga untuk panel Detail Tugas, supaya kedua panel sama.
+
+### R2. "Belum dijadwalkan" di Weekly hanya berisi tugas minggu itu
+
+- **Sekarang:** semua tugas tanpa hari ikut tampil, termasuk tugas questline bentuk Daftar. Karena itu daftarnya penuh.
+- **Menjadi:** hanya tugas yang direncanakan untuk minggu yang sedang dilihat, tetapi harinya belum dipilih. Sumbernya: tombol + di Weekly, **Kirim ke minggu ini**, fokus minggu, dan tugas yang ditarik dari satu hari ke "Belum dijadwalkan".
+- Tugas tanpa minggu tetap bisa ditemukan di Questline, Cari, Rencanakan Minggu, dan Rencanakan Hari Ini. Datanya tidak diubah.
+- Sisa dari minggu lalu tidak lagi ikut tampil di sini. Itu dibereskan lewat Review Minggu atau langkah pertama Rencanakan Minggu.
+- Daftar pilihan di Rencanakan Minggu dan Rencanakan Hari Ini **tidak diubah**, karena di sana pengguna memang sedang memilih tugas.
+
+### R3. Review Minggu baru terbuka setelah 7 hari
+
+- **Sekarang:** akun baru sudah bisa menekan Review.
+- **Menjadi:** Review terbuka mulai hari ke-7 setelah akun dibuat. Misalnya daftar 1 Januari, Review terbuka 8 Januari.
+- Sebelum itu tombolnya redup dengan tulisan "Review terbuka mulai (tanggal)". Rencanakan Minggu tetap bisa dipakai.
+- Ajakan review di Hari Ini (Sabtu dan Minggu) tidak muncul, dan kartu hari Senin langsung mengajak membuat rencana.
+- **Perlu diperhatikan saat penilaian:** akun yang baru dibuat dosen tidak bisa mencoba Review. Sediakan akun demo yang umurnya sudah lebih dari seminggu.
+
+**Kapan ajakan mingguan muncul** (sudah jalan sejak tahap 8):
+
+| Hari | Tempat | Isi |
+| --- | --- | --- |
+| Sabtu dan Minggu | Hari Ini | Ajakan menutup minggu (Review, lalu rencana minggu depan). Hilang setelah minggu depan punya fokus atau ditutup dengan X |
+| Senin | Rencanakan Hari Ini | Kartu ajakan, selama minggu ini belum punya fokus. Menuju Review dulu kalau minggu lalu masih menyisakan tugas |
+| Selasa sampai Minggu | Rencanakan Hari Ini | Cukup tautan "Rencanakan minggu dulu", selama belum punya fokus |
+
+### R4. Tarik dan lepas tugas di Weekly versi HP
+
+- Tekan dan tahan tugas, lalu seret ke hari lain atau ke "Belum dijadwalkan".
+- Ditekan dan ditahan supaya tidak bentrok dengan menggulir layar dan geser untuk hapus.
+- Daftar hari yang tertutup bisa langsung menerima tugas. Layar ikut bergulir saat tugas dibawa ke tepi atas atau bawah.
+- Hari yang sudah lewat dan tugas yang sudah selesai tidak bisa dipakai, sama seperti di web.
+- Cara lama (ketuk tugas, lalu pilih hari di Detail Tugas) tetap bisa.
+
+## Langkah kerja
+
+Satu langkah demi satu langkah. Tiap langkah dicoba dulu sebelum lanjut.
+
+| Langkah | Isi | Selesai jika | Target |
+| --- | --- | --- | --- |
+| 9.0 Revisi | R1 sampai R4 | Keempatnya lolos dicoba di HP dan web | 26 Des |
+| 9.1 Desain web yang tertunda | Kode desain web baru untuk Hari Ini, Tambah Cepat, dan Detail Tugas (mockup sudah disetujui) | Sama dengan mockup web | 26 Des |
+| 9.2 Aturan game | Hitungan XP, level, Daily Quest, dan Api semangat, terpisah dari tampilan (`lib/game`) | Tiap aturan punya tes otomatis | 27 Des |
+| 9.3 XP di layar | XP saat tugas dicentang, baris level di Hari Ini, popup Naik Level (23), XP dan bonus di Review Minggu | XP bertambah dan bisa ditarik kembali, juga saat offline | 28 Des |
+| 9.4 Habit | Layar Habit (14), Tambah dan Ubah (15), Detail (16), streak, XP habit, isi kemarin | Tiga jenis habit bisa dibuat, dicatat, dan streak-nya benar | 29 Des |
+| 9.5 Habit di layar lain | Hari Ini, Rencanakan Hari Ini (termasuk Ikrar kemarin), rekap di Review Minggu | Catatan habit sama di semua layar | 30 Des |
+| 9.6 Karakter | Layar 17, Pilih Class (18), Tampilan (17-2), Akun dan Sinkronisasi (20) | Class memberi bonus 20% dan tema bisa diganti | 31 Des |
+| 9.7 Uji dan rilis | Tata letak web layar baru, uji di emulator, Chrome, HP asli, lalu staging | Ryal menyatakan lolos | 1 Jan |
+
+Target ini lebih awal dari [grandplan.md](grandplan.md) (2-3 Januari), supaya ada sisa waktu untuk uji teman sekitar 2 Januari dan uji penuh 4 Januari.
+
+**Kalau tertinggal**, yang dikurangi berurutan: Detail Habit (16), Akun dan Sinkronisasi dibuat sederhana, lalu tata letak web untuk layar lebar.
+
+## Aturan tambahan yang diusulkan
+
+Hal-hal ini belum tertulis di fitur.md. Mohon dicek.
+
+1. Tugas yang sudah selesai sebelum tahap 9 tidak mendapat XP susulan.
+2. Centang dibatalkan: XP tugas ditarik. Kalau tugas selesai hari itu jadi kurang dari 3, bonus Daily Quest ikut ditarik.
+3. Besar XP ditentukan saat tugas dicentang. Mengubah kesulitan sesudahnya tidak mengubah XP.
+4. Popup Naik Level hanya muncul sekali untuk tiap level di satu perangkat.
+5. Hari ini yang belum selesai belum memutus Api semangat.
+6. Bonus Review Minggu 50 XP hanya sekali untuk tiap minggu.
+
+## Catatan teknis
+
+- **Database tidak perlu diubah** untuk tahap ini. Tabel `habits`, `habit_logs`, `xp_events`, dan `daily_logs` sudah ada sejak Fondasi.
+- Perkiraan saat ini tidak perlu paket Flutter baru dan tidak ada layanan berbayar.
+- Petunjuk pertama kali tetap di tahap 10. Catatan untuk tahap itu: aturan kolom `seen_hints` di database belum menerima `swipe_delete`, jadi perlu satu perubahan kecil.
+
+## Cara menguji tiap langkah
+
+1. Tes otomatis untuk aturan baru.
+2. Claude Code mencoba di emulator dan Chrome.
+3. Ryal mendapat langkah singkat untuk mencobanya sendiri.
+4. Tiap layar diperiksa: langsung berubah tanpa refresh, jalan saat offline, terang dan gelap.
+
+Semua commit, push, dan merge tetap dikerjakan Ryal.

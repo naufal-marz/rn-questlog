@@ -137,7 +137,9 @@ Menjawab: "Bagaimana mingguku?"
 - Deretan hari dan tanggal Senin sampai Minggu, dengan tanggal hari ini dilingkari. Digeser ke kiri atau kanan untuk pindah minggu; daftar hari di bawahnya ikut berganti.
 - **1-3 fokus minggu ini** beserta kemajuannya.
 - Daftar hari Senin sampai Minggu dengan tugasnya.
-- **Belum dijadwalkan:** tugas tanpa hari.
+- **Belum dijadwalkan:** tugas yang direncanakan untuk minggu itu, tetapi harinya belum dipilih (revisi Ryal, 25 Desember 2026, belum dikodekan).
+- Tugas bisa ditekan, ditahan, lalu diseret ke hari lain, juga di HP (revisi Ryal, 25 Desember 2026, belum dikodekan).
+- **Akun baru:** Review baru terbuka mulai hari ke-7 (revisi Ryal, 25 Desember 2026, belum dikodekan).
 - Tombol **Rencanakan Minggu** (9) dan **Review** (10). Yang ditonjolkan menyesuaikan waktu.
 - **Saat kosong:** ajakan Rencanakan Minggu.
 
@@ -297,6 +299,7 @@ Aturan lengkapnya ada di [tema-ui.md](tema-ui.md), bagian Easter egg.
 
 Layarnya sama, hanya susunannya menyesuaikan:
 - Menu bawah pindah ke sisi kiri, dan bisa diperkecil jadi ikon saja.
+- Panel Tambah Cepat di kanan tertutup dengan tombol Esc atau klik di area kosong (klik area kosong: revisi Ryal, 25 Desember 2026, belum dikodekan).
 - Lembar bawah menjadi panel di sisi kanan. Saat panel terbuka, isi di sebelah kirinya menyempit dan tetap bisa dipakai. Saat ditutup, isinya melebar lagi.
 - Panduan langkah (5, 9, 10, 12) memakai layar penuh tanpa menu kiri, dan isinya dibagi dua kolom.
 - Rencanakan Hari Ini (5) dibuka lagi lewat tombol di header Hari Ini, menggantikan ikon daftar di HP.

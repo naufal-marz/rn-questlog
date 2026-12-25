@@ -4,12 +4,10 @@ import 'package:powersync/powersync.dart';
 import '../../core/sync/sync_service.dart';
 import '../../core/time/current_day.dart';
 import '../../core/time/dates.dart';
+import '../../game/xp.dart';
 import '../akun/auth_repository.dart';
 import '../tugas/task_repository.dart';
 import 'week_plan.dart';
-
-/// Bonus XP untuk satu Review Minggu (docs/rancangan-aplikasi/fitur.md).
-const weeklyReviewXp = 50;
 
 /// Minggu yang sudah direview. Penandanya adalah baris bonus XP-nya, jadi
 /// ikut tersinkron ke perangkat lain.
@@ -77,6 +75,7 @@ class ReviewState {
   const ReviewState({
     required this.monday,
     required this.opensOn,
+    required this.loading,
     required this.due,
     required this.finishedLater,
   });
@@ -87,6 +86,9 @@ class ReviewState {
 
   /// Hari review pertama, kalau akunnya terlalu baru untuk mereview [monday].
   final DateTime? opensOn;
+
+  /// Catatannya belum terbaca.
+  final bool loading;
 
   /// Sudah boleh direview, tetapi belum dilakukan.
   final bool due;
@@ -109,6 +111,7 @@ final reviewStateProvider = Provider<ReviewState>((ref) {
   return ReviewState(
     monday: monday,
     opensOn: locked ? first : null,
+    loading: reviewed.isLoading,
     // Selama catatannya belum terbaca, jangan mengajak dulu.
     due: !locked && !reviewed.isLoading && at == null,
     finishedLater:

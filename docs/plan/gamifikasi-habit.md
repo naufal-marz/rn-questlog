@@ -1,6 +1,6 @@
 # Rencana Tahap 9: Gamifikasi dan Habit Tracker
 
-Status: **disetujui Ryal, 25 Desember 2026**, termasuk aturan tambahan. Langkah 9.0 dan 9.1 dikerjakan sekaligus.
+Status: **disetujui Ryal, 25 Desember 2026**, termasuk aturan tambahan. Langkah 9.0, 9.1, dan 9.2 sudah dikerjakan. Langkah 9.3 menunggu Ryal membaca laporannya.
 
 Aturan gamenya sudah disetujui dan ada di [fitur.md](../rancangan-aplikasi/fitur.md). Susunan layarnya ada di [daftar-layar.md](../rancangan-aplikasi/daftar-layar.md), gambarnya di `mockup-hi-fi/`. Dokumen ini hanya menjelaskan urutan pengerjaannya.
 
@@ -40,9 +40,16 @@ Aturan ini disetujui Ryal pada 25 Desember 2026, dan menggantikan aturan "terbuk
 
 | Hari | Tempat | Isi |
 | --- | --- | --- |
-| Minggu | Hari Ini | Ajakan review. Hilang setelah minggu ini direview, atau ditutup dengan X |
-| Senin | Rencanakan Hari Ini | Ajakan review minggu lalu kalau belum dilakukan. Kalau sudah, ajakan merencanakan minggu ini selama belum punya fokus |
+| Minggu | Hari Ini | Notifikasi mengambang di atas tombol tambah: "Review minggumu sudah siap!". Hilang setelah minggu ini direview, atau ditutup dengan digeser ke kiri atau ke kanan |
+| Minggu | Rencanakan Hari Ini, langkah yang pertama terbuka | Baris info yang sama, dengan tulisan "Boleh sekarang atau nanti malam." Hilang setelah minggu ini direview |
+| Senin | Rencanakan Hari Ini, sebelum langkah 1 | Halaman pembuka "Minggu baru dimulai!". Mengajak mereview minggu lalu kalau belum dilakukan, lalu merencanakan minggu ini kalau belum punya fokus. Bisa dilewati dengan "Nanti saja, langsung ke hari ini" |
 | Selasa sampai Minggu | Rencanakan Hari Ini | Cukup tautan "Rencanakan minggu dulu", selama belum punya fokus |
+
+**Setelah halaman pembuka hari Senin:**
+
+- Selesai atau keluar dari Review Minggu kembali ke halaman pembuka. Isinya lalu berganti ke ajakan merencanakan minggu ini.
+- Kalau keduanya sudah beres, halaman pembuka langsung berganti ke langkah harian.
+- Sisa tugas yang sudah dibereskan di Review Minggu tidak ditanyakan lagi di langkah pertama.
 
 **Pengguna baru:**
 
@@ -55,7 +62,7 @@ Aturan ini disetujui Ryal pada 25 Desember 2026, dan menggantikan aturan "terbuk
 
 - Tugas untuk hari Minggu itu tidak ditanyakan sebagai "belum selesai", karena masih bisa dikerjakan.
 - Tugas yang selesai sore atau malamnya tetap dihitung. Di layarnya tertulis "Tugas yang kamu selesaikan sampai malam ini tetap dihitung."
-- Kalau ada tugas yang selesai setelah review, hari Senin muncul satu baris hasil akhirnya, misalnya "Minggu lalu: 14 tugas selesai".
+- Kalau ada tugas yang selesai setelah review, hasil akhirnya disebut di halaman pembuka hari Senin: "Minggu lalu kamu menyelesaikan 14 tugas." Kalau halaman pembukanya tidak perlu tampil, hasilnya menjadi satu baris kecil di langkah pertama.
 
 **Supaya tidak dobel:** tanda "sudah direview" disimpan sebagai baris bonus di `xp_events`. ID-nya dibentuk dari akun dan tanggal Senin minggunya, jadi HP dan web yang sama-sama offline tetap menghasilkan satu catatan.
 
@@ -117,6 +124,7 @@ Hal-hal ini belum tertulis di fitur.md, dan sudah disetujui Ryal.
 
 - **Database tidak perlu diubah** untuk tahap ini. Tabel `habits`, `habit_logs`, `xp_events`, dan `daily_logs` sudah ada sejak Fondasi.
 - Perkiraan saat ini tidak perlu paket Flutter baru dan tidak ada layanan berbayar.
+- Aturan game ada di folder `lib/game` dan belum dipakai di layar. Daily Quest dihitung dari riwayat XP, bukan dari daftar tugas. Jadi, menghapus tugas yang sudah selesai tidak mengurangi Daily Quest.
 - Easter egg Tingle (siluet dan balon peta) dikerjakan di tahap 10. Mockup-nya sudah ada di `mockup-hi-fi/easter-egg/`.
 - Petunjuk pertama kali tetap di tahap 10. Catatan untuk tahap itu: aturan kolom `seen_hints` di database belum menerima `swipe_delete`, jadi perlu satu perubahan kecil.
 

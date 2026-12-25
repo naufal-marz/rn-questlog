@@ -1425,4 +1425,18 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get prepBag => 'Pack your bag for Monday';
+
+  @override
+  String reviewOpens(String date) {
+    return 'Review opens on $date';
+  }
+
+  @override
+  String get saveTask => 'Save task';
+
+  @override
+  String get dropUnscheduled => 'Drop here if the day is not decided yet';
+
+  @override
+  String get showDayTasks => 'Show today\'s tasks';
 }

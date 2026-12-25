@@ -187,7 +187,9 @@ class HeaderButton extends StatelessWidget {
 
   /// Kalau diisi, tulisannya hanya menjadi keterangan.
   final IconData? icon;
-  final VoidCallback onPressed;
+
+  /// Kosong berarti belum bisa ditekan.
+  final VoidCallback? onPressed;
   final bool primary;
   final double height;
 

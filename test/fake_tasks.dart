@@ -77,7 +77,7 @@ class FakeTasks implements TaskRepository {
       watching(() => stepsOf(taskId));
 
   @override
-  Future<void> add(
+  Future<String> add(
     String title, {
     DateTime? plannedDate,
     DateTime? plannedWeek,
@@ -104,6 +104,7 @@ class FakeTasks implements TaskRepository {
         'position': tasks.length,
       },
     );
+    return id;
   }
 
   @override

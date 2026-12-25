@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:rn_questlog/app.dart';
@@ -31,10 +32,12 @@ void main() {
   final wednesday = addDays(monday, 2);
   late FakeTasks tasks;
   late DevicePreferences preferences;
+  late DateTime signedUp;
 
   setUp(() {
     tasks = FakeTasks();
     preferences = DevicePreferences();
+    signedUp = DateTime(2020);
   });
 
   Future<void> open(
@@ -52,7 +55,9 @@ void main() {
       ProviderScope(
         key: UniqueKey(),
         overrides: [
-          authRepositoryProvider.overrideWithValue(FakeAuth(isSignedIn: true)),
+          authRepositoryProvider.overrideWithValue(
+            FakeAuth(isSignedIn: true)..signedUpAt = signedUp,
+          ),
           syncServiceProvider.overrideWith((ref) => FakeSync()),
           taskRepositoryProvider.overrideWith((ref) => tasks),
           categoriesProvider.overrideWith((ref) => Stream.value(const [])),
@@ -274,6 +279,107 @@ void main() {
     await open(tester, day: monday);
     expect(isPrimary(tester, 'Rencanakan Minggu'), isTrue);
     expect(isPrimary(tester, 'Review minggu lalu'), isFalse);
+  });
+
+  testWidgets('akun baru: Review redup sampai hari ke-7', (tester) async {
+    signedUp = addDays(wednesday, -2);
+    await open(tester);
+    final review = find.widgetWithText(RelicButton, 'Review');
+    expect(tester.widget<RelicButton>(review).onPressed, isNull);
+    expect(find.textContaining('Review terbuka mulai'), findsOneWidget);
+    expect(isPrimary(tester, 'Rencanakan Minggu'), isTrue);
+
+    signedUp = addDays(wednesday, -7);
+    await open(tester);
+    expect(tester.widget<RelicButton>(review).onPressed, isNotNull);
+    expect(find.textContaining('Review terbuka mulai'), findsNothing);
+  });
+
+  /// Tekan, tahan, lalu seret ke [target].
+  Future<void> holdAndDrag(
+    WidgetTester tester,
+    String task,
+    Finder Function() target,
+  ) async {
+    final finger = await tester.startGesture(
+      tester.getCenter(find.text(task).last),
+    );
+    await tester.pump(const Duration(milliseconds: 600));
+    await finger.moveBy(const Offset(0, -20));
+    // "Belum dijadwalkan" baru muncul setelah penyeretan mulai.
+    await tester.pumpAndSettle();
+    await finger.moveTo(tester.getCenter(target()));
+    await tester.pump();
+    await finger.up();
+    await tester.pumpAndSettle();
+  }
+
+  testWidgets(
+    'di HP, tugas diseret ke hari lain dan dikeluarkan dari harinya',
+    (tester) async {
+      final vibrations = <Object?>[];
+      tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+        SystemChannels.platform,
+        (call) async {
+          if (call.method == 'HapticFeedback.vibrate') vibrations.add(null);
+          return null;
+        },
+      );
+      final id = tasks.seed('Laporan', day: addDays(monday, 4));
+      Object? planned() => tasks.tasks[id]!['planned_date'];
+      await open(tester);
+      await tap(tester, find.text('Laporan'));
+
+      await holdAndDrag(
+        tester,
+        'Laporan',
+        () => find.text('Belum ada tugas').last,
+      );
+      expect(vibrations, hasLength(1));
+      expect(planned(), addDays(monday, 6).toIso8601String());
+
+      // Hari yang sudah lewat tidak menerima tugas.
+      await tap(tester, find.text('Laporan'));
+      await holdAndDrag(
+        tester,
+        'Laporan',
+        () => find.textContaining('${monday.day}').first,
+      );
+      expect(planned(), addDays(monday, 6).toIso8601String());
+
+      await holdAndDrag(
+        tester,
+        'Laporan',
+        () => find.textContaining('Lepaskan di sini'),
+      );
+      expect(planned(), isNull);
+      expect(tasks.tasks[id]!['planned_week'], monday.toIso8601String());
+      // Dari "Belum dijadwalkan" kembali ke satu hari.
+      await holdAndDrag(
+        tester,
+        'Laporan',
+        () => find.text('Belum ada tugas').first,
+      );
+      expect(planned(), isNotNull);
+    },
+  );
+
+  testWidgets('tugas hari ini bisa dibuka di Weekly untuk diseret', (
+    tester,
+  ) async {
+    final id = tasks.seed('Laporan', day: wednesday);
+    await open(tester);
+    await tester.tap(find.byTooltip('Tampilkan tugas hari ini'));
+    await tester.pumpAndSettle();
+    await holdAndDrag(
+      tester,
+      'Laporan',
+      () => find.text('Belum ada tugas').last,
+    );
+    expect(
+      tasks.tasks[id]!['planned_date'],
+      isNot(wednesday.toIso8601String()),
+    );
   });
 
   for (final locale in [const Locale('id'), const Locale('en')]) {

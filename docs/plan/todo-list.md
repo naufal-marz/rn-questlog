@@ -16,7 +16,8 @@ Pengguna bisa mencatat tugas, merencanakan hari dan minggu, serta memecah pekerj
 | Habit, termasuk bagian habit di Hari Ini, Rencanakan Hari Ini, dan Review Minggu | Tahap 9 |
 | Kartu karakter di Hari Ini | Tahap 9 |
 | Karakter, menu Tampilan (tema), Akun dan Sinkronisasi | Tahap 9 (usulan) |
-| Perkenalan aplikasi (dengan animasi), Selamat Datang, petunjuk pertama kali, Tentang Aplikasi, splash screen, ikon aplikasi | Tahap 10 |
+| Perkenalan aplikasi (dengan animasi), Selamat Datang, petunjuk pertama kali, Tentang Aplikasi, splash screen, easter egg Tingle | Tahap 10 |
+| Ikon aplikasi Android dan ikon tab browser | Tahap 9 (dimajukan atas permintaan Ryal) |
 | Halaman home web, dan alamat versi web di aplikasi Android ([daftar-layar.md](../rancangan-aplikasi/daftar-layar.md)) | Tahap 10 (usulan) |
 | Tampilan Masuk dan Daftar disamakan dengan mockup (sekarang masih polos) | Tahap 10 |
 

@@ -2485,6 +2485,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Pack your bag for Monday'**
   String get prepBag;
+
+  /// No description provided for @reviewOpens.
+  ///
+  /// In en, this message translates to:
+  /// **'Review opens on {date}'**
+  String reviewOpens(String date);
+
+  /// No description provided for @saveTask.
+  ///
+  /// In en, this message translates to:
+  /// **'Save task'**
+  String get saveTask;
+
+  /// No description provided for @dropUnscheduled.
+  ///
+  /// In en, this message translates to:
+  /// **'Drop here if the day is not decided yet'**
+  String get dropUnscheduled;
+
+  /// No description provided for @showDayTasks.
+  ///
+  /// In en, this message translates to:
+  /// **'Show today\'s tasks'**
+  String get showDayTasks;
 }
 
 class _AppLocalizationsDelegate

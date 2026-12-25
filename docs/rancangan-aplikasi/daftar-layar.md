@@ -109,6 +109,7 @@ Layar pembuka. Menjawab: "Apa yang harus aku kerjakan sekarang?" Urutan dari ata
   - Menghapus tugas memakai ikon tempat sampah yang hanya muncul saat mouse berada di atas barisnya, karena di komputer tidak ada geser. Pesan "Tugas dihapus" dengan **Urungkan** tetap sama.
   - Header tetap diam saat digulir, karena sudah tipis. Baris level ikut tergulir bersama isinya.
   - Tugas yang sedang dibuka di panel, atau yang baru ditambahkan, diberi bingkai biru.
+- **Sabtu dan Minggu**, di antara baris level dan Fokus ada kartu ajakan biru muda: "Tutup minggu ini, lalu rencanakan minggu depan". Ada tombol X untuk menyembunyikannya. Gambarnya: [HP](../../mockup-hi-fi/section-b/04-12-ajakan-sabtu.png), [web](../../mockup-hi-fi/section-b/w04-12-web-ajakan-sabtu.png). Aturan kapan munculnya ada di [gamifikasi-habit.md](../plan/gamifikasi-habit.md).
 - **Saat kosong:** "Apa satu hal terpenting hari ini?" dengan tombol Rencanakan Hari Ini dan Ambil dari Papan Quest.
 
 ### 5. Rencanakan Hari Ini
@@ -116,6 +117,8 @@ Terbuka sendiri saat aplikasi pertama dibuka tiap hari. Tiga langkah:
 1. **Bereskan kemarin:** tugas yang belum selesai (kerjakan hari ini, pindah hari, atau hapus) dan Ikrar kemarin yang belum diisi. Langkah ini dilewati jika tidak ada sisa.
 2. **Pilih tugas hari ini:** dari rencana minggu ini dan yang tenggatnya dekat. Bisa menambah tugas baru.
 3. **Pilih fokus:** maksimal 3 tugas. Habit hari ini ditampilkan sebagai pengingat.
+
+Hari Senin, selama minggunya belum punya fokus, ada kartu ajakan "Minggu baru, rencanakan dulu?" di atas isi langkah pertama yang terbuka. Kalau masih ada sisa kemarin, letaknya di langkah 1 ([gambar](../../mockup-hi-fi/section-b/05-1-2-ajakan-senin.png)). Kalau tidak ada, di langkah 2 ([gambar](../../mockup-hi-fi/section-b/05-2-2-ajakan-senin-tanpa-sisa.png)).
 
 ### 6. Template Quest
 - Daftar quest siap pakai, dengan dua jenis paket: **Paket Harian** untuk hari ini dan **Paket Persiapan** untuk beberapa hari.
@@ -137,9 +140,9 @@ Menjawab: "Bagaimana mingguku?"
 - Deretan hari dan tanggal Senin sampai Minggu, dengan tanggal hari ini dilingkari. Digeser ke kiri atau kanan untuk pindah minggu; daftar hari di bawahnya ikut berganti.
 - **1-3 fokus minggu ini** beserta kemajuannya.
 - Daftar hari Senin sampai Minggu dengan tugasnya.
-- **Belum dijadwalkan:** tugas yang direncanakan untuk minggu itu, tetapi harinya belum dipilih (revisi Ryal, 25 Desember 2026, belum dikodekan).
-- Tugas bisa ditekan, ditahan, lalu diseret ke hari lain, juga di HP (revisi Ryal, 25 Desember 2026, belum dikodekan).
-- **Akun baru:** Review baru terbuka mulai hari ke-7 (revisi Ryal, 25 Desember 2026, belum dikodekan).
+- **Belum dijadwalkan:** tugas yang direncanakan untuk minggu itu, tetapi harinya belum dipilih (revisi Ryal, 25 Desember 2026, sudah dikodekan).
+- Tugas bisa ditekan, ditahan, lalu diseret ke hari lain, juga di HP (revisi Ryal, 25 Desember 2026, sudah dikodekan).
+- **Akun baru:** Review baru terbuka mulai hari ke-7 (revisi Ryal, 25 Desember 2026, sudah dikodekan).
 - Tombol **Rencanakan Minggu** (9) dan **Review** (10). Yang ditonjolkan menyesuaikan waktu.
 - **Saat kosong:** ajakan Rencanakan Minggu.
 
@@ -299,7 +302,7 @@ Aturan lengkapnya ada di [tema-ui.md](tema-ui.md), bagian Easter egg.
 
 Layarnya sama, hanya susunannya menyesuaikan:
 - Menu bawah pindah ke sisi kiri, dan bisa diperkecil jadi ikon saja.
-- Panel Tambah Cepat di kanan tertutup dengan tombol Esc atau klik di area kosong (klik area kosong: revisi Ryal, 25 Desember 2026, belum dikodekan).
+- Panel Tambah Cepat di kanan tertutup dengan tombol Esc atau klik di area kosong (klik area kosong: revisi Ryal, 25 Desember 2026, sudah dikodekan).
 - Lembar bawah menjadi panel di sisi kanan. Saat panel terbuka, isi di sebelah kirinya menyempit dan tetap bisa dipakai. Saat ditutup, isinya melebar lagi.
 - Panduan langkah (5, 9, 10, 12) memakai layar penuh tanpa menu kiri, dan isinya dibagi dua kolom.
 - Rencanakan Hari Ini (5) dibuka lagi lewat tombol di header Hari Ini, menggantikan ikon daftar di HP.

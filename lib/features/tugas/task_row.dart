@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/device/phone_design.dart';
+import '../../core/device/wide_layout.dart';
 import '../../core/l10n/app_localizations.dart';
 import '../../core/sync/change_timer.dart';
 import '../../core/theme/relic_colors.dart';
@@ -14,6 +15,7 @@ import '../../core/widgets/strike_text.dart';
 import '../../core/widgets/swipe_to_delete.dart';
 import '../kategori/category_repository.dart';
 import 'delete_task.dart';
+import 'highlighted_task.dart';
 import 'subtask.dart';
 import 'subtask_done.dart';
 import 'task.dart';
@@ -57,6 +59,10 @@ class _TaskRowState extends ConsumerState<TaskRow>
   /// Daftar sub-tugasnya sedang terbuka.
   var _open = false;
 
+  /// Di web: mouse di atas barisnya, atau dipilih lewat keyboard.
+  var _hover = false;
+  var _focused = false;
+
   /// Isi terakhir, tetap ditampilkan selama daftarnya melipat.
   var _steps = const <Subtask>[];
 
@@ -82,8 +88,6 @@ class _TaskRowState extends ConsumerState<TaskRow>
     final look = widget.look;
     final focus = look == TaskLook.focus;
     final muted = look == TaskLook.done;
-    // Versi web masih memakai tulisan fokus yang lebih besar.
-    final large = focus && !phoneDesign;
     final day = ref.watch(currentDayProvider);
     final l10n = AppLocalizations.of(context);
     final info = taskInfo(
@@ -93,7 +97,8 @@ class _TaskRowState extends ConsumerState<TaskRow>
       l10n: l10n,
     );
     final late = task.lateSince(day) != null;
-    final hasSteps = phoneDesign && task.subtasksTotal > 0;
+    final hasSteps = task.subtasksTotal > 0;
+    final wide = wideLayout(context);
     if (_open) _steps = ref.watch(subtasksProvider(task.id)).value ?? _steps;
 
     final line = Row(
@@ -113,12 +118,11 @@ class _TaskRowState extends ConsumerState<TaskRow>
             },
           ),
         ),
-        SizedBox(width: large ? 12 : 0),
         Expanded(
           child: InkWell(
             onTap: () => showTaskDetailSheet(context, task.id),
             child: Padding(
-              padding: EdgeInsets.symmetric(vertical: large ? 5 : 6),
+              padding: const EdgeInsets.symmetric(vertical: 6),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -129,7 +133,7 @@ class _TaskRowState extends ConsumerState<TaskRow>
                     maxLines: 3,
                     style: TextStyle(
                       color: c.text,
-                      fontSize: large ? 17.5 : 15.5,
+                      fontSize: 15.5,
                       height: 1.2,
                       fontWeight: muted ? FontWeight.w500 : FontWeight.w700,
                     ),
@@ -139,7 +143,7 @@ class _TaskRowState extends ConsumerState<TaskRow>
                     info,
                     style: TextStyle(
                       color: late ? c.danger : c.textSecondary,
-                      fontSize: large ? 13.5 : 13,
+                      fontSize: 13,
                       height: 1.25,
                     ),
                   ),
@@ -156,13 +160,24 @@ class _TaskRowState extends ConsumerState<TaskRow>
               child: RelicTag(quest),
             ),
           ),
+        // Di komputer tempat sampahnya baru terlihat saat mouse di barisnya.
+        // Di layar sempit (browser HP) tidak ada mouse, jadi selalu ada.
         if (!phoneDesign)
-          _DeleteButton(
-            label: l10n.deleteTask,
-            title: task.title,
-            onPressed: _delete,
-          )
-        else if (hasSteps)
+          Opacity(
+            opacity: !wide || _hover || _focused ? 1 : 0,
+            alwaysIncludeSemantics: true,
+            child: Focus(
+              canRequestFocus: false,
+              skipTraversal: true,
+              onFocusChange: (value) => setState(() => _focused = value),
+              child: _DeleteButton(
+                label: l10n.deleteTask,
+                title: task.title,
+                onPressed: _delete,
+              ),
+            ),
+          ),
+        if (hasSteps)
           _StepsButton(
             open: _open,
             onPressed: () {
@@ -173,40 +188,62 @@ class _TaskRowState extends ConsumerState<TaskRow>
         SizedBox(width: phoneDesign && !hasSteps ? 14 : 6),
       ],
     );
-    if (!phoneDesign) return line;
 
-    return SwipeToDelete(
-      label: l10n.deleteTask,
-      onDelete: _delete,
-      background: muted ? c.mutedPanel : c.panel,
-      leaving: widget.leaving,
-      inset: focus ? 4 : 1.5,
-      child: Column(
-        children: [
-          line,
-          Fold(
-            visible: _open && hasSteps && _steps.isNotEmpty,
-            child: Padding(
-              padding: const EdgeInsets.only(left: 50, right: 14, bottom: 6),
-              child: Column(
-                children: [
-                  for (final step in _steps)
-                    _StepRow(
-                      step,
-                      onChanged: (done) => changeSubtaskDone(
-                        context,
-                        ref,
-                        task: task,
-                        steps: _steps,
-                        step: step,
-                        done: done,
-                      ),
+    final body = Column(
+      children: [
+        line,
+        Fold(
+          visible: _open && hasSteps && _steps.isNotEmpty,
+          child: Padding(
+            padding: const EdgeInsets.only(left: 50, right: 14, bottom: 6),
+            child: Column(
+              children: [
+                for (final step in _steps)
+                  _StepRow(
+                    step,
+                    onChanged: (done) => changeSubtaskDone(
+                      context,
+                      ref,
+                      task: task,
+                      steps: _steps,
+                      step: step,
+                      done: done,
                     ),
-                ],
-              ),
+                  ),
+              ],
             ),
           ),
-        ],
+        ),
+      ],
+    );
+    if (phoneDesign) {
+      return SwipeToDelete(
+        label: l10n.deleteTask,
+        onDelete: _delete,
+        background: muted ? c.mutedPanel : c.panel,
+        leaving: widget.leaving,
+        inset: focus ? 4 : 1.5,
+        child: body,
+      );
+    }
+    return MouseRegion(
+      onEnter: (_) => setState(() => _hover = true),
+      onExit: (_) => setState(() => _hover = false),
+      child: ValueListenableBuilder(
+        valueListenable: highlightedTask,
+        builder: (_, highlighted, child) {
+          final marked = wide && highlighted == task.id;
+          return DecoratedBox(
+            decoration: ShapeDecoration(
+              color: marked || wide && _hover
+                  ? c.glow
+                  : c.glow.withValues(alpha: 0),
+              shape: cutCorners(9, color: marked ? c.accent : null, width: 1.6),
+            ),
+            child: child,
+          );
+        },
+        child: body,
       ),
     );
   }

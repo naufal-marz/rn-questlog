@@ -5,12 +5,14 @@ import 'package:go_router/go_router.dart';
 import '../../core/device/wide_layout.dart';
 import '../../core/l10n/app_localizations.dart';
 import '../../core/sync/change_timer.dart';
+import '../../core/theme/relic_colors.dart';
 import '../../core/time/current_day.dart';
 import '../../core/time/dates.dart';
 import '../../core/widgets/relic_button.dart';
 import '../../core/widgets/relic_header.dart';
 import '../../core/widgets/relic_page.dart';
 import '../../core/widgets/wide_header.dart';
+import '../akun/auth_repository.dart';
 import '../cari/search_button.dart';
 import '../questline/questline_list.dart';
 import '../questline/questline_repository.dart';
@@ -19,7 +21,6 @@ import '../tugas/hari_ini_screen.dart';
 import '../tugas/task.dart';
 import '../tugas/task_repository.dart';
 import 'day_rows.dart';
-import 'unscheduled_chips.dart';
 import 'viewed_week.dart';
 import 'week_board.dart';
 import 'week_focus_panel.dart';
@@ -43,6 +44,8 @@ class MingguScreen extends ConsumerWidget {
     final current = mondayOf(ref.watch(currentDayProvider));
     final review = reviewWeekFor(monday, ref.watch(currentDayProvider));
     void open(String path) => context.push(path);
+    final signedUp = ref.watch(authRepositoryProvider).signedUpAt;
+    final locked = reviewLocked(signedUp, ref.watch(currentDayProvider));
 
     return RelicPage(
       tab: 1,
@@ -68,8 +71,14 @@ class MingguScreen extends ConsumerWidget {
             ),
             if (review != null)
               HeaderButton(
-                label: l10n.reviewWeek,
-                onPressed: () => open('/review-minggu/${toIsoDate(review)}'),
+                label: locked
+                    ? l10n.reviewOpens(
+                        shortDate(reviewOpensOn(signedUp)!, l10n.localeName),
+                      )
+                    : l10n.reviewWeek,
+                onPressed: locked
+                    ? null
+                    : () => open('/review-minggu/${toIsoDate(review)}'),
               ),
             if (!monday.isBefore(current))
               HeaderButton(
@@ -176,10 +185,6 @@ class _Week extends ConsumerWidget {
         else ...[
           _Buttons(monday: monday, today: today),
           DayRows(plan: plan, today: today),
-          if (plan.unscheduled.isNotEmpty) ...[
-            const SizedBox(height: 20),
-            UnscheduledChips(plan.unscheduled),
-          ],
         ],
       ],
     );
@@ -187,46 +192,71 @@ class _Week extends ConsumerWidget {
 }
 
 /// Rencanakan Minggu dan Review. Yang ditonjolkan menyesuaikan waktu: mulai
-/// Sabtu, Review yang ditonjolkan.
-class _Buttons extends StatelessWidget {
+/// Sabtu, Review yang ditonjolkan. Akun yang belum seminggu melihat Review
+/// redup, dengan tanggal mulai bisa dipakai.
+class _Buttons extends ConsumerWidget {
   const _Buttons({required this.monday, required this.today});
 
   final DateTime monday;
   final DateTime today;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final canPlan = !monday.isBefore(mondayOf(today));
     final review = reviewWeekFor(monday, today);
     if (!canPlan && review == null) return const SizedBox.shrink();
-    final reviewFirst = !canPlan || today.weekday >= DateTime.saturday;
+    final signedUp = ref.watch(authRepositoryProvider).signedUpAt;
+    final locked = reviewLocked(signedUp, today);
+    final reviewFirst =
+        !locked && (!canPlan || today.weekday >= DateTime.saturday);
 
     return Padding(
       padding: const EdgeInsets.only(left: 5, right: 5, bottom: 16),
-      child: Row(
+      child: Column(
         children: [
-          if (canPlan)
-            Expanded(
-              flex: 3,
-              child: RelicButton(
-                label: l10n.planWeek,
-                primary: review == null || !reviewFirst,
-                onPressed: () =>
-                    context.push('/rencana-minggu/${toIsoDate(monday)}'),
-              ),
-            ),
-          if (canPlan && review != null) const SizedBox(width: 4),
-          if (review != null)
-            Expanded(
-              flex: 2,
-              child: RelicButton(
-                label: canPlan && review != monday
-                    ? l10n.reviewLastWeek
-                    : l10n.review,
-                primary: reviewFirst,
-                onPressed: () =>
-                    context.push('/review-minggu/${toIsoDate(review)}'),
+          Row(
+            children: [
+              if (canPlan)
+                Expanded(
+                  flex: 3,
+                  child: RelicButton(
+                    label: l10n.planWeek,
+                    primary: review == null || !reviewFirst,
+                    onPressed: () =>
+                        context.push('/rencana-minggu/${toIsoDate(monday)}'),
+                  ),
+                ),
+              if (canPlan && review != null) const SizedBox(width: 4),
+              if (review != null)
+                Expanded(
+                  flex: 2,
+                  child: RelicButton(
+                    label: canPlan && review != monday
+                        ? l10n.reviewLastWeek
+                        : l10n.review,
+                    primary: reviewFirst,
+                    onPressed: locked
+                        ? null
+                        : () => context.push(
+                            '/review-minggu/${toIsoDate(review)}',
+                          ),
+                  ),
+                ),
+            ],
+          ),
+          if (review != null && locked)
+            Padding(
+              padding: const EdgeInsets.only(top: 4),
+              child: Text(
+                l10n.reviewOpens(
+                  shortDate(reviewOpensOn(signedUp)!, l10n.localeName),
+                ),
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  color: context.relic.textSecondary,
+                  fontSize: 13,
+                ),
               ),
             ),
         ],

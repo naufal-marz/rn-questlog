@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'core/l10n/app_localizations.dart';
 import 'core/navigation/router.dart';
 import 'core/theme/app_theme.dart';
+import 'core/widgets/relic_sheet.dart';
 
 class QuestLogApp extends ConsumerWidget {
   const QuestLogApp({super.key});
@@ -35,7 +36,7 @@ class QuestLogApp extends ConsumerWidget {
         value: Theme.of(context).brightness == Brightness.dark
             ? SystemUiOverlayStyle.light
             : SystemUiOverlayStyle.dark,
-        child: child!,
+        child: SidePanelDismisser(child: child!),
       ),
       routerConfig: ref.watch(routerProvider),
     );

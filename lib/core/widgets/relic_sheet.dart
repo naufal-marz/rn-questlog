@@ -69,6 +69,29 @@ void closeSidePanel() {
   navigator.removeRoute(panel);
 }
 
+/// Klik di area kosong halaman menutup panel kanan, sama seperti Esc. Pilihan
+/// atau popup di atas panel menutup dirinya sendiri dulu.
+void closeSidePanelFromOutside() {
+  final panel = _sidePanel;
+  if (panel != null && panel.isCurrent) panel.navigator!.pop();
+}
+
+/// Membungkus seluruh aplikasi. Yang bisa ditekan di dalamnya lebih dulu
+/// menangkap kliknya, jadi yang sampai ke sini hanya klik di area kosong.
+class SidePanelDismisser extends StatelessWidget {
+  const SidePanelDismisser({super.key, required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => GestureDetector(
+    behavior: HitTestBehavior.translucent,
+    excludeFromSemantics: true,
+    onTap: closeSidePanelFromOutside,
+    child: child,
+  );
+}
+
 Future<T?> _openSidePanel<T>(BuildContext context, Widget child) {
   closeSidePanel();
   final navigator = Navigator.of(context, rootNavigator: true);
@@ -158,7 +181,12 @@ class _SidePanelRoute<T> extends ModalRoute<T> {
           26,
           22,
         ),
-        child: SizedBox(width: sidePanelWidth - 32, child: child),
+        // Area kosong di dalam panel tidak menutupnya.
+        child: GestureDetector(
+          excludeFromSemantics: true,
+          onTap: () {},
+          child: SizedBox(width: sidePanelWidth - 32, child: child),
+        ),
       ),
     );
   }

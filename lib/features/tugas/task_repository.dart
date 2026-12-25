@@ -59,7 +59,8 @@ class TaskRepository {
       )
       .map((rows) => [for (final row in rows) Subtask.fromRow(row)]);
 
-  Future<void> add(
+  /// Hasilnya ID tugas barunya.
+  Future<String> add(
     String title, {
     DateTime? plannedDate,
     DateTime? plannedWeek,
@@ -69,27 +70,32 @@ class TaskRepository {
     Difficulty difficulty = Difficulty.easy,
     String? questlineId,
     String? sectionId,
-  }) => _db.execute(
-    'INSERT INTO tasks (id, user_id, title, planned_date, planned_week, '
-    'due_date, category_id, priority, difficulty, questline_id, section_id, '
-    'position, reschedule_count, created_at) '
-    'VALUES (uuid(), ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, $_nextPosition, 0, ?)',
-    [
-      _userId,
-      title.trim(),
-      _date(plannedDate),
-      // Minggu hanya dipakai kalau harinya belum dipilih.
-      plannedDate == null ? _date(plannedWeek) : null,
-      _date(dueDate),
-      categoryId,
-      priority?.name,
-      difficulty.name,
-      questlineId,
-      questlineId == null ? null : sectionId,
-      questlineId,
-      _now(),
-    ],
-  );
+  }) async {
+    final id = uuid.v4();
+    await _db.execute(
+      'INSERT INTO tasks (id, user_id, title, planned_date, planned_week, '
+      'due_date, category_id, priority, difficulty, questline_id, section_id, '
+      'position, reschedule_count, created_at) '
+      'VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, $_nextPosition, 0, ?)',
+      [
+        id,
+        _userId,
+        title.trim(),
+        _date(plannedDate),
+        // Minggu hanya dipakai kalau harinya belum dipilih.
+        plannedDate == null ? _date(plannedWeek) : null,
+        _date(dueDate),
+        categoryId,
+        priority?.name,
+        difficulty.name,
+        questlineId,
+        questlineId == null ? null : sectionId,
+        questlineId,
+        _now(),
+      ],
+    );
+    return id;
+  }
 
   /// Semuanya tersimpan, atau tidak sama sekali. Urutannya sesuai [tasks].
   Future<void> addAll(List<NewTask> tasks) => _db.writeTransaction((tx) async {

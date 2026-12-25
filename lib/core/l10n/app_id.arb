@@ -815,5 +815,10 @@
   "prepLaundry": "Cuci baju seminggu",
   "prepRoom": "Bersihkan kamar",
   "prepShopping": "Belanja kebutuhan minggu depan",
-  "prepBag": "Siapkan tas untuk Senin"
+  "prepBag": "Siapkan tas untuk Senin",
+  "reviewOpens": "Review terbuka mulai {date}",
+  "@reviewOpens": {"placeholders": {"date": {"type": "String"}}},
+  "saveTask": "Simpan tugas",
+  "dropUnscheduled": "Lepaskan di sini kalau harinya belum dipilih",
+  "showDayTasks": "Tampilkan tugas hari ini"
 }

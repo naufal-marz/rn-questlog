@@ -13,7 +13,7 @@ Gambaran besar dari awal sampai pengumpulan. Tiap tahap dirinci dan didiskusikan
 | 7. Fondasi | Proyek Flutter, login, uji sinkronisasi offline di Android dan web | Login dan sinkronisasi jalan | 30 Des |
 | 8. To-do list | Fitur tugas lengkap | To-do list bisa dipakai | 31 Des - 1 Jan |
 | 9. Gamifikasi dan habit tracker | Versi dasar ([rincian](gamifikasi-habit.md)) | XP/level dan streak jalan | 2-3 Jan |
-| 10. Uji dan perbaikan | Android, web, kondisi offline | Daftar bug penting selesai | 4 Jan |
+| 10. Uji dan perbaikan | Android, web, kondisi offline, serta easter egg Tingle | Daftar bug penting selesai | 4 Jan |
 | 11. Rilis dan pengumpulan | Web ke Firebase Hosting, APK, dokumen tugas | Terkumpul | 5 Jan (6 Jan cadangan) |
 
 ## Catatan

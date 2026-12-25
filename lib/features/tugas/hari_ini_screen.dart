@@ -244,8 +244,8 @@ class _Gap extends StatelessWidget {
       SliverToBoxAdapter(child: SizedBox(height: height));
 }
 
-/// Judul bagian dan tugas-tugasnya. Di HP, judulnya bisa diketuk untuk
-/// menciutkan isinya, dan pilihannya diingat di perangkat ini.
+/// Judul bagian dan tugas-tugasnya. Judulnya bisa diketuk untuk menciutkan
+/// isinya, dan pilihannya diingat di perangkat ini.
 class _Section extends ConsumerWidget {
   const _Section({
     required this.name,
@@ -262,15 +262,12 @@ class _Section extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final collapsed =
-        phoneDesign && ref.watch(collapsedSectionsProvider).contains(name);
+    final collapsed = ref.watch(collapsedSectionsProvider).contains(name);
     final heading = Padding(
-      padding: phoneDesign
-          ? const EdgeInsets.symmetric(horizontal: 16)
-          : const EdgeInsets.fromLTRB(16, 4, 16, 2),
+      padding: const EdgeInsets.symmetric(horizontal: 16),
       child: ConstrainedBox(
-        constraints: BoxConstraints(minHeight: phoneDesign ? 30 : 0),
-        // Di HP judulnya dekat dengan tugas pertamanya, dan ruang di atasnya
+        constraints: const BoxConstraints(minHeight: 30),
+        // Judulnya dekat dengan tugas pertamanya, dan ruang di atasnya
         // ikut bisa diketuk.
         child: Align(
           alignment: Alignment.bottomCenter,
@@ -280,7 +277,7 @@ class _Section extends ConsumerWidget {
             // Angkanya tidak sempat menjadi 0 selagi melipat.
             info: '${max(1, rows.staying)}',
             danger: danger,
-            collapsed: phoneDesign ? collapsed : null,
+            collapsed: collapsed,
           ),
         ),
       ),
@@ -290,18 +287,15 @@ class _Section extends ConsumerWidget {
         SliverToBoxAdapter(
           child: Fold(
             visible: rows.staying > 0,
-            child: phoneDesign
-                ? Semantics(
-                    button: true,
-                    expanded: !collapsed,
-                    child: InkWell(
-                      onTap: () => ref
-                          .read(collapsedSectionsProvider.notifier)
-                          .toggle(name),
-                      child: heading,
-                    ),
-                  )
-                : heading,
+            child: Semantics(
+              button: true,
+              expanded: !collapsed,
+              child: InkWell(
+                onTap: () =>
+                    ref.read(collapsedSectionsProvider.notifier).toggle(name),
+                child: heading,
+              ),
+            ),
           ),
         ),
         SliverReveal(open: !collapsed, sliver: _TaskList(rows)),
@@ -394,21 +388,16 @@ class _DoneSectionState extends State<_DoneSection> {
         ),
         SliverReveal(
           open: _open && count > 0,
-          sliver: phoneDesign
-              ? DecoratedSliver(
-                  decoration: ShapeDecoration(
-                    color: c.mutedPanel,
-                    shape: cutCorners(9, color: c.mutedLine, width: 1.2),
-                  ),
-                  sliver: SliverPadding(
-                    padding: const EdgeInsets.symmetric(vertical: 3),
-                    sliver: _TaskList(widget.rows, look: TaskLook.done),
-                  ),
-                )
-              : RelicPanelSliver(
-                  padding: const EdgeInsets.only(top: 8, bottom: 12),
-                  sliver: _TaskList(widget.rows),
-                ),
+          sliver: DecoratedSliver(
+            decoration: ShapeDecoration(
+              color: c.mutedPanel,
+              shape: cutCorners(9, color: c.mutedLine, width: 1.2),
+            ),
+            sliver: SliverPadding(
+              padding: const EdgeInsets.symmetric(vertical: 3),
+              sliver: _TaskList(widget.rows, look: TaskLook.done),
+            ),
+          ),
         ),
       ],
     );

@@ -815,5 +815,10 @@
   "prepLaundry": "Do the week's laundry",
   "prepRoom": "Clean your room",
   "prepShopping": "Shop for next week",
-  "prepBag": "Pack your bag for Monday"
+  "prepBag": "Pack your bag for Monday",
+  "reviewOpens": "Review opens on {date}",
+  "@reviewOpens": {"placeholders": {"date": {"type": "String"}}},
+  "saveTask": "Save task",
+  "dropUnscheduled": "Drop here if the day is not decided yet",
+  "showDayTasks": "Show today's tasks"
 }

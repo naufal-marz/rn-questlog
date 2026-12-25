@@ -1345,4 +1345,18 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get prepBag => 'Siapkan tas untuk Senin';
+
+  @override
+  String reviewOpens(String date) {
+    return 'Review terbuka mulai $date';
+  }
+
+  @override
+  String get saveTask => 'Simpan tugas';
+
+  @override
+  String get dropUnscheduled => 'Lepaskan di sini kalau harinya belum dipilih';
+
+  @override
+  String get showDayTasks => 'Tampilkan tugas hari ini';
 }

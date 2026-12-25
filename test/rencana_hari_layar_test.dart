@@ -274,6 +274,19 @@ void main() {
     final saturday = addDays(monday, 5);
     final close = find.text('Tutup minggu ini, lalu rencanakan minggu depan');
     final newWeek = find.text('Minggu baru, rencanakan dulu?');
+    // Akunnya sudah lebih dari seminggu, jadi Review terbuka.
+    // Rencanakan Hari Ini dianggap sudah tampil, supaya tidak terbuka sendiri.
+    setUp(() {
+      auth.signedUpAt = DateTime(2020);
+      log.shown = true;
+    });
+
+    testWidgets('akun yang belum seminggu tidak diajak review', (tester) async {
+      tasks.seed('Sisa', day: addDays(monday, -2));
+      auth.signedUpAt = addDays(today(), -2);
+      await open(tester, day: saturday);
+      expect(close, findsNothing);
+    });
 
     testWidgets('akhir pekan: menutup minggu, lalu merencanakan', (
       tester,

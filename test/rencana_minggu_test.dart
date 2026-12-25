@@ -66,24 +66,32 @@ void main() {
     });
   });
 
-  test('belum dijadwalkan: minggu itu dulu, lalu yang tanpa rencana', () {
-    final tasks = [
-      task('bebas'),
-      task('minggu ini', week: monday),
-      task('minggu lalu', week: DateTime(2026, 12, 14)),
-      task('minggu depan', week: nextWeek),
-      task('punya hari', day: 3),
-      task('selesai', week: monday, done: today),
-    ];
-    expect(ids(WeekPlan.of(tasks, monday, today).unscheduled), [
-      'minggu ini',
-      'minggu lalu',
-      'bebas',
-    ]);
-    expect(ids(WeekPlan.of(tasks, nextWeek, today).unscheduled), [
-      'minggu depan',
-      'bebas',
-    ]);
+  test(
+    'belum dijadwalkan hanya berisi tugas minggu itu yang belum punya hari',
+    () {
+      final tasks = [
+        task('bebas'),
+        task('minggu ini', week: monday),
+        task('minggu lalu', week: DateTime(2026, 12, 14)),
+        task('minggu depan', week: nextWeek),
+        task('punya hari', day: 3),
+        task('selesai', week: monday, done: today),
+      ];
+      expect(ids(WeekPlan.of(tasks, monday, today).unscheduled), [
+        'minggu ini',
+      ]);
+      expect(ids(WeekPlan.of(tasks, nextWeek, today).unscheduled), [
+        'minggu depan',
+      ]);
+    },
+  );
+
+  test('review baru terbuka di hari ke-7 setelah daftar', () {
+    final signedUp = DateTime(2027, 1, 1, 23, 50);
+    expect(reviewOpensOn(signedUp), DateTime(2027, 1, 8));
+    expect(reviewLocked(signedUp, DateTime(2027, 1, 7)), isTrue);
+    expect(reviewLocked(signedUp, DateTime(2027, 1, 8)), isFalse);
+    expect(reviewLocked(null, today), isFalse);
   });
 
   test('sisa minggu lalu, dan yang tertunda di akhir minggu', () {

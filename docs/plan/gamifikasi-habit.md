@@ -1,6 +1,6 @@
 # Rencana Tahap 9: Gamifikasi dan Habit Tracker
 
-Status: **usulan, menunggu persetujuan Ryal** (25 Desember 2026). Belum ada kode.
+Status: **disetujui Ryal, 25 Desember 2026**, termasuk aturan tambahan. Langkah 9.0 dan 9.1 dikerjakan sekaligus.
 
 Aturan gamenya sudah disetujui dan ada di [fitur.md](../rancangan-aplikasi/fitur.md). Susunan layarnya ada di [daftar-layar.md](../rancangan-aplikasi/daftar-layar.md), gambarnya di `mockup-hi-fi/`. Dokumen ini hanya menjelaskan urutan pengerjaannya.
 
@@ -8,7 +8,7 @@ Aturan gamenya sudah disetujui dan ada di [fitur.md](../rancangan-aplikasi/fitur
 
 Menyelesaikan tugas memberi XP dan level naik. Daily Quest dan Api semangat jalan. Habit bisa dibuat dan dicatat. Tab Karakter lengkap. Semuanya jalan di Android dan web, termasuk saat offline.
 
-## Empat revisi dari tahap sebelumnya
+## Revisi dan tambahan dari Ryal
 
 Permintaan Ryal, 25 Desember 2026. Dikerjakan paling dulu (langkah 9.0).
 
@@ -50,6 +50,21 @@ Permintaan Ryal, 25 Desember 2026. Dikerjakan paling dulu (langkah 9.0).
 - Daftar hari yang tertutup bisa langsung menerima tugas. Layar ikut bergulir saat tugas dibawa ke tepi atas atau bawah.
 - Hari yang sudah lewat dan tugas yang sudah selesai tidak bisa dipakai, sama seperti di web.
 - Cara lama (ketuk tugas, lalu pilih hari di Detail Tugas) tetap bisa.
+- **HP bergetar ringan sekali** saat tugas terangkat dan siap diseret.
+
+### R5. Getar saat geser untuk hapus
+
+- **Sekarang:** getarnya sudah ada di kode (sekali, saat kartu mentok), tetapi Ryal belum merasakannya. Belum diuji ulang di HP asli.
+- Ryal memastikan getaran sentuh di HP-nya menyala, jadi kemungkinan besar jenis getarnya terlalu halus untuk HP itu (belum dibuktikan).
+- **Perbaikan:** ganti ke getar yang lebih kuat (jenis "tekan lama" bawaan Android), dipakai juga untuk R4. Tidak perlu paket tambahan. Lolos jika Ryal merasakannya di HP asli.
+
+### R6. Ikon aplikasi Android dan ikon tab browser
+
+- **Sekarang:** keduanya masih ikon bawaan Flutter.
+- **Menjadi:** memakai ikon yang sudah dibuat di `mockup-hi-fi/ikon-aplikasi/` ([logo.md](../rancangan-aplikasi/logo.md)).
+- Android: ikon adaptif (depan, belakang, dan monokrom) untuk berbagai bentuk ikon HP.
+- Web: ikon tab browser, ikon saat dipasang di layar utama, dan ikon Apple.
+- Animasi splash screen tetap di tahap 10.
 
 ## Langkah kerja
 
@@ -57,7 +72,7 @@ Satu langkah demi satu langkah. Tiap langkah dicoba dulu sebelum lanjut.
 
 | Langkah | Isi | Selesai jika | Target |
 | --- | --- | --- | --- |
-| 9.0 Revisi | R1 sampai R4 | Keempatnya lolos dicoba di HP dan web | 26 Des |
+| 9.0 Revisi | R1 sampai R6 | Semuanya lolos dicoba di HP dan web | 26 Des |
 | 9.1 Desain web yang tertunda | Kode desain web baru untuk Hari Ini, Tambah Cepat, dan Detail Tugas (mockup sudah disetujui) | Sama dengan mockup web | 26 Des |
 | 9.2 Aturan game | Hitungan XP, level, Daily Quest, dan Api semangat, terpisah dari tampilan (`lib/game`) | Tiap aturan punya tes otomatis | 27 Des |
 | 9.3 XP di layar | XP saat tugas dicentang, baris level di Hari Ini, popup Naik Level (23), XP dan bonus di Review Minggu | XP bertambah dan bisa ditarik kembali, juga saat offline | 28 Des |
@@ -70,9 +85,9 @@ Target ini lebih awal dari [grandplan.md](grandplan.md) (2-3 Januari), supaya ad
 
 **Kalau tertinggal**, yang dikurangi berurutan: Detail Habit (16), Akun dan Sinkronisasi dibuat sederhana, lalu tata letak web untuk layar lebar.
 
-## Aturan tambahan yang diusulkan
+## Aturan tambahan (disetujui)
 
-Hal-hal ini belum tertulis di fitur.md. Mohon dicek.
+Hal-hal ini belum tertulis di fitur.md, dan sudah disetujui Ryal.
 
 1. Tugas yang sudah selesai sebelum tahap 9 tidak mendapat XP susulan.
 2. Centang dibatalkan: XP tugas ditarik. Kalau tugas selesai hari itu jadi kurang dari 3, bonus Daily Quest ikut ditarik.
@@ -85,6 +100,7 @@ Hal-hal ini belum tertulis di fitur.md. Mohon dicek.
 
 - **Database tidak perlu diubah** untuk tahap ini. Tabel `habits`, `habit_logs`, `xp_events`, dan `daily_logs` sudah ada sejak Fondasi.
 - Perkiraan saat ini tidak perlu paket Flutter baru dan tidak ada layanan berbayar.
+- Easter egg Tingle (siluet dan balon peta) dikerjakan di tahap 10. Mockup-nya sudah ada di `mockup-hi-fi/easter-egg/`.
 - Petunjuk pertama kali tetap di tahap 10. Catatan untuk tahap itu: aturan kolom `seen_hints` di database belum menerima `swipe_delete`, jadi perlu satu perubahan kecil.
 
 ## Cara menguji tiap langkah

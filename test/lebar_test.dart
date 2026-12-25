@@ -1,8 +1,11 @@
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:rn_questlog/app.dart';
+import 'package:rn_questlog/core/widgets/relic_button.dart';
+import 'package:rn_questlog/features/tugas/highlighted_task.dart';
 import 'package:rn_questlog/core/device/device_preferences.dart';
 import 'package:rn_questlog/core/device/phone_design.dart';
 import 'package:rn_questlog/core/navigation/side_menu.dart';
@@ -140,6 +143,72 @@ void main() {
     expect(find.text('Cuci motor'), findsNWidgets(2));
     await tap(tester, find.text('Simpan'));
     expect(find.text('Detail tugas'), findsNothing);
+  });
+
+  testWidgets('klik area kosong menutup panel, klik di dalamnya tidak', (
+    tester,
+  ) async {
+    tasks.seed('Laporan', day: wednesday);
+    await open(tester);
+    Future<void> clickAt(Offset at) async {
+      await tester.tapAt(at, kind: PointerDeviceKind.mouse);
+      await tester.pumpAndSettle();
+    }
+
+    // Kiri bawah daftar: tidak ada apa-apa di sana.
+    const empty = Offset(500, 770);
+    for (final (opener, title) in [
+      ('Tambah tugas', 'Simpan tugas'),
+      ('Laporan', 'Detail tugas'),
+    ]) {
+      await tap(tester, find.text(opener).first);
+      expect(find.text(title), findsOneWidget);
+      // Ukiran di pojok panel, bukan tombol.
+      await clickAt(const Offset(1280 - 300, 180));
+      expect(find.text(title), findsOneWidget);
+      await clickAt(empty);
+      expect(find.text(title), findsNothing);
+    }
+  });
+
+  testWidgets('tugas yang ditambahkan di panel disorot sampai panel ditutup', (
+    tester,
+  ) async {
+    await open(tester);
+    await tap(tester, find.text('Tambah tugas').first);
+    final button = find.widgetWithText(RelicButton, 'Simpan tugas');
+    expect(tester.widget<RelicButton>(button).onPressed, isNull);
+    await tester.enterText(find.byType(TextField).last, 'Beli token');
+    await tester.pump();
+    await tap(tester, button);
+    final added = tasks.all.singleWhere((task) => task.title == 'Beli token');
+    expect(highlightedTask.value, added.id);
+    await tap(tester, find.byTooltip('Tutup'));
+    expect(highlightedTask.value, isNull);
+  });
+
+  testWidgets('tempat sampah baru terlihat saat mouse di barisnya', (
+    tester,
+  ) async {
+    tasks.seed('Laporan', day: wednesday);
+    await open(tester);
+    double shown() => tester
+        .widget<Opacity>(
+          find
+              .ancestor(
+                of: find.byTooltip('Hapus tugas'),
+                matching: find.byType(Opacity),
+              )
+              .first,
+        )
+        .opacity;
+    expect(shown(), 0);
+    final mouse = await tester.createGesture(kind: PointerDeviceKind.mouse);
+    await mouse.addPointer(location: Offset.zero);
+    addTearDown(mouse.removePointer);
+    await mouse.moveTo(tester.getCenter(find.text('Laporan')));
+    await tester.pumpAndSettle();
+    expect(shown(), 1);
   });
 
   testWidgets(

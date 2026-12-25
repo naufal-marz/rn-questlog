@@ -10,6 +10,7 @@ import '../../core/time/dates.dart';
 import '../../core/widgets/fold.dart';
 import '../../core/widgets/relic_badge.dart';
 import '../../core/widgets/relic_shapes.dart';
+import '../akun/auth_repository.dart';
 import '../minggu/week_plan.dart';
 import '../questline/questline_repository.dart';
 import '../tugas/task_repository.dart';
@@ -39,6 +40,7 @@ class _WeekendInviteState extends ConsumerState<WeekendInvite> {
     final visible =
         tasks != null &&
         today.weekday >= DateTime.saturday &&
+        !reviewLocked(ref.watch(authRepositoryProvider).signedUpAt, today) &&
         !preferences.read(_key).contains(toIsoDate(monday)) &&
         !hasWeekFocus(tasks, quests, addDays(monday, 7));
 
@@ -87,7 +89,9 @@ class PlanWeekInvite extends ConsumerWidget {
     }
     // Kalau minggu lalu masih menyisakan tugas, ditutup dulu lewat Review,
     // yang langsung menuju rencana minggu ini.
-    final review = leftoversBefore(tasks, monday).isNotEmpty;
+    final review =
+        leftoversBefore(tasks, monday).isNotEmpty &&
+        !reviewLocked(ref.watch(authRepositoryProvider).signedUpAt, today);
     return Padding(
       padding: const EdgeInsets.only(bottom: 14),
       child: InviteCard(

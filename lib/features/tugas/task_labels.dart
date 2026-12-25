@@ -2,7 +2,6 @@ import 'dart:ui';
 
 import 'package:intl/intl.dart';
 
-import '../../core/device/phone_design.dart';
 import '../../core/l10n/app_localizations.dart';
 import '../../core/theme/relic_colors.dart';
 import '../../core/time/dates.dart';
@@ -20,8 +19,8 @@ extension PriorityLabel on Priority {
 extension PriorityRing on Task {
   /// Warna garis kotak centangnya. Kosong berarti emas seperti biasa.
   Color? ring(RelicColors c) => switch (priority) {
-    Priority.high when phoneDesign => c.priorityHigh,
-    Priority.medium when phoneDesign => c.priorityMedium,
+    Priority.high => c.priorityHigh,
+    Priority.medium => c.priorityMedium,
     _ => null,
   };
 }

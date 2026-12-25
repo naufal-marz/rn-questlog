@@ -1,6 +1,6 @@
 # Rencana Tahap 8: To-Do List
 
-Status: **langkah 8.1 sampai 8.4 selesai. Langkah 8.5 sampai 8.8 sudah dibuat dan diuji di emulator dan Chrome, menunggu Ryal mencoba dan commit.** Sisanya: uji akhir di HP asli dan rilis ke staging, bersama Ryal. Susunan langkah disetujui Ryal, 24 Desember 2026. Branch kerja: `build-todo-list`.
+Status: **selesai, 25 Desember 2026. Semua langkah 8.1 sampai 8.8 sudah dirilis ke staging dan lolos uji Ryal di HP asli dan Chrome.** Yang menyusul: kode desain web baru untuk Hari Ini, Tambah Cepat, dan Detail Tugas. Susunan langkah disetujui Ryal, 24 Desember 2026. Branch kerja: `build-todo-list`.
 
 Target di [grandplan.md](grandplan.md): selesai 1 Januari 2027. Fondasi sudah selesai, jadi tahap ini bisa dimulai lebih awal.
 

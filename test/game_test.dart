@@ -179,4 +179,28 @@ void main() {
       expect(questStreak(events, newYear), 40);
     });
   });
+
+  test('bonus yang belum tercatat, dari dua perangkat offline', () {
+    final yesterday = addDays(today, -1);
+    final events = [
+      for (final id in ['a', 'b', 'c']) task(id, day: yesterday),
+      task('d'),
+      task('e'),
+    ];
+    expect([for (final e in missingQuests(events)) e.day], [yesterday]);
+    expect(missingQuests([...events, quest(yesterday)]), isEmpty);
+  });
+
+  test('ringkasan seminggu, tanpa bonus review', () {
+    final monday = mondayOf(today);
+    final events = [
+      task('a', xp: 25, day: monday),
+      task('b', xp: 50, day: addDays(monday, 6)),
+      quest(addDays(monday, 6)),
+      XpEvent(source: XpSource.weeklyReview, day: monday, amount: 50),
+      task('c', day: addDays(monday, 7)),
+      task('d', day: addDays(monday, -1)),
+    ];
+    expect(weekXp(events, monday), (xp: 105, quests: 1));
+  });
 }

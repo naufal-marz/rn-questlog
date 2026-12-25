@@ -1982,6 +1982,54 @@ abstract class AppLocalizations {
   /// **'today'**
   String get todayShort;
 
+  /// No description provided for @xpCapReached.
+  ///
+  /// In en, this message translates to:
+  /// **'today\'s XP limit reached'**
+  String get xpCapReached;
+
+  /// No description provided for @streakDays.
+  ///
+  /// In en, this message translates to:
+  /// **'day streak'**
+  String get streakDays;
+
+  /// No description provided for @dailyQuest.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily Quest'**
+  String get dailyQuest;
+
+  /// No description provided for @levelWord.
+  ///
+  /// In en, this message translates to:
+  /// **'Level'**
+  String get levelWord;
+
+  /// No description provided for @levelUpTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Level up!'**
+  String get levelUpTitle;
+
+  /// No description provided for @levelUpBodyPlain.
+  ///
+  /// In en, this message translates to:
+  /// **'Your hard work paid off.'**
+  String get levelUpBodyPlain;
+
+  /// No description provided for @levelUpBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your hard work paid off, {name}.'**
+  String levelUpBody(String name);
+
+  /// No description provided for @xpEarnedLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'XP earned'**
+  String get xpEarnedLabel;
+
   /// No description provided for @hideInvite.
   ///
   /// In en, this message translates to:

@@ -23,7 +23,7 @@ void main() {
     db = PowerSyncDatabase(schema: appSchema, path: '${folder.path}/tes.db');
     await db.initialize();
     questlines = QuestlineRepository(db, 'akun-tes');
-    tasks = TaskRepository(db, 'akun-tes');
+    tasks = TaskRepository(db, '3f0c8a52-6d1b-4b7e-9a57-0f4f4f1f2a11');
   });
 
   tearDown(() async {

@@ -5,15 +5,6 @@ import '../tugas/task.dart';
 
 typedef PackText = String Function(AppLocalizations l10n);
 
-extension QuestXp on Difficulty {
-  /// Lihat docs/rancangan-aplikasi/fitur.md, bagian XP.
-  int get xp => switch (this) {
-    Difficulty.easy => 10,
-    Difficulty.medium => 25,
-    Difficulty.hard => 50,
-  };
-}
-
 /// Satu tugas siap ambil.
 class PackQuest {
   const PackQuest(

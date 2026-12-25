@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 
+import '../core/time/dates.dart';
 import '../features/kategori/category.dart';
 import '../features/tugas/task.dart';
 
@@ -9,6 +10,15 @@ const weeklyReviewXp = 50;
 
 /// Batas XP dari tugas dan habit dalam sehari. Bonus tidak ikut dibatasi.
 const dailyXpCap = 200;
+
+extension DifficultyXp on Difficulty {
+  /// XP tugasnya, tanpa bonus class.
+  int get xp => switch (this) {
+    Difficulty.easy => 10,
+    Difficulty.medium => 25,
+    Difficulty.hard => 50,
+  };
+}
 
 /// Asal XP. [key] adalah nama yang disimpan di database.
 enum XpSource {
@@ -24,6 +34,9 @@ enum XpSource {
 
   /// Ikut dihitung ke [dailyXpCap].
   final bool capped;
+
+  static XpSource? of(Object? key) =>
+      values.where((source) => source.key == key).firstOrNull;
 }
 
 /// Satu baris riwayat XP. Besarnya ditentukan saat didapat dan tidak berubah
@@ -56,11 +69,7 @@ int taskXp(
   QuestClass? categoryClass,
   QuestClass? playerClass,
 }) {
-  final base = switch (difficulty) {
-    Difficulty.easy => 10,
-    Difficulty.medium => 25,
-    Difficulty.hard => 50,
-  };
+  final base = difficulty.xp;
   final matches = playerClass != null && playerClass == categoryClass;
   return matches ? base + base ~/ 5 : base;
 }
@@ -71,4 +80,17 @@ int withinDailyCap(int xp, Iterable<XpEvent> events, DateTime day) {
     events.where((event) => event.source.capped && event.day == day),
   );
   return math.min(xp, math.max(0, dailyXpCap - earned));
+}
+
+/// XP dan banyaknya Daily Quest yang terpenuhi di minggu [monday]. Bonus Review
+/// Minggu tidak dihitung, karena baru didapat setelah hasilnya dilihat.
+({int xp, int quests}) weekXp(Iterable<XpEvent> events, DateTime monday) {
+  final week = events.where(
+    (event) =>
+        event.source != XpSource.weeklyReview && mondayOf(event.day) == monday,
+  );
+  return (
+    xp: totalXp(week),
+    quests: week.where((event) => event.source == XpSource.dailyQuest).length,
+  );
 }

@@ -1,6 +1,6 @@
 # Rencana Tahap 9: Gamifikasi dan Habit Tracker
 
-Status: **disetujui Ryal, 25 Desember 2026**, termasuk aturan tambahan. Langkah 9.0, 9.1, dan 9.2 sudah dikerjakan. Langkah 9.3 menunggu Ryal membaca laporannya.
+Status: **disetujui Ryal, 25 Desember 2026**, termasuk aturan tambahan. Langkah 9.0 sampai 9.3 sudah dikerjakan. Langkah 9.4 (Habit) menunggu Ryal mencoba 9.3.
 
 Aturan gamenya sudah disetujui dan ada di [fitur.md](../rancangan-aplikasi/fitur.md). Susunan layarnya ada di [daftar-layar.md](../rancangan-aplikasi/daftar-layar.md), gambarnya di `mockup-hi-fi/`. Dokumen ini hanya menjelaskan urutan pengerjaannya.
 
@@ -124,7 +124,12 @@ Hal-hal ini belum tertulis di fitur.md, dan sudah disetujui Ryal.
 
 - **Database tidak perlu diubah** untuk tahap ini. Tabel `habits`, `habit_logs`, `xp_events`, dan `daily_logs` sudah ada sejak Fondasi.
 - Perkiraan saat ini tidak perlu paket Flutter baru dan tidak ada layanan berbayar.
-- Aturan game ada di folder `lib/game` dan belum dipakai di layar. Daily Quest dihitung dari riwayat XP, bukan dari daftar tugas. Jadi, menghapus tugas yang sudah selesai tidak mengurangi Daily Quest.
+- Aturan game ada di folder `lib/game`. Daily Quest dihitung dari riwayat XP, bukan dari daftar tugas. Jadi, menghapus tugas yang sudah selesai tidak mengurangi Daily Quest.
+- XP dan centangnya disimpan bersamaan di perangkat, jadi tetap jalan saat offline dan dikirim ke server saat online.
+- Kalau dua perangkat sama-sama offline lalu bertemu lagi, bonus Daily Quest yang belum tercatat dilengkapi otomatis. Bonusnya tidak pernah tercatat dua kali.
+- Popup Naik Level tampil sekali untuk tiap level di tiap perangkat. Di perangkat yang baru dipakai masuk, level lama tidak dirayakan lagi.
+- Tombol "Pilih Class" di popup level 5 menyusul di langkah 9.6, karena layar Pilih Class baru dibuat di sana. Sementara ini tombolnya "Lanjut".
+- Tepat setelah masuk akun, Rencanakan Hari Ini menunggu data selesai diunduh sebelum memilih langkahnya. Saat offline tidak menunggu. Kalau unduhannya baru selesai belakangan, langkahnya dipilih ulang selama belum ada yang diubah.
 - Easter egg Tingle (siluet dan balon peta) dikerjakan di tahap 10. Mockup-nya sudah ada di `mockup-hi-fi/easter-egg/`.
 - Petunjuk pertama kali tetap di tahap 10. Catatan untuk tahap itu: aturan kolom `seen_hints` di database belum menerima `swipe_delete`, jadi perlu satu perubahan kecil.
 

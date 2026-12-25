@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../core/l10n/app_localizations.dart';
 import '../../core/sync/change_timer.dart';
+import '../../core/sync/sync_service.dart';
 import '../../core/time/current_day.dart';
 import '../../core/time/dates.dart';
 import '../../core/widgets/relic_background.dart';
@@ -38,6 +39,10 @@ class RencanaHariScreen extends ConsumerStatefulWidget {
 class _RencanaHariScreenState extends ConsumerState<RencanaHariScreen> {
   /// Kosong sampai tugasnya termuat, karena langkah pertama bisa dilewati.
   int? _step;
+
+  /// Langkahnya dipilih sebelum data akunnya selesai diunduh, misalnya karena
+  /// jaringannya lambat sampai dianggap offline. Jadi, perlu dipilih ulang.
+  var _guessed = false;
   var _saving = false;
 
   /// Halaman pembuka hari Senin sudah dilewati atau tidak diperlukan, jadi
@@ -57,12 +62,32 @@ class _RencanaHariScreenState extends ConsumerState<RencanaHariScreen> {
 
   DateTime get _today => ref.read(currentDayProvider);
 
+  /// Data akunnya sedang diunduh untuk pertama kali di perangkat ini. Tanpa
+  /// menunggunya, langkah pertama bisa terlewat karena tugasnya masih kosong.
+  /// Saat offline tidak ditunggu.
+  bool get _downloading => switch (ref.watch(syncStateProvider)) {
+    AsyncData(:final value) => !value.loaded && !value.offline,
+    AsyncError() => false,
+    _ => true,
+  };
+
   int _stepFor(List<Task> tasks) {
     final done = yesterdayLeftovers(tasks, _today).isEmpty;
     // Sisanya bisa habis selama layar ini terbuka, misalnya setelah dibereskan
     // di Review Minggu.
     if (_step == 1 && done && !_saving) _step = 2;
+    if (_step == null) _guessed = !_downloaded;
     return _step ??= done ? 2 : 1;
+  }
+
+  bool get _downloaded => ref.watch(syncStateProvider).value?.loaded ?? false;
+
+  /// Memilih ulang langkahnya setelah unduhan selesai, selama pilihan di
+  /// langkah kedua belum disentuh.
+  void _checkGuess(AsyncValue<List<Task>> tasks) {
+    if (!_guessed || !_downloaded || tasks.isLoading) return;
+    _guessed = false;
+    if (_step == 2 && _changed.isEmpty && !_saving) _step = null;
   }
 
   /// Halaman pembuka hari Senin, selama minggu lalu belum direview atau minggu
@@ -199,9 +224,16 @@ class _RencanaHariScreenState extends ConsumerState<RencanaHariScreen> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final today = ref.watch(currentDayProvider);
-    final tasks = ref.watch(tasksProvider).value;
+    final latest = ref.watch(tasksProvider);
+    _checkGuess(latest);
+    // Setelah langkahnya terpilih, layar ini tidak kembali menunggu.
+    final downloading = _downloading && _step == null;
+    final tasks = downloading || _step == null && latest.isLoading
+        ? null
+        : latest.value;
     final quests = ref.watch(questlineViewsProvider);
-    if (_opening(tasks, quests) case final opening?) {
+    // Selama mengunduh, yang tampil adalah loading di dalam panduannya.
+    if (downloading ? null : _opening(tasks, quests) case final opening?) {
       return PopScope(
         canPop: false,
         onPopInvokedWithResult: (didPop, _) {

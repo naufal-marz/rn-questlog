@@ -1071,6 +1071,32 @@ class AppLocalizationsId extends AppLocalizations {
   String get todayShort => 'hari ini';
 
   @override
+  String get xpCapReached => 'batas XP hari ini tercapai';
+
+  @override
+  String get streakDays => 'hari Api';
+
+  @override
+  String get dailyQuest => 'Daily Quest';
+
+  @override
+  String get levelWord => 'Level';
+
+  @override
+  String get levelUpTitle => 'Naik Level!';
+
+  @override
+  String get levelUpBodyPlain => 'Kerja kerasmu terbayar.';
+
+  @override
+  String levelUpBody(String name) {
+    return 'Kerja kerasmu terbayar, $name.';
+  }
+
+  @override
+  String get xpEarnedLabel => 'XP didapat';
+
+  @override
   String get hideInvite => 'Sembunyikan ajakan';
 
   @override

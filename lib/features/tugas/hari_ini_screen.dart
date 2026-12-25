@@ -26,6 +26,7 @@ import '../../core/widgets/sliver_reveal.dart';
 import '../../core/widgets/wide_header.dart';
 import '../cari/search_button.dart';
 import '../hari/review_notice.dart';
+import '../karakter/level_row.dart';
 import 'focus_panel.dart';
 import 'quick_add_sheet.dart';
 import 'task.dart';
@@ -34,7 +35,7 @@ import 'task_row.dart';
 import 'today_board.dart';
 import 'today_plan.dart';
 
-/// Layar 04 Hari Ini. Kartu karakter dan habit ditambahkan di tahap 9.
+/// Layar 04 Hari Ini. Habit ditambahkan di langkah 9.5.
 class HariIniScreen extends ConsumerWidget {
   const HariIniScreen({super.key});
 
@@ -78,6 +79,7 @@ class HariIniScreen extends ConsumerWidget {
       trailing: const SearchButton(),
       floating: ref.watch(reviewNoticeProvider) ? const ReviewNotice() : null,
       slivers: [
+        const SliverToBoxAdapter(child: LevelRow()),
         TasksLoading(
           builder: (plan, _) => TodayBoard(
             plan: plan,

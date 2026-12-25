@@ -6,6 +6,7 @@ import '../../core/time/current_day.dart';
 import '../../core/time/dates.dart';
 import '../../game/xp.dart';
 import '../akun/auth_repository.dart';
+import '../karakter/xp_repository.dart';
 import '../tugas/task_repository.dart';
 import 'week_plan.dart';
 
@@ -20,7 +21,7 @@ class ReviewRepository {
   /// Dibentuk dari akun dan minggunya. Dua perangkat yang mereview minggu yang
   /// sama saat offline mendapat ID yang sama, jadi bonusnya tidak dobel.
   String _id(DateTime monday) =>
-      uuid.v5(_userId, 'xp_events/weekly_review/${toIsoDate(monday)}');
+      XpLedger.idOf(_userId, XpSource.weeklyReview, toIsoDate(monday));
 
   /// Waktu minggu [monday] direview, atau `null` kalau belum.
   Stream<DateTime?> watch(DateTime monday) => _db
@@ -36,24 +37,16 @@ class ReviewRepository {
 
   /// Mencatat bahwa minggu [monday] sudah direview, beserta bonusnya. Kalau
   /// sudah pernah, tidak ada yang berubah.
-  Future<void> finish(DateTime monday) => _db.writeTransaction((tx) async {
-    final id = _id(monday);
-    final row = await tx.getOptional('SELECT id FROM xp_events WHERE id = ?', [
-      id,
-    ]);
-    if (row != null) return;
-    await tx.execute(
-      'INSERT INTO xp_events (id, user_id, source_type, amount, earned_on, '
-      "created_at) VALUES (?, ?, 'weekly_review', ?, ?, ?)",
-      [
-        id,
-        _userId,
-        weeklyReviewXp,
-        toIsoDate(today()),
-        DateTime.now().toUtc().toIso8601String(),
-      ],
-    );
-  });
+  Future<void> finish(DateTime monday) => _db.writeTransaction(
+    (tx) => XpLedger(tx, _userId).add(
+      XpEvent(
+        source: XpSource.weeklyReview,
+        day: today(),
+        amount: weeklyReviewXp,
+      ),
+      origin: toIsoDate(monday),
+    ),
+  );
 }
 
 final reviewRepositoryProvider = FutureProvider<ReviewRepository>((ref) async {

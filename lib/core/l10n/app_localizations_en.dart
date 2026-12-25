@@ -1170,6 +1170,32 @@ class AppLocalizationsEn extends AppLocalizations {
   String get todayShort => 'today';
 
   @override
+  String get xpCapReached => 'today\'s XP limit reached';
+
+  @override
+  String get streakDays => 'day streak';
+
+  @override
+  String get dailyQuest => 'Daily Quest';
+
+  @override
+  String get levelWord => 'Level';
+
+  @override
+  String get levelUpTitle => 'Level up!';
+
+  @override
+  String get levelUpBodyPlain => 'Your hard work paid off.';
+
+  @override
+  String levelUpBody(String name) {
+    return 'Your hard work paid off, $name.';
+  }
+
+  @override
+  String get xpEarnedLabel => 'XP earned';
+
+  @override
   String get hideInvite => 'Hide this invitation';
 
   @override

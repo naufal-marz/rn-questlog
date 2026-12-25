@@ -18,6 +18,7 @@ import '../../core/widgets/relic_options.dart';
 import '../../core/widgets/relic_page.dart';
 import '../../core/widgets/relic_panel.dart';
 import '../../core/widgets/relic_shapes.dart';
+import '../../game/xp.dart';
 import '../kategori/category_repository.dart';
 import '../minggu/viewed_week.dart';
 import '../tugas/task_labels.dart';

@@ -5,6 +5,7 @@ import 'package:intl/intl.dart';
 import '../../core/l10n/app_localizations.dart';
 import '../../core/theme/relic_colors.dart';
 import '../../core/time/dates.dart';
+import '../../game/xp.dart';
 import '../kategori/category.dart';
 import 'task.dart';
 
@@ -30,6 +31,15 @@ extension DifficultyLabel on Difficulty {
     Difficulty.easy => l10n.difficultyEasy,
     Difficulty.medium => l10n.difficultyMedium,
     Difficulty.hard => l10n.difficultyHard,
+  };
+}
+
+extension XpLabel on Task {
+  /// "+25 XP". Kosong kalau tugasnya selesai sebelum ada XP.
+  String? xpLabel(AppLocalizations l10n) => switch (earnedXp) {
+    null => null,
+    0 => l10n.xpCapReached,
+    final xp => l10n.xpReward(xp),
   };
 }
 
@@ -69,8 +79,10 @@ String taskInfo(
     if (plannedLate) l10n.plannedDay(day(planned)),
     if (due != null) l10n.dueDay(day(due)),
     if (task.isDone) l10n.done.toLowerCase(),
+    if (task.isDone) ?task.xpLabel(l10n),
     if (!task.isDone && !plannedLate && due == null && task.subtasksTotal == 0)
-      task.difficulty.label(l10n).toLowerCase(),
+      '${task.difficulty.label(l10n).toLowerCase()}, '
+          '${l10n.xpAmount(task.difficulty.xp)}',
   ].join(' · ').capitalized;
 }
 

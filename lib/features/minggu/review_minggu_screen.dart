@@ -9,12 +9,14 @@ import '../../core/theme/relic_colors.dart';
 import '../../core/time/current_day.dart';
 import '../../core/time/dates.dart';
 import '../../core/widgets/relic_footer.dart';
-import '../../core/widgets/relic_medallion.dart';
 import '../../core/widgets/relic_panel.dart';
 import '../../core/widgets/relic_shapes.dart';
 import '../../core/widgets/relic_steps.dart';
 import '../../core/widgets/two_columns.dart';
+import '../../game/xp.dart';
+import '../karakter/xp_repository.dart';
 import '../kategori/category_repository.dart';
+import '../tugas/task_labels.dart';
 import '../tugas/hari_ini_screen.dart';
 import '../questline/questline_labels.dart';
 import '../questline/questline_repository.dart';
@@ -166,6 +168,7 @@ class _ReviewMingguScreenState extends ConsumerState<ReviewMingguScreen> {
             builder: (_, tasks) => SliverToBoxAdapter(
               child: switch (_step) {
                 1 => _Finished(
+                  monday: widget.monday,
                   running: running,
                   quests: focusQuests(quests, widget.monday),
                   focus: [
@@ -185,7 +188,7 @@ class _ReviewMingguScreenState extends ConsumerState<ReviewMingguScreen> {
                         : _fates[task.id] = fate,
                   ),
                 ),
-                _ => _Closing(range: range),
+                _ => _Closing(monday: widget.monday, range: range),
               },
             ),
           ),
@@ -198,11 +201,14 @@ class _ReviewMingguScreenState extends ConsumerState<ReviewMingguScreen> {
 /// Langkah pertama: angka besar, fokus minggu itu, lalu tugas lain.
 class _Finished extends ConsumerStatefulWidget {
   const _Finished({
+    required this.monday,
     required this.running,
     required this.quests,
     required this.focus,
     required this.finished,
   });
+
+  final DateTime monday;
 
   /// Minggunya belum selesai, jadi angkanya masih bisa bertambah.
   final bool running;
@@ -229,6 +235,10 @@ class _FinishedState extends ConsumerState<_Finished> {
         if (!focusIds.contains(task.id)) task,
     ];
     final hidden = others.length - _short;
+    final week = weekXp(
+      ref.watch(xpEventsProvider).value ?? const [],
+      widget.monday,
+    );
 
     String category(Task task) =>
         categories
@@ -289,8 +299,10 @@ class _FinishedState extends ConsumerState<_Finished> {
                   _Line(
                     title: task.title,
                     isDone: task.isDone,
-                    info: DateFormat.E(l10n.localeName)
-                        .format(task.completedDay!),
+                    info: [
+                      DateFormat.E(l10n.localeName).format(task.completedDay!),
+                      if (task.earnedXp != 0) ?task.xpLabel(l10n),
+                    ].join(' · '),
                   ),
                 ],
                 if (hidden > 0 && !_all) ...[
@@ -318,16 +330,35 @@ class _FinishedState extends ConsumerState<_Finished> {
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
             child: Text(
-              (widget.running ? l10n.nothingDone : l10n.nothingDoneThen),
+              widget.running ? l10n.nothingDone : l10n.nothingDoneThen,
               textAlign: TextAlign.center,
               style: TextStyle(color: c.text, fontSize: 16),
             ),
           )
         else
           Center(
-            child: _BigNumber(
-              number: widget.finished.length,
-              label: l10n.tasksDoneLabel,
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 420),
+              child: IntrinsicHeight(
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  spacing: 6,
+                  children: [
+                    for (final (number, label, color) in [
+                      (widget.finished.length, l10n.tasksDoneLabel, c.accent),
+                      (week.xp, l10n.xpEarnedLabel, c.goldTitle),
+                      (week.quests, l10n.dailyQuest, c.goldTitle),
+                    ])
+                      Expanded(
+                        child: _BigNumber(
+                          number: number,
+                          label: label,
+                          color: color,
+                        ),
+                      ),
+                  ],
+                ),
+              ),
             ),
           ),
         if (widget.running) ...[
@@ -349,10 +380,15 @@ class _FinishedState extends ConsumerState<_Finished> {
 }
 
 class _BigNumber extends StatelessWidget {
-  const _BigNumber({required this.number, required this.label});
+  const _BigNumber({
+    required this.number,
+    required this.label,
+    required this.color,
+  });
 
   final int number;
   final String label;
+  final Color color;
 
   @override
   Widget build(BuildContext context) {
@@ -362,28 +398,32 @@ class _BigNumber extends StatelessWidget {
       child: Padding(
         padding: const EdgeInsets.all(3),
         child: Container(
-          constraints: const BoxConstraints(minWidth: 128, minHeight: 78),
-          padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 8),
+          constraints: const BoxConstraints(minHeight: 78),
+          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
           decoration: ShapeDecoration(
             color: c.panel,
             shape: cutCorners(12, color: c.gold, width: 1.6),
           ),
           child: MergeSemantics(
             child: Column(
-              mainAxisSize: MainAxisSize.min,
+              mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Text(
-                  '$number',
-                  style: TextStyle(
-                    fontFamily: titleFont,
-                    color: c.accent,
-                    fontSize: 30,
-                    height: 1.2,
-                    fontWeight: FontWeight.w700,
+                FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(
+                    '$number',
+                    style: TextStyle(
+                      fontFamily: titleFont,
+                      color: color,
+                      fontSize: 30,
+                      height: 1.2,
+                      fontWeight: FontWeight.w700,
+                    ),
                   ),
                 ),
                 Text(
                   label,
+                  textAlign: TextAlign.center,
                   style: TextStyle(color: c.textSecondary, fontSize: 13),
                 ),
               ],
@@ -444,35 +484,117 @@ class _Line extends StatelessWidget {
   }
 }
 
-/// Langkah penutup. Rekap habit dan bonus XP menggantikannya di tahap 9.
-class _Closing extends StatelessWidget {
-  const _Closing({required this.range});
+/// Langkah penutup, dengan bonus XP-nya. Rekap habit ditambahkan di langkah
+/// 9.5.
+class _Closing extends ConsumerWidget {
+  const _Closing({required this.monday, required this.range});
 
+  final DateTime monday;
   final String range;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final c = context.relic;
-    return RelicPanel(
-      padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 26),
-      child: Column(
-        children: [
-          RelicMedallion(icon: Icons.check, size: 84, color: c.accent),
-          const SizedBox(height: 14),
-          Text(
-            l10n.reviewFinished,
-            textAlign: TextAlign.center,
-            style: TextStyle(
-              fontFamily: titleFont,
-              color: c.goldTitle,
-              fontSize: 21,
-              fontWeight: FontWeight.w700,
+    // Minggu yang tidak bisa direview, misalnya dibuka lewat alamatnya, tidak
+    // mendapat bonus.
+    final rewarded = ref.watch(reviewedAtProvider(monday)).value != null;
+    return Center(
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 520),
+        child: DecoratedBox(
+          decoration: ShapeDecoration(color: c.glow, shape: cutCorners(17)),
+          child: Padding(
+            padding: const EdgeInsets.all(3.5),
+            child: DecoratedBox(
+              decoration: ShapeDecoration(
+                color: c.panel,
+                shape: cutCorners(15, color: c.gold, width: 1.8),
+              ),
+              child: Container(
+                margin: const EdgeInsets.all(5),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 18,
+                  vertical: 16,
+                ),
+                decoration: ShapeDecoration(
+                  shape: cutCorners(12, color: c.goldPale),
+                ),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    CustomPaint(
+                      painter: _CheckPainter(c),
+                      child: SizedBox.square(
+                        dimension: 58,
+                        child: Icon(Icons.check, size: 32, color: c.onButton),
+                      ),
+                    ),
+                    const SizedBox(width: 20),
+                    Flexible(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            l10n.reviewFinished,
+                            style: TextStyle(
+                              color: c.text,
+                              fontSize: 16,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                          if (rewarded)
+                            Text(
+                              l10n.xpReward(weeklyReviewXp),
+                              style: TextStyle(
+                                fontFamily: titleFont,
+                                color: c.goldTitle,
+                                fontSize: 25,
+                                height: 1.25,
+                                fontWeight: FontWeight.w700,
+                              ),
+                            )
+                          else
+                            Text(
+                              range,
+                              style: TextStyle(
+                                color: c.textSecondary,
+                                fontSize: 14,
+                              ),
+                            ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ),
             ),
           ),
-          Text(range, style: TextStyle(color: c.textSecondary, fontSize: 14)),
-        ],
+        ),
       ),
     );
   }
+}
+
+class _CheckPainter extends CustomPainter {
+  _CheckPainter(this.colors);
+
+  final RelicColors colors;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final box = octagon(size.center(Offset.zero), size.width / 2);
+    canvas
+      ..drawPath(box, Paint()..color = colors.button)
+      ..drawPath(
+        box,
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 1.6
+          ..color = colors.gold,
+      );
+  }
+
+  @override
+  bool shouldRepaint(_CheckPainter old) => old.colors != colors;
 }

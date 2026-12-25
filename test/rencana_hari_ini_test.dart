@@ -135,7 +135,7 @@ void main() {
       categories: const [Category(id: 'k', defaultKey: 'study')],
       l10n: l10n,
     );
-    expect(info(const Task(id: '1', title: '')), 'Mudah');
+    expect(info(const Task(id: '1', title: '')), 'Mudah, 10 XP');
     expect(
       info(Task(id: '1', title: '', categoryId: 'k', dueDate: yesterday)),
       'Kuliah · tenggat kemarin',

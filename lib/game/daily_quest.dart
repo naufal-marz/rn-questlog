@@ -93,6 +93,25 @@ List<XpEvent> takenBackFor(Iterable<XpEvent> events, {required String taskId}) {
   ];
 }
 
+/// Bonus Daily Quest yang seharusnya ada, tetapi belum tercatat. Ini terjadi
+/// saat dua perangkat offline masing-masing menyelesaikan kurang dari tiga
+/// tugas, padahal jumlahnya cukup.
+List<XpEvent> missingQuests(Iterable<XpEvent> events) {
+  final counts = <DateTime, int>{};
+  final met = <DateTime>{};
+  for (final event in events) {
+    if (event.source == XpSource.dailyQuest) met.add(event.day);
+    if (event.source == XpSource.task) {
+      counts.update(event.day, (count) => count + 1, ifAbsent: () => 1);
+    }
+  }
+  return [
+    for (final MapEntry(key: day, value: count) in counts.entries)
+      if (count >= dailyQuestGoal && !met.contains(day))
+        XpEvent(source: XpSource.dailyQuest, day: day, amount: dailyQuestXp),
+  ];
+}
+
 List<XpEvent> _ofTask(Iterable<XpEvent> events, String taskId) => [
   for (final event in events)
     if (event.source == XpSource.task && event.sourceId == taskId) event,

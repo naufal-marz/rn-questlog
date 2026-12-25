@@ -104,8 +104,12 @@ Layar pembuka. Menjawab: "Apa yang harus aku kerjakan sekarang?" Urutan dari ata
 - **Warna lingkaran tugas** mengikuti prioritas: Tinggi merah muda, Sedang kuning jingga. Rendah dan tanpa prioritas tidak mengubah apa-apa.
 - **Saat dicentang**, nama tugas tercoret dengan animasi. Tugas di luar Fokus lalu pindah ke Selesai dengan halus.
 - Warna, ukuran, dan lama semua gerakan di atas ada di [tema-ui.md](tema-ui.md), bagian "Gerakan di Hari Ini".
-- **Di web**, desainnya sama dengan HP. Yang berbeda (25 Desember 2026):
-  - Satu bingkai itu dibagi dua kolom: Terlambat dan Tugas lain di kiri, Habit hari ini di kanan. Saat panel Tambah Cepat atau Detail Tugas terbuka, isinya tersusun ke bawah seperti di HP.
+- **Di web**, gaya dan aturannya sama dengan HP. Yang berbeda (25 Desember 2026):
+  - Layarnya dibagi **tiga bagian** (ide Ryal). Kiri: menu. Tengah: Fokus, lalu bingkai Terlambat dan Tugas lain, lalu Selesai. Kanan: karakter, lalu bingkai Habit hari ini. Gambarnya: [tampilan biasa](../../mockup-hi-fi/section-b/w04-1-web-hari-ini-tiga-bagian.png), [Tambah Cepat terbuka](../../mockup-hi-fi/section-b/w21-web-tambah-cepat-tiga-bagian.png).
+  - Karakter di web tampil besar karena ruangnya cukup: nama, Class, lingkaran level, angka XP, hari Api, dan Daily Quest. Gayanya sama dengan halaman Karakter (17), tanpa bingkai. Baris pendek seperti di HP tidak dipakai di sini.
+  - Bingkai Tugas dan bingkai Habit **mulai dan berakhir di garis yang sama**. Kalau tugas fokusnya kurang dari tiga, tinggi Fokus tetap sama. Garis atasnya boleh berbeda hanya saat sub-tugas di Fokus dibuka: bingkai Tugas turun, Habit diam.
+  - Panel Tambah Cepat dan Detail Tugas muncul memudar **di atas bagian kanan**, dan menutupi karakter serta habit untuk sementara. Bagian tengah tidak bergeser.
+  - Gambar web Hari Ini yang lain (kosong, daftar panjang, Detail Tugas, notifikasi review, dan seterusnya) masih memakai susunan lama dan akan digambar ulang.
   - Menghapus tugas memakai ikon tempat sampah yang hanya muncul saat mouse berada di atas barisnya, karena di komputer tidak ada geser. Pesan "Tugas dihapus" dengan **Urungkan** tetap sama.
   - Header tetap diam saat digulir, karena sudah tipis. Baris level ikut tergulir bersama isinya.
   - Tugas yang sedang dibuka di panel, atau yang baru ditambahkan, diberi bingkai biru.
@@ -209,6 +213,13 @@ Tiga tipe habit, dibedakan dari tombolnya:
 - Salah tekan bisa dibatalkan dengan menekan tombol yang sama sekali lagi.
 - Jika kemarin lupa diisi, ada tombol "Isi kemarin" (maksimal 1 hari ke belakang).
 - Tombol + untuk tambah habit (15).
+- **Di web**, susunannya sama dengan Hari Ini, yaitu tiga bagian (disetujui Ryal, 25 Desember 2026):
+  - Kiri: menu. Tombol besarnya menjadi **Tambah habit** selama tab Habit dibuka. Di tab lain tetap Tambah tugas. Header tidak punya tombol.
+  - Tengah: bingkai Latihan, Ikrar, dan Godaan, selalu tersusun ke bawah.
+  - Kanan: bingkai **Ringkasan**, berisi progres hari ini, streak terpanjang, dan kalender sebulan. Kalender ini menggantikan deretan Senin sampai Minggu di HP. Tanggal biru berarti semua habit hari itu tercapai. Godaan tidak ikut dihitung.
+  - Panel Tambah Habit (15) dan Detail Habit (16) muncul memudar **di atas bagian kanan**, dan menutupi Ringkasan untuk sementara. Bagian tengah tidak bergeser. Ringkasan memudar lebih dulu, lalu panelnya masuk. Lamanya 0,25 detik.
+  - Hari pertama, saat belum ada habit: contoh habit ada di kanan, dan petunjuk tiga jenis habit menunjuk ke tombol Tambah habit di menu.
+  - Gambarnya: [tampilan biasa](../../mockup-hi-fi/section-e/w14-web-habit.png), [Tambah Habit](../../mockup-hi-fi/section-e/w15-web-tambah-habit.png), [Detail Habit](../../mockup-hi-fi/section-f/w16-web-detail-habit.png), [hari pertama](../../mockup-hi-fi/section-e/w14-2-web-petunjuk-jenis-habit.png).
 - **Saat kosong:** beberapa contoh habit yang tinggal dipilih.
 
 ### 15. Tambah/Ubah Habit
@@ -311,15 +322,15 @@ Aturan lengkapnya ada di [tema-ui.md](tema-ui.md), bagian Easter egg.
 Layarnya sama, hanya susunannya menyesuaikan:
 - Menu bawah pindah ke sisi kiri, dan bisa diperkecil jadi ikon saja.
 - Panel Tambah Cepat di kanan tertutup dengan tombol Esc atau klik di area kosong (klik area kosong: revisi Ryal, 25 Desember 2026, sudah dikodekan).
-- Lembar bawah menjadi panel di sisi kanan. Saat panel terbuka, isi di sebelah kirinya menyempit dan tetap bisa dipakai. Saat ditutup, isinya melebar lagi.
+- Lembar bawah menjadi panel di sisi kanan. Saat panel terbuka, isi di sebelah kirinya menyempit dan tetap bisa dipakai. Saat ditutup, isinya melebar lagi. Pengecualian: di Hari Ini (4) dan Habit (14), panel menutupi bagian kanan, jadi tidak ada yang menyempit.
 - Panduan langkah (5, 9, 10, 12) memakai layar penuh tanpa menu kiri, dan isinya dibagi dua kolom.
 - Rencanakan Hari Ini (5) dibuka lagi lewat tombol di header Hari Ini, menggantikan ikon daftar di HP.
 - Di Tambah Cepat (21), tugas bisa disimpan dengan tombol Enter.
 - Di Weekly (8) dan Rencanakan Minggu (9), tugas bisa ditarik ke harinya. Cara HP tetap berlaku: klik tugas, lalu klik harinya.
 - Layar Minggu (8) menampilkan tujuh hari berdampingan.
-- Tombol Buat Questline (11) dan Tambah habit (14) ada di header.
+- Tombol Buat Questline (11) ada di header. Untuk habit, tombol besar di menu kiri berubah menjadi Tambah habit selama tab Habit (14) dibuka.
 - Detail Questline (13) menampilkan milestone atau kelompok sebagai kolom berdampingan, jadi semua tugasnya langsung terlihat.
-- Habit (14) menampilkan Latihan, Ikrar, dan Godaan sebagai tiga kolom. Saat panel Tambah habit (15) terbuka, ketiganya tersusun ke bawah. Tombol tambah di tiap kolom langsung memilihkan tipenya.
+- Habit (14) dibagi tiga bagian: menu, daftar habit, dan Ringkasan. Rinciannya ada di layar 14.
 - Karakter (17) terbagi dua: karakter dan Daily Quest di kiri, Pengaturan di kanan. Nama dan Class tampil besar di atas lingkaran level, sebagai pusat halaman, karena keduanya kebanggaan pengguna. Bagian ini tidak diberi bingkai atau kotak sama sekali, supaya terasa tenang. Judul di header cukup "Karakter". Isinya memenuhi layar sampai bawah (permintaan Ryal). Pilihan Tampilan (17-2) terbuka di dalam kotak Pengaturan, dengan tombol kembali, bukan sebagai panel kanan. Dengan begitu tidak ada bagian halaman yang berpindah tempat (permintaan Ryal). Panel Lanjutkan di web tidak ada, karena pengguna sudah di web.
 - Tentang Aplikasi (17-3) tidak memuat baris alamat versi web, dengan alasan yang sama.
 - Pilih Class (18), Kategori (19), serta Akun dan Sinkronisasi (20) terbuka di dalam kotak Pengaturan, sama seperti Tampilan. Bagian karakter di kiri tidak bergeser.

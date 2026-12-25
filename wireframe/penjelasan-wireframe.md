@@ -129,13 +129,13 @@ Tidak ada di wireframe Figma. Ditambahkan di mockup atas permintaan Ryal, 25 Des
 
 | Gambar | Yang diperlihatkan |
 | --- | --- |
-| 04-5 [terang](../mockup-hi-fi/section-b/04-5-sub-tugas-terbuka.png), [gelap](../mockup-hi-fi/section-b/gelap/04-5-sub-tugas-terbuka-gelap.png) | Sub-tugas dibuka lewat tombol dropdown |
-| 04-6 [terang](../mockup-hi-fi/section-b/04-6-geser-hapus.png), [gelap](../mockup-hi-fi/section-b/gelap/04-6-geser-hapus-gelap.png), [animasi](../mockup-hi-fi/section-b/04-6-geser-hapus-animasi.gif) | Kartu digeser ke kiri untuk menghapus |
-| 04-6-2 [terang](../mockup-hi-fi/section-b/04-6-2-tugas-dihapus.png), [gelap](../mockup-hi-fi/section-b/gelap/04-6-2-tugas-dihapus-gelap.png) | Pesan "Tugas dihapus" dengan tombol Urungkan |
+| 04-5 [terang](../mockup-hi-fi/section-b/04-5-sub-tugas-terbuka.png), [gelap](../mockup-hi-fi/section-b/gelap/04-5-sub-tugas-terbuka-gelap.png), [web](../mockup-hi-fi/section-b/w04-5-web-sub-tugas-terbuka.png) | Sub-tugas dibuka lewat tombol dropdown |
+| 04-6 [terang](../mockup-hi-fi/section-b/04-6-geser-hapus.png), [gelap](../mockup-hi-fi/section-b/gelap/04-6-geser-hapus-gelap.png), [animasi](../mockup-hi-fi/section-b/04-6-geser-hapus-animasi.gif), [web](../mockup-hi-fi/section-b/w04-6-web-hapus-tugas.png) | Kartu digeser ke kiri untuk menghapus |
+| 04-6-2 [terang](../mockup-hi-fi/section-b/04-6-2-tugas-dihapus.png), [gelap](../mockup-hi-fi/section-b/gelap/04-6-2-tugas-dihapus-gelap.png), [web](../mockup-hi-fi/section-b/w04-6-2-web-tugas-dihapus.png) | Pesan "Tugas dihapus" dengan tombol Urungkan |
 | 04-7 [terang](../mockup-hi-fi/section-b/04-7-petunjuk-geser-hapus.png), [gelap](../mockup-hi-fi/section-b/gelap/04-7-petunjuk-geser-hapus-gelap.png) | Petunjuk pertama kali untuk menggeser |
-| 04-8 [terang](../mockup-hi-fi/section-b/04-8-daftar-panjang-atas.png), [gelap](../mockup-hi-fi/section-b/gelap/04-8-daftar-panjang-atas-gelap.png), [tengah](../mockup-hi-fi/section-b/04-8-2-daftar-panjang-tengah.png), [bawah](../mockup-hi-fi/section-b/04-8-3-daftar-panjang-bawah.png), [animasi](../mockup-hi-fi/section-b/04-8-daftar-panjang-animasi.gif) | Daftar panjang yang digulir, dengan header yang mengecil |
-| 04-9 [terang](../mockup-hi-fi/section-b/04-9-bagian-diciutkan.png), [gelap](../mockup-hi-fi/section-b/gelap/04-9-bagian-diciutkan-gelap.png), [animasi](../mockup-hi-fi/section-b/04-9-bagian-diciutkan-animasi.gif) | Bagian yang diciutkan |
-| 04-10 [terang](../mockup-hi-fi/section-b/04-10-selesai-terbuka.png), [gelap](../mockup-hi-fi/section-b/gelap/04-10-selesai-terbuka-gelap.png) | Bagian Selesai saat dibuka |
+| 04-8 [terang](../mockup-hi-fi/section-b/04-8-daftar-panjang-atas.png), [gelap](../mockup-hi-fi/section-b/gelap/04-8-daftar-panjang-atas-gelap.png), [tengah](../mockup-hi-fi/section-b/04-8-2-daftar-panjang-tengah.png), [bawah](../mockup-hi-fi/section-b/04-8-3-daftar-panjang-bawah.png), [animasi](../mockup-hi-fi/section-b/04-8-daftar-panjang-animasi.gif), [web](../mockup-hi-fi/section-b/w04-8-web-daftar-panjang.png) | Daftar panjang yang digulir, dengan header yang mengecil |
+| 04-9 [terang](../mockup-hi-fi/section-b/04-9-bagian-diciutkan.png), [gelap](../mockup-hi-fi/section-b/gelap/04-9-bagian-diciutkan-gelap.png), [animasi](../mockup-hi-fi/section-b/04-9-bagian-diciutkan-animasi.gif), [web](../mockup-hi-fi/section-b/w04-9-web-bagian-diciutkan.png) | Bagian yang diciutkan |
+| 04-10 [terang](../mockup-hi-fi/section-b/04-10-selesai-terbuka.png), [gelap](../mockup-hi-fi/section-b/gelap/04-10-selesai-terbuka-gelap.png), [web](../mockup-hi-fi/section-b/w04-10-web-selesai-terbuka.png) | Bagian Selesai saat dibuka |
 | 04-11 [animasi](../mockup-hi-fi/section-b/04-11-tugas-selesai-animasi.gif) | Tugas tercoret lalu pindah ke Selesai |
 
 ### 05-1 Rencanakan Hari Ini: bereskan kemarin
@@ -173,7 +173,7 @@ Mockup: [terang](../mockup-hi-fi/section-b/05-3-pilih-fokus.png), [gelap](../moc
 
 ### 21 Tambah Cepat
 
-Mockup: [terang](../mockup-hi-fi/section-b/21-tambah-cepat.png), [gelap](../mockup-hi-fi/section-b/gelap/21-tambah-cepat-gelap.png), [web](../mockup-hi-fi/section-b/w21-web-tambah-cepat.png), [setelah ditambahkan](../mockup-hi-fi/section-b/21-2-tugas-ditambahkan.png)
+Mockup: [terang](../mockup-hi-fi/section-b/21-tambah-cepat.png), [gelap](../mockup-hi-fi/section-b/gelap/21-tambah-cepat-gelap.png), [web](../mockup-hi-fi/section-b/w21-web-tambah-cepat.png), [setelah ditambahkan](../mockup-hi-fi/section-b/21-2-tugas-ditambahkan.png), [web setelah ditambahkan](../mockup-hi-fi/section-b/w21-2-web-tugas-ditambahkan.png)
 
 - **Fungsi:** mencatat tugas dalam beberapa detik sebelum lupa.
 - **Fokus:** isian judul. Keyboard langsung terbuka.
@@ -190,7 +190,7 @@ Mockup: [terang](../mockup-hi-fi/section-b/22-detail-tugas.png), [gelap](../mock
 - **Fokus:** judul dan daftar sub-tugas.
 - **Isi:** judul, sub-tugas dengan batang kemajuan, lalu hari dikerjakan, tenggat, prioritas, kesulitan, kategori, questline, dan catatan.
 - **Alur:** centang sub-tugas satu per satu, geser untuk mengubah urutan, ketuk rincian untuk mengubahnya. XP diberikan saat tugas utamanya ditandai selesai.
-- **Di mockup:** tombol besar di bawah adalah Simpan, yang menutup lembar. Setelah tugas ditandai selesai, tombolnya menjadi Selesai berwarna putih ([gambar](../mockup-hi-fi/section-b/22-2-detail-tugas-selesai.png)). Perubahan sudah tersimpan otomatis. Tugas diselesaikan lewat lingkaran di kiri judul.
+- **Di mockup:** tombol besar di bawah adalah Simpan, yang menutup lembar. Setelah tugas ditandai selesai, tombolnya menjadi Selesai berwarna putih ([gambar](../mockup-hi-fi/section-b/22-2-detail-tugas-selesai.png), [web](../mockup-hi-fi/section-b/w22-2-web-detail-tugas-selesai.png)). Perubahan sudah tersimpan otomatis. Tugas diselesaikan lewat lingkaran di kiri judul.
 - **Koneksi:** dibuka dari tugas mana pun. Questline ke 13, Kategori ke 19, Simpan ke 04-1, tanda silang kembali ke layar sebelumnya.
 - **Kondisi khusus:** jika semua sub-tugas selesai, aplikasi menawarkan untuk menandai tugasnya selesai. Setelah menghapus tugas, ada pilihan Urungkan beberapa detik.
 

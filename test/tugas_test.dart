@@ -4,10 +4,15 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:powersync/powersync.dart';
 import 'package:rn_questlog/core/database/schema.dart';
 import 'package:rn_questlog/core/sync/sync_service.dart';
+import 'package:rn_questlog/core/time/dates.dart';
+import 'package:rn_questlog/features/karakter/xp_repository.dart';
 import 'package:rn_questlog/features/tugas/task.dart';
+import 'package:rn_questlog/game/daily_quest.dart';
 import 'package:rn_questlog/features/tugas/task_repository.dart';
 
 /// Memakai database sungguhan di folder sementara, tanpa jaringan.
+const account = '3f0c8a52-6d1b-4b7e-9a57-0f4f4f1f2a11';
+
 void main() {
   late Directory folder;
   late PowerSyncDatabase db;
@@ -17,7 +22,7 @@ void main() {
     folder = await Directory.systemTemp.createTemp('questlog-tes');
     db = PowerSyncDatabase(schema: appSchema, path: '${folder.path}/tes.db');
     await db.initialize();
-    tasks = TaskRepository(db, 'akun-tes');
+    tasks = TaskRepository(db, account);
   });
 
   tearDown(() async {
@@ -53,10 +58,133 @@ void main() {
     final id = (await db.get('SELECT id FROM tasks'))['id'] as String;
     await (await db.getCrudBatch())!.complete();
 
-    await tasks.setDone(id, done: true);
+    await tasks.rename(id, 'Belajar SQL');
     final change = (await db.getCrudBatch())!.crud.single;
     expect(change.op, UpdateType.patch);
-    expect(change.opData!.keys, ['completed_at']);
+    expect(change.opData!.keys, ['title']);
+  });
+
+  group('XP', () {
+    Future<String> add(
+      String title, {
+      Difficulty difficulty = Difficulty.easy,
+      String? categoryId,
+    }) => tasks.add(title, difficulty: difficulty, categoryId: categoryId);
+    Future<List<(String, int)>> events() async => [
+      for (final row in await db.getAll(
+        'SELECT * FROM xp_events ORDER BY created_at, source_type DESC',
+      ))
+        (row['source_type']! as String, row['amount']! as int),
+    ];
+
+    test('dicatat bersama centangnya, dan ditarik lagi', () async {
+      final id = await add('Laporan', difficulty: Difficulty.medium);
+      await (await db.getCrudBatch())!.complete();
+      await tasks.setDone(id, done: true);
+      // Satu transaksi, jadi server juga menerima keduanya bersama.
+      final sent = (await db.getNextCrudTransaction())!.crud;
+      expect([for (final change in sent) change.table], ['tasks', 'xp_events']);
+      expect(sent.first.opData!.keys, ['completed_at']);
+      expect(sent.last.opData!['earned_on'], toIsoDate(today()));
+      expect((await tasks.watchAll().first).single.earnedXp, 25);
+
+      // Dicentang dua kali tidak menambah apa pun.
+      await tasks.setDone(id, done: true);
+      expect(await events(), [('task', 25)]);
+      // Kesulitannya diubah setelah selesai: XP-nya tetap.
+      await tasks.setDifficulty(id, Difficulty.hard);
+      expect((await tasks.watchAll().first).single.earnedXp, 25);
+
+      await tasks.setDone(id, done: false);
+      expect(await events(), isEmpty);
+      expect((await tasks.watchAll().first).single.earnedXp, isNull);
+      await tasks.setDone(id, done: true);
+      expect(await events(), [('task', 50)]);
+    });
+
+    test('tugas ketiga memberi bonus Daily Quest', () async {
+      final ids = [
+        for (final t in ['a', 'b', 'c']) await add(t),
+      ];
+      for (final id in ids) {
+        await tasks.setDone(id, done: true);
+      }
+      expect((await events()).map((e) => e.$2), containsAll([10, 30]));
+      expect(await events(), hasLength(4));
+      await tasks.setDone(ids.first, done: false);
+      expect(await events(), [('task', 10), ('task', 10)]);
+    });
+
+    test('bonus class, dan batas harian', () async {
+      await db.execute("INSERT INTO profiles (id, class) VALUES ('p', 'monk')");
+      await db.execute(
+        "INSERT INTO categories (id, class) VALUES ('k', 'monk')",
+      );
+      for (var i = 0; i < 4; i++) {
+        final id = await add(
+          '$i',
+          difficulty: Difficulty.hard,
+          categoryId: 'k',
+        );
+        await tasks.setDone(id, done: true);
+      }
+      final amounts = [
+        for (final (source, amount) in await events())
+          if (source == 'task') amount,
+      ];
+      expect(amounts, [60, 60, 60, 20]);
+    });
+
+    test('menghapus tugas yang selesai tidak menarik XP-nya', () async {
+      final id = await add('Laporan');
+      await tasks.setDone(id, done: true);
+      await tasks.delete(id);
+      expect(await events(), [('task', 10)]);
+    });
+
+    test('selesai sebelum ada XP: tidak ada yang ditarik', () async {
+      final id = await add('Lama');
+      await db.execute(
+        "UPDATE tasks SET completed_at = '2026-12-20T03:00:00Z'",
+      );
+      expect((await tasks.watchAll().first).single.earnedXp, isNull);
+      await tasks.setDone(id, done: false);
+      expect(await events(), isEmpty);
+    });
+
+    test(
+      'dua perangkat offline: ID-nya sama, dan bonusnya dilengkapi',
+      () async {
+        final ids = [
+          for (final t in ['a', 'b', 'c']) await add(t),
+        ];
+        for (final id in ids) {
+          await tasks.setDone(id, done: true);
+        }
+        final before = await db.getAll('SELECT id FROM xp_events ORDER BY id');
+        final xp = XpRepository(db, account);
+        // Seperti setelah dua perangkat masing-masing menyelesaikan sebagian.
+        await db.execute(
+          "DELETE FROM xp_events WHERE source_type = 'daily_quest'",
+        );
+        final missing = missingQuests(await xp.watchEvents().first);
+        expect(missing.single.day, today());
+        await xp.addQuests(missing);
+        await xp.addQuests(missing);
+        expect(await db.getAll('SELECT id FROM xp_events ORDER BY id'), before);
+        expect(missingQuests(await xp.watchEvents().first), isEmpty);
+      },
+    );
+
+    test('profil: tanpa class berarti Novice', () async {
+      final xp = XpRepository(db, account);
+      expect((await xp.watchProfile().first).name, '');
+      await db.execute(
+        "INSERT INTO profiles (id, character_name, class) "
+        "VALUES ('p', 'Arka', 'novice')",
+      );
+      expect(await xp.watchProfile().first, (name: 'Arka', questClass: null));
+    });
   });
 
   test('menghapus tugas ikut menghapus sub-tugasnya', () async {

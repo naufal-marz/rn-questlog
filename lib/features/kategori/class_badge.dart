@@ -13,23 +13,79 @@ class ClassBadge extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.relic;
-    final icon = switch (questClass) {
-      QuestClass.scholar => Icons.menu_book_outlined,
-      QuestClass.monk => Icons.favorite_border,
-      QuestClass.druid => Icons.eco_outlined,
-      QuestClass.warrior => null, // Tidak ada pedang di ikon bawaan Flutter.
-      null => Icons.label_outline,
-    };
     return CustomPaint(
       painter: _BadgePainter(c),
       child: SizedBox.square(
         dimension: 42,
-        child: icon == null
-            ? CustomPaint(painter: _SwordPainter(c.accent))
-            : Icon(icon, size: 20, color: c.accent),
+        child: Center(
+          child: questClass == null
+              ? Icon(Icons.label_outline, size: 20, color: c.accent)
+              : ClassSymbol(questClass),
+        ),
       ),
     );
   }
+}
+
+/// Lambang class tanpa bingkai. Novice, yaitu tanpa class, berupa tunas.
+class ClassSymbol extends StatelessWidget {
+  const ClassSymbol(this.questClass, {super.key, this.size = 20, this.color});
+
+  final QuestClass? questClass;
+  final double size;
+
+  /// Biru kalau kosong. Tunas selalu biru.
+  final Color? color;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.relic;
+    final icon = switch (questClass) {
+      QuestClass.scholar => Icons.menu_book_outlined,
+      QuestClass.monk => Icons.favorite_border,
+      QuestClass.druid => Icons.eco_outlined,
+      // Pedang dan tunas tidak ada di ikon bawaan Flutter.
+      QuestClass.warrior || null => null,
+    };
+    final color = this.color ?? c.accent;
+    if (icon != null) return Icon(icon, size: size, color: color);
+    return CustomPaint(
+      size: Size.square(size),
+      painter: questClass == null ? _SproutPainter(c) : _SwordPainter(color),
+    );
+  }
+}
+
+/// Dua daun di atas batang pendek, digambar di kotak 30 x 30.
+class _SproutPainter extends CustomPainter {
+  _SproutPainter(this.colors);
+
+  final RelicColors colors;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final leaves = Path()
+      ..moveTo(15, 20)
+      ..cubicTo(6, 21, 1, 14, 0.5, 6.5)
+      ..cubicTo(8, 6, 14.5, 10, 15, 20)
+      ..moveTo(15, 20)
+      ..cubicTo(15, 9, 21, 4, 29.5, 4)
+      ..cubicTo(30, 13, 24.5, 19.5, 15, 20);
+    final line = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.8
+      ..strokeCap = StrokeCap.round
+      ..strokeJoin = StrokeJoin.round
+      ..color = colors.accent;
+    canvas
+      ..scale(size.width / 30)
+      ..drawPath(leaves, Paint()..color = colors.accentSoft)
+      ..drawPath(leaves, line)
+      ..drawLine(const Offset(15, 20), const Offset(15, 27), line);
+  }
+
+  @override
+  bool shouldRepaint(_SproutPainter old) => old.colors != colors;
 }
 
 class _BadgePainter extends CustomPainter {
@@ -72,7 +128,7 @@ class _SwordPainter extends CustomPainter {
       ..strokeCap = StrokeCap.round
       ..color = color;
     canvas
-      ..translate(size.width / 2 - 10, size.height / 2 - 10)
+      ..scale(size.width / 20)
       // Bilah, pelindung tangan, lalu gagangnya.
       ..drawPath(
         Path()

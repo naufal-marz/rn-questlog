@@ -33,6 +33,10 @@ class RelicColors extends ThemeExtension<RelicColors> {
     required this.priorityMedium,
     required this.mutedPanel,
     required this.mutedLine,
+    required this.flame,
+    required this.softNumber,
+    required this.softGold,
+    required this.softRing,
     required this.darkness,
   });
 
@@ -73,6 +77,12 @@ class RelicColors extends ThemeExtension<RelicColors> {
   final Color mutedPanel;
   final Color mutedLine;
 
+  /// Warna lembut di baris level, supaya tugasnya lebih menonjol.
+  final Color flame;
+  final Color softNumber;
+  final Color softGold;
+  final Color softRing;
+
   /// 0 di tema terang, 1 di tema gelap. Dipakai untuk mencampur gambar header.
   final double darkness;
 
@@ -103,6 +113,10 @@ class RelicColors extends ThemeExtension<RelicColors> {
     priorityMedium: Color(0xFFE0A045),
     mutedPanel: Color(0xFFE7E8E8),
     mutedLine: Color(0xFFD3D5D6),
+    flame: Color(0xFFD98C80),
+    softNumber: Color(0xFF74797C),
+    softGold: Color(0xFFA48C56),
+    softRing: Color(0xFFCDBB90),
     darkness: 0,
   );
 
@@ -133,6 +147,10 @@ class RelicColors extends ThemeExtension<RelicColors> {
     priorityMedium: Color(0xFFE0A045),
     mutedPanel: Color(0xFF313534),
     mutedLine: Color(0xFF474C4B),
+    flame: Color(0xFFDDA093),
+    softNumber: Color(0xFFB4B8B2),
+    softGold: Color(0xFFC9B587),
+    softRing: Color(0xFF8C7C56),
     darkness: 1,
   );
 
@@ -170,6 +188,10 @@ class RelicColors extends ThemeExtension<RelicColors> {
       priorityMedium: mix(priorityMedium, other.priorityMedium),
       mutedPanel: mix(mutedPanel, other.mutedPanel),
       mutedLine: mix(mutedLine, other.mutedLine),
+      flame: mix(flame, other.flame),
+      softNumber: mix(softNumber, other.softNumber),
+      softGold: mix(softGold, other.softGold),
+      softRing: mix(softRing, other.softRing),
       darkness: darkness + (other.darkness - darkness) * t,
     );
   }

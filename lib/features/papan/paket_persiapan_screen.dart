@@ -104,7 +104,8 @@ class _PaketPersiapanScreenState extends ConsumerState<PaketPersiapanScreen> {
     final start =
         _chosen ?? suggestedStart(_pack, ref.watch(viewedWeekProvider), today);
     final picked = _picked;
-    final xp = picked.fold(0, (sum, quest) => sum + quest.difficulty.xp);
+    final xpOf = ref.watch(questXpProvider);
+    final xp = picked.fold(0, (sum, quest) => sum + xpOf(quest));
     final add = picked.isEmpty || _saving ? null : () => _add(start);
     final label = l10n.addQuests(picked.length);
 
@@ -282,7 +283,7 @@ class _StartCard extends StatelessWidget {
 }
 
 /// Satu quest di garis waktu, dengan harinya di kiri.
-class _QuestRow extends StatelessWidget {
+class _QuestRow extends ConsumerWidget {
   const _QuestRow(
     this.quest, {
     required this.day,
@@ -300,7 +301,7 @@ class _QuestRow extends StatelessWidget {
   final VoidCallback onTap;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final c = context.relic;
     final line = SizedBox(width: 3, child: ColoredBox(color: c.accent));
@@ -363,7 +364,7 @@ class _QuestRow extends StatelessWidget {
                                   ),
                                   Text(
                                     '${quest.difficulty.label(l10n)} · '
-                                    '${l10n.xpAmount(quest.difficulty.xp)}',
+                                    '${l10n.xpAmount(ref.watch(questXpProvider)(quest))}',
                                     style: TextStyle(
                                       color: c.textSecondary,
                                       fontSize: 13.5,

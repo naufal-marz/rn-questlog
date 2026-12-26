@@ -2,10 +2,10 @@ import 'dart:ui';
 
 import 'package:intl/intl.dart';
 
-import '../../core/device/phone_design.dart';
 import '../../core/l10n/app_localizations.dart';
 import '../../core/theme/relic_colors.dart';
 import '../../core/time/dates.dart';
+import '../../game/xp.dart';
 import '../kategori/category.dart';
 import 'task.dart';
 
@@ -20,8 +20,8 @@ extension PriorityLabel on Priority {
 extension PriorityRing on Task {
   /// Warna garis kotak centangnya. Kosong berarti emas seperti biasa.
   Color? ring(RelicColors c) => switch (priority) {
-    Priority.high when phoneDesign => c.priorityHigh,
-    Priority.medium when phoneDesign => c.priorityMedium,
+    Priority.high => c.priorityHigh,
+    Priority.medium => c.priorityMedium,
     _ => null,
   };
 }
@@ -31,6 +31,15 @@ extension DifficultyLabel on Difficulty {
     Difficulty.easy => l10n.difficultyEasy,
     Difficulty.medium => l10n.difficultyMedium,
     Difficulty.hard => l10n.difficultyHard,
+  };
+}
+
+extension XpLabel on Task {
+  /// "+25 XP". Kosong kalau tugasnya selesai sebelum ada XP.
+  String? xpLabel(AppLocalizations l10n) => switch (earnedXp) {
+    null => null,
+    0 => l10n.xpCapReached,
+    final xp => l10n.xpReward(xp),
   };
 }
 
@@ -50,11 +59,18 @@ String taskInfo(
   Task task, {
   required DateTime today,
   required Iterable<Category> categories,
+  required QuestClass? playerClass,
   required AppLocalizations l10n,
 }) {
   final category = categories
       .where((category) => category.id == task.categoryId)
       .firstOrNull;
+  // Yang tertulis harus sama dengan yang didapat, jadi termasuk bonus class.
+  final xp = taskXp(
+    task.difficulty,
+    categoryClass: category?.questClass,
+    playerClass: playerClass,
+  );
   String day(DateTime date) => relativeDay(date, today, l10n);
   final due = task.isDone ? null : task.dueDate;
   final planned = task.isDone ? null : task.plannedDate;
@@ -70,8 +86,9 @@ String taskInfo(
     if (plannedLate) l10n.plannedDay(day(planned)),
     if (due != null) l10n.dueDay(day(due)),
     if (task.isDone) l10n.done.toLowerCase(),
+    if (task.isDone) ?task.xpLabel(l10n),
     if (!task.isDone && !plannedLate && due == null && task.subtasksTotal == 0)
-      task.difficulty.label(l10n).toLowerCase(),
+      '${task.difficulty.label(l10n).toLowerCase()}, ${l10n.xpAmount(xp)}',
   ].join(' · ').capitalized;
 }
 

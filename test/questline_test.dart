@@ -23,7 +23,7 @@ void main() {
     db = PowerSyncDatabase(schema: appSchema, path: '${folder.path}/tes.db');
     await db.initialize();
     questlines = QuestlineRepository(db, 'akun-tes');
-    tasks = TaskRepository(db, 'akun-tes');
+    tasks = TaskRepository(db, '3f0c8a52-6d1b-4b7e-9a57-0f4f4f1f2a11');
   });
 
   tearDown(() async {
@@ -118,11 +118,16 @@ void main() {
     expect((await read()).single.toSend(monday), isEmpty);
   });
 
-  test('tugas berbentuk daftar langsung bisa dijadwalkan', () async {
-    await questlines.create(draft(shape: QuestShape.list));
-    final all = await tasks.watchAll().first;
-    expect(WeekPlan.of(all, mondayOf(today()), today()).unscheduled.length, 3);
-  });
+  test(
+    'tugas berbentuk daftar tidak memenuhi Weekly, tetapi bisa dipilih',
+    () async {
+      await questlines.create(draft(shape: QuestShape.list));
+      final all = await tasks.watchAll().first;
+      final monday = mondayOf(today());
+      expect(WeekPlan.of(all, monday, today()).unscheduled, isEmpty);
+      expect(focusChoices(all, monday), hasLength(3));
+    },
+  );
 
   test('menghapus questline menghapus semua isinya', () async {
     final id = await questlines.create(draft());

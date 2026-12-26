@@ -12,7 +12,7 @@ import 'relic_panel.dart';
 Future<bool> showRelicConfirm(
   BuildContext context, {
   required String title,
-  required String question,
+  String? question,
   String? note,
   required String confirmLabel,
   String? cancelLabel,
@@ -58,16 +58,18 @@ Future<bool> showRelicConfirm(
                       ),
                     ),
                   ),
-                  const SizedBox(height: 4),
-                  Text(
-                    question,
-                    textAlign: TextAlign.center,
-                    style: TextStyle(
-                      color: c.text,
-                      fontSize: 15.5,
-                      fontWeight: FontWeight.w700,
+                  if (question != null) ...[
+                    const SizedBox(height: 4),
+                    Text(
+                      question,
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        color: c.text,
+                        fontSize: 15.5,
+                        fontWeight: FontWeight.w700,
+                      ),
                     ),
-                  ),
+                  ],
                   if (note != null) ...[
                     const SizedBox(height: 10),
                     Text(

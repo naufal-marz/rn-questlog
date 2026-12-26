@@ -2,9 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/device/phone_design.dart';
 import '../../core/device/wide_layout.dart';
 import '../../core/l10n/app_localizations.dart';
 import '../../core/sync/change_timer.dart';
+import '../../core/theme/relic_colors.dart';
 import '../../core/time/current_day.dart';
 import '../../core/time/dates.dart';
 import '../../core/widgets/relic_button.dart';
@@ -19,7 +21,7 @@ import '../tugas/hari_ini_screen.dart';
 import '../tugas/task.dart';
 import '../tugas/task_repository.dart';
 import 'day_rows.dart';
-import 'unscheduled_chips.dart';
+import 'review_repository.dart';
 import 'viewed_week.dart';
 import 'week_board.dart';
 import 'week_focus_panel.dart';
@@ -43,12 +45,13 @@ class MingguScreen extends ConsumerWidget {
     final current = mondayOf(ref.watch(currentDayProvider));
     final review = reviewWeekFor(monday, ref.watch(currentDayProvider));
     void open(String path) => context.push(path);
+    final opensOn = ref.watch(reviewStateProvider).opensOn;
 
     return RelicPage(
       tab: 1,
       wide: WidePage(
         maxWidth: 1180,
-        beside: const SizedBox(width: 250, child: WeeklyTabs()),
+        beside: const SizedBox(width: 250, height: 44, child: WeeklyTabs()),
         actions: [
           HeaderButton(
             label: l10n.search,
@@ -68,8 +71,14 @@ class MingguScreen extends ConsumerWidget {
             ),
             if (review != null)
               HeaderButton(
-                label: l10n.reviewWeek,
-                onPressed: () => open('/review-minggu/${toIsoDate(review)}'),
+                label: opensOn != null
+                    ? l10n.firstReview(longDay(opensOn, l10n.localeName))
+                    : review == monday
+                    ? l10n.reviewWeek
+                    : l10n.reviewLastWeek,
+                onPressed: opensOn != null
+                    ? null
+                    : () => open('/review-minggu/${toIsoDate(review)}'),
               ),
             if (!monday.isBefore(current))
               HeaderButton(
@@ -80,6 +89,7 @@ class MingguScreen extends ConsumerWidget {
           ],
         ],
       ),
+      shrinks: phoneDesign,
       title: l10n.tabWeekly,
       subtitle: showsWeek
           ? weekRange(monday, l10n.localeName)
@@ -176,57 +186,75 @@ class _Week extends ConsumerWidget {
         else ...[
           _Buttons(monday: monday, today: today),
           DayRows(plan: plan, today: today),
-          if (plan.unscheduled.isNotEmpty) ...[
-            const SizedBox(height: 20),
-            UnscheduledChips(plan.unscheduled),
-          ],
         ],
       ],
     );
   }
 }
 
-/// Rencanakan Minggu dan Review. Yang ditonjolkan menyesuaikan waktu: mulai
-/// Sabtu, Review yang ditonjolkan.
-class _Buttons extends StatelessWidget {
+/// Rencanakan Minggu dan Review. Di hari Minggu, Review yang ditonjolkan. Akun
+/// yang belum melewati hari Minggu pertamanya melihat Review redup, dengan
+/// tanggal review pertamanya.
+class _Buttons extends ConsumerWidget {
   const _Buttons({required this.monday, required this.today});
 
   final DateTime monday;
   final DateTime today;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final canPlan = !monday.isBefore(mondayOf(today));
     final review = reviewWeekFor(monday, today);
     if (!canPlan && review == null) return const SizedBox.shrink();
-    final reviewFirst = !canPlan || today.weekday >= DateTime.saturday;
+    final opensOn = ref.watch(reviewStateProvider).opensOn;
+    final reviewFirst =
+        opensOn == null && (!canPlan || today.weekday == DateTime.sunday);
 
     return Padding(
       padding: const EdgeInsets.only(left: 5, right: 5, bottom: 16),
-      child: Row(
+      child: Column(
         children: [
-          if (canPlan)
-            Expanded(
-              flex: 3,
-              child: RelicButton(
-                label: l10n.planWeek,
-                primary: review == null || !reviewFirst,
-                onPressed: () =>
-                    context.push('/rencana-minggu/${toIsoDate(monday)}'),
-              ),
-            ),
-          if (canPlan && review != null) const SizedBox(width: 4),
-          if (review != null)
-            Expanded(
-              flex: 2,
-              child: RelicButton(
-                label: canPlan && review != monday
-                    ? l10n.reviewLastWeek
-                    : l10n.review,
-                primary: reviewFirst,
-                onPressed: () =>
-                    context.push('/review-minggu/${toIsoDate(review)}'),
+          Row(
+            children: [
+              if (canPlan)
+                Expanded(
+                  child: RelicButton(
+                    label: l10n.planWeek,
+                    oneLine: true,
+                    primary: review == null || !reviewFirst,
+                    onPressed: () =>
+                        context.push('/rencana-minggu/${toIsoDate(monday)}'),
+                  ),
+                ),
+              if (canPlan && review != null) const SizedBox(width: 4),
+              if (review != null)
+                Expanded(
+                  child: RelicButton(
+                    oneLine: true,
+                    label: canPlan && review != monday
+                        ? l10n.reviewLastWeek
+                        : l10n.review,
+                    primary: reviewFirst,
+                    onPressed: opensOn != null
+                        ? null
+                        : () => context.push(
+                            '/review-minggu/${toIsoDate(review)}',
+                          ),
+                  ),
+                ),
+            ],
+          ),
+          if (review != null && opensOn != null)
+            Padding(
+              padding: const EdgeInsets.only(top: 4),
+              child: Text(
+                l10n.firstReview(longDay(opensOn, l10n.localeName)),
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  color: context.relic.textSecondary,
+                  fontSize: 13,
+                ),
               ),
             ),
         ],

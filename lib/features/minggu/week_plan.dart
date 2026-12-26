@@ -23,7 +23,6 @@ class WeekPlan {
   });
 
   factory WeekPlan.of(List<Task> tasks, DateTime monday, DateTime today) {
-    final thisWeek = mondayOf(today);
     // Hari ini memakai pembagian yang sama dengan layar Hari Ini, jadi
     // angkanya selalu cocok, termasuk yang terlambat.
     final now = TodayPlan.of(tasks, today);
@@ -45,27 +44,17 @@ class WeekPlan {
       );
     }
 
-    bool isUnscheduled(Task task) {
-      if (task.isDone || task.plannedDate != null || task.waitsInQuestline) {
-        return false;
-      }
-      final week = task.plannedWeek;
-      if (monday.isBefore(thisWeek)) return week == monday;
-      // Yang tertinggal dari minggu lalu ikut tampil di minggu ini.
-      return week == null ||
-          week == monday ||
-          (monday == thisWeek && week.isBefore(monday));
-    }
+    // Hanya yang memang direncanakan untuk minggu ini tetapi harinya belum
+    // dipilih. Yang tanpa minggu tetap ada di questline, Cari, dan layar
+    // perencanaan.
+    bool isUnscheduled(Task task) =>
+        !task.isDone && task.plannedDate == null && task.plannedWeek == monday;
 
     return WeekPlan._(
       monday: monday,
       focus: [...tasks.where((task) => task.focusWeek == monday)],
       days: [for (var i = 0; i < 7; i++) dayPlan(addDays(monday, i))],
-      unscheduled: stableSorted(
-        tasks.where(isUnscheduled),
-        // Yang memang untuk minggu ini lebih dulu.
-        (a, b) => _order(a.plannedWeek == null, b.plannedWeek == null),
-      ),
+      unscheduled: [...tasks.where(isUnscheduled)],
     );
   }
 
@@ -84,8 +73,6 @@ class WeekPlan {
 
 int _byPriority(Task a, Task b) =>
     (b.priority?.index ?? -1).compareTo(a.priority?.index ?? -1);
-
-int _order(bool a, bool b) => (a ? 1 : 0) - (b ? 1 : 0);
 
 extension WeekTask on Task {
   /// Hari tempat tugas ini tampil di layar Minggu: hari rencananya, atau hari
@@ -148,13 +135,34 @@ List<Task> focusChoices(List<Task> tasks, DateTime monday) {
   );
 }
 
-/// Minggu yang direview dari minggu [viewed]. Setiap Senin, yang direview
-/// adalah minggu lalu. `null` kalau minggunya belum dijalani, atau sudah lewat.
+/// Hari review pertama akun yang dibuat pada [signedUp], yaitu hari Minggu di
+/// minggu pendaftarannya. Yang mendaftar di hari Minggu mulai minggu depannya,
+/// karena belum ada yang bisa ditinjau. `null` kalau tanggalnya tidak diketahui.
+DateTime? firstReviewOn(DateTime? signedUp) => signedUp == null
+    ? null
+    : addDays(
+        dateOnly(signedUp),
+        signedUp.weekday == DateTime.sunday ? 7 : 7 - signedUp.weekday,
+      );
+
+/// Minggu yang bisa direview hari ini. Di hari Minggu, minggu yang sedang
+/// berjalan. Di hari lain, minggu lalu, sampai digantikan hari Minggu nanti.
+DateTime reviewedWeek(DateTime today) => today.weekday == DateTime.sunday
+    ? mondayOf(today)
+    : addDays(mondayOf(today), -7);
+
+/// Minggu yang dibuka tombol Review saat melihat minggu [viewed]. `null` kalau
+/// tombolnya tidak ada: minggu yang belum dijalani, atau yang sudah tergantikan.
 DateTime? reviewWeekFor(DateTime viewed, DateTime today) {
-  final thisWeek = mondayOf(today);
-  final lastWeek = addDays(thisWeek, -7);
-  if (today.weekday == DateTime.monday) {
-    return viewed == thisWeek || viewed == lastWeek ? lastWeek : null;
-  }
-  return viewed == thisWeek ? thisWeek : null;
+  final target = reviewedWeek(today);
+  return viewed == mondayOf(today) || viewed == target ? target : null;
 }
+
+/// Yang perlu diputuskan saat mereview minggu [monday]: semua yang direncanakan
+/// sampai akhir minggu itu dan belum selesai. Selama masih hari Minggu, tugas
+/// untuk hari itu belum ikut, karena masih bisa dikerjakan.
+List<Task> pendingInReview(List<Task> tasks, DateTime monday, DateTime today) =>
+    [
+      for (final task in leftoversBefore(tasks, addDays(monday, 7)))
+        if (task.plannedDate != today) task,
+    ];

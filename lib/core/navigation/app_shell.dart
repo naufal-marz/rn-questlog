@@ -55,7 +55,7 @@ class AppShell extends ConsumerWidget {
       floatingActionButton: wide
           ? null
           : _AddButton(
-              tooltip: l10n.addButton,
+              tooltip: shell.currentIndex == 2 ? l10n.addHabit : l10n.addButton,
               onPressed: () => openAdd(context, ref, tab: shell.currentIndex),
             ),
       bottomNavigationBar: wide

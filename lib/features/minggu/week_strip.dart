@@ -63,7 +63,7 @@ class _WeekStripState extends ConsumerState<WeekStrip> {
         controller: _pages,
         itemCount: _middle * 2 + 1,
         onPageChanged: (page) => week.show(page - _middle),
-        itemBuilder: (_, page) => _Days(
+        itemBuilder: (_, page) => WeekDays(
           monday: addDays(mondayOf(today), (page - _middle) * 7),
           today: today,
         ),
@@ -92,11 +92,22 @@ class _WeekStripState extends ConsumerState<WeekStrip> {
   }
 }
 
-class _Days extends StatelessWidget {
-  const _Days({required this.monday, required this.today});
+/// Senin sampai Minggu dengan tanggalnya. Hari di [done] bercentang kecil.
+class WeekDays extends StatelessWidget {
+  const WeekDays({
+    super.key,
+    required this.monday,
+    required this.today,
+    this.done = const {},
+    this.doneLabel = '',
+  });
 
   final DateTime monday;
   final DateTime today;
+  final Set<DateTime> done;
+
+  /// Arti centangnya, untuk pembaca layar.
+  final String doneLabel;
 
   @override
   Widget build(BuildContext context) {
@@ -112,7 +123,10 @@ class _Days extends StatelessWidget {
                 final now = day == today;
                 final dim = day.isBefore(today);
                 return Semantics(
-                  label: DateFormat.MMMMEEEEd(l10n.localeName).format(day),
+                  label: [
+                    DateFormat.MMMMEEEEd(l10n.localeName).format(day),
+                    if (done.contains(day)) doneLabel,
+                  ].join(', '),
                   excludeSemantics: true,
                   selected: now,
                   child: Column(
@@ -133,22 +147,42 @@ class _Days extends StatelessWidget {
                         painter: now ? _TodayPainter(c) : null,
                         child: SizedBox.square(
                           dimension: 40,
-                          child: Center(
-                            child: Text(
-                              '${day.day}',
-                              style: TextStyle(
-                                color: now
-                                    ? c.onButton
-                                    : dim
-                                    ? c.textSecondary
-                                    : c.text,
-                                fontSize: 17,
-                                height: 1.1,
-                                fontWeight: now
-                                    ? FontWeight.w700
-                                    : FontWeight.w500,
+                          child: Stack(
+                            alignment: Alignment.center,
+                            children: [
+                              Text(
+                                '${day.day}',
+                                style: TextStyle(
+                                  color: now
+                                      ? c.onButton
+                                      : dim
+                                      ? c.textSecondary
+                                      : c.text,
+                                  fontSize: 17,
+                                  height: 1.1,
+                                  fontWeight: now
+                                      ? FontWeight.w700
+                                      : FontWeight.w500,
+                                ),
                               ),
-                            ),
+                              if (done.contains(day))
+                                Positioned(
+                                  right: 1,
+                                  bottom: 3,
+                                  child: DecoratedBox(
+                                    decoration: BoxDecoration(
+                                      color: c.accent,
+                                      shape: BoxShape.circle,
+                                      border: Border.all(color: c.background),
+                                    ),
+                                    child: Icon(
+                                      Icons.check,
+                                      size: 11,
+                                      color: c.panel,
+                                    ),
+                                  ),
+                                ),
+                            ],
                           ),
                         ),
                       ),

@@ -7,12 +7,21 @@ import 'relic_shapes.dart';
 class RelicMedallion extends StatelessWidget {
   const RelicMedallion({
     super.key,
-    required this.icon,
+    required IconData this.icon,
     required this.size,
     this.color,
-  });
+  }) : child = null;
 
-  final IconData icon;
+  /// Untuk lambang yang tidak ada di ikon bawaan Flutter.
+  const RelicMedallion.symbol(
+    Widget this.child, {
+    super.key,
+    required this.size,
+  }) : icon = null,
+       color = null;
+
+  final IconData? icon;
+  final Widget? child;
   final double size;
 
   /// Warna ikon. Kalau kosong, emas.
@@ -25,7 +34,11 @@ class RelicMedallion extends StatelessWidget {
       painter: _MedallionPainter(c),
       child: SizedBox.square(
         dimension: size,
-        child: Icon(icon, size: size * 0.44, color: color ?? c.goldTitle),
+        child: Center(
+          child:
+              child ??
+              Icon(icon, size: size * 0.44, color: color ?? c.goldTitle),
+        ),
       ),
     );
   }

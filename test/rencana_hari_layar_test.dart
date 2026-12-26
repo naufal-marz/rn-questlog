@@ -15,14 +15,18 @@ import 'package:rn_questlog/core/widgets/relic_checkbox.dart';
 import 'package:rn_questlog/features/akun/auth_repository.dart';
 import 'package:rn_questlog/features/hari/daily_log_repository.dart';
 import 'package:rn_questlog/features/hari/day_choices.dart';
+import 'package:rn_questlog/features/hari/review_notice.dart';
 import 'package:rn_questlog/features/kategori/category_repository.dart';
 import 'package:rn_questlog/features/questline/questline.dart';
 import 'package:rn_questlog/features/questline/questline_repository.dart';
+import 'package:rn_questlog/features/minggu/review_repository.dart';
+import 'package:rn_questlog/features/tugas/delete_task.dart';
 import 'package:rn_questlog/features/tugas/task.dart';
 import 'package:rn_questlog/features/tugas/task_repository.dart';
 
 import 'fake_auth.dart';
 import 'fake_questlines.dart';
+import 'fake_reviews.dart';
 import 'fake_sync.dart';
 import 'fake_tasks.dart';
 
@@ -90,6 +94,25 @@ void main() {
       // Dibuka lagi setelah catatannya ada: tetap bisa tampil.
       expect(await log.open(day, plan: true), isTrue);
     });
+
+    test('satu review per minggu, juga dari dua perangkat', () async {
+      const user = '3f0c8a52-6d1b-4b7e-9a57-0f4f4f1f2a11';
+      final monday = DateTime(2026, 12, 21);
+      final reviews = ReviewRepository(db, user);
+      expect(await reviews.watch(monday).first, isNull);
+      await reviews.finish(monday);
+      await reviews.finish(monday);
+      final row = await db.get('SELECT * FROM xp_events');
+      expect((row['source_type'], row['amount']), ('weekly_review', 50));
+      expect(await reviews.watch(monday).first, isNotNull);
+      expect(await reviews.watch(addDays(monday, 7)).first, isNull);
+
+      // Perangkat lain yang offline membuat baris dengan ID yang sama.
+      final id = row['id'];
+      await db.execute('DELETE FROM xp_events');
+      await ReviewRepository(db, user).finish(monday);
+      expect((await db.get('SELECT id FROM xp_events'))['id'], id);
+    });
   });
 
   test('pilihan tugas dibagi menurut rencana, tenggat, dan sisanya', () {
@@ -130,6 +153,7 @@ void main() {
     expect(titles(yesterdayLeftovers(tasks, wednesday)), 'kemarin lewat');
   });
 
+  late FakeReviews reviews;
   late FakeTasks tasks;
   late FakeQuestlines questlines;
   late FakeAuth auth;
@@ -137,10 +161,12 @@ void main() {
   final monday = mondayOf(today());
 
   setUp(() {
+    reviews = FakeReviews();
     tasks = FakeTasks();
     questlines = FakeQuestlines(tasks);
     auth = FakeAuth(isSignedIn: true);
     log = _FakeLog();
+    undoMessageShowing.value = false;
   });
 
   Future<void> open(
@@ -161,6 +187,7 @@ void main() {
           authRepositoryProvider.overrideWithValue(auth),
           syncServiceProvider.overrideWith((ref) => FakeSync()),
           taskRepositoryProvider.overrideWith((ref) => tasks),
+          reviewRepositoryProvider.overrideWith((ref) => reviews),
           questlineRepositoryProvider.overrideWith((ref) => questlines),
           dailyLogRepositoryProvider.overrideWith((ref) => log),
           categoriesProvider.overrideWith((ref) => Stream.value(const [])),
@@ -271,38 +298,216 @@ void main() {
   });
 
   group('ajakan mingguan', () {
-    final saturday = addDays(monday, 5);
-    final close = find.text('Tutup minggu ini, lalu rencanakan minggu depan');
-    final newWeek = find.text('Minggu baru, rencanakan dulu?');
-
-    testWidgets('akhir pekan: menutup minggu, lalu merencanakan', (
-      tester,
-    ) async {
-      final id = tasks.seed('Laporan', day: saturday);
-      await open(tester, day: saturday);
-      expect(close, findsOneWidget);
-      await tap(tester, close);
-      expect(find.text('Review Minggu'), findsWidgets);
-      await tap(tester, find.text('Lewati'));
-
-      await tasks.setWeekFocus(addDays(monday, 7), [id]);
-      await tester.pumpAndSettle();
-      expect(close, findsNothing);
+    final sunday = addDays(monday, 6);
+    final lastWeek = addDays(monday, -7);
+    final notice = find.byType(ReviewNotice);
+    final info = find.text('Boleh sekarang atau nanti malam.');
+    final opening = find.text('Minggu baru dimulai!');
+    final later = find.text('Nanti saja, langsung ke hari ini');
+    // Akunnya sudah lama, jadi Review terbuka.
+    // Rencanakan Hari Ini dianggap sudah tampil, supaya tidak terbuka sendiri.
+    setUp(() {
+      auth.signedUpAt = DateTime(2020);
+      log.shown = true;
     });
 
-    testWidgets('bisa disembunyikan, dan tidak ada di hari kerja', (
+    testWidgets('hari Minggu: ajakan hilang setelah direview', (tester) async {
+      final id = tasks.seed('Laporan', day: sunday);
+      // Minggu depan sudah direncanakan, tetapi reviewnya tetap diajak.
+      await tasks.setWeekFocus(addDays(monday, 7), [id]);
+      await open(tester, day: sunday);
+      await tester.tap(notice);
+      await tester.pumpAndSettle();
+      expect(find.text('Review Minggu'), findsWidgets);
+      // Keluar di tengah jalan belum dihitung sudah direview.
+      await tap(tester, find.text('Lewati'));
+      expect(notice, findsOneWidget);
+      await tap(tester, openPlan);
+      expect(info, findsOneWidget);
+      await tap(tester, footer('Lanjut'));
+      expect(info, findsNothing);
+      await tap(tester, footer('Kembali'));
+      await tap(tester, info);
+      await tap(tester, footer('Lanjut'));
+      await tap(tester, footer('Selesai'));
+      expect(info, findsNothing);
+      await tap(tester, find.text('Lewati'));
+      expect(notice, findsNothing);
+    });
+
+    testWidgets('hari Minggu: digeser ke kiri atau ke kanan untuk menutup', (
       tester,
     ) async {
-      await open(tester, day: saturday);
-      await tap(tester, find.byTooltip('Sembunyikan ajakan'));
-      expect(close, findsNothing);
-      await open(tester, day: addDays(monday, 4));
-      expect(close, findsNothing);
+      for (final way in [-1.0, 1.0]) {
+        await open(tester, day: sunday);
+        // Belum cukup jauh: kembali ke tempatnya.
+        await tester.drag(notice, Offset(60 * way, 0));
+        await tester.pumpAndSettle();
+        expect(notice, findsOneWidget);
+        await tester.drag(notice, Offset(260 * way, 0));
+        await tester.pumpAndSettle();
+        expect(notice, findsNothing);
+        // Yang ditutup hanya notifikasinya.
+        await tap(tester, openPlan);
+        expect(info, findsOneWidget);
+      }
+    });
+
+    testWidgets('notifikasi menyingkir selama ada pesan "Tugas dihapus"', (
+      tester,
+    ) async {
+      tasks.seed('Laporan', day: sunday);
+      await open(tester, day: sunday);
+      double shown() => tester
+          .widget<AnimatedOpacity>(
+            find.descendant(of: notice, matching: find.byType(AnimatedOpacity)),
+          )
+          .opacity;
+      expect(shown(), 1);
+      showUndoMessage(
+        ScaffoldMessenger.of(tester.element(notice)),
+        text: 'Tugas dihapus',
+        undo: 'Urungkan',
+        onUndo: () {},
+      );
+      await tester.pump();
+      expect(shown(), 0);
+      await tester.pumpAndSettle(const Duration(seconds: 1));
+      await tester.pump(const Duration(seconds: 6));
+      await tester.pumpAndSettle();
+      expect(shown(), 1);
+    });
+
+    testWidgets('tidak ada di hari Sabtu', (tester) async {
+      await open(tester, day: addDays(monday, 5));
+      expect(notice, findsNothing);
       await tap(tester, openPlan);
+      expect(info, findsNothing);
       expect(find.text('Rencanakan minggu dulu'), findsOneWidget);
     });
 
-    testWidgets('Senin tanpa sisa: langsung merencanakan', (tester) async {
+    testWidgets('daftar hari Minggu: belum diajak review', (tester) async {
+      auth.signedUpAt = sunday;
+      await open(tester, day: sunday);
+      expect(notice, findsNothing);
+      auth.signedUpAt = addDays(monday, -1);
+      await open(tester, day: monday);
+      await tap(tester, openPlan);
+      expect(opening, findsOneWidget);
+      await tap(tester, footer('Rencanakan minggu ini'));
+      expect(find.text('Rencanakan Minggu'), findsOneWidget);
+    });
+
+    testWidgets('Senin: hasil minggu lalu dan urutan langkahnya', (
+      tester,
+    ) async {
+      for (var i = 0; i < 3; i++) {
+        final id = tasks.seed('Selesai $i', day: lastWeek);
+        await tasks.setDone(id, done: true);
+        tasks.tasks[id]!['completed_at'] = lastWeek
+            .add(const Duration(hours: 9))
+            .toIso8601String();
+      }
+      tasks.seed('Tertinggal', day: lastWeek);
+      await open(tester, day: monday);
+      await tap(tester, openPlan);
+      expect(
+        find.text(
+          'Minggu lalu kamu menyelesaikan 3 tugas, dan masih ada 1 yang '
+          'tertinggal. Bereskan dulu, supaya tidak menumpuk.',
+        ),
+        findsOneWidget,
+      );
+      expect(find.text('minggu lalu'), findsOneWidget);
+      expect(find.text('minggu ini'), findsOneWidget);
+      expect(find.text('hari ini'), findsOneWidget);
+
+      // Boleh dilewati, dan tidak muncul lagi di tengah langkah.
+      await tap(tester, later);
+      expect(opening, findsNothing);
+      expect(find.text('Bereskan sisa kemarin'), findsOneWidget);
+    });
+
+    testWidgets('Senin: sisa yang dibereskan di Review tidak ditanya lagi', (
+      tester,
+    ) async {
+      final left = tasks.seed('Tertinggal', day: lastWeek);
+      final focus = tasks.seed('Laporan', day: monday);
+      await tasks.setWeekFocus(monday, [focus]);
+      await open(tester, day: monday);
+      await tap(tester, openPlan);
+      // Minggu ini sudah direncanakan, jadi langkahnya tinggal dua.
+      expect(find.text('minggu ini'), findsNothing);
+      await tap(tester, footer('Mulai review'));
+      await tap(tester, footer('Lanjut'));
+      await tap(tester, find.widgetWithText(RelicChip, 'Hapus'));
+      await tap(tester, footer('Lanjut'));
+      await tap(tester, footer('Selesai'));
+
+      expect(tasks.tasks.containsKey(left), isFalse);
+      expect(opening, findsNothing);
+      expect(question, findsOneWidget);
+    });
+
+    testWidgets('Senin: setelah Review, ajakannya berganti ke rencana', (
+      tester,
+    ) async {
+      await open(tester, day: monday);
+      await tap(tester, openPlan);
+      await tap(tester, footer('Mulai review'));
+      expect(find.text('Review Minggu'), findsWidgets);
+      await tap(tester, find.text('Lewati'));
+      expect(footer('Mulai review'), findsOneWidget);
+
+      reviews.reviewed[lastWeek] = monday;
+      await reviews.finish(lastWeek);
+      await tester.pumpAndSettle();
+      expect(opening, findsOneWidget);
+      expect(find.text('minggu lalu'), findsNothing);
+      expect(footer('Rencanakan minggu ini'), findsOneWidget);
+    });
+
+    testWidgets('Senin: hasil akhir kalau ada yang selesai setelah review', (
+      tester,
+    ) async {
+      final sundayBefore = addDays(monday, -1);
+      final id = tasks.seed('Laporan', day: sundayBefore);
+      await tasks.setDone(id, done: true);
+      final evening = sundayBefore.add(const Duration(hours: 20));
+      tasks.tasks[id]!['completed_at'] = evening.toIso8601String();
+      final result = find.text('Minggu lalu: 1 tugas selesai');
+      final sentence = find.textContaining(
+        'Minggu lalu kamu menyelesaikan 1 tugas.',
+      );
+
+      reviews.reviewed[lastWeek] = evening.add(const Duration(hours: 1));
+      await open(tester, day: monday);
+      await tap(tester, openPlan);
+      expect(opening, findsOneWidget);
+      expect(sentence, findsNothing);
+
+      // Tampil di halaman pembuka, jadi tidak diulang di langkah pertama.
+      reviews.reviewed[lastWeek] = evening.add(const Duration(hours: -9));
+      await open(tester, day: monday);
+      await tap(tester, openPlan);
+      expect(sentence, findsOneWidget);
+      await tap(tester, later);
+      expect(result, findsNothing);
+
+      // Tanpa halaman pembuka: satu baris di langkah pertama.
+      final focus = tasks.seed('Belanja', day: monday);
+      await tasks.setWeekFocus(monday, [focus]);
+      await open(tester, day: monday);
+      await tap(tester, openPlan);
+      expect(opening, findsNothing);
+      await tap(tester, result);
+      expect(find.text('Ini yang sudah kamu bereskan'), findsOneWidget);
+    });
+
+    testWidgets('Senin setelah direview: langsung merencanakan', (
+      tester,
+    ) async {
+      reviews.reviewed[lastWeek] = monday;
       await questlines.create(
         QuestlineDraft()
           ..name = 'Skripsi'
@@ -310,7 +515,7 @@ void main() {
       );
       await open(tester, day: monday);
       await tap(tester, openPlan);
-      await tap(tester, newWeek);
+      await tap(tester, footer('Rencanakan minggu ini'));
       expect(find.text('Rencanakan Minggu'), findsOneWidget);
       await tap(tester, find.text('Skripsi: Bab 1'));
       await tap(tester, footer('Lanjut'));
@@ -318,16 +523,8 @@ void main() {
 
       // Kembali ke rencana hari, dan langkah questline-nya ikut ditawarkan.
       expect(question, findsOneWidget);
-      expect(newWeek, findsNothing);
+      expect(opening, findsNothing);
       expect(find.text('Judul'), findsOneWidget);
-    });
-
-    testWidgets('Senin dengan sisa minggu lalu: Review dulu', (tester) async {
-      tasks.seed('Sisa', day: addDays(monday, -3));
-      await open(tester, day: monday);
-      await tap(tester, openPlan);
-      await tap(tester, newWeek);
-      expect(find.text('Review Minggu'), findsWidgets);
     });
   });
 
@@ -347,6 +544,14 @@ void main() {
         day: monday,
         size: const Size(360, 740),
         locale: locale,
+      );
+      // Rencananya terbuka sendiri, mulai dari halaman pembuka hari Senin.
+      expect(tester.takeException(), isNull);
+      await tap(
+        tester,
+        find.text(
+          id ? 'Nanti saja, langsung ke hari ini' : 'Not now, go to today',
+        ),
       );
       for (var step = 0; step < 3; step++) {
         await tester.drag(

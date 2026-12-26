@@ -66,24 +66,43 @@ void main() {
     });
   });
 
-  test('belum dijadwalkan: minggu itu dulu, lalu yang tanpa rencana', () {
+  test(
+    'belum dijadwalkan hanya berisi tugas minggu itu yang belum punya hari',
+    () {
+      final tasks = [
+        task('bebas'),
+        task('minggu ini', week: monday),
+        task('minggu lalu', week: DateTime(2026, 12, 14)),
+        task('minggu depan', week: nextWeek),
+        task('punya hari', day: 3),
+        task('selesai', week: monday, done: today),
+      ];
+      expect(ids(WeekPlan.of(tasks, monday, today).unscheduled), [
+        'minggu ini',
+      ]);
+      expect(ids(WeekPlan.of(tasks, nextWeek, today).unscheduled), [
+        'minggu depan',
+      ]);
+    },
+  );
+
+  test('review pertama di hari Minggu setelah daftar', () {
+    // Jumat, lalu Senin, lalu Minggu yang baru dihitung minggu depannya.
+    expect(firstReviewOn(DateTime(2027, 1, 1, 23, 50)), DateTime(2027, 1, 3));
+    expect(firstReviewOn(DateTime(2026, 12, 28)), DateTime(2027, 1, 3));
+    expect(firstReviewOn(DateTime(2027, 1, 3, 1)), DateTime(2027, 1, 10));
+    expect(firstReviewOn(null), isNull);
+  });
+
+  test('tugas hari Minggu belum ditanyakan selama masih hari Minggu', () {
+    final sunday = addDays(monday, 6);
     final tasks = [
-      task('bebas'),
-      task('minggu ini', week: monday),
-      task('minggu lalu', week: DateTime(2026, 12, 14)),
-      task('minggu depan', week: nextWeek),
-      task('punya hari', day: 3),
-      task('selesai', week: monday, done: today),
+      task('sabtu', day: 5),
+      task('minggu', day: 6),
+      task('minggu depan', day: 7),
     ];
-    expect(ids(WeekPlan.of(tasks, monday, today).unscheduled), [
-      'minggu ini',
-      'minggu lalu',
-      'bebas',
-    ]);
-    expect(ids(WeekPlan.of(tasks, nextWeek, today).unscheduled), [
-      'minggu depan',
-      'bebas',
-    ]);
+    expect(ids(pendingInReview(tasks, monday, sunday)), ['sabtu']);
+    expect(ids(pendingInReview(tasks, monday, nextWeek)), ['sabtu', 'minggu']);
   });
 
   test('sisa minggu lalu, dan yang tertunda di akhir minggu', () {
@@ -132,14 +151,17 @@ void main() {
     expect(ids(finishedIn(tasks, monday)), ['minggu malam', 'telat']);
   });
 
-  test('review untuk minggu ini, dan setiap Senin untuk minggu lalu', () {
-    expect(reviewWeekFor(monday, today), monday);
-    expect(reviewWeekFor(nextWeek, today), isNull);
-    expect(reviewWeekFor(addDays(monday, -7), today), isNull);
-    // Senin, 28 Desember.
-    expect(reviewWeekFor(nextWeek, nextWeek), monday);
-    expect(reviewWeekFor(monday, nextWeek), monday);
-    expect(reviewWeekFor(addDays(nextWeek, 7), nextWeek), isNull);
+  test('hari Minggu mereview minggu ini, hari lain minggu lalu', () {
+    final lastWeek = addDays(monday, -7);
+    for (var day = 0; day < 6; day++) {
+      final now = addDays(monday, day);
+      expect(reviewWeekFor(monday, now), lastWeek);
+      expect(reviewWeekFor(lastWeek, now), lastWeek);
+      expect(reviewWeekFor(nextWeek, now), isNull);
+    }
+    final sunday = addDays(monday, 6);
+    expect(reviewWeekFor(monday, sunday), monday);
+    expect(reviewWeekFor(lastWeek, sunday), isNull);
   });
 
   test('rentang tanggal dalam dua bahasa', () async {

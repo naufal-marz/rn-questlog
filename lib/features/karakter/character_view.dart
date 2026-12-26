@@ -38,54 +38,7 @@ class CharacterView extends ConsumerWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Row(
-              children: [
-                const Expanded(child: _NameLine(start: true)),
-                ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: 270),
-                  child: FittedBox(
-                    fit: BoxFit.scaleDown,
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 10),
-                      child: Text(
-                        profile.name,
-                        style: TextStyle(
-                          fontFamily: titleFont,
-                          color: c.goldTitle,
-                          fontSize: 28,
-                          height: 1.2,
-                          fontWeight: FontWeight.w700,
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-                const Expanded(child: _NameLine(start: false)),
-              ],
-            ),
-            const SizedBox(height: 4),
-            DecoratedBox(
-              decoration: ShapeDecoration(
-                color: c.glow,
-                shape: cutCorners(8, color: c.accentSoft, width: 1.2),
-              ),
-              child: Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 16,
-                  vertical: 4,
-                ),
-                child: Text(
-                  (profile.questClass?.label ?? 'Novice').toUpperCase(),
-                  style: TextStyle(
-                    fontFamily: titleFont,
-                    color: c.accent,
-                    fontSize: 14,
-                    letterSpacing: 1.6,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-              ),
-            ),
+            CharacterTitle(profile),
             const SizedBox(height: 8),
             Row(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -138,6 +91,72 @@ class CharacterView extends ConsumerWidget {
   }
 }
 
+/// Nama karakter dengan garis emas di kedua sisinya, lalu class-nya.
+class CharacterTitle extends StatelessWidget {
+  const CharacterTitle(this.profile, {super.key, this.scale = 1});
+
+  final Profile profile;
+  final double scale;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.relic;
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Row(
+          children: [
+            const Expanded(child: _NameLine(start: true)),
+            ConstrainedBox(
+              constraints: BoxConstraints(maxWidth: 270 * scale),
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 10),
+                  child: Text(
+                    profile.name,
+                    style: TextStyle(
+                      fontFamily: titleFont,
+                      color: c.goldTitle,
+                      fontSize: 28 * scale,
+                      height: 1.2,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                ),
+              ),
+            ),
+            const Expanded(child: _NameLine(start: false)),
+          ],
+        ),
+        const SizedBox(height: 4),
+        DecoratedBox(
+          decoration: ShapeDecoration(
+            color: c.glow,
+            shape: cutCorners(8, color: c.accentSoft, width: 1.2),
+          ),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+            child: Text(
+              classLabelOf(profile).toUpperCase(),
+              style: TextStyle(
+                fontFamily: titleFont,
+                color: c.accent,
+                fontSize: 14 * scale,
+                letterSpacing: 1.6,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+/// Nama class-nya, atau Novice kalau belum memilih.
+String classLabelOf(Profile? profile) => profile?.questClass?.label ?? 'Novice';
+
 /// Garis emas yang memudar ke tepi, dengan titik di dekat namanya.
 class _NameLine extends StatelessWidget {
   const _NameLine({required this.start});
@@ -147,24 +166,29 @@ class _NameLine extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.relic;
-    final line = Expanded(
-      child: Container(
-        height: 1.2,
-        decoration: BoxDecoration(
-          gradient: LinearGradient(
-            begin: start ? Alignment.centerRight : Alignment.centerLeft,
-            end: start ? Alignment.centerLeft : Alignment.centerRight,
-            colors: [c.goldPale, c.goldPale.withValues(alpha: 0)],
+    final inner = start ? Alignment.centerRight : Alignment.centerLeft;
+    // Bertumpuk, supaya titiknya tidak meluap kalau namanya memakai semua
+    // lebarnya.
+    return Stack(
+      alignment: inner,
+      children: [
+        Container(
+          height: 1.2,
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              begin: inner,
+              end: -inner,
+              colors: [c.goldPale, c.goldPale.withValues(alpha: 0)],
+            ),
           ),
         ),
-      ),
+        Container(
+          width: 4,
+          height: 4,
+          decoration: BoxDecoration(color: c.goldPale, shape: BoxShape.circle),
+        ),
+      ],
     );
-    final dot = Container(
-      width: 4,
-      height: 4,
-      decoration: BoxDecoration(color: c.goldPale, shape: BoxShape.circle),
-    );
-    return Row(children: start ? [line, dot] : [dot, line]);
   }
 }
 

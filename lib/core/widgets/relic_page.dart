@@ -51,6 +51,7 @@ class RelicPage extends ConsumerStatefulWidget {
     this.footer,
     this.floating,
     this.shrinks = false,
+    this.showStatus = true,
     this.headerBox,
     this.tab,
     this.wide = const WidePage(),
@@ -81,6 +82,10 @@ class RelicPage extends ConsumerStatefulWidget {
 
   /// Headernya mengecil mengikuti 90 dp pertama saat isinya digulir.
   final bool shrinks;
+
+  /// Baris statusnya muncul saat offline. Dimatikan kalau isi halamannya
+  /// sudah menjelaskannya.
+  final bool showStatus;
 
   /// Lebar isi dibatasi supaya tetap nyaman dibaca di web.
   static const maxWidth = 640.0;
@@ -220,7 +225,8 @@ class _RelicPageState extends ConsumerState<RelicPage> {
                         slivers: [
                           // Di web statusnya selalu tampil, karena di sebelahnya
                           // ada tombol muat ulang pengganti gerakan tarik.
-                          if (kIsWeb || (offline && !_reconnecting))
+                          if (kIsWeb ||
+                              (offline && !_reconnecting && widget.showStatus))
                             SliverToBoxAdapter(
                               child: SyncStatusLine(
                                 state: sync,

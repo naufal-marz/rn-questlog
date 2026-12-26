@@ -43,6 +43,11 @@ void main() {
   Future<void> tapSignOut(WidgetTester tester) async {
     await tester.tap(find.text('Karakter'));
     await tester.pumpAndSettle();
+    final account = find.text('Akun dan Sinkronisasi');
+    await tester.ensureVisible(account);
+    await tester.pumpAndSettle();
+    await tester.tap(account);
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Keluar'));
     await tester.pumpAndSettle();
   }
@@ -81,7 +86,7 @@ void main() {
     final sync = FakeSync(pending: 3, online: false);
     await open(tester, sync);
     await tapSignOut(tester);
-    expect(find.textContaining('3 perubahan belum sampai'), findsOneWidget);
+    expect(find.text('3 perubahan belum tersimpan di server'), findsOneWidget);
 
     await tester.tap(find.text('Batal'));
     await tester.pumpAndSettle();
@@ -90,7 +95,7 @@ void main() {
 
     await tester.tap(find.text('Keluar'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Tetap keluar dan buang'));
+    await tester.tap(find.text('Tetap keluar dan buang perubahan'));
     await tester.pumpAndSettle();
     expect(sync.cleared, isTrue);
     expect(find.text('Selamat datang kembali'), findsOneWidget);

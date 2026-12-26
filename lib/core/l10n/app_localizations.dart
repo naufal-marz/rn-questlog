@@ -344,12 +344,6 @@ abstract class AppLocalizations {
   /// **'All saved'**
   String get syncSaved;
 
-  /// No description provided for @accountTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Account'**
-  String get accountTitle;
-
   /// No description provided for @syncing.
   ///
   /// In en, this message translates to:
@@ -368,16 +362,10 @@ abstract class AppLocalizations {
   /// **'Can\'t reach the server. Your data is still saved on this device.'**
   String get refreshOffline;
 
-  /// No description provided for @signOutPendingTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Some changes aren\'t sent yet'**
-  String get signOutPendingTitle;
-
   /// No description provided for @signOutDiscard.
   ///
   /// In en, this message translates to:
-  /// **'Sign out and discard'**
+  /// **'Sign out anyway and discard'**
   String get signOutDiscard;
 
   /// No description provided for @offlinePending.
@@ -385,12 +373,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Offline, {count, plural, =1{1 change waiting} other{{count} changes waiting}}'**
   String offlinePending(int count);
-
-  /// No description provided for @signOutPendingBody.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{1 change hasn\'t reached the server} other{{count} changes haven\'t reached the server}}. If you sign out now, they will be lost.'**
-  String signOutPendingBody(int count);
 
   /// No description provided for @tasksDone.
   ///
@@ -3169,6 +3151,426 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{current} / {needed} XP'**
   String xpOfNext(int current, int needed);
+
+  /// No description provided for @chooseClass.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a class'**
+  String get chooseClass;
+
+  /// No description provided for @classAtLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlocks at level {level}'**
+  String classAtLevel(int level);
+
+  /// No description provided for @classReady.
+  ///
+  /// In en, this message translates to:
+  /// **'You reached level {level}. Pick the class that suits your habits.'**
+  String classReady(int level);
+
+  /// No description provided for @classAnytime.
+  ///
+  /// In en, this message translates to:
+  /// **'You can change your class at any time.'**
+  String get classAnytime;
+
+  /// No description provided for @classPreview.
+  ///
+  /// In en, this message translates to:
+  /// **'Each class gives a bonus for one kind of task.'**
+  String get classPreview;
+
+  /// No description provided for @classScholar.
+  ///
+  /// In en, this message translates to:
+  /// **'College and study'**
+  String get classScholar;
+
+  /// No description provided for @classWarrior.
+  ///
+  /// In en, this message translates to:
+  /// **'Work'**
+  String get classWarrior;
+
+  /// No description provided for @classMonk.
+  ///
+  /// In en, this message translates to:
+  /// **'Health and self'**
+  String get classMonk;
+
+  /// No description provided for @classDruid.
+  ///
+  /// In en, this message translates to:
+  /// **'Hobbies and creativity'**
+  String get classDruid;
+
+  /// No description provided for @picked.
+  ///
+  /// In en, this message translates to:
+  /// **'Selected'**
+  String get picked;
+
+  /// No description provided for @becomeClass.
+  ///
+  /// In en, this message translates to:
+  /// **'Become a {name}'**
+  String becomeClass(String name);
+
+  /// No description provided for @currentClass.
+  ///
+  /// In en, this message translates to:
+  /// **'Your current class'**
+  String get currentClass;
+
+  /// No description provided for @classChosen.
+  ///
+  /// In en, this message translates to:
+  /// **'You are now a {name}!'**
+  String classChosen(String name);
+
+  /// No description provided for @classBonusFor.
+  ///
+  /// In en, this message translates to:
+  /// **'XP for {category} tasks'**
+  String classBonusFor(String category);
+
+  /// No description provided for @classBonusExample.
+  ///
+  /// In en, this message translates to:
+  /// **'Hard task: {from} XP becomes {to} XP'**
+  String classBonusExample(int from, int to);
+
+  /// No description provided for @classUnlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlocked: choose a class'**
+  String get classUnlocked;
+
+  /// No description provided for @settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get settings;
+
+  /// No description provided for @categoryCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} {count, plural, =1{category} other{categories}}'**
+  String categoryCount(int count);
+
+  /// No description provided for @appearance.
+  ///
+  /// In en, this message translates to:
+  /// **'Appearance'**
+  String get appearance;
+
+  /// No description provided for @themeDevice.
+  ///
+  /// In en, this message translates to:
+  /// **'Match device'**
+  String get themeDevice;
+
+  /// No description provided for @themeLight.
+  ///
+  /// In en, this message translates to:
+  /// **'Light'**
+  String get themeLight;
+
+  /// No description provided for @themeDark.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark'**
+  String get themeDark;
+
+  /// No description provided for @themeDeviceInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Same as the theme of your laptop or phone.'**
+  String get themeDeviceInfo;
+
+  /// No description provided for @themeLightInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Light blue and ivory paper.'**
+  String get themeLightInfo;
+
+  /// No description provided for @themeDarkInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Jade green and soft charcoal.'**
+  String get themeDarkInfo;
+
+  /// No description provided for @themeInstant.
+  ///
+  /// In en, this message translates to:
+  /// **'Changes as soon as you pick one.'**
+  String get themeInstant;
+
+  /// No description provided for @themeThisDevice.
+  ///
+  /// In en, this message translates to:
+  /// **'Only applies to this device.'**
+  String get themeThisDevice;
+
+  /// No description provided for @accountAndSync.
+  ///
+  /// In en, this message translates to:
+  /// **'Account and Sync'**
+  String get accountAndSync;
+
+  /// No description provided for @aboutApp.
+  ///
+  /// In en, this message translates to:
+  /// **'About'**
+  String get aboutApp;
+
+  /// No description provided for @versionLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Version {version}'**
+  String versionLabel(String version);
+
+  /// No description provided for @recordDays.
+  ///
+  /// In en, this message translates to:
+  /// **'day record'**
+  String get recordDays;
+
+  /// No description provided for @xpToLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'XP to level {level}'**
+  String xpToLevel(int level);
+
+  /// No description provided for @questsLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} more {count, plural, =1{task} other{tasks}} for bonus XP and your flame.'**
+  String questsLeft(int count);
+
+  /// No description provided for @questsMet.
+  ///
+  /// In en, this message translates to:
+  /// **'Done! You earned the bonus XP and kept your flame.'**
+  String get questsMet;
+
+  /// No description provided for @syncedInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Android and web data match.'**
+  String get syncedInfo;
+
+  /// No description provided for @syncedNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Last synced: just now.'**
+  String get syncedNow;
+
+  /// No description provided for @syncingInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Your latest changes are being sent and fetched.'**
+  String get syncingInfo;
+
+  /// No description provided for @offlineInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'You can keep going. Changes are sent once you are back online.'**
+  String get offlineInfo;
+
+  /// No description provided for @waitingToSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting to be sent'**
+  String get waitingToSend;
+
+  /// No description provided for @andMore.
+  ///
+  /// In en, this message translates to:
+  /// **'and {count} more'**
+  String andMore(int count);
+
+  /// No description provided for @onlyYouTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Only you can see this'**
+  String get onlyYouTitle;
+
+  /// No description provided for @onlyYouBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Each account is stored separately.'**
+  String get onlyYouBody;
+
+  /// No description provided for @unsentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} {count, plural, =1{change is} other{changes are}} not saved on the server'**
+  String unsentTitle(int count);
+
+  /// No description provided for @unsentBody.
+  ///
+  /// In en, this message translates to:
+  /// **'If you sign out now, they will be lost. Connect to the internet first.'**
+  String get unsentBody;
+
+  /// No description provided for @kindTask.
+  ///
+  /// In en, this message translates to:
+  /// **'task'**
+  String get kindTask;
+
+  /// No description provided for @kindCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'category'**
+  String get kindCategory;
+
+  /// No description provided for @kindHabit.
+  ///
+  /// In en, this message translates to:
+  /// **'habit'**
+  String get kindHabit;
+
+  /// No description provided for @kindQuestline.
+  ///
+  /// In en, this message translates to:
+  /// **'questline'**
+  String get kindQuestline;
+
+  /// No description provided for @changeAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'New {kind}: {name}'**
+  String changeAdded(String kind, String name);
+
+  /// No description provided for @changeEdited.
+  ///
+  /// In en, this message translates to:
+  /// **'Edited {kind}: {name}'**
+  String changeEdited(String kind, String name);
+
+  /// No description provided for @changeRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleted a {kind}'**
+  String changeRemoved(String kind);
+
+  /// No description provided for @changeDone.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} completed'**
+  String changeDone(String name);
+
+  /// No description provided for @changeHabitKept.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} kept'**
+  String changeHabitKept(String name);
+
+  /// No description provided for @changeHabitLog.
+  ///
+  /// In en, this message translates to:
+  /// **'Habit log: {name}'**
+  String changeHabitLog(String name);
+
+  /// No description provided for @changeHabitCleared.
+  ///
+  /// In en, this message translates to:
+  /// **'Habit log cleared'**
+  String get changeHabitCleared;
+
+  /// No description provided for @changeClass.
+  ///
+  /// In en, this message translates to:
+  /// **'Class changed to {name}'**
+  String changeClass(String name);
+
+  /// No description provided for @changeReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly review bonus'**
+  String get changeReview;
+
+  /// No description provided for @changeOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other change'**
+  String get changeOther;
+
+  /// No description provided for @aboutLead.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn your to-do list into an adventure.'**
+  String get aboutLead;
+
+  /// No description provided for @aboutBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan your week, finish quests, and watch your character grow every day.'**
+  String get aboutBody;
+
+  /// No description provided for @madeBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Made by'**
+  String get madeBy;
+
+  /// No description provided for @webVersion.
+  ///
+  /// In en, this message translates to:
+  /// **'Web version'**
+  String get webVersion;
+
+  /// No description provided for @sourceCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Source code'**
+  String get sourceCode;
+
+  /// No description provided for @licences.
+  ///
+  /// In en, this message translates to:
+  /// **'Component licences'**
+  String get licences;
+
+  /// No description provided for @madeWith.
+  ///
+  /// In en, this message translates to:
+  /// **'Made with Flutter'**
+  String get madeWith;
+
+  /// No description provided for @continueOnWeb.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue on the web'**
+  String get continueOnWeb;
+
+  /// No description provided for @open.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get open;
+
+  /// No description provided for @copyAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy address'**
+  String get copyAddress;
+
+  /// No description provided for @addressCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Address copied.'**
+  String get addressCopied;
+
+  /// No description provided for @openFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open a browser. The address is {address}'**
+  String openFailed(String address);
 }
 
 class _AppLocalizationsDelegate

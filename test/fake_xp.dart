@@ -23,7 +23,8 @@ class FakeXp implements XpRepository {
     _changed.add(null);
   }
 
-  void choose(QuestClass questClass) {
+  @override
+  Future<void> choose(QuestClass questClass) async {
     profile = (name: profile.name, questClass: questClass);
     _changed.add(null);
   }

@@ -67,6 +67,9 @@ void main() {
 
     await tester.tap(find.text('Karakter'));
     await tester.pumpAndSettle();
+    await tester.tap(find.text('Akun dan Sinkronisasi'));
+    await tester.pumpAndSettle();
+    expect(find.text('tes@contoh.test'), findsOneWidget);
     await tester.tap(find.text('Keluar'));
     await tester.pumpAndSettle();
     expect(find.text('Selamat datang kembali'), findsOneWidget);

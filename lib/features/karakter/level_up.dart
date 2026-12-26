@@ -16,6 +16,9 @@ import '../../core/widgets/relic_panel.dart';
 import '../../core/widgets/relic_shapes.dart';
 import '../../game/daily_quest.dart';
 import '../../game/level.dart';
+import '../kategori/category.dart';
+import '../kategori/class_badge.dart';
+import 'class_picker.dart';
 import 'level_emblem.dart';
 import 'xp_repository.dart';
 
@@ -58,18 +61,20 @@ class _LevelUpWatcherState extends ConsumerState<LevelUpWatcher> {
 
   void _schedule() {
     _timer?.cancel();
+    if (!mounted) return;
     if (ref.read(gameStateProvider) == null) return;
     _timer = Timer(_wait, _check);
   }
 
   Future<void> _check() async {
+    if (!mounted) return;
     final game = ref.read(gameStateProvider);
     final loaded = switch (ref.read(syncStateProvider)) {
       AsyncData(:final value) => value.loaded,
       _ => false,
     };
     final user = ref.read(sessionProvider)?.userId;
-    if (!mounted || game == null || user == null || !loaded) return;
+    if (game == null || user == null || !loaded) return;
     unawaited(_repairQuests());
 
     final preferences = ref.read(devicePreferencesProvider);
@@ -89,7 +94,8 @@ class _LevelUpWatcherState extends ConsumerState<LevelUpWatcher> {
     if (navigator == null) return;
     preferences.write(key, ['$level']);
     _showing = true;
-    await showLevelUp(navigator, from: seen, game: game);
+    final choose = await showLevelUp(navigator, from: seen, game: game);
+    if (choose && navigator.mounted) await showClassPicker(navigator);
     _showing = false;
     // Bisa saja naik lagi selama popupnya terbuka.
     if (mounted) _schedule();
@@ -110,15 +116,17 @@ class _LevelUpWatcherState extends ConsumerState<LevelUpWatcher> {
   Widget build(BuildContext context) => widget.child;
 }
 
-/// Layar 23 Naik Level.
-Future<void> showLevelUp(
+/// Layar 23 Naik Level. Hasilnya `true` kalau pengguna ingin memilih class.
+Future<bool> showLevelUp(
   BuildContext context, {
   required int from,
   required GameState game,
-}) => showDialog<void>(
-  context: context,
-  builder: (_) => _LevelUpDialog(from: from, game: game),
-);
+}) async =>
+    await showDialog<bool>(
+      context: context,
+      builder: (_) => _LevelUpDialog(from: from, game: game),
+    ) ??
+    false;
 
 class _LevelUpDialog extends StatelessWidget {
   const _LevelUpDialog({required this.from, required this.game});
@@ -134,6 +142,10 @@ class _LevelUpDialog extends StatelessWidget {
     final scale = wide ? 1.2 : 1.0;
     final LevelProgress(:level, :fraction) = game.level;
     final name = game.profile.name;
+    final unlocked =
+        from < classLevel &&
+        game.classUnlocked &&
+        game.profile.questClass == null;
 
     return Dialog(
       backgroundColor: Colors.transparent,
@@ -202,14 +214,74 @@ class _LevelUpDialog extends StatelessWidget {
                 const SizedBox(height: 22),
                 ConstrainedBox(
                   constraints: const BoxConstraints(maxWidth: 400),
-                  child: RelicButton(
-                    label: l10n.next,
-                    onPressed: () => Navigator.pop(context),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      if (unlocked) ...[
+                        const _Unlocked(),
+                        const SizedBox(height: 14),
+                      ],
+                      RelicButton(
+                        label: unlocked ? l10n.chooseClass : l10n.next,
+                        onPressed: () => Navigator.pop(context, unlocked),
+                      ),
+                      if (unlocked)
+                        TextButton(
+                          onPressed: () => Navigator.pop(context, false),
+                          style: TextButton.styleFrom(
+                            foregroundColor: c.textSecondary,
+                            minimumSize: const Size(48, 48),
+                          ),
+                          child: Text(
+                            l10n.notYet,
+                            style: const TextStyle(
+                              fontSize: 15,
+                              decoration: TextDecoration.underline,
+                            ),
+                          ),
+                        ),
+                    ],
                   ),
                 ),
               ],
             ),
           ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Hal baru yang terbuka di level ini.
+class _Unlocked extends StatelessWidget {
+  const _Unlocked();
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.relic;
+    return DecoratedBox(
+      decoration: ShapeDecoration(
+        color: c.glow,
+        shape: cutCorners(12, color: c.accentSoft, width: 1.3),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 13),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            const ClassSymbol(QuestClass.warrior),
+            const SizedBox(width: 12),
+            Flexible(
+              child: Text(
+                AppLocalizations.of(context).classUnlocked,
+                style: TextStyle(
+                  color: c.text,
+                  fontSize: 15.5,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+            ),
+          ],
         ),
       ),
     );

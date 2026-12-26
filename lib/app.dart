@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'core/l10n/app_localizations.dart';
 import 'core/navigation/router.dart';
 import 'core/theme/app_theme.dart';
+import 'core/theme/theme_choice.dart';
 import 'core/widgets/relic_sheet.dart';
 import 'features/karakter/level_up.dart';
 
@@ -24,7 +25,7 @@ class QuestLogApp extends ConsumerWidget {
       debugShowCheckedModeBanner: false,
       theme: buildAppTheme(Brightness.light),
       darkTheme: buildAppTheme(Brightness.dark),
-      themeMode: ThemeMode.system,
+      themeMode: ref.watch(themeChoiceProvider),
       themeAnimationDuration: noAnimation
           ? Duration.zero
           : const Duration(milliseconds: 400),

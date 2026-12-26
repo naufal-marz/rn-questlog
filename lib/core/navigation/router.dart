@@ -10,7 +10,9 @@ import '../../features/habit/habit_detail.dart';
 import '../../features/habit/habit_screen.dart';
 import '../../features/hari/daily_plan_opener.dart';
 import '../../features/hari/rencana_hari_screen.dart';
+import '../../features/karakter/account_page.dart';
 import '../../features/karakter/karakter_screen.dart';
+import '../../features/karakter/tentang_screen.dart';
 import '../../features/kategori/kategori_screen.dart';
 import '../../features/minggu/minggu_screen.dart';
 import '../../features/minggu/rencana_minggu_screen.dart';
@@ -127,6 +129,8 @@ final routerProvider = Provider<GoRouter>((ref) {
       for (final (path, page) in const [
         ('/cari', CariScreen()),
         ('/kategori', KategoriScreen()),
+        ('/akun', AkunScreen()),
+        ('/tentang', TentangScreen()),
         ('/papan-quest', PapanQuestScreen()),
         ('/paket-persiapan', PaketPersiapanScreen()),
       ])

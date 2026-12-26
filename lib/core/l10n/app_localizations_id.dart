@@ -137,9 +137,6 @@ class AppLocalizationsId extends AppLocalizations {
   String get syncSaved => 'Semua tersimpan';
 
   @override
-  String get accountTitle => 'Akun';
-
-  @override
   String get syncing => 'Menyinkronkan...';
 
   @override
@@ -150,19 +147,11 @@ class AppLocalizationsId extends AppLocalizations {
       'Server tidak terjangkau. Datamu tetap tersimpan di perangkat ini.';
 
   @override
-  String get signOutPendingTitle => 'Ada perubahan yang belum terkirim';
-
-  @override
-  String get signOutDiscard => 'Tetap keluar dan buang';
+  String get signOutDiscard => 'Tetap keluar dan buang perubahan';
 
   @override
   String offlinePending(int count) {
     return 'Offline, $count perubahan menunggu';
-  }
-
-  @override
-  String signOutPendingBody(int count) {
-    return '$count perubahan belum sampai di server. Kalau keluar sekarang, perubahan itu hilang.';
   }
 
   @override
@@ -1740,5 +1729,260 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String xpOfNext(int current, int needed) {
     return '$current / $needed XP';
+  }
+
+  @override
+  String get chooseClass => 'Pilih Class';
+
+  @override
+  String classAtLevel(int level) {
+    return 'Terbuka di level $level';
+  }
+
+  @override
+  String classReady(int level) {
+    return 'Kamu sudah level $level. Pilih class sesuai kebiasaanmu.';
+  }
+
+  @override
+  String get classAnytime => 'Class boleh diganti kapan saja.';
+
+  @override
+  String get classPreview =>
+      'Setiap class memberi bonus untuk satu jenis tugas.';
+
+  @override
+  String get classScholar => 'Kuliah dan belajar';
+
+  @override
+  String get classWarrior => 'Pekerjaan';
+
+  @override
+  String get classMonk => 'Kesehatan dan diri';
+
+  @override
+  String get classDruid => 'Hobi dan kreativitas';
+
+  @override
+  String get picked => 'Dipilih';
+
+  @override
+  String becomeClass(String name) {
+    return 'Jadi $name';
+  }
+
+  @override
+  String get currentClass => 'Class-mu sekarang';
+
+  @override
+  String classChosen(String name) {
+    return 'Kamu sekarang $name!';
+  }
+
+  @override
+  String classBonusFor(String category) {
+    return 'XP untuk tugas $category';
+  }
+
+  @override
+  String classBonusExample(int from, int to) {
+    return 'Tugas sulit: $from XP menjadi $to XP';
+  }
+
+  @override
+  String get classUnlocked => 'Terbuka: pilihan class';
+
+  @override
+  String get settings => 'Pengaturan';
+
+  @override
+  String categoryCount(int count) {
+    return '$count kategori';
+  }
+
+  @override
+  String get appearance => 'Tampilan';
+
+  @override
+  String get themeDevice => 'Ikuti perangkat';
+
+  @override
+  String get themeLight => 'Terang';
+
+  @override
+  String get themeDark => 'Gelap';
+
+  @override
+  String get themeDeviceInfo => 'Sama dengan tema laptop atau HP-mu.';
+
+  @override
+  String get themeLightInfo => 'Biru muda dan kertas gading.';
+
+  @override
+  String get themeDarkInfo => 'Hijau giok dan arang lembut.';
+
+  @override
+  String get themeInstant => 'Langsung berubah saat dipilih.';
+
+  @override
+  String get themeThisDevice => 'Hanya berlaku di perangkat ini.';
+
+  @override
+  String get accountAndSync => 'Akun dan Sinkronisasi';
+
+  @override
+  String get aboutApp => 'Tentang Aplikasi';
+
+  @override
+  String versionLabel(String version) {
+    return 'Versi $version';
+  }
+
+  @override
+  String get recordDays => 'rekor hari';
+
+  @override
+  String xpToLevel(int level) {
+    return 'XP ke level $level';
+  }
+
+  @override
+  String questsLeft(int count) {
+    return '$count tugas lagi untuk bonus XP dan Api semangat.';
+  }
+
+  @override
+  String get questsMet =>
+      'Tercapai! Bonus XP dan Api semangat sudah kamu dapat.';
+
+  @override
+  String get syncedInfo => 'Data di Android dan web sudah sama.';
+
+  @override
+  String get syncedNow => 'Terakhir sinkron: baru saja.';
+
+  @override
+  String get syncingInfo => 'Perubahan terbaru sedang dikirim dan diambil.';
+
+  @override
+  String get offlineInfo =>
+      'Tetap bisa dipakai. Perubahan terkirim sendiri saat internet kembali.';
+
+  @override
+  String get waitingToSend => 'Menunggu dikirim';
+
+  @override
+  String andMore(int count) {
+    return 'dan $count lainnya';
+  }
+
+  @override
+  String get onlyYouTitle => 'Hanya kamu yang bisa melihat';
+
+  @override
+  String get onlyYouBody => 'Data tiap akun disimpan terpisah.';
+
+  @override
+  String unsentTitle(int count) {
+    return '$count perubahan belum tersimpan di server';
+  }
+
+  @override
+  String get unsentBody =>
+      'Kalau keluar sekarang, perubahan itu hilang. Sambungkan internet dulu.';
+
+  @override
+  String get kindTask => 'Tugas';
+
+  @override
+  String get kindCategory => 'Kategori';
+
+  @override
+  String get kindHabit => 'Habit';
+
+  @override
+  String get kindQuestline => 'Questline';
+
+  @override
+  String changeAdded(String kind, String name) {
+    return '$kind baru: $name';
+  }
+
+  @override
+  String changeEdited(String kind, String name) {
+    return '$kind diubah: $name';
+  }
+
+  @override
+  String changeRemoved(String kind) {
+    return '$kind dihapus';
+  }
+
+  @override
+  String changeDone(String name) {
+    return '$name selesai';
+  }
+
+  @override
+  String changeHabitKept(String name) {
+    return '$name dijalankan';
+  }
+
+  @override
+  String changeHabitLog(String name) {
+    return 'Catatan habit: $name';
+  }
+
+  @override
+  String get changeHabitCleared => 'Catatan habit dibatalkan';
+
+  @override
+  String changeClass(String name) {
+    return 'Class diganti ke $name';
+  }
+
+  @override
+  String get changeReview => 'Bonus Review Minggu';
+
+  @override
+  String get changeOther => 'Perubahan lain';
+
+  @override
+  String get aboutLead => 'Ubah daftar tugasmu menjadi petualangan.';
+
+  @override
+  String get aboutBody =>
+      'Rencanakan minggumu, selesaikan quest, dan lihat karaktermu tumbuh setiap hari.';
+
+  @override
+  String get madeBy => 'Dibuat oleh';
+
+  @override
+  String get webVersion => 'Versi web';
+
+  @override
+  String get sourceCode => 'Kode sumber';
+
+  @override
+  String get licences => 'Lisensi komponen';
+
+  @override
+  String get madeWith => 'Dibuat dengan Flutter';
+
+  @override
+  String get continueOnWeb => 'Lanjutkan di web';
+
+  @override
+  String get open => 'Buka';
+
+  @override
+  String get copyAddress => 'Salin alamat';
+
+  @override
+  String get addressCopied => 'Alamatnya sudah disalin.';
+
+  @override
+  String openFailed(String address) {
+    return 'Browser tidak bisa dibuka. Alamatnya: $address';
   }
 }

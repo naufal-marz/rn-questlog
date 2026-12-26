@@ -3,10 +3,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../features/akun/auth_repository.dart';
+import '../../features/karakter/xp_repository.dart';
+import '../../features/kategori/class_badge.dart';
 import '../device/wide_layout.dart';
 import '../l10n/app_localizations.dart';
 import '../sync/sync_service.dart';
 import '../theme/relic_colors.dart';
+import '../widgets/relic_badge.dart';
 import '../widgets/relic_button.dart';
 import '../widgets/relic_sheet.dart';
 import '../widgets/relic_shapes.dart';
@@ -235,18 +238,23 @@ class _Account extends ConsumerWidget {
     );
     if (small) return refresh;
 
-    final name = ref.watch(authRepositoryProvider).characterName ?? '';
+    final profile = ref.watch(profileProvider).value;
+    final name = (profile?.name.isNotEmpty ?? false)
+        ? profile!.name
+        : ref.watch(authRepositoryProvider).characterName ?? '';
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 11),
+      padding: const EdgeInsets.symmetric(horizontal: 8),
       child: DecoratedBox(
         decoration: ShapeDecoration(
           color: c.background,
           shape: cutCorners(11, color: c.gold, width: 1.2),
         ),
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(14, 10, 10, 10),
+          padding: const EdgeInsets.fromLTRB(8, 10, 7, 10),
           child: Row(
             children: [
+              RelicBadge.symbol(ClassSymbol(profile?.questClass, size: 16)),
+              const SizedBox(width: 6),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -266,13 +274,13 @@ class _Account extends ConsumerWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Icon(icon, size: 13, color: c.accent),
-                        const SizedBox(width: 5),
+                        const SizedBox(width: 3),
                         Expanded(
                           child: Text(
                             status,
                             style: TextStyle(
                               color: c.textSecondary,
-                              fontSize: 12,
+                              fontSize: 11.5,
                               height: 1.15,
                             ),
                           ),

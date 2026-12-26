@@ -194,6 +194,12 @@ class XpRepository {
         );
       });
 
+  /// Berlaku untuk tugas yang dicentang sesudahnya. XP lama tidak berubah.
+  Future<void> choose(QuestClass questClass) => _db.execute(
+    'UPDATE profiles SET class = ? WHERE id = ?',
+    [questClass.name, _userId],
+  );
+
   /// Mencatat bonus Daily Quest yang belum ada. Lihat [missingQuests].
   Future<void> addQuests(List<XpEvent> quests) =>
       _db.writeTransaction((tx) async {
@@ -224,6 +230,8 @@ class GameState {
   const GameState({
     required this.level,
     required this.streak,
+    required this.bestStreak,
+    required this.doneInAll,
     required this.doneToday,
     required this.profile,
   });
@@ -233,9 +241,17 @@ class GameState {
   /// Api semangat.
   final int streak;
 
+  /// Api semangat terpanjang.
+  final int bestStreak;
+
+  /// Semua tugas yang pernah selesai, termasuk yang sudah dihapus.
+  final int doneInAll;
+
   /// Tugas yang selesai hari ini, untuk Daily Quest.
   final int doneToday;
   final Profile profile;
+
+  bool get classUnlocked => level.level >= classLevel;
 }
 
 /// Kosong selama datanya belum terbaca.
@@ -249,6 +265,8 @@ final gameStateProvider = Provider<GameState?>((ref) {
     return GameState(
       level: LevelProgress.of(totalXp(events)),
       streak: questStreak(events, day),
+      bestStreak: longestQuestStreak(events),
+      doneInAll: tasksDone(events),
       doneToday: tasksDoneOn(events, day),
       profile: profile,
     );

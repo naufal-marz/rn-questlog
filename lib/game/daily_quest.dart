@@ -15,6 +15,10 @@ int tasksDoneOn(Iterable<XpEvent> events, DateTime day) => events
     .where((event) => event.source == XpSource.task && event.day == day)
     .length;
 
+/// Semua tugas yang pernah selesai dan memberi XP.
+int tasksDone(Iterable<XpEvent> events) =>
+    events.where((event) => event.source == XpSource.task).length;
+
 /// Api semangat: jumlah hari beruntun yang memenuhi Daily Quest. Hari ini yang
 /// belum terpenuhi belum memutusnya.
 int questStreak(Iterable<XpEvent> events, DateTime today) {

@@ -138,9 +138,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get syncSaved => 'All saved';
 
   @override
-  String get accountTitle => 'Account';
-
-  @override
   String get syncing => 'Syncing...';
 
   @override
@@ -151,10 +148,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Can\'t reach the server. Your data is still saved on this device.';
 
   @override
-  String get signOutPendingTitle => 'Some changes aren\'t sent yet';
-
-  @override
-  String get signOutDiscard => 'Sign out and discard';
+  String get signOutDiscard => 'Sign out anyway and discard';
 
   @override
   String offlinePending(int count) {
@@ -165,17 +159,6 @@ class AppLocalizationsEn extends AppLocalizations {
       one: '1 change waiting',
     );
     return 'Offline, $_temp0';
-  }
-
-  @override
-  String signOutPendingBody(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count changes haven\'t reached the server',
-      one: '1 change hasn\'t reached the server',
-    );
-    return '$_temp0. If you sign out now, they will be lost.';
   }
 
   @override
@@ -1880,5 +1863,276 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String xpOfNext(int current, int needed) {
     return '$current / $needed XP';
+  }
+
+  @override
+  String get chooseClass => 'Choose a class';
+
+  @override
+  String classAtLevel(int level) {
+    return 'Unlocks at level $level';
+  }
+
+  @override
+  String classReady(int level) {
+    return 'You reached level $level. Pick the class that suits your habits.';
+  }
+
+  @override
+  String get classAnytime => 'You can change your class at any time.';
+
+  @override
+  String get classPreview => 'Each class gives a bonus for one kind of task.';
+
+  @override
+  String get classScholar => 'College and study';
+
+  @override
+  String get classWarrior => 'Work';
+
+  @override
+  String get classMonk => 'Health and self';
+
+  @override
+  String get classDruid => 'Hobbies and creativity';
+
+  @override
+  String get picked => 'Selected';
+
+  @override
+  String becomeClass(String name) {
+    return 'Become a $name';
+  }
+
+  @override
+  String get currentClass => 'Your current class';
+
+  @override
+  String classChosen(String name) {
+    return 'You are now a $name!';
+  }
+
+  @override
+  String classBonusFor(String category) {
+    return 'XP for $category tasks';
+  }
+
+  @override
+  String classBonusExample(int from, int to) {
+    return 'Hard task: $from XP becomes $to XP';
+  }
+
+  @override
+  String get classUnlocked => 'Unlocked: choose a class';
+
+  @override
+  String get settings => 'Settings';
+
+  @override
+  String categoryCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'categories',
+      one: 'category',
+    );
+    return '$count $_temp0';
+  }
+
+  @override
+  String get appearance => 'Appearance';
+
+  @override
+  String get themeDevice => 'Match device';
+
+  @override
+  String get themeLight => 'Light';
+
+  @override
+  String get themeDark => 'Dark';
+
+  @override
+  String get themeDeviceInfo => 'Same as the theme of your laptop or phone.';
+
+  @override
+  String get themeLightInfo => 'Light blue and ivory paper.';
+
+  @override
+  String get themeDarkInfo => 'Jade green and soft charcoal.';
+
+  @override
+  String get themeInstant => 'Changes as soon as you pick one.';
+
+  @override
+  String get themeThisDevice => 'Only applies to this device.';
+
+  @override
+  String get accountAndSync => 'Account and Sync';
+
+  @override
+  String get aboutApp => 'About';
+
+  @override
+  String versionLabel(String version) {
+    return 'Version $version';
+  }
+
+  @override
+  String get recordDays => 'day record';
+
+  @override
+  String xpToLevel(int level) {
+    return 'XP to level $level';
+  }
+
+  @override
+  String questsLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'tasks',
+      one: 'task',
+    );
+    return '$count more $_temp0 for bonus XP and your flame.';
+  }
+
+  @override
+  String get questsMet => 'Done! You earned the bonus XP and kept your flame.';
+
+  @override
+  String get syncedInfo => 'Your Android and web data match.';
+
+  @override
+  String get syncedNow => 'Last synced: just now.';
+
+  @override
+  String get syncingInfo => 'Your latest changes are being sent and fetched.';
+
+  @override
+  String get offlineInfo =>
+      'You can keep going. Changes are sent once you are back online.';
+
+  @override
+  String get waitingToSend => 'Waiting to be sent';
+
+  @override
+  String andMore(int count) {
+    return 'and $count more';
+  }
+
+  @override
+  String get onlyYouTitle => 'Only you can see this';
+
+  @override
+  String get onlyYouBody => 'Each account is stored separately.';
+
+  @override
+  String unsentTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'changes are',
+      one: 'change is',
+    );
+    return '$count $_temp0 not saved on the server';
+  }
+
+  @override
+  String get unsentBody =>
+      'If you sign out now, they will be lost. Connect to the internet first.';
+
+  @override
+  String get kindTask => 'task';
+
+  @override
+  String get kindCategory => 'category';
+
+  @override
+  String get kindHabit => 'habit';
+
+  @override
+  String get kindQuestline => 'questline';
+
+  @override
+  String changeAdded(String kind, String name) {
+    return 'New $kind: $name';
+  }
+
+  @override
+  String changeEdited(String kind, String name) {
+    return 'Edited $kind: $name';
+  }
+
+  @override
+  String changeRemoved(String kind) {
+    return 'Deleted a $kind';
+  }
+
+  @override
+  String changeDone(String name) {
+    return '$name completed';
+  }
+
+  @override
+  String changeHabitKept(String name) {
+    return '$name kept';
+  }
+
+  @override
+  String changeHabitLog(String name) {
+    return 'Habit log: $name';
+  }
+
+  @override
+  String get changeHabitCleared => 'Habit log cleared';
+
+  @override
+  String changeClass(String name) {
+    return 'Class changed to $name';
+  }
+
+  @override
+  String get changeReview => 'Weekly review bonus';
+
+  @override
+  String get changeOther => 'Other change';
+
+  @override
+  String get aboutLead => 'Turn your to-do list into an adventure.';
+
+  @override
+  String get aboutBody =>
+      'Plan your week, finish quests, and watch your character grow every day.';
+
+  @override
+  String get madeBy => 'Made by';
+
+  @override
+  String get webVersion => 'Web version';
+
+  @override
+  String get sourceCode => 'Source code';
+
+  @override
+  String get licences => 'Component licences';
+
+  @override
+  String get madeWith => 'Made with Flutter';
+
+  @override
+  String get continueOnWeb => 'Continue on the web';
+
+  @override
+  String get open => 'Open';
+
+  @override
+  String get copyAddress => 'Copy address';
+
+  @override
+  String get addressCopied => 'Address copied.';
+
+  @override
+  String openFailed(String address) {
+    return 'Could not open a browser. The address is $address';
   }
 }

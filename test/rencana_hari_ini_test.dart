@@ -129,13 +129,29 @@ void main() {
   test('keterangan tugas', () async {
     await initializeDateFormatting('id');
     final l10n = lookupAppLocalizations(const Locale('id'));
-    String info(Task task) => taskInfo(
+    String info(Task task, {QuestClass? playerClass}) => taskInfo(
       task,
       today: day,
-      categories: const [Category(id: 'k', defaultKey: 'study')],
+      categories: const [
+        Category(id: 'k', defaultKey: 'study', questClass: QuestClass.scholar),
+      ],
+      playerClass: playerClass,
       l10n: l10n,
     );
     expect(info(const Task(id: '1', title: '')), 'Mudah, 10 XP');
+    // XP yang tertulis sudah termasuk bonus class.
+    const hard = Task(
+      id: '1',
+      title: '',
+      categoryId: 'k',
+      difficulty: Difficulty.hard,
+    );
+    expect(info(hard), 'Kuliah · sulit, 50 XP');
+    expect(
+      info(hard, playerClass: QuestClass.scholar),
+      'Kuliah · sulit, 60 XP',
+    );
+    expect(info(hard, playerClass: QuestClass.monk), 'Kuliah · sulit, 50 XP');
     expect(
       info(Task(id: '1', title: '', categoryId: 'k', dueDate: yesterday)),
       'Kuliah · tenggat kemarin',

@@ -13,6 +13,7 @@ import '../../core/widgets/relic_shapes.dart';
 import '../../core/widgets/relic_tag.dart';
 import '../../core/widgets/strike_text.dart';
 import '../../core/widgets/swipe_to_delete.dart';
+import '../karakter/xp_repository.dart';
 import '../kategori/category_repository.dart';
 import 'delete_task.dart';
 import 'highlighted_task.dart';
@@ -94,6 +95,7 @@ class _TaskRowState extends ConsumerState<TaskRow>
       task,
       today: day,
       categories: ref.watch(categoriesProvider).value ?? const [],
+      playerClass: ref.watch(playerClassProvider),
       l10n: l10n,
     );
     final late = task.lateSince(day) != null;

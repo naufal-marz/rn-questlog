@@ -51,7 +51,7 @@ class MingguScreen extends ConsumerWidget {
       tab: 1,
       wide: WidePage(
         maxWidth: 1180,
-        beside: const SizedBox(width: 250, child: WeeklyTabs()),
+        beside: const SizedBox(width: 250, height: 44, child: WeeklyTabs()),
         actions: [
           HeaderButton(
             label: l10n.search,

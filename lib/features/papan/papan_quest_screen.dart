@@ -13,7 +13,6 @@ import '../../core/widgets/relic_medallion.dart';
 import '../../core/widgets/relic_page.dart';
 import '../../core/widgets/relic_panel.dart';
 import '../../core/widgets/relic_shapes.dart';
-import '../../game/xp.dart';
 import '../kategori/category_repository.dart';
 import '../tugas/task_labels.dart';
 import 'pack_parts.dart';
@@ -33,8 +32,6 @@ class _PapanQuestScreenState extends ConsumerState<PapanQuestScreen> {
   /// Boleh campuran dari beberapa paket.
   final _picked = <PackQuest>{};
   var _saving = false;
-
-  int get _xp => _picked.fold(0, (sum, quest) => sum + quest.difficulty.xp);
 
   void _toggle(PackQuest quest) => setState(
     () => _picked.contains(quest) ? _picked.remove(quest) : _picked.add(quest),
@@ -58,6 +55,8 @@ class _PapanQuestScreenState extends ConsumerState<PapanQuestScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final xpOf = ref.watch(questXpProvider);
+    final xp = _picked.fold(0, (sum, quest) => sum + xpOf(quest));
     final l10n = AppLocalizations.of(context);
     final c = context.relic;
     ref.watch(categoriesProvider); // Dimuat sebelum tombolnya ditekan.
@@ -83,7 +82,7 @@ class _PapanQuestScreenState extends ConsumerState<PapanQuestScreen> {
       wide: WidePage(
         aside: _Picked(
           quests: [..._picked],
-          xp: _xp,
+          xp: xp,
           button: RelicButton(
             label: l10n.takeQuests(_picked.length),
             onPressed: take,
@@ -135,7 +134,7 @@ class _PapanQuestScreenState extends ConsumerState<PapanQuestScreen> {
                           ],
                         ),
                       ),
-                      XpText(l10n.xpReward(_xp)),
+                      XpText(l10n.xpReward(xp)),
                     ],
                   ),
                 ),
@@ -191,7 +190,7 @@ class _Board extends StatelessWidget {
 }
 
 /// Kartu yang ditempel di papan dengan paku emas.
-class _QuestCard extends StatelessWidget {
+class _QuestCard extends ConsumerWidget {
   const _QuestCard(this.quest, {required this.picked, required this.onTap});
 
   final PackQuest quest;
@@ -199,7 +198,7 @@ class _QuestCard extends StatelessWidget {
   final VoidCallback onTap;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final c = context.relic;
     return Semantics(
@@ -248,7 +247,7 @@ class _QuestCard extends StatelessWidget {
                     ),
                     const SizedBox(height: 5),
                     Text(
-                      l10n.xpReward(quest.difficulty.xp),
+                      l10n.xpReward(ref.watch(questXpProvider)(quest)),
                       style: TextStyle(
                         color: c.goldTitle,
                         fontSize: 14,
@@ -282,7 +281,7 @@ class _QuestCard extends StatelessWidget {
 }
 
 /// Ringkasan di kanan, di tampilan komputer.
-class _Picked extends StatelessWidget {
+class _Picked extends ConsumerWidget {
   const _Picked({required this.quests, required this.xp, required this.button});
 
   final List<PackQuest> quests;
@@ -290,7 +289,7 @@ class _Picked extends StatelessWidget {
   final Widget button;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final c = context.relic;
     return RelicPanel(
@@ -342,7 +341,7 @@ class _Picked extends StatelessWidget {
                   ),
                   const SizedBox(width: 8),
                   Text(
-                    l10n.xpReward(quest.difficulty.xp),
+                    l10n.xpReward(ref.watch(questXpProvider)(quest)),
                     style: TextStyle(
                       color: c.goldTitle,
                       fontSize: 14,

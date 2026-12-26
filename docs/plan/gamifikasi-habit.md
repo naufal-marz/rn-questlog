@@ -1,6 +1,6 @@
 # Rencana Tahap 9: Gamifikasi dan Habit Tracker
 
-Status: **disetujui Ryal, 25 Desember 2026**, termasuk aturan tambahan. Langkah 9.0 sampai 9.6 sudah dikerjakan. Langkah 9.7 menunggu Ryal mencoba 9.6.
+Status: **disetujui Ryal, 25 Desember 2026**, termasuk aturan tambahan. Langkah 9.0 sampai 9.6 sudah dikerjakan. Ryal sudah mencoba 9.6. Langkah 9.7 selesai di sisi Claude dan menunggu rilis staging serta uji Ryal, lihat [gamifikasi-habit-9-7.md](gamifikasi-habit-9-7.md).
 
 Aturan gamenya sudah disetujui dan ada di [fitur.md](../rancangan-aplikasi/fitur.md). Susunan layarnya ada di [daftar-layar.md](../rancangan-aplikasi/daftar-layar.md), gambarnya di `mockup-hi-fi/`. Dokumen ini hanya menjelaskan urutan pengerjaannya.
 

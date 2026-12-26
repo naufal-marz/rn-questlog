@@ -6,6 +6,7 @@ import '../../core/l10n/app_localizations.dart';
 import '../../core/theme/relic_colors.dart';
 import '../../core/time/current_day.dart';
 import '../../core/widgets/relic_panel.dart';
+import '../karakter/xp_repository.dart';
 import '../kategori/category_repository.dart';
 import 'task.dart';
 import 'task_choice_card.dart';
@@ -40,7 +41,13 @@ class FocusChoices extends ConsumerWidget {
         key: ValueKey(task.id),
         title: task.title,
         isDone: task.isDone,
-        info: taskInfo(task, today: today, categories: categories, l10n: l10n),
+        info: taskInfo(
+          task,
+          today: today,
+          categories: categories,
+          playerClass: ref.watch(playerClassProvider),
+          l10n: l10n,
+        ),
         number: picked.indexOf(task.id) + 1,
         onTap: isPicked || picked.length < maxFocus
             ? () => onPicked(

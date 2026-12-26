@@ -59,11 +59,18 @@ String taskInfo(
   Task task, {
   required DateTime today,
   required Iterable<Category> categories,
+  required QuestClass? playerClass,
   required AppLocalizations l10n,
 }) {
   final category = categories
       .where((category) => category.id == task.categoryId)
       .firstOrNull;
+  // Yang tertulis harus sama dengan yang didapat, jadi termasuk bonus class.
+  final xp = taskXp(
+    task.difficulty,
+    categoryClass: category?.questClass,
+    playerClass: playerClass,
+  );
   String day(DateTime date) => relativeDay(date, today, l10n);
   final due = task.isDone ? null : task.dueDate;
   final planned = task.isDone ? null : task.plannedDate;
@@ -81,8 +88,7 @@ String taskInfo(
     if (task.isDone) l10n.done.toLowerCase(),
     if (task.isDone) ?task.xpLabel(l10n),
     if (!task.isDone && !plannedLate && due == null && task.subtasksTotal == 0)
-      '${task.difficulty.label(l10n).toLowerCase()}, '
-          '${l10n.xpAmount(task.difficulty.xp)}',
+      '${task.difficulty.label(l10n).toLowerCase()}, ${l10n.xpAmount(xp)}',
   ].join(' · ').capitalized;
 }
 

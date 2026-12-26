@@ -10,6 +10,7 @@ import 'package:rn_questlog/core/time/dates.dart';
 import 'package:rn_questlog/core/widgets/relic_button.dart';
 import 'package:rn_questlog/features/akun/auth_repository.dart';
 import 'package:rn_questlog/features/cari/search_result.dart';
+import 'package:rn_questlog/features/karakter/xp_repository.dart';
 import 'package:rn_questlog/features/kategori/category.dart';
 import 'package:rn_questlog/features/kategori/category_repository.dart';
 import 'package:rn_questlog/features/papan/paket_persiapan_screen.dart';
@@ -63,7 +64,11 @@ void main() {
 
   late FakeTasks tasks;
 
-  Future<void> open(WidgetTester tester, {double text = 1}) async {
+  Future<void> open(
+    WidgetTester tester, {
+    double text = 1,
+    QuestClass? playerClass,
+  }) async {
     debugPhoneDesign = true;
     addTearDown(() => debugPhoneDesign = null);
     tasks = FakeTasks();
@@ -80,9 +85,14 @@ void main() {
           authRepositoryProvider.overrideWithValue(FakeAuth(isSignedIn: true)),
           syncServiceProvider.overrideWith((ref) => FakeSync()),
           taskRepositoryProvider.overrideWith((ref) => tasks),
+          playerClassProvider.overrideWithValue(playerClass),
           categoriesProvider.overrideWith(
             (ref) => Stream.value(const [
-              Category(id: 'k1', defaultKey: 'study'),
+              Category(
+                id: 'k1',
+                defaultKey: 'study',
+                questClass: QuestClass.scholar,
+              ),
               Category(id: 'k2', defaultKey: 'health'),
             ]),
           ),
@@ -122,6 +132,17 @@ void main() {
     expect(walk.plannedDate, wednesday);
     expect(walk.categoryId, 'k2');
     expect(practice.categoryId, 'k1');
+  });
+
+  testWidgets('XP quest sudah termasuk bonus class', (tester) async {
+    await open(tester, playerClass: QuestClass.scholar);
+    await tap(tester, find.text('Ambil dari Papan Quest'));
+    await tap(tester, find.text('Jalan kaki 15 menit'));
+    await tap(tester, find.text('Teman Belajar'));
+    await tap(tester, find.text('Kerjakan 5 soal latihan'));
+    // 10 dari kategori lain, dan 12 dari kategori Scholar.
+    expect(find.text('+22 XP'), findsOneWidget);
+    expect(find.text('+12 XP'), findsWidgets);
   });
 
   testWidgets('Paket Persiapan tersebar mulai Senin depan', (tester) async {

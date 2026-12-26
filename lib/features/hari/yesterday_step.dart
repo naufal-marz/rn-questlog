@@ -13,6 +13,7 @@ import '../../core/widgets/two_columns.dart';
 import '../../game/habit_history.dart';
 import '../habit/habit.dart';
 import '../habit/habit_today.dart';
+import '../karakter/xp_repository.dart';
 import '../kategori/category_repository.dart';
 import '../tugas/task.dart';
 import '../tugas/task_labels.dart';
@@ -116,6 +117,7 @@ class YesterdayStep extends ConsumerWidget {
                             task,
                             today: today,
                             categories: categories,
+                            playerClass: ref.watch(playerClassProvider),
                             l10n: l10n,
                           ),
                           style: TextStyle(

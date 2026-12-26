@@ -225,6 +225,11 @@ final profileProvider = StreamProvider<Profile>((ref) async* {
   yield* repository.watchProfile();
 }, retry: (_, _) => null);
 
+/// Class pengguna. Kosong selama masih Novice.
+final playerClassProvider = Provider<QuestClass?>(
+  (ref) => ref.watch(profileProvider).value?.questClass,
+);
+
 /// Keadaan karakter hari ini.
 class GameState {
   const GameState({

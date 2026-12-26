@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../features/habit/habit_sheet.dart';
 import '../../features/minggu/viewed_week.dart';
 import '../../features/tugas/quick_add_sheet.dart';
-import '../l10n/app_localizations.dart';
 import '../time/dates.dart';
 
 /// Yang terjadi saat tombol tambah ditekan di tab ke-[tab].
@@ -12,12 +12,7 @@ void openAdd(BuildContext context, WidgetRef ref, {required int tab}) {
     case 1:
       showQuickAddSheet(context, week: _weekToAddTo(ref));
     case 2:
-      // Tambah Habit dibuat di tahap 9.
-      ScaffoldMessenger.of(context)
-        ..hideCurrentSnackBar()
-        ..showSnackBar(
-          SnackBar(content: Text(AppLocalizations.of(context).comingSoon)),
-        );
+      showHabitSheet(context);
     case _:
       showQuickAddSheet(context);
   }

@@ -8,10 +8,16 @@ import 'today_board.dart';
 
 /// Panel paling menonjol di Hari Ini, dengan hitungan yang sudah selesai.
 class FocusPanel extends StatelessWidget {
-  const FocusPanel({super.key, required this.rows, required this.onPick});
+  const FocusPanel({
+    super.key,
+    required this.rows,
+    required this.onPick,
+    this.minHeight = 0,
+  });
 
   final List<BoardRow> rows;
   final VoidCallback onPick;
+  final double minHeight;
 
   @override
   Widget build(BuildContext context) {
@@ -19,6 +25,7 @@ class FocusPanel extends StatelessWidget {
     final done = rows.where((row) => !row.leaving && row.task.isDone).length;
 
     return RelicFrame(
+      minHeight: minHeight,
       title: l10n.focusTitle,
       count: rows.staying == 0 ? null : '$done / ${rows.staying}',
       child: rows.isEmpty

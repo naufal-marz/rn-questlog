@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 
 import '../theme/app_theme.dart';
@@ -11,6 +13,7 @@ class RelicFrame extends StatelessWidget {
     super.key,
     required this.title,
     this.count,
+    this.minHeight = 0,
     required this.child,
   });
 
@@ -19,6 +22,9 @@ class RelicFrame extends StatelessWidget {
   /// Hitungan di sebelah kanan judulnya, misalnya "1 / 3".
   final String? count;
   final Widget child;
+
+  /// Tinggi terpendek, termasuk papan namanya.
+  final double minHeight;
 
   /// Papan namanya menonjol sejauh ini di atas bingkai.
   static const _plaqueRise = 19.0;
@@ -31,7 +37,10 @@ class RelicFrame extends StatelessWidget {
         padding: const EdgeInsets.only(top: _plaqueRise, bottom: 5),
         child: CustomPaint(
           painter: _FramePainter(context.relic),
-          child: Padding(
+          child: Container(
+            constraints: BoxConstraints(
+              minHeight: math.max(0, minHeight - _plaqueRise - 5),
+            ),
             padding: const EdgeInsets.only(top: 18, bottom: 8),
             child: child,
           ),

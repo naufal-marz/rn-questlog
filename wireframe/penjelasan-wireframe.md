@@ -137,6 +137,12 @@ Tidak ada di wireframe Figma. Ditambahkan di mockup atas permintaan Ryal, 25 Des
 | 04-9 [terang](../mockup-hi-fi/section-b/04-9-bagian-diciutkan.png), [gelap](../mockup-hi-fi/section-b/gelap/04-9-bagian-diciutkan-gelap.png), [animasi](../mockup-hi-fi/section-b/04-9-bagian-diciutkan-animasi.gif), [web](../mockup-hi-fi/section-b/w04-9-web-bagian-diciutkan.png) | Bagian yang diciutkan |
 | 04-10 [terang](../mockup-hi-fi/section-b/04-10-selesai-terbuka.png), [gelap](../mockup-hi-fi/section-b/gelap/04-10-selesai-terbuka-gelap.png), [web](../mockup-hi-fi/section-b/w04-10-web-selesai-terbuka.png) | Bagian Selesai saat dibuka |
 | 04-11 [animasi](../mockup-hi-fi/section-b/04-11-tugas-selesai-animasi.gif) | Tugas tercoret lalu pindah ke Selesai |
+| 04-12 [terang](../mockup-hi-fi/section-b/04-12-ajakan-minggu.png), [gelap](../mockup-hi-fi/section-b/gelap/04-12-ajakan-minggu-gelap.png), [web](../mockup-hi-fi/section-b/w04-12-web-ajakan-minggu.png) | Notifikasi mengambang hari Minggu, membuka Review Minggu |
+| 04-12-2 [terang](../mockup-hi-fi/section-b/04-12-2-ajakan-minggu-digeser.png), [gelap](../mockup-hi-fi/section-b/gelap/04-12-2-ajakan-minggu-digeser-gelap.png) | Notifikasi yang sama saat digeser untuk ditutup |
+| 04-12-en [terang](../mockup-hi-fi/section-b/04-12-en-sunday-invite.png), [gelap](../mockup-hi-fi/section-b/gelap/04-12-en-sunday-invite-gelap.png) | Contoh bahasa Inggris: "Your weekly review is ready!", "See how you did this week.", tombol "Review" |
+| 05-0 [terang](../mockup-hi-fi/section-b/05-0-ajakan-senin.png), [gelap](../mockup-hi-fi/section-b/gelap/05-0-ajakan-senin-gelap.png), [web](../mockup-hi-fi/section-b/w05-0-web-ajakan-senin.png) | Halaman pembuka hari Senin, saat minggu lalu belum di-review. Membuka Review Minggu |
+| 05-0-2 [terang](../mockup-hi-fi/section-b/05-0-2-ajakan-senin-tanpa-review.png), [gelap](../mockup-hi-fi/section-b/gelap/05-0-2-ajakan-senin-tanpa-review-gelap.png), [web](../mockup-hi-fi/section-b/w05-0-2-web-ajakan-senin-tanpa-review.png) | Halaman pembuka hari Senin, saat tidak ada yang perlu di-review. Membuka Rencanakan Minggu |
+| 05-0-3 [terang](../mockup-hi-fi/section-b/05-0-3-info-review-minggu.png), [gelap](../mockup-hi-fi/section-b/gelap/05-0-3-info-review-minggu-gelap.png), [web](../mockup-hi-fi/section-b/w05-0-3-web-info-review-minggu.png) | Baris info hari Minggu di langkah pertama Rencanakan Hari Ini. Membuka Review Minggu |
 
 ### 05-1 Rencanakan Hari Ini: bereskan kemarin
 
@@ -287,6 +293,8 @@ Mockup: [terang](../mockup-hi-fi/section-c/09-3-sebar-ke-hari.png), [gelap](../m
 ### 10-1 Review Minggu: yang selesai
 
 Mockup: [terang](../mockup-hi-fi/section-c/10-1-yang-selesai.png), [gelap](../mockup-hi-fi/section-c/gelap/10-1-yang-selesai-gelap.png), [web](../mockup-hi-fi/section-c/w10-1-web-yang-selesai.png)
+
+Mockup hari Minggu, dengan info "tetap dihitung": [terang](../mockup-hi-fi/section-c/10-1-2-yang-selesai-hari-minggu.png), [gelap](../mockup-hi-fi/section-c/gelap/10-1-2-yang-selesai-hari-minggu-gelap.png), [web](../mockup-hi-fi/section-c/w10-1-2-web-yang-selesai-hari-minggu.png)
 
 - **Fungsi:** menunjukkan hasil kerja seminggu, supaya pengguna merasa ada kemajuan.
 - **Fokus:** tiga angka besar: tugas selesai, XP, dan Daily Quest.
@@ -904,7 +912,7 @@ Mockup: [tanpa panel](../mockup-hi-fi/section-b/w04-1-web-hari-ini.png), [dengan
 
 - **Fungsi:** sama dengan 04-1, dengan ruang yang lebih luas.
 - **Fokus:** daftar fokus di tengah dan detail tugas di kanan, terlihat bersamaan.
-- **Isi:** menu di kiri, kartu karakter, tugas, habit, dan panel Detail Tugas.
+- **Isi:** menu di kiri, fokus dan tugas di tengah, lalu karakter dan habit di kanan. Panel Detail Tugas menutupi bagian kanan.
 - **Alur:** klik tugas di tengah, rinciannya muncul di panel kanan.
 - **Koneksi:** Weekly ke W08, label Skripsi dan baris Questline ke W13.
 - **Kondisi khusus:** status sinkron selalu terlihat di kiri bawah. Tombol refresh di sebelahnya menggantikan gerakan tarik ke bawah di HP, dan ada di semua layar web.

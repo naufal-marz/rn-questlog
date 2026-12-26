@@ -186,7 +186,7 @@ void main() {
       expect(failure, findsOneWidget);
       await tester.tap(find.text('Karakter'));
       await wait(tester, 500);
-      expect(find.text('Keluar'), findsOneWidget);
+      expect(find.text('Akun dan Sinkronisasi'), findsOneWidget);
       // Internet kembali: isinya masuk tanpa perlu menekan apa pun.
       await tester.tap(find.text('Hari Ini').last);
       sync.states.add(state(loaded: true));

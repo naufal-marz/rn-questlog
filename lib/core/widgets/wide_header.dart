@@ -87,13 +87,19 @@ class WideHeader extends StatelessWidget {
                               Expanded(
                                 child: Row(
                                   children: [
-                                    Flexible(
-                                      child: _title(context, center: false),
-                                    ),
                                     if (beside case final beside?) ...[
-                                      const SizedBox(width: 28),
-                                      Flexible(flex: 3, child: beside),
-                                    ],
+                                      ConstrainedBox(
+                                        constraints: BoxConstraints(
+                                          maxWidth: box.maxWidth * 0.22,
+                                        ),
+                                        child: _title(context, center: false),
+                                      ),
+                                      const SizedBox(width: 24),
+                                      Flexible(child: beside),
+                                    ] else
+                                      Flexible(
+                                        child: _title(context, center: false),
+                                      ),
                                   ],
                                 ),
                               ),
@@ -187,7 +193,9 @@ class HeaderButton extends StatelessWidget {
 
   /// Kalau diisi, tulisannya hanya menjadi keterangan.
   final IconData? icon;
-  final VoidCallback onPressed;
+
+  /// Kosong berarti belum bisa ditekan.
+  final VoidCallback? onPressed;
   final bool primary;
   final double height;
 

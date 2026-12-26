@@ -1,6 +1,6 @@
 # Langkah 8.6: Rencanakan Hari Ini dan ajakan mingguan
 
-Status: **sudah dibuat, menunggu Ryal mencoba dan commit** (dikerjakan malam 25 Desember 2026).
+Status: **selesai. Sudah dicoba dan di-commit Ryal, dan lolos uji staging di HP asli dan Chrome** (25 Desember 2026).
 
 ## Yang sudah bisa dipakai
 
@@ -53,4 +53,4 @@ Status: **sudah dibuat, menunggu Ryal mencoba dan commit** (dikerjakan malam 25 
 - Emulator Android: panduan terbuka sendiri, tidak muncul lagi setelah Lewati dan tutup paksa, dan hasil ketiga langkahnya benar di Hari Ini.
 - Ajakan mingguan tidak muncul di hari Jumat, sesuai aturan.
 
-**Belum diuji di perangkat:** ajakan di hari Sabtu, Minggu, dan Senin, karena tesnya berjalan hari Jumat. Juga HP asli dan staging.
+**Belum diuji di perangkat:** ajakan di hari Sabtu, Minggu, dan Senin, karena tesnya berjalan hari Jumat. Juga HP asli dan staging. Catatan: setelah ini ditulis, Ryal menguji tahap 8 di HP asli dan staging, dan lolos. Lihat [uji-sinkronisasi.md](../pengujian/uji-sinkronisasi.md).

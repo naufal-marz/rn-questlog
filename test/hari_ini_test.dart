@@ -295,7 +295,7 @@ void main() {
     expect(find.byTooltip('Hapus tugas'), findsNothing);
 
     await swipe(tester, 'B2', 190);
-    expect(haptics, ['HapticFeedbackType.lightImpact']);
+    expect(haptics, [null]); // getar "tekan lama", tanpa jenis
     expect([for (final task in tasks.all) task.title], ['A1', 'C3']);
     expect(find.text('B2'), findsNothing);
     expect(find.text('Tugas dihapus'), findsOneWidget);
@@ -336,7 +336,7 @@ void main() {
     addTearDown(() => debugPhoneDesign = null);
     tasks.seed('B2', subtasks: ['x']);
     await open(tester);
-    expect(find.bySemanticsLabel('Lihat sub-tugas'), findsNothing);
+    expect(find.bySemanticsLabel('Lihat sub-tugas'), findsOneWidget);
     await swipe(tester, 'B2', 190);
     expect(tasks.all, hasLength(1));
     await tap(tester, find.byTooltip('Hapus tugas'));

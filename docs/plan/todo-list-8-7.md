@@ -1,6 +1,6 @@
 # Langkah 8.7: Cari, Filter, dan Kategori
 
-Status: **sudah dibuat, menunggu Ryal mencoba dan commit** (dikerjakan malam 25 Desember 2026).
+Status: **selesai. Sudah dicoba dan di-commit Ryal, dan lolos uji staging di HP asli dan Chrome** (25 Desember 2026).
 
 ## Yang sudah bisa dipakai
 
@@ -49,4 +49,4 @@ Status: **sudah dibuat, menunggu Ryal mencoba dan commit** (dikerjakan malam 25 
 - Kategori yang dibuat saat offline sampai ke database setelah online.
 - Satu perbaikan: tombol "Hapus filter" tadinya ikut menghapus kata yang diketik. Sekarang hanya filternya.
 
-**Belum diuji:** HP asli dan staging.
+**Belum diuji saat itu:** HP asli dan staging. Catatan: setelah ini ditulis, Ryal menguji tahap 8 di HP asli dan staging, dan lolos. Lihat [uji-sinkronisasi.md](../pengujian/uji-sinkronisasi.md).

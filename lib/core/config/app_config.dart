@@ -21,6 +21,15 @@ abstract final class AppConfig {
     defaultValue: 'http://127.0.0.1:8080',
   );
 
+  /// Alamat versi web yang memakai database yang sama. Kosong saat memakai
+  /// server di laptop, karena tidak ada alamat tetapnya.
+  static const webUrl = String.fromEnvironment('WEB_URL');
+
+  static const sourceUrl = 'https://github.com/naufal-marz/rn-questlog';
+
+  /// Sama dengan `version` di pubspec.yaml. Dijaga oleh tes.
+  static const version = '1.0.0';
+
   static String get supabaseUrl => _reachable(_url);
   static String get powerSyncUrl => _reachable(_powerSyncUrl);
 

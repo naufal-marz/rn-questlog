@@ -25,9 +25,6 @@ class AppLocalizationsId extends AppLocalizations {
   String get addButton => 'Tambah';
 
   @override
-  String get comingSoon => 'Segera hadir.';
-
-  @override
   String get emptyPage => 'Halaman ini belum dibuat.';
 
   @override
@@ -140,9 +137,6 @@ class AppLocalizationsId extends AppLocalizations {
   String get syncSaved => 'Semua tersimpan';
 
   @override
-  String get accountTitle => 'Akun';
-
-  @override
   String get syncing => 'Menyinkronkan...';
 
   @override
@@ -153,19 +147,11 @@ class AppLocalizationsId extends AppLocalizations {
       'Server tidak terjangkau. Datamu tetap tersimpan di perangkat ini.';
 
   @override
-  String get signOutPendingTitle => 'Ada perubahan yang belum terkirim';
-
-  @override
-  String get signOutDiscard => 'Tetap keluar dan buang';
+  String get signOutDiscard => 'Tetap keluar dan buang perubahan';
 
   @override
   String offlinePending(int count) {
     return 'Offline, $count perubahan menunggu';
-  }
-
-  @override
-  String signOutPendingBody(int count) {
-    return '$count perubahan belum sampai di server. Kalau keluar sekarang, perubahan itu hilang.';
   }
 
   @override
@@ -581,7 +567,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String reviewNoneSubtitle(String range) {
-    return 'Minggu $range. Tidak apa-apa, minggu depan mulai lagi.';
+    return 'Minggu $range. Tidak apa-apa, kita mulai lagi.';
   }
 
   @override
@@ -591,6 +577,9 @@ class AppLocalizationsId extends AppLocalizations {
   String seeMore(int count) {
     return 'Lihat $count lainnya';
   }
+
+  @override
+  String get nothingDoneThen => 'Tidak ada tugas yang selesai di minggu itu.';
 
   @override
   String get nothingDone =>
@@ -1012,22 +1001,86 @@ class AppLocalizationsId extends AppLocalizations {
   String get planWeekFirst => 'Rencanakan minggu dulu';
 
   @override
-  String get newWeekTitle => 'Minggu baru, rencanakan dulu?';
+  String get reviewReadyTitle => 'Review minggumu sudah siap!';
 
   @override
-  String get newWeekBody =>
-      'Pilih fokus minggu ini, lalu kembali ke rencana harimu.';
+  String get reviewReadyBody => 'Yuk, lihat performamu minggu ini.';
 
   @override
-  String get newWeekReviewBody =>
-      'Tutup dulu minggu lalu, lalu pilih fokus minggu ini.';
+  String get reviewNowOrLater => 'Boleh sekarang atau nanti malam.';
 
   @override
-  String get closeWeekTitle => 'Tutup minggu ini, lalu rencanakan minggu depan';
+  String get newWeekStarts => 'Minggu baru dimulai!';
 
   @override
-  String get closeWeekBody =>
-      'Sekitar 5 menit, supaya hari Senin langsung jelas.';
+  String lastWeekDone(int count) {
+    return 'Minggu lalu kamu menyelesaikan $count tugas.';
+  }
+
+  @override
+  String lastWeekLeft(int count) {
+    return 'Masih ada $count tugas yang tertinggal dari minggu lalu.';
+  }
+
+  @override
+  String lastWeekDoneLeft(int done, int left) {
+    return 'Minggu lalu kamu menyelesaikan $done tugas, dan masih ada $left yang tertinggal.';
+  }
+
+  @override
+  String get lastWeekClear => 'Bereskan dulu, supaya tidak menumpuk.';
+
+  @override
+  String get lastWeekLook =>
+      'Lihat dulu hasil minggu lalu, sebelum memulai minggu ini.';
+
+  @override
+  String get newWeekFocus =>
+      'Pilih dulu fokus minggu ini, supaya setiap hari kamu tahu apa yang perlu dikerjakan.';
+
+  @override
+  String get startReview => 'Mulai review';
+
+  @override
+  String get straightToToday => 'Nanti saja, langsung ke hari ini';
+
+  @override
+  String get planShort => 'Rencana';
+
+  @override
+  String get lastWeekShort => 'minggu lalu';
+
+  @override
+  String get thisWeekShort => 'minggu ini';
+
+  @override
+  String get todayShort => 'hari ini';
+
+  @override
+  String get xpCapReached => 'batas XP hari ini tercapai';
+
+  @override
+  String get streakDays => 'hari Api';
+
+  @override
+  String get dailyQuest => 'Daily Quest';
+
+  @override
+  String get levelWord => 'Level';
+
+  @override
+  String get levelUpTitle => 'Naik Level!';
+
+  @override
+  String get levelUpBodyPlain => 'Kerja kerasmu terbayar.';
+
+  @override
+  String levelUpBody(String name) {
+    return 'Kerja kerasmu terbayar, $name.';
+  }
+
+  @override
+  String get xpEarnedLabel => 'XP didapat';
 
   @override
   String get hideInvite => 'Sembunyikan ajakan';
@@ -1345,4 +1398,591 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get prepBag => 'Siapkan tas untuk Senin';
+
+  @override
+  String firstReview(String date) {
+    return 'Review pertamamu hari $date';
+  }
+
+  @override
+  String get reviewStillCounting =>
+      'Tugas yang kamu selesaikan sampai malam ini tetap dihitung.';
+
+  @override
+  String lastWeekResult(int count) {
+    return 'Minggu lalu: $count tugas selesai';
+  }
+
+  @override
+  String get saveTask => 'Simpan tugas';
+
+  @override
+  String get dropUnscheduled => 'Lepaskan di sini kalau harinya belum dipilih';
+
+  @override
+  String get showDayTasks => 'Tampilkan tugas hari ini';
+
+  @override
+  String get addHabit => 'Tambah habit';
+
+  @override
+  String get editHabit => 'Ubah habit';
+
+  @override
+  String get saveHabit => 'Simpan habit';
+
+  @override
+  String get habitDetail => 'Detail habit';
+
+  @override
+  String get habitMenu => 'Menu habit';
+
+  @override
+  String get habitTraining => 'Latihan';
+
+  @override
+  String get habitVow => 'Ikrar';
+
+  @override
+  String get habitTemptation => 'Godaan';
+
+  @override
+  String get habitTrainingInfo => 'Kebiasaan yang ingin diperbanyak.';
+
+  @override
+  String get habitVowInfo => 'Janji yang ditepati sesuai jadwal.';
+
+  @override
+  String get habitTemptationInfo => 'Kebiasaan yang ingin dikurangi.';
+
+  @override
+  String get habitTrainingHint => 'Tekan + saat dilakukan';
+
+  @override
+  String get habitVowHint => 'Tekan + atau − setiap jadwal';
+
+  @override
+  String get habitTemptationHint => 'Tekan − jika terlanjur';
+
+  @override
+  String habitsToday(int done, int total) {
+    return 'Hari ini $done dari $total habit';
+  }
+
+  @override
+  String get habitsNoneToday => 'Tidak ada yang perlu dicatat hari ini';
+
+  @override
+  String habitsLeft(int count) {
+    return 'Tinggal $count lagi.';
+  }
+
+  @override
+  String get habitsAllDone => 'Semua habit hari ini tercapai!';
+
+  @override
+  String get longestStreak => 'Streak terpanjang';
+
+  @override
+  String longestStreakOf(String name, int count) {
+    return 'Streak terpanjang: $name, $count hari';
+  }
+
+  @override
+  String longestStreakTimesOf(String name, int count) {
+    return 'Streak terpanjang: $name, $count kali';
+  }
+
+  @override
+  String get noStreakYet => 'Belum ada streak. Mulai dari satu hari.';
+
+  @override
+  String get habitSummary => 'Ringkasan';
+
+  @override
+  String get allHabitsDone => 'Semua habit hari itu selesai';
+
+  @override
+  String get streakWord => 'streak';
+
+  @override
+  String get cleanDays => 'hari bersih';
+
+  @override
+  String get daysInRow => 'hari beruntun';
+
+  @override
+  String get timesInRow => 'kali beruntun';
+
+  @override
+  String bestDays(int count) {
+    return 'Rekor $count hari';
+  }
+
+  @override
+  String bestTimes(int count) {
+    return 'Rekor $count kali';
+  }
+
+  @override
+  String get fillYesterday => 'Isi kemarin';
+
+  @override
+  String nextHabitDay(String day) {
+    return 'Berikutnya $day';
+  }
+
+  @override
+  String get noHabits => 'Belum ada habit';
+
+  @override
+  String get noHabitsPhone => 'Pilih contoh di bawah atau tekan +.';
+
+  @override
+  String get noHabitsWide => 'Pilih contoh di samping atau buat sendiri.';
+
+  @override
+  String get habitExamples => 'Contoh untuk memulai';
+
+  @override
+  String get exampleReading => 'Membaca';
+
+  @override
+  String get exampleMedicine => 'Minum obat';
+
+  @override
+  String get exampleLateNight => 'Begadang';
+
+  @override
+  String get iconAndName => 'Ikon dan nama';
+
+  @override
+  String get habitName => 'Nama habit';
+
+  @override
+  String get pickIcon => 'Pilih ikon';
+
+  @override
+  String get fieldType => 'Tipe';
+
+  @override
+  String get typeLocked => 'Tipe tidak bisa diganti setelah habit dibuat.';
+
+  @override
+  String inClass(String category, String questClass) {
+    return '$category masuk ke class $questClass.';
+  }
+
+  @override
+  String get fieldSchedule => 'Jadwal';
+
+  @override
+  String get everyDay => 'Setiap hari';
+
+  @override
+  String get certainDays => 'Hari tertentu';
+
+  @override
+  String get scheduleNote => 'Hari di luar jadwal tidak memutus streak.';
+
+  @override
+  String scheduleStreakDrop(int count, int goal) {
+    return 'Dengan jadwal ini, streak $count menjadi $goal.';
+  }
+
+  @override
+  String toNextBonus(int count, int xp, int goal) {
+    return '$count lagi ke bonus $xp XP di streak ke-$goal';
+  }
+
+  @override
+  String get allBonuses => 'Semua bonus di streak ini sudah didapat.';
+
+  @override
+  String get markKept => 'Dijalankan';
+
+  @override
+  String get markClean => 'Bersih';
+
+  @override
+  String get markMissed => 'Terlewat';
+
+  @override
+  String get markSlipped => 'Terlanjur';
+
+  @override
+  String get markPending => 'Belum diisi';
+
+  @override
+  String get yesterdayUnfilled => 'Kemarin belum diisi';
+
+  @override
+  String get yesterdayFilled => 'Kemarin sudah diisi';
+
+  @override
+  String get yesterdayClean => 'Kemarin tercatat bersih';
+
+  @override
+  String get yesterdayNote => 'Bisa diisi sampai malam ini.';
+
+  @override
+  String get yesterdayFilledNote => 'Masih bisa diubah sampai malam ini.';
+
+  @override
+  String get yesterdayCleanNote => 'Tekan − kalau ternyata terlanjur.';
+
+  @override
+  String get comebackTitle => 'Bangkit lagi, hebat!';
+
+  @override
+  String get comebackBody => 'Pernah putus, sekarang jalan lagi.';
+
+  @override
+  String get streakLostTitle => 'Tidak apa-apa';
+
+  @override
+  String get streakLostBody =>
+      'Rekormu tetap tersimpan. Mulai lagi pelan-pelan.';
+
+  @override
+  String get habitDeleteTitle => 'Hapus habit?';
+
+  @override
+  String get habitDeleteNote =>
+      'Semua catatannya ikut terhapus. XP yang sudah didapat tetap ada.';
+
+  @override
+  String get habitDeleteConfirm => 'Hapus habit';
+
+  @override
+  String markPlus(String name) {
+    return 'Catat $name';
+  }
+
+  @override
+  String markMinus(String name) {
+    return 'Catat $name tidak dijalankan';
+  }
+
+  @override
+  String markSlip(String name) {
+    return 'Catat terlanjur: $name';
+  }
+
+  @override
+  String get habitsTodayTitle => 'Habit hari ini';
+
+  @override
+  String habitsCount(int done, int total) {
+    return '$done dari $total';
+  }
+
+  @override
+  String habitStreakInfo(String type, int count) {
+    return '$type · streak $count';
+  }
+
+  @override
+  String habitCleanInfo(String type, int count) {
+    return '$type · $count hari bersih';
+  }
+
+  @override
+  String get startSmall => 'Mulai dari satu kebiasaan kecil.';
+
+  @override
+  String get noOtherTasks => 'Tidak ada tugas lain hari ini.';
+
+  @override
+  String get orWord => 'atau';
+
+  @override
+  String get vowsUnfilled => 'Ikrar belum diisi';
+
+  @override
+  String get vowYesterday => 'Kemarin dijalankan?';
+
+  @override
+  String get vowsNote => 'Lewat dari kemarin tidak bisa diisi lagi.';
+
+  @override
+  String get dontForgetHabits => 'Jangan lupa habit hari ini';
+
+  @override
+  String get habitRecapQuestion => 'Bagaimana habitmu?';
+
+  @override
+  String habitRecapSubtitle(String range) {
+    return 'Rekap $range.';
+  }
+
+  @override
+  String timesCount(int count) {
+    return '$count kali';
+  }
+
+  @override
+  String keptOfDays(int kept, int due) {
+    return '$kept dari $due hari';
+  }
+
+  @override
+  String xpOfNext(int current, int needed) {
+    return '$current / $needed XP';
+  }
+
+  @override
+  String get chooseClass => 'Pilih Class';
+
+  @override
+  String classAtLevel(int level) {
+    return 'Terbuka di level $level';
+  }
+
+  @override
+  String classReady(int level) {
+    return 'Kamu sudah level $level. Pilih class sesuai kebiasaanmu.';
+  }
+
+  @override
+  String get classAnytime => 'Class boleh diganti kapan saja.';
+
+  @override
+  String get classPreview =>
+      'Setiap class memberi bonus untuk satu jenis tugas.';
+
+  @override
+  String get classScholar => 'Kuliah dan belajar';
+
+  @override
+  String get classWarrior => 'Pekerjaan';
+
+  @override
+  String get classMonk => 'Kesehatan dan diri';
+
+  @override
+  String get classDruid => 'Hobi dan kreativitas';
+
+  @override
+  String get picked => 'Dipilih';
+
+  @override
+  String becomeClass(String name) {
+    return 'Jadi $name';
+  }
+
+  @override
+  String get currentClass => 'Class-mu sekarang';
+
+  @override
+  String classChosen(String name) {
+    return 'Kamu sekarang $name!';
+  }
+
+  @override
+  String classBonusFor(String category) {
+    return 'XP untuk tugas $category';
+  }
+
+  @override
+  String classBonusExample(int from, int to) {
+    return 'Tugas sulit: $from XP menjadi $to XP';
+  }
+
+  @override
+  String get classUnlocked => 'Terbuka: pilihan class';
+
+  @override
+  String get settings => 'Pengaturan';
+
+  @override
+  String categoryCount(int count) {
+    return '$count kategori';
+  }
+
+  @override
+  String get appearance => 'Tampilan';
+
+  @override
+  String get themeDevice => 'Ikuti perangkat';
+
+  @override
+  String get themeLight => 'Terang';
+
+  @override
+  String get themeDark => 'Gelap';
+
+  @override
+  String get themeDeviceInfo => 'Sama dengan tema laptop atau HP-mu.';
+
+  @override
+  String get themeLightInfo => 'Biru muda dan kertas gading.';
+
+  @override
+  String get themeDarkInfo => 'Hijau giok dan arang lembut.';
+
+  @override
+  String get themeInstant => 'Langsung berubah saat dipilih.';
+
+  @override
+  String get themeThisDevice => 'Hanya berlaku di perangkat ini.';
+
+  @override
+  String get accountAndSync => 'Akun dan Sinkronisasi';
+
+  @override
+  String get aboutApp => 'Tentang Aplikasi';
+
+  @override
+  String versionLabel(String version) {
+    return 'Versi $version';
+  }
+
+  @override
+  String get recordDays => 'rekor hari';
+
+  @override
+  String xpToLevel(int level) {
+    return 'XP ke level $level';
+  }
+
+  @override
+  String questsLeft(int count) {
+    return '$count tugas lagi untuk bonus XP dan Api semangat.';
+  }
+
+  @override
+  String get questsMet =>
+      'Tercapai! Bonus XP dan Api semangat sudah kamu dapat.';
+
+  @override
+  String get syncedInfo => 'Data di Android dan web sudah sama.';
+
+  @override
+  String get syncedNow => 'Terakhir sinkron: baru saja.';
+
+  @override
+  String get syncingInfo => 'Perubahan terbaru sedang dikirim dan diambil.';
+
+  @override
+  String get offlineInfo =>
+      'Tetap bisa dipakai. Perubahan terkirim sendiri saat internet kembali.';
+
+  @override
+  String get waitingToSend => 'Menunggu dikirim';
+
+  @override
+  String andMore(int count) {
+    return 'dan $count lainnya';
+  }
+
+  @override
+  String get onlyYouTitle => 'Hanya kamu yang bisa melihat';
+
+  @override
+  String get onlyYouBody => 'Data tiap akun disimpan terpisah.';
+
+  @override
+  String unsentTitle(int count) {
+    return '$count perubahan belum tersimpan di server';
+  }
+
+  @override
+  String get unsentBody =>
+      'Kalau keluar sekarang, perubahan itu hilang. Sambungkan internet dulu.';
+
+  @override
+  String get kindTask => 'Tugas';
+
+  @override
+  String get kindCategory => 'Kategori';
+
+  @override
+  String get kindHabit => 'Habit';
+
+  @override
+  String get kindQuestline => 'Questline';
+
+  @override
+  String changeAdded(String kind, String name) {
+    return '$kind baru: $name';
+  }
+
+  @override
+  String changeEdited(String kind, String name) {
+    return '$kind diubah: $name';
+  }
+
+  @override
+  String changeRemoved(String kind) {
+    return '$kind dihapus';
+  }
+
+  @override
+  String changeDone(String name) {
+    return '$name selesai';
+  }
+
+  @override
+  String changeHabitKept(String name) {
+    return '$name dijalankan';
+  }
+
+  @override
+  String changeHabitLog(String name) {
+    return 'Catatan habit: $name';
+  }
+
+  @override
+  String get changeHabitCleared => 'Catatan habit dibatalkan';
+
+  @override
+  String changeClass(String name) {
+    return 'Class diganti ke $name';
+  }
+
+  @override
+  String get changeReview => 'Bonus Review Minggu';
+
+  @override
+  String get changeOther => 'Perubahan lain';
+
+  @override
+  String get aboutLead => 'Ubah daftar tugasmu menjadi petualangan.';
+
+  @override
+  String get aboutBody =>
+      'Rencanakan minggumu, selesaikan quest, dan lihat karaktermu tumbuh setiap hari.';
+
+  @override
+  String get madeBy => 'Dibuat oleh';
+
+  @override
+  String get webVersion => 'Versi web';
+
+  @override
+  String get sourceCode => 'Kode sumber';
+
+  @override
+  String get licences => 'Lisensi komponen';
+
+  @override
+  String get madeWith => 'Dibuat dengan Flutter';
+
+  @override
+  String get continueOnWeb => 'Lanjutkan di web';
+
+  @override
+  String get open => 'Buka';
+
+  @override
+  String get copyAddress => 'Salin alamat';
+
+  @override
+  String get addressCopied => 'Alamatnya sudah disalin.';
+
+  @override
+  String openFailed(String address) {
+    return 'Browser tidak bisa dibuka. Alamatnya: $address';
+  }
 }

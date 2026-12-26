@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import '../device/wide_layout.dart';
 import '../theme/relic_colors.dart';
 import 'relic_header.dart';
+import 'relic_page.dart';
 import 'relic_panel.dart';
 import 'relic_shapes.dart';
 
@@ -15,7 +16,8 @@ import 'relic_shapes.dart';
 /// terbuka, [footer] disembunyikan supaya isinya tidak terlalu sempit.
 ///
 /// Di tampilan komputer, lembarnya menjadi kotak di tengah layar. Kalau [side],
-/// menjadi panel di kanan, dan halaman di sebelahnya tetap bisa dipakai.
+/// menjadi panel di kanan, dan halaman di sebelahnya tetap bisa dipakai. Kalau
+/// halaman itu punya kolom kanan, panelnya menunggu kolom itu memudar dulu.
 Future<T?> showRelicSheet<T>(
   BuildContext context, {
   required WidgetBuilder builder,
@@ -69,11 +71,35 @@ void closeSidePanel() {
   navigator.removeRoute(panel);
 }
 
+/// Klik di area kosong halaman menutup panel kanan, sama seperti Esc. Pilihan
+/// atau popup di atas panel menutup dirinya sendiri dulu.
+void closeSidePanelFromOutside() {
+  final panel = _sidePanel;
+  if (panel != null && panel.isCurrent) panel.navigator!.pop();
+}
+
+/// Membungkus seluruh aplikasi. Yang bisa ditekan di dalamnya lebih dulu
+/// menangkap kliknya, jadi yang sampai ke sini hanya klik di area kosong.
+class SidePanelDismisser extends StatelessWidget {
+  const SidePanelDismisser({super.key, required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => GestureDetector(
+    behavior: HitTestBehavior.translucent,
+    excludeFromSemantics: true,
+    onTap: closeSidePanelFromOutside,
+    child: child,
+  );
+}
+
 Future<T?> _openSidePanel<T>(BuildContext context, Widget child) {
   closeSidePanel();
   final navigator = Navigator.of(context, rootNavigator: true);
   return navigator.push(
     _SidePanelRoute<T>(
+      covers: RelicPage.hasAside(context),
       child: InheritedTheme.captureAll(context, child, to: navigator.context),
       duration: MediaQuery.disableAnimationsOf(context)
           ? Duration.zero
@@ -84,9 +110,14 @@ Future<T?> _openSidePanel<T>(BuildContext context, Widget child) {
 
 /// Panel yang tidak menutupi halaman di belakangnya.
 class _SidePanelRoute<T> extends ModalRoute<T> {
-  _SidePanelRoute({required this.child, required this.duration});
+  _SidePanelRoute({
+    required this.child,
+    required this.duration,
+    required this.covers,
+  });
 
   final Widget child;
+  final bool covers;
   final Duration duration;
 
   @override
@@ -158,7 +189,12 @@ class _SidePanelRoute<T> extends ModalRoute<T> {
           26,
           22,
         ),
-        child: SizedBox(width: sidePanelWidth - 32, child: child),
+        // Area kosong di dalam panel tidak menutupnya.
+        child: GestureDetector(
+          excludeFromSemantics: true,
+          onTap: () {},
+          child: SizedBox(width: sidePanelWidth - 32, child: child),
+        ),
       ),
     );
   }
@@ -170,7 +206,12 @@ class _SidePanelRoute<T> extends ModalRoute<T> {
     Animation<double> secondaryAnimation,
     Widget child,
   ) {
-    final curved = CurvedAnimation(parent: animation, curve: Curves.easeInOut);
+    final curved = CurvedAnimation(
+      parent: animation,
+      curve: covers
+          ? const Interval(0.4, 1, curve: Curves.easeInOut)
+          : Curves.easeInOut,
+    );
     return FadeTransition(
       opacity: curved,
       child: SlideTransition(

@@ -4,7 +4,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../core/device/phone_design.dart';
 import '../../core/l10n/app_localizations.dart';
 import '../../core/sync/change_timer.dart';
 import '../../core/theme/relic_colors.dart';
@@ -20,6 +19,7 @@ import '../kategori/category_repository.dart';
 import '../questline/quest_home.dart';
 import '../questline/questline_repository.dart';
 import 'delete_task.dart';
+import 'highlighted_task.dart';
 import 'subtask.dart';
 import 'subtask_done.dart';
 import 'task.dart';
@@ -27,14 +27,17 @@ import 'task_labels.dart';
 import 'task_repository.dart';
 
 /// Layar 22 Detail Tugas. Setiap perubahan langsung tersimpan.
-Future<void> showTaskDetailSheet(BuildContext context, String taskId) {
+Future<void> showTaskDetailSheet(BuildContext context, String taskId) async {
   final messenger = ScaffoldMessenger.of(context);
-  return showRelicSheet<void>(
+  highlightedTask.value = taskId;
+  await showRelicSheet<void>(
     context,
     builder: (_) => _TaskDetail(taskId: taskId, messenger: messenger),
     footer: (_) => _SaveButton(taskId),
     side: true,
   );
+  // Kalau panelnya sudah diganti tugas lain, sorotannya milik tugas itu.
+  if (highlightedTask.value == taskId) highlightedTask.value = null;
 }
 
 /// Menjalankan satu perubahan pada database tugas.
@@ -339,8 +342,8 @@ class _TaskDetailState extends ConsumerState<_TaskDetail> {
 /// Tombol besar di bawah lembar. Perubahannya sudah tersimpan satu per satu,
 /// jadi tombol ini hanya menutup lembar. Ketikan terakhir ikut tersimpan.
 ///
-/// Di HP, setelah tugasnya selesai, tulisannya menjadi "Selesai" dan warnanya
-/// tidak mencolok lagi.
+/// Setelah tugasnya selesai, tulisannya menjadi "Selesai" dan warnanya tidak
+/// mencolok lagi.
 class _SaveButton extends ConsumerWidget {
   const _SaveButton(this.taskId);
 
@@ -349,8 +352,7 @@ class _SaveButton extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
-    final done =
-        phoneDesign && (ref.watch(taskProvider(taskId)).value?.isDone ?? false);
+    final done = ref.watch(taskProvider(taskId)).value?.isDone ?? false;
     return RelicButton(
       label: done ? l10n.done : l10n.save,
       primary: !done,

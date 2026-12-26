@@ -227,6 +227,12 @@ Contoh: [terang](../../mockup-hi-fi/section-b/04-6-geser-hapus-animasi.gif), [ge
 - Kalau dilepas saat mentok, tugas terhapus: barisnya melipat, lalu muncul "Tugas dihapus" dengan tombol **Urungkan**. Kalau belum mentok, kartunya kembali ke tempat semula.
 - Warna di balik kartu makin gelap selama digeser: `#EBC3BC` di awal, `#CF8076` di 70% jarak, dan `#C46C60` saat mentok. Ikon tempat sampahnya merah tua `#8C241A`, makin jelas dan sedikit membesar saat mentok. Warnanya sama di tema terang dan gelap.
 
+### Geser untuk menutup notifikasi review
+
+- Notifikasi review hari Minggu ([gambar](../../mockup-hi-fi/section-b/04-12-ajakan-minggu.png)) ditutup dengan digeser ke kiri atau ke kanan. Tidak ada tanda X.
+- Kartunya mengikuti jari dan makin pudar ([saat digeser](../../mockup-hi-fi/section-b/04-12-2-ajakan-minggu-digeser.png)). Kalau dilepas sebelum cukup jauh, kartunya kembali ke tempat semula.
+- Di web, geser dengan mouse.
+
 ### Menciutkan bagian
 
 Contoh: [terang](../../mockup-hi-fi/section-b/04-9-bagian-diciutkan-animasi.gif), [gelap](../../mockup-hi-fi/section-b/gelap/04-9-bagian-diciutkan-animasi-gelap.gif). Isinya melipat dan memudar sekitar 0,3 detik, dan panahnya berputar.

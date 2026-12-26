@@ -1,6 +1,6 @@
 # Rencana Tahap 8: To-Do List
 
-Status: **langkah 8.1 sampai 8.4 selesai. Langkah 8.5 sampai 8.8 sudah dibuat dan diuji di emulator dan Chrome, menunggu Ryal mencoba dan commit.** Sisanya: uji akhir di HP asli dan rilis ke staging, bersama Ryal. Susunan langkah disetujui Ryal, 24 Desember 2026. Branch kerja: `build-todo-list`.
+Status: **selesai, 25 Desember 2026. Semua langkah 8.1 sampai 8.8 sudah dirilis ke staging dan lolos uji Ryal di HP asli dan Chrome.** Yang menyusul: kode desain web baru untuk Hari Ini, Tambah Cepat, dan Detail Tugas. Susunan langkah disetujui Ryal, 24 Desember 2026. Branch kerja: `build-todo-list`.
 
 Target di [grandplan.md](grandplan.md): selesai 1 Januari 2027. Fondasi sudah selesai, jadi tahap ini bisa dimulai lebih awal.
 
@@ -16,7 +16,8 @@ Pengguna bisa mencatat tugas, merencanakan hari dan minggu, serta memecah pekerj
 | Habit, termasuk bagian habit di Hari Ini, Rencanakan Hari Ini, dan Review Minggu | Tahap 9 |
 | Kartu karakter di Hari Ini | Tahap 9 |
 | Karakter, menu Tampilan (tema), Akun dan Sinkronisasi | Tahap 9 (usulan) |
-| Perkenalan aplikasi (dengan animasi), Selamat Datang, petunjuk pertama kali, Tentang Aplikasi, splash screen, ikon aplikasi | Tahap 10 |
+| Perkenalan aplikasi (dengan animasi), Selamat Datang, petunjuk pertama kali, Tentang Aplikasi, splash screen, easter egg Tingle | Tahap 10 |
+| Ikon aplikasi Android dan ikon tab browser | Tahap 9 (dimajukan atas permintaan Ryal) |
 | Halaman home web, dan alamat versi web di aplikasi Android ([daftar-layar.md](../rancangan-aplikasi/daftar-layar.md)) | Tahap 10 (usulan) |
 | Tampilan Masuk dan Daftar disamakan dengan mockup (sekarang masih polos) | Tahap 10 |
 

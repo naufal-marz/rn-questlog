@@ -1,6 +1,6 @@
 # Langkah 8.8: Tampilan komputer, Papan Quest, dan Paket Persiapan
 
-Status: **kode sudah dibuat, menunggu Ryal mencoba dan commit** (dikerjakan malam 25 Desember 2026). Uji akhir dan rilis ke staging dikerjakan bersama Ryal.
+Status: **selesai. Sudah dicoba dan di-commit Ryal, dan lolos uji staging di HP asli dan Chrome** (25 Desember 2026).
 
 ## Yang sudah bisa dipakai
 
@@ -36,7 +36,7 @@ Semua paket tersimpan di aplikasi, jadi bisa dipakai saat offline. Setelah diamb
 - Angka XP di quest sudah tampil, tetapi XP-nya baru benar-benar diberikan di tahap 9.
 - Kotak profil (nama dan level) di bawah menu samping: tahap 9. Sekarang isinya status sinkronisasi.
 - Papan Quest dari layar Selamat Datang: tahap 10.
-- Tampilan komputer untuk Hari Ini, Tambah Cepat, dan Detail Tugas masih desain lama, sesuai keputusan kita untuk menundanya.
+- Tampilan komputer untuk Hari Ini, Tambah Cepat, dan Detail Tugas masih desain lama. Mockup barunya sudah disetujui Ryal, tetapi kodenya belum dibuat.
 
 ## Cara mencobanya
 
@@ -61,4 +61,4 @@ Di HP atau emulator:
 - Paket yang diambil saat offline di emulator sampai ke database setelah online.
 - Empat hal ditemukan dan sudah diperbaiki: panel kanan tertinggal saat menekan Kembali di browser, panel menutupi layar saat jendela dikecilkan, potongan garis di paket Akhir Pekan, dan kolom Questline yang sulit digeser dengan mouse.
 
-**Belum diuji:** HP asli, staging, Review Minggu di Chrome, dan offline di web.
+**Belum diuji saat itu:** HP asli, staging, Review Minggu di Chrome, dan offline di web. Catatan: setelah ini ditulis, Ryal menguji tahap 8 di HP asli dan staging, dan lolos. Lihat [uji-sinkronisasi.md](../pengujian/uji-sinkronisasi.md).

@@ -93,3 +93,22 @@ Setiap uji dicatat di sini: tanggal, tempat, perangkat, hasil tiap nomor, dan ma
 **Temuan:** pada percobaan pertama, aplikasi di HP tidak bisa dibuka saat mode pesawat dan menampilkan "You're offline". Dugaan bahwa yang terpasang adalah versi web dari Chrome cocok dengan percobaan ulang: setelah memakai APK, aplikasi terbuka normal tanpa internet. Versi web memang belum mendukung hal ini. Ryal juga merasakan APK lebih cepat daripada versi web di HP.
 
 **Yang belum diuji online:** nomor 5, 8, dan 9, serta pengukuran nomor 1. Dijalankan di uji lengkap tahap 10.
+
+### Uji staging tahap 8 (To-do list), 25 Desember 2026
+
+**Tempat:** server staging, APK di HP Android asli milik Ryal, dan Chrome. Dijalankan Ryal dengan tangan dan dinilai dengan mata.
+
+**Kesimpulan:** Ryal menyatakan tahap 8 lolos uji staging. Hasil tiap nomor tidak dicatat satu per satu, dan tidak memakai pengukur waktu.
+
+**Daftar uji yang disarankan sebelum Ryal menguji:**
+1. Tambah tugas di HP lalu muncul di web, dan sebaliknya.
+2. Rencanakan Hari Ini yang sudah selesai di HP tidak muncul lagi di web.
+3. Tarik tugas ke hari lain di Weekly.
+4. Review Minggu, lalu merencanakan minggu depan.
+5. Questline dibuat di HP dan tugasnya dicentang di web.
+6. Cari dan Kategori.
+7. Papan Quest atau Paket Persiapan.
+8. Mode pesawat di HP, lalu online lagi.
+9. Akun kedua tidak melihat data akun pertama.
+
+**Belum dijalankan:** uji lengkap 5 kali per nomor dan pengukuran kecepatan tampilan (nomor 1). Keduanya tetap dijadwalkan di tahap 10.

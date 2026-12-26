@@ -7,12 +7,21 @@ import 'relic_shapes.dart';
 /// Segi delapan kecil berisi nomor atau ikon, misalnya nomor milestone.
 class RelicBadge extends StatelessWidget {
   const RelicBadge.number(this.number, {super.key, this.lit = false})
-    : icon = null;
+    : icon = null,
+      child = null;
   const RelicBadge.icon(this.icon, {super.key, this.lit = false})
-    : number = null;
+    : number = null,
+      child = null;
+
+  /// Untuk lambang yang tidak ada di ikon bawaan Flutter.
+  const RelicBadge.symbol(Widget this.child, {super.key})
+    : number = null,
+      icon = null,
+      lit = false;
 
   final int? number;
   final IconData? icon;
+  final Widget? child;
 
   /// Berwarna penuh, untuk yang sedang berjalan atau sudah selesai.
   final bool lit;
@@ -25,23 +34,25 @@ class RelicBadge extends StatelessWidget {
       child: SizedBox.square(
         dimension: 34,
         child: Center(
-          child: switch (icon) {
-            final icon? => Icon(
-              icon,
-              size: 16,
-              color: lit ? c.panel : c.accent,
-            ),
-            null => Text(
-              '$number',
-              textScaler: TextScaler.noScaling,
-              style: TextStyle(
-                fontFamily: bodyFont,
-                color: lit ? c.panel : c.textSecondary,
-                fontSize: 13,
-                fontWeight: FontWeight.w700,
-              ),
-            ),
-          },
+          child:
+              child ??
+              switch (icon) {
+                final icon? => Icon(
+                  icon,
+                  size: 16,
+                  color: lit ? c.panel : c.accent,
+                ),
+                null => Text(
+                  '$number',
+                  textScaler: TextScaler.noScaling,
+                  style: TextStyle(
+                    fontFamily: bodyFont,
+                    color: lit ? c.panel : c.textSecondary,
+                    fontSize: 13,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+              },
         ),
       ),
     );

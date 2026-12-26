@@ -119,7 +119,7 @@ Ditetapkan Ryal, 24 Desember 2026. Rinciannya ada di [tema-ui.md](tema-ui.md).
 
 - **Rencana Mingguan:** lihat sisa minggu lalu, pilih 1-3 fokus minggu ini, lalu sebar tugas ke hari-hari.
 - **Harian:** "Rencanakan Hari Ini" mengambil dari rencana minggu itu.
-- **Review Mingguan:** yang selesai, yang tertunda (jadwalkan ulang atau hapus), rekap habit, dan bonus XP.
+- **Review Mingguan:** yang selesai, yang tertunda (jadwalkan ulang atau hapus), rekap habit, dan bonus XP. Dilakukan di hari Minggu, dan diingatkan lagi hari Senin kalau terlewat. Alurnya ada di [alur-pengguna.md](alur-pengguna.md), Alur 6.
 - **Questline:** isi tujuan dan tenggat, dipandu memecah menjadi milestone lalu tugas kecil, dengan progress bar otomatis.
   - **Kirim ke minggu ini** hanya mengirim tugas yang belum punya hari dari milestone yang sedang berjalan. Tugasnya masuk ke Belum dijadwalkan, lalu harinya dipilih di layar Minggu (disetujui Ryal, 24 Desember 2026).
 - **Empat tab (disetujui):** Hari Ini, Weekly, Habit, Karakter.

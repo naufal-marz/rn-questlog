@@ -4,6 +4,7 @@ import 'package:sqlite_async/sqlite_async.dart' show SqliteWriteContext;
 
 import '../../core/sync/sync_service.dart';
 import '../../core/time/dates.dart';
+import '../karakter/xp_repository.dart';
 import 'subtask.dart';
 import 'task.dart';
 
@@ -37,8 +38,13 @@ class TaskRepository {
   Stream<List<Task>> watchAll() => _db
       .watch(
         'SELECT t.*, s.done AS subtasks_done, s.total AS subtasks_total, '
-        'q.name AS questline_name, q.shape AS questline_shape '
+        'q.name AS questline_name, q.shape AS questline_shape, '
+        'x.amount AS earned_xp '
         'FROM tasks t LEFT JOIN questlines q ON q.id = t.questline_id '
+        'LEFT JOIN ('
+        'SELECT source_id, max(amount) AS amount FROM xp_events '
+        "WHERE source_type = 'task' GROUP BY source_id"
+        ') x ON x.source_id = t.id '
         'LEFT JOIN ('
         'SELECT task_id, count(*) AS total, count(completed_at) AS done '
         'FROM subtasks GROUP BY task_id'
@@ -59,7 +65,8 @@ class TaskRepository {
       )
       .map((rows) => [for (final row in rows) Subtask.fromRow(row)]);
 
-  Future<void> add(
+  /// Hasilnya ID tugas barunya.
+  Future<String> add(
     String title, {
     DateTime? plannedDate,
     DateTime? plannedWeek,
@@ -69,27 +76,32 @@ class TaskRepository {
     Difficulty difficulty = Difficulty.easy,
     String? questlineId,
     String? sectionId,
-  }) => _db.execute(
-    'INSERT INTO tasks (id, user_id, title, planned_date, planned_week, '
-    'due_date, category_id, priority, difficulty, questline_id, section_id, '
-    'position, reschedule_count, created_at) '
-    'VALUES (uuid(), ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, $_nextPosition, 0, ?)',
-    [
-      _userId,
-      title.trim(),
-      _date(plannedDate),
-      // Minggu hanya dipakai kalau harinya belum dipilih.
-      plannedDate == null ? _date(plannedWeek) : null,
-      _date(dueDate),
-      categoryId,
-      priority?.name,
-      difficulty.name,
-      questlineId,
-      questlineId == null ? null : sectionId,
-      questlineId,
-      _now(),
-    ],
-  );
+  }) async {
+    final id = uuid.v4();
+    await _db.execute(
+      'INSERT INTO tasks (id, user_id, title, planned_date, planned_week, '
+      'due_date, category_id, priority, difficulty, questline_id, section_id, '
+      'position, reschedule_count, created_at) '
+      'VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, $_nextPosition, 0, ?)',
+      [
+        id,
+        _userId,
+        title.trim(),
+        _date(plannedDate),
+        // Minggu hanya dipakai kalau harinya belum dipilih.
+        plannedDate == null ? _date(plannedWeek) : null,
+        _date(dueDate),
+        categoryId,
+        priority?.name,
+        difficulty.name,
+        questlineId,
+        questlineId == null ? null : sectionId,
+        questlineId,
+        _now(),
+      ],
+    );
+    return id;
+  }
 
   /// Semuanya tersimpan, atau tidak sama sekali. Urutannya sesuai [tasks].
   Future<void> addAll(List<NewTask> tasks) => _db.writeTransaction((tx) async {
@@ -119,8 +131,21 @@ class TaskRepository {
   Future<void> rename(String id, String title) =>
       _set(id, 'title', title.trim());
 
+  /// XP-nya ikut dicatat, atau ditarik lagi saat centangnya dibatalkan.
   Future<void> setDone(String id, {required bool done}) =>
-      _set(id, 'completed_at', done ? _now() : null);
+      _db.writeTransaction((tx) async {
+        final row = await tx.getOptional(
+          'SELECT completed_at FROM tasks WHERE id = ?',
+          [id],
+        );
+        if (row == null || (row['completed_at'] != null) == done) return;
+        await tx.execute('UPDATE tasks SET completed_at = ? WHERE id = ?', [
+          done ? _now() : null,
+          id,
+        ]);
+        final ledger = XpLedger(tx, _userId);
+        await (done ? ledger.rewardTask(id) : ledger.takeBackTask(id));
+      });
 
   Future<void> setNotes(String id, String notes) {
     final text = notes.trim();
@@ -403,6 +428,13 @@ final taskRepositoryProvider = FutureProvider<TaskRepository>((ref) async {
 }, retry: (_, _) => null);
 
 final tasksProvider = StreamProvider.autoDispose<List<Task>>((ref) async* {
+  // Unduhan pertama bisa dinyatakan selesai sesaat sebelum daftarnya ikut
+  // diperbarui. Dengan dibaca ulang, daftar lama tidak dikira sudah lengkap.
+  ref.listen(syncStateProvider, (old, next) {
+    if (old?.value?.loaded == false && (next.value?.loaded ?? false)) {
+      ref.invalidateSelf();
+    }
+  });
   final repository = await ref.watch(taskRepositoryProvider.future);
   yield* repository.watchAll();
 });

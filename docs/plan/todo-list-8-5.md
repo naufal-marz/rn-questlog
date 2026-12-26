@@ -1,6 +1,6 @@
 # Langkah 8.5: Questline
 
-Status: **sudah dibuat, menunggu Ryal mencoba dan commit** (dikerjakan malam 25 Desember 2026).
+Status: **selesai. Sudah dicoba dan di-commit Ryal, dan lolos uji staging di HP asli dan Chrome** (25 Desember 2026).
 
 Questline adalah pekerjaan besar yang dipecah menjadi langkah kecil, misalnya "Skripsi" atau "UAS Semester 5". Tempatnya di tab **Weekly**, pilihan **Questline**.
 
@@ -68,4 +68,4 @@ Mohon dicek. Semuanya mudah diubah.
 - Chrome: buat sampai detail, tersimpan setelah halaman dimuat ulang.
 - Satu bug ditemukan dan sudah diperbaiki: tanggal di "Langkah berikutnya" tertulis dengan huruf kecil semua.
 
-**Belum diuji:** HP asli, staging, dan satu akun yang mengubah questline di HP dan web bersamaan.
+**Belum diuji saat itu:** HP asli, staging, dan satu akun yang mengubah questline di HP dan web bersamaan. Catatan: setelah ini ditulis, Ryal menguji tahap 8 di HP asli dan staging, dan lolos. Lihat [uji-sinkronisasi.md](../pengujian/uji-sinkronisasi.md).

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 
 import '../../core/l10n/app_localizations.dart';
@@ -26,15 +28,21 @@ Future<void> deleteTaskWithUndo(
   );
 }
 
+/// Sedang ada pesan dengan tombol Urungkan. Notifikasi lain di tempat yang sama
+/// menyingkir dulu.
+final undoMessageShowing = ValueNotifier(false);
+var _messages = 0;
+
 /// Pesan bergaya panel dengan tombol Urungkan, tampil 5 detik.
 void showUndoMessage(
   ScaffoldMessengerState messenger, {
   required String text,
   required String undo,
   required VoidCallback onUndo,
-}) => messenger
-  ..hideCurrentSnackBar()
-  ..showSnackBar(
+}) {
+  messenger.hideCurrentSnackBar();
+  final number = ++_messages;
+  final message = messenger.showSnackBar(
     SnackBar(
       duration: const Duration(seconds: 5),
       backgroundColor: Colors.transparent,
@@ -49,6 +57,14 @@ void showUndoMessage(
       ),
     ),
   );
+  undoMessageShowing.value = true;
+  unawaited(
+    message.closed.whenComplete(() {
+      // Pesan yang lebih baru mungkin sudah menggantikannya.
+      if (number == _messages) undoMessageShowing.value = false;
+    }),
+  );
+}
 
 class _UndoMessage extends StatelessWidget {
   const _UndoMessage({

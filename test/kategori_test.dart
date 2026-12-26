@@ -120,7 +120,7 @@ void main() {
     }
 
     await tap(find.text('Karakter').last);
-    await tap(find.widgetWithText(RelicButton, 'Kategori'));
+    await tap(find.text('Kategori'));
     expect(find.text('Class Scholar'), findsOneWidget);
 
     await tap(find.text('Tambah kategori'));

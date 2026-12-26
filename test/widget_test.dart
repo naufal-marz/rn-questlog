@@ -44,13 +44,11 @@ void main() {
   testWidgets('tombol tambah tidak bergeser saat pesan muncul', (tester) async {
     await open(tester, const Locale('id'));
     final button = find.byType(FloatingActionButton);
-    // Di tab lain tombolnya sudah menambah tugas, jadi dicoba di Habit.
-    await tester.tap(find.text('Habit'));
-    await tester.pumpAndSettle();
     final before = tester.getCenter(button);
-    await tester.tap(button);
+    ScaffoldMessenger.of(tester.element(button))
+        .showSnackBar(const SnackBar(content: Text('Pesan')));
     await tester.pumpAndSettle();
-    expect(find.text('Segera hadir.'), findsOneWidget);
+    expect(find.text('Pesan'), findsOneWidget);
     expect(tester.getCenter(button), before);
   });
 

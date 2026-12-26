@@ -7,9 +7,25 @@ import '../../core/theme/app_theme.dart';
 import '../../core/theme/relic_colors.dart';
 import '../../core/widgets/relic_button.dart';
 import '../../core/widgets/relic_shapes.dart';
+import '../../game/xp.dart';
+import '../karakter/xp_repository.dart';
 import '../kategori/category_repository.dart';
 import '../tugas/task_repository.dart';
 import 'quest_pack.dart';
+
+/// XP sebuah quest untuk pengguna ini, termasuk bonus class-nya.
+final questXpProvider = Provider<int Function(PackQuest quest)>((ref) {
+  final categories = ref.watch(categoriesProvider).value ?? const [];
+  final playerClass = ref.watch(playerClassProvider);
+  return (quest) => taskXp(
+    quest.difficulty,
+    categoryClass: categories
+        .where((category) => category.defaultKey == quest.category)
+        .firstOrNull
+        ?.questClass,
+    playerClass: playerClass,
+  );
+});
 
 /// Menyimpan quest sebagai tugas biasa di harinya masing-masing.
 Future<void> takeQuests(

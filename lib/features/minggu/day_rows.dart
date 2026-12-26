@@ -1,56 +1,183 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
 import '../../core/l10n/app_localizations.dart';
+import '../../core/sync/change_timer.dart';
 import '../../core/theme/relic_colors.dart';
+import '../../core/widgets/dashed_box.dart';
 import '../../core/widgets/fold.dart';
 import '../../core/widgets/relic_panel.dart';
 import '../../core/widgets/relic_shapes.dart';
 import '../tugas/task.dart';
+import '../tugas/task_repository.dart';
 import '../tugas/task_row.dart';
+import 'draggable_task.dart';
+import 'unscheduled_chips.dart';
 import 'week_plan.dart';
 
-/// Panel berisi tujuh hari. Mengetuk hari ini membuka Hari Ini, dan mengetuk
-/// hari lain membuka daftar tugasnya di tempat.
-class DayRows extends StatefulWidget {
+/// Panel berisi tujuh hari, dan "Belum dijadwalkan" di bawahnya. Mengetuk hari
+/// ini membuka Hari Ini, dan mengetuk hari lain membuka daftar tugasnya di
+/// tempat. Tugas ditekan dan ditahan, lalu diseret ke hari lain.
+class DayRows extends ConsumerStatefulWidget {
   const DayRows({super.key, required this.plan, required this.today});
 
   final WeekPlan plan;
   final DateTime today;
 
   @override
-  State<DayRows> createState() => _DayRowsState();
+  ConsumerState<DayRows> createState() => _DayRowsState();
 }
 
-class _DayRowsState extends State<DayRows> {
-  DateTime? _open;
+class _DayRowsState extends ConsumerState<DayRows> {
+  final _open = <DateTime>{};
+  var _dragging = false;
+  EdgeDraggingAutoScroller? _scroller;
+
+  @override
+  void dispose() {
+    _scroller?.stopAutoScroll();
+    super.dispose();
+  }
+
+  Future<void> _move(Task task, DateTime? day) async {
+    ChangeTimer.start();
+    final tasks = await ref.read(taskRepositoryProvider.future);
+    await tasks.planDays(widget.plan.monday, {task.id: day});
+  }
+
+  void _start() {
+    unawaited(HapticFeedback.vibrate());
+    final scrollable = Scrollable.maybeOf(context);
+    if (scrollable != null) {
+      _scroller = EdgeDraggingAutoScroller(scrollable, velocityScalar: 20);
+    }
+    setState(() => _dragging = true);
+  }
+
+  /// Layar ikut bergulir saat tugas dibawa ke tepi atas atau bawah. Tepi atas
+  /// tertutup header, jadi daerahnya dibuat lebih tinggi.
+  void _update(DragUpdateDetails details) {
+    final Offset(:dx, :dy) = details.globalPosition;
+    _scroller?.startAutoScrollIfNecessary(
+      Rect.fromLTRB(dx, dy - 190, dx + 1, dy + 50),
+    );
+  }
+
+  void _end() {
+    _scroller?.stopAutoScroll();
+    _scroller = null;
+    if (mounted) setState(() => _dragging = false);
+  }
+
+  Widget _draggable(Task task, Widget child) => LongPressDraggable<Task>(
+    key: ValueKey(task.id),
+    data: task,
+    maxSimultaneousDrags: task.isDone ? 0 : 1,
+    // Getarnya diatur sendiri, yang bawaan terlalu halus.
+    hapticFeedbackOnStart: false,
+    dragAnchorStrategy: pointerDragAnchorStrategy,
+    // Di atas jari, supaya tidak tertutup.
+    feedback: DraggedTask(
+      task.title,
+      colors: context.relic,
+      offset: const Offset(-40, -62),
+    ),
+    childWhenDragging: Opacity(opacity: 0.35, child: child),
+    onDragStarted: _start,
+    onDragUpdate: _update,
+    onDragCompleted: _end,
+    onDraggableCanceled: (_, _) => _end(),
+    child: child,
+  );
 
   @override
   Widget build(BuildContext context) {
     final c = context.relic;
+    final l10n = AppLocalizations.of(context);
+    final today = widget.today;
     final days = widget.plan.days;
-    return RelicPanel(
-      padding: const EdgeInsets.symmetric(vertical: 6),
-      child: Column(
-        children: [
-          for (final (i, plan) in days.indexed) ...[
-            // Hari ini sudah punya kotak sendiri, jadi tanpa garis pemisah.
-            if (i > 0 &&
-                plan.day != widget.today &&
-                days[i - 1].day != widget.today)
-              Divider(height: 1, indent: 10, endIndent: 10, color: c.divider),
-            _DayRow(
-              plan,
-              today: widget.today,
-              open: _open == plan.day,
-              onTap: () => plan.day == widget.today
-                  ? context.go('/hari-ini')
-                  : setState(() => _open = _open == plan.day ? null : plan.day),
+    final unscheduled = widget.plan.unscheduled;
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        RelicPanel(
+          padding: const EdgeInsets.symmetric(vertical: 6),
+          child: Column(
+            children: [
+              for (final (i, plan) in days.indexed) ...[
+                // Hari ini sudah punya kotak sendiri, jadi tanpa garis pemisah.
+                if (i > 0 && plan.day != today && days[i - 1].day != today)
+                  Divider(
+                    height: 1,
+                    indent: 10,
+                    endIndent: 10,
+                    color: c.divider,
+                  ),
+                TaskDropArea(
+                  accepts: (task) =>
+                      !plan.day.isBefore(today) &&
+                      !task.isDone &&
+                      task.plannedDate != plan.day,
+                  onDrop: (task) => _move(task, plan.day),
+                  builder: (context, over) => _DayRow(
+                    plan,
+                    today: today,
+                    over: over,
+                    open: _open.contains(plan.day),
+                    draggable: _draggable,
+                    onToggle: () => setState(
+                      () => _open.remove(plan.day) || _open.add(plan.day),
+                    ),
+                  ),
+                ),
+              ],
+            ],
+          ),
+        ),
+        if (unscheduled.isNotEmpty || _dragging) ...[
+          const SizedBox(height: 20),
+          TaskDropArea(
+            accepts: (task) => !task.isDone && task.plannedDate != null,
+            onDrop: (task) => _move(task, null),
+            builder: (context, over) => DecoratedBox(
+              decoration: ShapeDecoration(
+                color: over ? c.glow : c.glow.withValues(alpha: 0),
+                shape: cutCorners(9),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  UnscheduledChips(unscheduled, wrap: _draggable),
+                  if (_dragging)
+                    Padding(
+                      padding: const EdgeInsets.only(top: 6),
+                      child: DashedBox(
+                        color: c.chipBorder,
+                        child: Padding(
+                          padding: const EdgeInsets.all(14),
+                          child: Text(
+                            l10n.dropUnscheduled,
+                            textAlign: TextAlign.center,
+                            style: TextStyle(
+                              color: c.textSecondary,
+                              fontSize: 13,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                ],
+              ),
             ),
-          ],
+          ),
         ],
-      ),
+      ],
     );
   }
 }
@@ -60,13 +187,19 @@ class _DayRow extends StatelessWidget {
     this.plan, {
     required this.today,
     required this.open,
-    required this.onTap,
+    required this.over,
+    required this.draggable,
+    required this.onToggle,
   });
 
   final DayPlan plan;
   final DateTime today;
   final bool open;
-  final VoidCallback onTap;
+
+  /// Ada tugas yang sedang diseret di atasnya.
+  final bool over;
+  final Widget Function(Task task, Widget child) draggable;
+  final VoidCallback onToggle;
 
   /// Keterangan satu baris, dan angka di kanan. Tanpa angka berarti semua
   /// tugasnya sudah selesai.
@@ -108,11 +241,23 @@ class _DayRow extends StatelessWidget {
     final empty = count == 0;
 
     final row = Material(
-      color: now ? c.glow : c.glow.withValues(alpha: 0),
-      shape: cutCorners(7, color: now ? c.accentSoft : null, width: 1.1),
+      color: now || over ? c.glow : c.glow.withValues(alpha: 0),
+      shape: cutCorners(
+        7,
+        color: over
+            ? c.accent
+            : now
+            ? c.accentSoft
+            : null,
+        width: over ? 1.6 : 1.1,
+      ),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
-        onTap: empty && !now ? null : onTap,
+        onTap: now
+            ? () => context.go('/hari-ini')
+            : empty
+            ? null
+            : onToggle,
         child: Padding(
           padding: const EdgeInsets.fromLTRB(20, 4, 18, 4),
           child: ConstrainedBox(
@@ -177,6 +322,26 @@ class _DayRow extends StatelessWidget {
                       fontWeight: now ? FontWeight.w700 : FontWeight.w400,
                     ),
                   ),
+                // Mengetuk hari ini membuka Hari Ini, jadi daftarnya (untuk
+                // diseret) punya tombol sendiri.
+                if (now && plan.all.isNotEmpty)
+                  IconButton(
+                    tooltip: l10n.showDayTasks,
+                    onPressed: onToggle,
+                    visualDensity: VisualDensity.compact,
+                    padding: EdgeInsets.zero,
+                    constraints: const BoxConstraints(
+                      minWidth: 36,
+                      minHeight: 28,
+                    ),
+                    color: c.accent,
+                    icon: Icon(
+                      open
+                          ? Icons.keyboard_arrow_up
+                          : Icons.keyboard_arrow_down,
+                      size: 20,
+                    ),
+                  ),
               ],
             ),
           ),
@@ -200,8 +365,7 @@ class _DayRow extends StatelessWidget {
             padding: const EdgeInsets.only(bottom: 8),
             child: Column(
               children: [
-                for (final task in plan.all)
-                  TaskRow(task, key: ValueKey(task.id)),
+                for (final task in plan.all) draggable(task, TaskRow(task)),
               ],
             ),
           ),

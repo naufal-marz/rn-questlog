@@ -85,7 +85,7 @@ class _SwipeToDeleteState extends State<SwipeToDelete>
     final before = _atStop;
     _finger = math.max(0, _finger - details.delta.dx);
     _offset.value = SwipeToDelete.offsetFor(_finger);
-    if (_atStop && !before) unawaited(HapticFeedback.lightImpact());
+    if (_atStop && !before) unawaited(HapticFeedback.vibrate());
   }
 
   Future<void> _release() async {

@@ -29,6 +29,7 @@ class Task {
     this.inStages = false,
     this.subtasksDone = 0,
     this.subtasksTotal = 0,
+    this.earnedXp,
   });
 
   Task.fromRow(Map<String, Object?> row)
@@ -53,7 +54,8 @@ class Task {
       questlineName = row['questline_name'] as String?,
       inStages = row['questline_shape'] == 'staged',
       subtasksDone = row['subtasks_done'] as int? ?? 0,
-      subtasksTotal = row['subtasks_total'] as int? ?? 0;
+      subtasksTotal = row['subtasks_total'] as int? ?? 0,
+      earnedXp = row['earned_xp'] as int?;
 
   final String id;
   final String title;
@@ -97,6 +99,10 @@ class Task {
 
   final int subtasksDone;
   final int subtasksTotal;
+
+  /// XP yang didapat, 0 kalau batas harian sudah tercapai. Kosong kalau belum
+  /// selesai, atau selesai sebelum ada XP.
+  final int? earnedXp;
 
   bool get isDone => completedAt != null;
 

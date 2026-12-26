@@ -1,7 +1,8 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../core/device/phone_design.dart';
+import '../../core/device/wide_layout.dart';
 import '../../core/l10n/app_localizations.dart';
 import '../../core/sync/change_timer.dart';
 import '../../core/theme/relic_colors.dart';
@@ -14,6 +15,7 @@ import '../kategori/category_repository.dart';
 import '../questline/quest_home.dart';
 import '../questline/questline.dart';
 import '../questline/questline_repository.dart';
+import 'highlighted_task.dart';
 import 'task.dart';
 import 'task_labels.dart';
 import 'task_repository.dart';
@@ -28,26 +30,63 @@ Future<void> showQuickAddSheet(
   DateTime? week,
   String? questlineId,
   String? sectionId,
-}) => showRelicSheet<void>(
-  context,
-  side: true,
-  builder: (_) => _QuickAdd(
-    week: week,
-    home: questlineId == null
-        ? null
-        : (questlineId: questlineId, sectionId: sectionId),
-  ),
-);
+}) async {
+  // Di tampilan komputer, tombol simpannya ada di bawah panel.
+  final wide = wideLayout(context);
+  final save = ValueNotifier<VoidCallback?>(null);
+  final added = <String>{};
+  await showRelicSheet<void>(
+    context,
+    side: true,
+    builder: (_) => _QuickAdd(
+      week: week,
+      home: questlineId == null
+          ? null
+          : (questlineId: questlineId, sectionId: sectionId),
+      save: save,
+      onAdded: (id) {
+        added.add(id);
+        if (wide) highlightedTask.value = id;
+      },
+    ),
+    footer: wide ? (_) => _SaveTask(save) : null,
+  );
+  if (added.contains(highlightedTask.value)) highlightedTask.value = null;
+}
+
+class _SaveTask extends StatelessWidget {
+  const _SaveTask(this.save);
+
+  final ValueListenable<VoidCallback?> save;
+
+  @override
+  Widget build(BuildContext context) => ValueListenableBuilder(
+    valueListenable: save,
+    builder: (context, onSave, _) => RelicButton(
+      label: AppLocalizations.of(context).saveTask,
+      onPressed: onSave,
+    ),
+  );
+}
 
 /// Disimpan sebagai pilihan, bukan tanggal, supaya "Hari ini" tetap benar
 /// kalau lembarnya masih terbuka saat hari berganti.
 enum _Day { today, tomorrow, custom }
 
 class _QuickAdd extends ConsumerStatefulWidget {
-  const _QuickAdd({this.week, this.home});
+  const _QuickAdd({
+    this.week,
+    this.home,
+    required this.save,
+    required this.onAdded,
+  });
 
   final DateTime? week;
   final QuestHome? home;
+
+  /// Diisi selama tugasnya bisa disimpan, untuk tombol di bawah panel.
+  final ValueNotifier<VoidCallback?> save;
+  final ValueChanged<String> onAdded;
 
   @override
   ConsumerState<_QuickAdd> createState() => _QuickAddState();
@@ -69,6 +108,15 @@ class _QuickAddState extends ConsumerState<_QuickAdd> {
   String? _lastAdded;
 
   @override
+  void initState() {
+    super.initState();
+    _title.addListener(_offerSave);
+  }
+
+  void _offerSave() =>
+      widget.save.value = _saving || _title.text.trim().isEmpty ? null : _save;
+
+  @override
   void dispose() {
     _title.dispose();
     _focus.dispose();
@@ -79,11 +127,12 @@ class _QuickAddState extends ConsumerState<_QuickAdd> {
     final title = _title.text.trim();
     if (title.isEmpty || _saving) return;
     setState(() => _saving = true);
+    _offerSave();
     ChangeTimer.start();
     try {
       final repository = await ref.read(taskRepositoryProvider.future);
       final home = _home;
-      await repository.add(
+      final id = await repository.add(
         title,
         plannedDate: switch (_day) {
           _Day.today => today(),
@@ -100,12 +149,16 @@ class _QuickAddState extends ConsumerState<_QuickAdd> {
         sectionId: home?.sectionId,
       );
       if (!mounted) return;
+      widget.onAdded(id);
       // Pilihannya dipertahankan, supaya tugas sejenis cepat dicatat.
       _title.clear();
       _lastAdded = title;
       _focus.requestFocus();
     } finally {
-      if (mounted) setState(() => _saving = false);
+      if (mounted) {
+        setState(() => _saving = false);
+        _offerSave();
+      }
     }
   }
 
@@ -144,11 +197,30 @@ class _QuickAddState extends ConsumerState<_QuickAdd> {
     final categories = ref.watch(categoriesProvider).value ?? const [];
     final questlines = ref.watch(questlinesProvider).value ?? const [];
     final locale = l10n.localeName;
+    final wide = wideLayout(context);
 
     return Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
+        if (wide)
+          Row(
+            children: [
+              const SizedBox(width: 12), // ukiran sudut
+              Expanded(
+                child: Text(
+                  l10n.addTask,
+                  style: TextStyle(color: c.textSecondary, fontSize: 13),
+                ),
+              ),
+              IconButton(
+                tooltip: l10n.close,
+                color: c.text,
+                icon: const Icon(Icons.close),
+                onPressed: () => Navigator.pop(context),
+              ),
+            ],
+          ),
         Row(
           children: [
             Expanded(
@@ -180,15 +252,18 @@ class _QuickAddState extends ConsumerState<_QuickAdd> {
                 ),
               ),
             ),
-            const SizedBox(width: 8),
-            ListenableBuilder(
-              listenable: _title,
-              builder: (_, _) => RelicSquareButton(
-                icon: Icons.arrow_upward,
-                tooltip: l10n.addTask,
-                onPressed: _saving || _title.text.trim().isEmpty ? null : _save,
+            if (!wide) const SizedBox(width: 8),
+            if (!wide)
+              ListenableBuilder(
+                listenable: _title,
+                builder: (_, _) => RelicSquareButton(
+                  icon: Icons.arrow_upward,
+                  tooltip: l10n.addTask,
+                  onPressed: _saving || _title.text.trim().isEmpty
+                      ? null
+                      : _save,
+                ),
               ),
-            ),
           ],
         ),
         const SizedBox(height: 8),
@@ -230,18 +305,17 @@ class _QuickAddState extends ConsumerState<_QuickAdd> {
             ),
           ],
         ),
-        if (phoneDesign)
-          _ChoiceRow(
-            label: l10n.fieldPriority,
-            chips: [
-              for (final priority in [null, ...Priority.values])
-                RelicChip(
-                  label: priority?.label(l10n) ?? l10n.priorityNone,
-                  selected: _priority == priority,
-                  onTap: () => setState(() => _priority = priority),
-                ),
-            ],
-          ),
+        _ChoiceRow(
+          label: l10n.fieldPriority,
+          chips: [
+            for (final priority in [null, ...Priority.values])
+              RelicChip(
+                label: priority?.label(l10n) ?? l10n.priorityNone,
+                selected: _priority == priority,
+                onTap: () => setState(() => _priority = priority),
+              ),
+          ],
+        ),
         if (categories.isNotEmpty)
           _ChoiceRow(
             label: l10n.fieldCategory,
@@ -325,7 +399,9 @@ class _ChoiceRow extends StatelessWidget {
       style: TextStyle(color: context.relic.textSecondary, fontSize: 14),
     );
     final options = Wrap(spacing: 7, children: chips);
-    if (MediaQuery.textScalerOf(context).scale(14) > 18) {
+    // Di panel komputer namanya di atas pilihannya.
+    if (wideLayout(context) ||
+        MediaQuery.textScalerOf(context).scale(14) > 18) {
       return Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [const SizedBox(height: 8), text, options],

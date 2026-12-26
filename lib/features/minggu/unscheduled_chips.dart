@@ -8,9 +8,12 @@ import '../tugas/task_detail_sheet.dart';
 
 /// "Belum dijadwalkan": tugas tanpa hari. Mengetuknya membuka Detail Tugas.
 class UnscheduledChips extends StatelessWidget {
-  const UnscheduledChips(this.tasks, {super.key});
+  const UnscheduledChips(this.tasks, {super.key, this.wrap});
 
   final List<Task> tasks;
+
+  /// Membungkus tiap tombol, misalnya supaya bisa diseret.
+  final Widget Function(Task task, Widget chip)? wrap;
 
   @override
   Widget build(BuildContext context) => Padding(
@@ -24,6 +27,7 @@ class UnscheduledChips extends StatelessWidget {
         ),
         TaskChips(
           tasks,
+          wrap: wrap,
           onTap: (task) => showTaskDetailSheet(context, task.id),
         ),
       ],
@@ -34,7 +38,15 @@ class UnscheduledChips extends StatelessWidget {
 /// Tugas sebagai tombol kecil. Yang banyak dipotong dulu, supaya tidak
 /// memenuhi layar.
 class TaskChips extends StatefulWidget {
-  const TaskChips(this.tasks, {super.key, required this.onTap, this.selected});
+  const TaskChips(
+    this.tasks, {
+    super.key,
+    required this.onTap,
+    this.selected,
+    this.wrap,
+  });
+
+  final Widget Function(Task task, Widget chip)? wrap;
 
   final List<Task> tasks;
   final ValueChanged<Task> onTap;
@@ -51,6 +63,16 @@ class TaskChips extends StatefulWidget {
 class _TaskChipsState extends State<TaskChips> {
   var _all = false;
 
+  Widget _chip(Task task) {
+    final chip = RelicChip(
+      label: task.title,
+      oneLine: true,
+      selected: task.id == widget.selected,
+      onTap: () => widget.onTap(task),
+    );
+    return widget.wrap?.call(task, chip) ?? chip;
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
@@ -61,13 +83,7 @@ class _TaskChipsState extends State<TaskChips> {
       children: [
         for (final task
             in _all ? widget.tasks : widget.tasks.take(TaskChips._short))
-          RelicChip(
-            key: ValueKey(task.id),
-            label: task.title,
-            oneLine: true,
-            selected: task.id == widget.selected,
-            onTap: () => widget.onTap(task),
-          ),
+          KeyedSubtree(key: ValueKey(task.id), child: _chip(task)),
         if (hidden > 0)
           TextButton(
             onPressed: () => setState(() => _all = !_all),

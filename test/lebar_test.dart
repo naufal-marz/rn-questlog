@@ -1,8 +1,12 @@
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:rn_questlog/app.dart';
+import 'package:rn_questlog/core/widgets/relic_button.dart';
+import 'package:rn_questlog/features/minggu/review_repository.dart';
+import 'package:rn_questlog/features/tugas/highlighted_task.dart';
 import 'package:rn_questlog/core/device/device_preferences.dart';
 import 'package:rn_questlog/core/device/phone_design.dart';
 import 'package:rn_questlog/core/navigation/side_menu.dart';
@@ -12,6 +16,7 @@ import 'package:rn_questlog/core/time/dates.dart';
 import 'package:rn_questlog/features/akun/auth_repository.dart';
 import 'package:rn_questlog/features/cari/search_result.dart';
 import 'package:rn_questlog/features/kategori/category.dart';
+import 'package:rn_questlog/features/hari/review_notice.dart';
 import 'package:rn_questlog/features/kategori/category_repository.dart';
 import 'package:rn_questlog/features/questline/questline.dart';
 import 'package:rn_questlog/features/questline/questline_repository.dart';
@@ -19,6 +24,7 @@ import 'package:rn_questlog/features/tugas/task_repository.dart';
 
 import 'fake_auth.dart';
 import 'fake_questlines.dart';
+import 'fake_reviews.dart';
 import 'fake_sync.dart';
 import 'fake_tasks.dart';
 
@@ -35,15 +41,20 @@ class _FixedDay extends CurrentDay {
 void main() {
   final monday = mondayOf(today());
   final wednesday = addDays(monday, 2);
+  late FakeReviews reviews;
   late FakeTasks tasks;
   late GoRouter router;
 
-  setUp(() => tasks = FakeTasks());
+  setUp(() {
+    reviews = FakeReviews();
+    tasks = FakeTasks();
+  });
 
   Future<void> open(
     WidgetTester tester, {
     Size size = const Size(1280, 800),
     double text = 1,
+    DateTime? day,
   }) async {
     debugPhoneDesign = false;
     addTearDown(() => debugPhoneDesign = null);
@@ -69,6 +80,7 @@ void main() {
           authRepositoryProvider.overrideWithValue(FakeAuth(isSignedIn: true)),
           syncServiceProvider.overrideWith((ref) => FakeSync()),
           taskRepositoryProvider.overrideWith((ref) => tasks),
+          reviewRepositoryProvider.overrideWith((ref) => reviews),
           questlineRepositoryProvider.overrideWith((ref) => quests),
           categoriesProvider.overrideWith(
             (ref) => Stream.value(const [
@@ -77,7 +89,7 @@ void main() {
             ]),
           ),
           devicePreferencesProvider.overrideWithValue(DevicePreferences()),
-          currentDayProvider.overrideWith(() => _FixedDay(wednesday)),
+          currentDayProvider.overrideWith(() => _FixedDay(day ?? wednesday)),
         ],
         child: const QuestLogApp(),
       ),
@@ -140,6 +152,72 @@ void main() {
     expect(find.text('Cuci motor'), findsNWidgets(2));
     await tap(tester, find.text('Simpan'));
     expect(find.text('Detail tugas'), findsNothing);
+  });
+
+  testWidgets('klik area kosong menutup panel, klik di dalamnya tidak', (
+    tester,
+  ) async {
+    tasks.seed('Laporan', day: wednesday);
+    await open(tester);
+    Future<void> clickAt(Offset at) async {
+      await tester.tapAt(at, kind: PointerDeviceKind.mouse);
+      await tester.pumpAndSettle();
+    }
+
+    // Kiri bawah daftar: tidak ada apa-apa di sana.
+    const empty = Offset(500, 770);
+    for (final (opener, title) in [
+      ('Tambah tugas', 'Simpan tugas'),
+      ('Laporan', 'Detail tugas'),
+    ]) {
+      await tap(tester, find.text(opener).first);
+      expect(find.text(title), findsOneWidget);
+      // Ukiran di pojok panel, bukan tombol.
+      await clickAt(const Offset(1280 - 300, 180));
+      expect(find.text(title), findsOneWidget);
+      await clickAt(empty);
+      expect(find.text(title), findsNothing);
+    }
+  });
+
+  testWidgets('tugas yang ditambahkan di panel disorot sampai panel ditutup', (
+    tester,
+  ) async {
+    await open(tester);
+    await tap(tester, find.text('Tambah tugas').first);
+    final button = find.widgetWithText(RelicButton, 'Simpan tugas');
+    expect(tester.widget<RelicButton>(button).onPressed, isNull);
+    await tester.enterText(find.byType(TextField).last, 'Beli token');
+    await tester.pump();
+    await tap(tester, button);
+    final added = tasks.all.singleWhere((task) => task.title == 'Beli token');
+    expect(highlightedTask.value, added.id);
+    await tap(tester, find.byTooltip('Tutup'));
+    expect(highlightedTask.value, isNull);
+  });
+
+  testWidgets('tempat sampah baru terlihat saat mouse di barisnya', (
+    tester,
+  ) async {
+    tasks.seed('Laporan', day: wednesday);
+    await open(tester);
+    double shown() => tester
+        .widget<Opacity>(
+          find
+              .ancestor(
+                of: find.byTooltip('Hapus tugas'),
+                matching: find.byType(Opacity),
+              )
+              .first,
+        )
+        .opacity;
+    expect(shown(), 0);
+    final mouse = await tester.createGesture(kind: PointerDeviceKind.mouse);
+    await mouse.addPointer(location: Offset.zero);
+    addTearDown(mouse.removePointer);
+    await mouse.moveTo(tester.getCenter(find.text('Laporan')));
+    await tester.pumpAndSettle();
+    expect(shown(), 1);
   });
 
   testWidgets(
@@ -228,6 +306,33 @@ void main() {
     expect(find.byType(SearchResultCard), findsOneWidget);
     await tap(tester, find.text('Hapus filter'));
     expect(find.byType(SearchResultCard), findsNothing);
+  });
+
+  testWidgets('ajakan review: digeser dengan mouse, dan halaman hari Senin', (
+    tester,
+  ) async {
+    for (final size in const [Size(1000, 640), Size(1600, 900)]) {
+      for (final text in [1.0, 1.6]) {
+        await open(tester, day: addDays(monday, 6), size: size, text: text);
+        await show(tester, '/hari-ini');
+        final notice = find.byType(ReviewNotice);
+        expect(notice, findsOneWidget);
+        final width = tester.getSize(notice).width;
+        await tester.drag(
+          notice,
+          Offset(-0.7 * width, 0),
+          kind: PointerDeviceKind.mouse,
+        );
+        await tester.pumpAndSettle();
+        expect(notice, findsNothing);
+        await tester.pumpWidget(const SizedBox());
+
+        await open(tester, day: monday, size: size, text: text);
+        await show(tester, '/rencana-hari');
+        expect(find.text('Minggu baru dimulai!'), findsOneWidget);
+        await tester.pumpWidget(const SizedBox());
+      }
+    }
   });
 
   testWidgets('semua layar muat, juga dengan huruf besar', (tester) async {

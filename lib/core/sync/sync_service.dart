@@ -10,6 +10,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../features/akun/auth_repository.dart';
 import '../config/app_config.dart';
 import '../database/schema.dart';
+import 'pending_change.dart';
 import 'supabase_connector.dart';
 
 /// Keadaan sinkronisasi yang ditampilkan ke pengguna.
@@ -18,6 +19,7 @@ class SyncState {
     required this.online,
     required this.pending,
     required this.loaded,
+    this.changes = const [],
     this.connecting = false,
     this.progress,
   });
@@ -31,6 +33,9 @@ class SyncState {
 
   /// Jumlah perubahan yang belum sampai di server.
   final int pending;
+
+  /// Beberapa di antaranya, yang terbaru dulu.
+  final List<PendingChange> changes;
 
   /// Apakah data akun ini sudah pernah terunduh ke perangkat.
   final bool loaded;
@@ -74,7 +79,7 @@ class SyncService {
     late final StreamController<SyncState> controller;
     final subscriptions = <StreamSubscription<Object?>>[];
     Timer? becomesOffline;
-    var pending = 0;
+    PendingChanges pending = (count: 0, changes: const []);
 
     void send() {
       final status = db.currentStatus;
@@ -92,7 +97,8 @@ class SyncService {
         SyncState(
           online: status.connected,
           connecting: connecting,
-          pending: pending,
+          pending: pending.count,
+          changes: pending.changes,
           loaded: status.hasSynced ?? false,
           progress: status.downloadProgress?.downloadedFraction,
         ),
@@ -104,10 +110,13 @@ class SyncService {
         subscriptions
           ..add(db.statusStream.listen((_) => send()))
           ..add(
-            db.watch('SELECT count(*) AS n FROM ps_crud').listen((rows) {
-              pending = rows.first['n'] as int;
-              send();
-            }),
+            db
+                .watch('SELECT count(*) FROM ps_crud')
+                .asyncMap((_) => readPendingChanges(db))
+                .listen((changes) {
+                  pending = changes;
+                  send();
+                }),
           );
       },
       onCancel: () async {
@@ -118,7 +127,10 @@ class SyncService {
     return controller.stream;
   }
 
-  Future<int> pendingCount() async => (await db.getUploadQueueStats()).count;
+  /// Banyaknya baris di antrean kirim. Satu perubahan bisa beberapa baris.
+  Future<int> _queued() async => (await db.getUploadQueueStats()).count;
+
+  Future<int> pendingCount() async => (await readPendingChanges(db)).count;
 
   /// Menyambung ulang dan mengambil data terbaru sekarang juga. Hasilnya
   /// `false` kalau server tidak terjangkau.
@@ -145,14 +157,12 @@ class SyncService {
   /// pengiriman yang sedang berjalan diberi waktu sebentar untuk selesai.
   Future<int> pendingBeforeSignOut() async {
     final deadline = DateTime.now().add(const Duration(seconds: 3));
-    var count = await pendingCount();
-    while (count > 0 &&
+    while (await _queued() > 0 &&
         db.currentStatus.connected &&
         DateTime.now().isBefore(deadline)) {
       await Future<void>.delayed(const Duration(milliseconds: 100));
-      count = await pendingCount();
     }
-    return count;
+    return pendingCount();
   }
 
   /// Menghapus semua data akun ini dari perangkat. Data di server tetap ada.

@@ -8,9 +8,121 @@ import '../time/dates.dart';
 import 'relic_panel.dart';
 import 'relic_shapes.dart';
 
+/// Satu bulan dengan tombol pindah bulan. Isi tiap tanggal dibuat [cell].
+class RelicMonth extends StatefulWidget {
+  const RelicMonth({
+    super.key,
+    required this.initial,
+    required this.first,
+    required this.cell,
+    this.last,
+    this.cellHeight = 46,
+  });
+
+  /// Bulan yang tampil pertama kali.
+  final DateTime initial;
+
+  /// Bulan sebelum [first] dan sesudah [last] tidak bisa dibuka.
+  final DateTime first;
+  final DateTime? last;
+  final double cellHeight;
+  final Widget Function(DateTime day) cell;
+
+  @override
+  State<RelicMonth> createState() => _RelicMonthState();
+}
+
+class _RelicMonthState extends State<RelicMonth> {
+  late var _month = _monthOf(widget.initial);
+
+  static DateTime _monthOf(DateTime day) => DateTime(day.year, day.month);
+
+  void _move(int months) =>
+      setState(() => _month = DateTime(_month.year, _month.month + months));
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final c = context.relic;
+    final locale = l10n.localeName;
+    final monday = mondayOf(_month);
+    final lastDay = DateTime(_month.year, _month.month + 1, 0);
+    final weeks = (_month.weekday - 1 + lastDay.day + 6) ~/ 7;
+    final last = widget.last;
+
+    return MediaQuery.withClampedTextScaling(
+      maxScaleFactor: 1.3,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Row(
+            children: [
+              IconButton(
+                tooltip: l10n.previousMonth,
+                color: c.accent,
+                onPressed: _month.isAfter(_monthOf(widget.first))
+                    ? () => _move(-1)
+                    : null,
+                icon: const Icon(Icons.chevron_left),
+              ),
+              Expanded(
+                child: Text(
+                  DateFormat.yMMMM(locale).format(_month),
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    fontFamily: titleFont,
+                    color: c.goldTitle,
+                    fontSize: 18,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+              ),
+              IconButton(
+                tooltip: l10n.followingMonth,
+                color: c.accent,
+                onPressed: last == null || _month.isBefore(_monthOf(last))
+                    ? () => _move(1)
+                    : null,
+                icon: const Icon(Icons.chevron_right),
+              ),
+            ],
+          ),
+          ExcludeSemantics(
+            child: Row(
+              children: [
+                for (var i = 0; i < 7; i++)
+                  Expanded(
+                    child: Text(
+                      DateFormat.E(locale).format(addDays(monday, i)),
+                      textAlign: TextAlign.center,
+                      style: TextStyle(color: c.textSecondary, fontSize: 13),
+                    ),
+                  ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 4),
+          for (var week = 0; week < weeks; week++)
+            Row(
+              children: [
+                for (var i = 0; i < 7; i++)
+                  Expanded(child: _slot(addDays(monday, week * 7 + i))),
+              ],
+            ),
+        ],
+      ),
+    );
+  }
+
+  Widget _slot(DateTime day) => SizedBox(
+    height: widget.cellHeight,
+    child: day.month == _month.month ? widget.cell(day) : null,
+  );
+}
+
 /// Kalender satu bulan di dalam panel. Tanggal sebelum [first] tidak bisa
 /// dipilih.
-class RelicCalendar extends StatefulWidget {
+class RelicCalendar extends StatelessWidget {
   const RelicCalendar({
     super.key,
     required this.selected,
@@ -28,97 +140,21 @@ class RelicCalendar extends StatefulWidget {
   final ValueChanged<DateTime> onPicked;
 
   @override
-  State<RelicCalendar> createState() => _RelicCalendarState();
-}
+  Widget build(BuildContext context) => RelicPanel(
+    padding: const EdgeInsets.fromLTRB(12, 6, 12, 8),
+    child: RelicMonth(
+      initial: selected ?? first,
+      first: first,
+      cell: (day) => _cell(context, day),
+    ),
+  );
 
-class _RelicCalendarState extends State<RelicCalendar> {
-  late var _month = _monthOf(widget.selected ?? widget.first);
-
-  static DateTime _monthOf(DateTime day) => DateTime(day.year, day.month);
-
-  void _move(int months) =>
-      setState(() => _month = DateTime(_month.year, _month.month + months));
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
-    final c = context.relic;
-    final locale = l10n.localeName;
-    final monday = mondayOf(_month);
-    final last = DateTime(_month.year, _month.month + 1, 0);
-    final weeks = (_month.weekday - 1 + last.day + 6) ~/ 7;
-
-    return MediaQuery.withClampedTextScaling(
-      maxScaleFactor: 1.3,
-      child: RelicPanel(
-        padding: const EdgeInsets.fromLTRB(12, 6, 12, 8),
-        child: Column(
-          children: [
-            Row(
-              children: [
-                IconButton(
-                  tooltip: l10n.previousMonth,
-                  color: c.accent,
-                  onPressed: _month.isAfter(_monthOf(widget.first))
-                      ? () => _move(-1)
-                      : null,
-                  icon: const Icon(Icons.chevron_left),
-                ),
-                Expanded(
-                  child: Text(
-                    DateFormat.yMMMM(locale).format(_month),
-                    textAlign: TextAlign.center,
-                    style: TextStyle(
-                      fontFamily: titleFont,
-                      color: c.goldTitle,
-                      fontSize: 18,
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                ),
-                IconButton(
-                  tooltip: l10n.followingMonth,
-                  color: c.accent,
-                  onPressed: () => _move(1),
-                  icon: const Icon(Icons.chevron_right),
-                ),
-              ],
-            ),
-            ExcludeSemantics(
-              child: Row(
-                children: [
-                  for (var i = 0; i < 7; i++)
-                    Expanded(
-                      child: Text(
-                        DateFormat.E(locale).format(addDays(monday, i)),
-                        textAlign: TextAlign.center,
-                        style: TextStyle(color: c.textSecondary, fontSize: 13),
-                      ),
-                    ),
-                ],
-              ),
-            ),
-            const SizedBox(height: 4),
-            for (var week = 0; week < weeks; week++)
-              Row(
-                children: [
-                  for (var i = 0; i < 7; i++)
-                    Expanded(child: _cell(addDays(monday, week * 7 + i))),
-                ],
-              ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget _cell(DateTime day) {
-    if (day.month != _month.month) return const SizedBox(height: 46);
+  Widget _cell(BuildContext context, DateTime day) {
     final c = context.relic;
     final locale = AppLocalizations.of(context).localeName;
-    final picked = day == widget.selected;
-    final open = !day.isBefore(widget.first);
-    final within = switch ((widget.selected, widget.through)) {
+    final picked = day == selected;
+    final open = !day.isBefore(first);
+    final within = switch ((selected, through)) {
       (final from?, final to?) => day.isAfter(from) && !day.isAfter(to),
       _ => false,
     };
@@ -130,35 +166,32 @@ class _RelicCalendarState extends State<RelicCalendar> {
       excludeSemantics: true,
       child: InkResponse(
         radius: 24,
-        onTap: open ? () => widget.onPicked(day) : null,
-        child: SizedBox(
-          height: 46,
-          child: Center(
-            child: Container(
-              width: 38,
-              height: 38,
-              alignment: Alignment.center,
-              decoration: picked
-                  ? ShapeDecoration(
-                      color: c.accent,
-                      shape: cutCorners(11, color: c.gold, width: 1.4),
-                    )
-                  : within
-                  ? ShapeDecoration(color: c.glow, shape: cutCorners(11))
-                  : null,
-              child: Text(
-                '${day.day}',
-                style: TextStyle(
-                  color: picked
-                      ? c.panel
-                      : open
-                      ? c.text
-                      : c.textSecondary.withValues(alpha: 0.5),
-                  fontSize: 16,
-                  fontWeight: picked || day == widget.first
-                      ? FontWeight.w700
-                      : FontWeight.w400,
-                ),
+        onTap: open ? () => onPicked(day) : null,
+        child: Center(
+          child: Container(
+            width: 38,
+            height: 38,
+            alignment: Alignment.center,
+            decoration: picked
+                ? ShapeDecoration(
+                    color: c.accent,
+                    shape: cutCorners(11, color: c.gold, width: 1.4),
+                  )
+                : within
+                ? ShapeDecoration(color: c.glow, shape: cutCorners(11))
+                : null,
+            child: Text(
+              '${day.day}',
+              style: TextStyle(
+                color: picked
+                    ? c.panel
+                    : open
+                    ? c.text
+                    : c.textSecondary.withValues(alpha: 0.5),
+                fontSize: 16,
+                fontWeight: picked || day == first
+                    ? FontWeight.w700
+                    : FontWeight.w400,
               ),
             ),
           ),

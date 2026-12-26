@@ -12,6 +12,7 @@ class RelicButton extends StatelessWidget {
     required this.onPressed,
     this.primary = true,
     this.danger = false,
+    this.oneLine = false,
     this.icon,
   });
 
@@ -23,6 +24,9 @@ class RelicButton extends StatelessWidget {
 
   /// Tulisannya merah, untuk menghapus.
   final bool danger;
+
+  /// Tulisannya selalu satu baris, dan mengecil kalau tidak muat.
+  final bool oneLine;
   final IconData? icon;
 
   @override
@@ -33,6 +37,11 @@ class RelicButton extends StatelessWidget {
         : primary
         ? c.onButton
         : c.accent;
+    final text = Text(
+      label,
+      textAlign: TextAlign.center,
+      style: TextStyle(color: color, fontSize: 16, fontWeight: FontWeight.w700),
+    );
 
     return Opacity(
       opacity: onPressed == null ? 0.5 : 1,
@@ -50,7 +59,10 @@ class RelicButton extends StatelessWidget {
             shape: cutCorners(12, color: c.gold, width: 1.6),
             child: Container(
               constraints: const BoxConstraints(minHeight: 48),
-              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
+              padding: EdgeInsets.symmetric(
+                horizontal: oneLine ? 12 : 20,
+                vertical: 8,
+              ),
               foregroundDecoration: ShapeDecoration(
                 shape: _InsetBorder(primary ? c.accentSoft : c.goldPale),
               ),
@@ -62,15 +74,9 @@ class RelicButton extends StatelessWidget {
                     const SizedBox(width: 8),
                   ],
                   Flexible(
-                    child: Text(
-                      label,
-                      textAlign: TextAlign.center,
-                      style: TextStyle(
-                        color: color,
-                        fontSize: 16,
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
+                    child: oneLine
+                        ? FittedBox(fit: BoxFit.scaleDown, child: text)
+                        : text,
                   ),
                 ],
               ),

@@ -17,7 +17,7 @@ class DraggableTask extends StatelessWidget {
     data: task,
     maxSimultaneousDrags: task.isDone ? 0 : 1,
     dragAnchorStrategy: pointerDragAnchorStrategy,
-    feedback: _Dragged(task.title, colors: context.relic),
+    feedback: DraggedTask(task.title, colors: context.relic),
     childWhenDragging: Opacity(opacity: 0.35, child: child),
     child: MouseRegion(
       cursor: task.isDone ? MouseCursor.defer : SystemMouseCursors.grab,
@@ -26,16 +26,25 @@ class DraggableTask extends StatelessWidget {
   );
 }
 
-/// Yang mengikuti mouse. Digambar di luar halaman, jadi warnanya dibawa.
-class _Dragged extends StatelessWidget {
-  const _Dragged(this.title, {required this.colors});
+/// Yang mengikuti mouse atau jari. Digambar di luar halaman, jadi warnanya
+/// dibawa.
+class DraggedTask extends StatelessWidget {
+  const DraggedTask(
+    this.title, {
+    super.key,
+    required this.colors,
+    this.offset = const Offset(-24, -18),
+  });
 
   final String title;
   final RelicColors colors;
 
+  /// Letaknya dari titik sentuh.
+  final Offset offset;
+
   @override
   Widget build(BuildContext context) => Transform.translate(
-    offset: const Offset(-24, -18),
+    offset: offset,
     child: Material(
       color: colors.accent,
       shape: cutCorners(8, color: colors.gold, width: 1.3),

@@ -25,9 +25,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get addButton => 'Add';
 
   @override
-  String get comingSoon => 'Coming soon.';
-
-  @override
   String get emptyPage => 'This page is not built yet.';
 
   @override
@@ -141,9 +138,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get syncSaved => 'All saved';
 
   @override
-  String get accountTitle => 'Account';
-
-  @override
   String get syncing => 'Syncing...';
 
   @override
@@ -154,10 +148,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Can\'t reach the server. Your data is still saved on this device.';
 
   @override
-  String get signOutPendingTitle => 'Some changes aren\'t sent yet';
-
-  @override
-  String get signOutDiscard => 'Sign out and discard';
+  String get signOutDiscard => 'Sign out anyway and discard';
 
   @override
   String offlinePending(int count) {
@@ -168,17 +159,6 @@ class AppLocalizationsEn extends AppLocalizations {
       one: '1 change waiting',
     );
     return 'Offline, $_temp0';
-  }
-
-  @override
-  String signOutPendingBody(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count changes haven\'t reached the server',
-      one: '1 change hasn\'t reached the server',
-    );
-    return '$_temp0. If you sign out now, they will be lost.';
   }
 
   @override
@@ -605,7 +585,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String reviewNoneSubtitle(String range) {
-    return 'Week of $range. That\'s fine, start fresh next week.';
+    return 'Week of $range. That\'s fine, let\'s start fresh.';
   }
 
   @override
@@ -615,6 +595,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String seeMore(int count) {
     return 'See $count more';
   }
+
+  @override
+  String get nothingDoneThen => 'No tasks were finished that week.';
 
   @override
   String get nothingDone =>
@@ -1087,21 +1070,110 @@ class AppLocalizationsEn extends AppLocalizations {
   String get planWeekFirst => 'Plan the week first';
 
   @override
-  String get newWeekTitle => 'New week. Plan it first?';
+  String get reviewReadyTitle => 'Your weekly review is ready!';
 
   @override
-  String get newWeekBody =>
-      'Pick this week\'s focus, then come back to your day.';
+  String get reviewReadyBody => 'See how you did this week.';
 
   @override
-  String get newWeekReviewBody =>
-      'Close last week first, then pick this week\'s focus.';
+  String get reviewNowOrLater => 'Now or later tonight.';
 
   @override
-  String get closeWeekTitle => 'Close this week, then plan the next';
+  String get newWeekStarts => 'A new week begins!';
 
   @override
-  String get closeWeekBody => 'About 5 minutes, so Monday starts clear.';
+  String lastWeekDone(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tasks',
+      one: '1 task',
+    );
+    return 'You finished $_temp0 last week.';
+  }
+
+  @override
+  String lastWeekLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tasks are',
+      one: '1 task is',
+    );
+    return '$_temp0 still open from last week.';
+  }
+
+  @override
+  String lastWeekDoneLeft(int done, int left) {
+    String _temp0 = intl.Intl.pluralLogic(
+      done,
+      locale: localeName,
+      other: '$done tasks',
+      one: '1 task',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      left,
+      locale: localeName,
+      other: '$left are',
+      one: '1 is',
+    );
+    return 'You finished $_temp0 last week, and $_temp1 still open.';
+  }
+
+  @override
+  String get lastWeekClear => 'Clear them first, so they don\'t pile up.';
+
+  @override
+  String get lastWeekLook =>
+      'Look back at last week before you start this one.';
+
+  @override
+  String get newWeekFocus =>
+      'Pick this week\'s focus first, so you know what to do each day.';
+
+  @override
+  String get startReview => 'Start review';
+
+  @override
+  String get straightToToday => 'Not now, go to today';
+
+  @override
+  String get planShort => 'Plan';
+
+  @override
+  String get lastWeekShort => 'last week';
+
+  @override
+  String get thisWeekShort => 'this week';
+
+  @override
+  String get todayShort => 'today';
+
+  @override
+  String get xpCapReached => 'today\'s XP limit reached';
+
+  @override
+  String get streakDays => 'day streak';
+
+  @override
+  String get dailyQuest => 'Daily Quest';
+
+  @override
+  String get levelWord => 'Level';
+
+  @override
+  String get levelUpTitle => 'Level up!';
+
+  @override
+  String get levelUpBodyPlain => 'Your hard work paid off.';
+
+  @override
+  String levelUpBody(String name) {
+    return 'Your hard work paid off, $name.';
+  }
+
+  @override
+  String get xpEarnedLabel => 'XP earned';
 
   @override
   String get hideInvite => 'Hide this invitation';
@@ -1425,4 +1497,642 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get prepBag => 'Pack your bag for Monday';
+
+  @override
+  String firstReview(String date) {
+    return 'Your first review is on $date';
+  }
+
+  @override
+  String get reviewStillCounting => 'Tasks you finish by tonight still count.';
+
+  @override
+  String lastWeekResult(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tasks done',
+      one: '1 task done',
+    );
+    return 'Last week: $_temp0';
+  }
+
+  @override
+  String get saveTask => 'Save task';
+
+  @override
+  String get dropUnscheduled => 'Drop here if the day is not decided yet';
+
+  @override
+  String get showDayTasks => 'Show today\'s tasks';
+
+  @override
+  String get addHabit => 'Add habit';
+
+  @override
+  String get editHabit => 'Edit habit';
+
+  @override
+  String get saveHabit => 'Save habit';
+
+  @override
+  String get habitDetail => 'Habit details';
+
+  @override
+  String get habitMenu => 'Habit menu';
+
+  @override
+  String get habitTraining => 'Training';
+
+  @override
+  String get habitVow => 'Vow';
+
+  @override
+  String get habitTemptation => 'Temptation';
+
+  @override
+  String get habitTrainingInfo => 'A habit you want to do more often.';
+
+  @override
+  String get habitVowInfo => 'A promise you keep on schedule.';
+
+  @override
+  String get habitTemptationInfo => 'A habit you want to cut down.';
+
+  @override
+  String get habitTrainingHint => 'Tap + when you do it';
+
+  @override
+  String get habitVowHint => 'Tap + or − when it is due';
+
+  @override
+  String get habitTemptationHint => 'Tap − if you slip';
+
+  @override
+  String habitsToday(int done, int total) {
+    return '$done of $total habits today';
+  }
+
+  @override
+  String get habitsNoneToday => 'Nothing to log today';
+
+  @override
+  String habitsLeft(int count) {
+    return '$count to go.';
+  }
+
+  @override
+  String get habitsAllDone => 'All of today’s habits are done!';
+
+  @override
+  String get longestStreak => 'Longest streak';
+
+  @override
+  String longestStreakOf(String name, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'days',
+      one: 'day',
+    );
+    return 'Longest streak: $name, $count $_temp0';
+  }
+
+  @override
+  String longestStreakTimesOf(String name, int count) {
+    return 'Longest streak: $name, $count in a row';
+  }
+
+  @override
+  String get noStreakYet => 'No streak yet. Start with one day.';
+
+  @override
+  String get habitSummary => 'Summary';
+
+  @override
+  String get allHabitsDone => 'All habits done that day';
+
+  @override
+  String get streakWord => 'streak';
+
+  @override
+  String get cleanDays => 'clean days';
+
+  @override
+  String get daysInRow => 'days in a row';
+
+  @override
+  String get timesInRow => 'in a row';
+
+  @override
+  String bestDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'days',
+      one: 'day',
+    );
+    return 'Best: $count $_temp0';
+  }
+
+  @override
+  String bestTimes(int count) {
+    return 'Best: $count in a row';
+  }
+
+  @override
+  String get fillYesterday => 'Fill in yesterday';
+
+  @override
+  String nextHabitDay(String day) {
+    return 'Next: $day';
+  }
+
+  @override
+  String get noHabits => 'No habits yet';
+
+  @override
+  String get noHabitsPhone => 'Pick an example below or tap +.';
+
+  @override
+  String get noHabitsWide => 'Pick an example on the side or make your own.';
+
+  @override
+  String get habitExamples => 'Examples to start with';
+
+  @override
+  String get exampleReading => 'Reading';
+
+  @override
+  String get exampleMedicine => 'Take medicine';
+
+  @override
+  String get exampleLateNight => 'Staying up late';
+
+  @override
+  String get iconAndName => 'Icon and name';
+
+  @override
+  String get habitName => 'Habit name';
+
+  @override
+  String get pickIcon => 'Choose an icon';
+
+  @override
+  String get fieldType => 'Type';
+
+  @override
+  String get typeLocked =>
+      'The type can’t be changed after the habit is created.';
+
+  @override
+  String inClass(String category, String questClass) {
+    return '$category belongs to the $questClass class.';
+  }
+
+  @override
+  String get fieldSchedule => 'Schedule';
+
+  @override
+  String get everyDay => 'Every day';
+
+  @override
+  String get certainDays => 'Certain days';
+
+  @override
+  String get scheduleNote => 'Days off schedule don’t break your streak.';
+
+  @override
+  String scheduleStreakDrop(int count, int goal) {
+    return 'With this schedule, your streak of $count becomes $goal.';
+  }
+
+  @override
+  String toNextBonus(int count, int xp, int goal) {
+    return '$count more to the $xp XP bonus at streak $goal';
+  }
+
+  @override
+  String get allBonuses => 'You’ve earned every bonus on this streak.';
+
+  @override
+  String get markKept => 'Done';
+
+  @override
+  String get markClean => 'Clean';
+
+  @override
+  String get markMissed => 'Missed';
+
+  @override
+  String get markSlipped => 'Slipped';
+
+  @override
+  String get markPending => 'Not filled in';
+
+  @override
+  String get yesterdayUnfilled => 'Yesterday isn’t filled in';
+
+  @override
+  String get yesterdayFilled => 'Yesterday is filled in';
+
+  @override
+  String get yesterdayClean => 'Yesterday counts as clean';
+
+  @override
+  String get yesterdayNote => 'You can fill it in until tonight.';
+
+  @override
+  String get yesterdayFilledNote => 'You can change it until tonight.';
+
+  @override
+  String get yesterdayCleanNote => 'Tap − if you slipped.';
+
+  @override
+  String get comebackTitle => 'Back on track, well done!';
+
+  @override
+  String get comebackBody => 'It broke before, and now it’s going again.';
+
+  @override
+  String get streakLostTitle => 'That’s okay';
+
+  @override
+  String get streakLostBody => 'Your best streak is still saved. Ease back in.';
+
+  @override
+  String get habitDeleteTitle => 'Delete this habit?';
+
+  @override
+  String get habitDeleteNote =>
+      'All its records will be deleted too. The XP you earned stays.';
+
+  @override
+  String get habitDeleteConfirm => 'Delete habit';
+
+  @override
+  String markPlus(String name) {
+    return 'Log $name';
+  }
+
+  @override
+  String markMinus(String name) {
+    return 'Log $name as missed';
+  }
+
+  @override
+  String markSlip(String name) {
+    return 'Log a slip: $name';
+  }
+
+  @override
+  String get habitsTodayTitle => 'Today\'s habits';
+
+  @override
+  String habitsCount(int done, int total) {
+    return '$done of $total';
+  }
+
+  @override
+  String habitStreakInfo(String type, int count) {
+    return '$type · streak $count';
+  }
+
+  @override
+  String habitCleanInfo(String type, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'days',
+      one: 'day',
+    );
+    return '$type · $count clean $_temp0';
+  }
+
+  @override
+  String get startSmall => 'Start with one small habit.';
+
+  @override
+  String get noOtherTasks => 'No other tasks today.';
+
+  @override
+  String get orWord => 'or';
+
+  @override
+  String get vowsUnfilled => 'Unfilled vows';
+
+  @override
+  String get vowYesterday => 'Did you keep it yesterday?';
+
+  @override
+  String get vowsNote => 'Days before yesterday can no longer be filled in.';
+
+  @override
+  String get dontForgetHabits => 'Don\'t forget today\'s habits';
+
+  @override
+  String get habitRecapQuestion => 'How were your habits?';
+
+  @override
+  String habitRecapSubtitle(String range) {
+    return 'Recap of $range.';
+  }
+
+  @override
+  String timesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'times',
+      one: 'time',
+    );
+    return '$count $_temp0';
+  }
+
+  @override
+  String keptOfDays(int kept, int due) {
+    String _temp0 = intl.Intl.pluralLogic(
+      due,
+      locale: localeName,
+      other: 'days',
+      one: 'day',
+    );
+    return '$kept of $due $_temp0';
+  }
+
+  @override
+  String xpOfNext(int current, int needed) {
+    return '$current / $needed XP';
+  }
+
+  @override
+  String get chooseClass => 'Choose a class';
+
+  @override
+  String classAtLevel(int level) {
+    return 'Unlocks at level $level';
+  }
+
+  @override
+  String classReady(int level) {
+    return 'You reached level $level. Pick the class that suits your habits.';
+  }
+
+  @override
+  String get classAnytime => 'You can change your class at any time.';
+
+  @override
+  String get classPreview => 'Each class gives a bonus for one kind of task.';
+
+  @override
+  String get classScholar => 'College and study';
+
+  @override
+  String get classWarrior => 'Work';
+
+  @override
+  String get classMonk => 'Health and self';
+
+  @override
+  String get classDruid => 'Hobbies and creativity';
+
+  @override
+  String get picked => 'Selected';
+
+  @override
+  String becomeClass(String name) {
+    return 'Become a $name';
+  }
+
+  @override
+  String get currentClass => 'Your current class';
+
+  @override
+  String classChosen(String name) {
+    return 'You are now a $name!';
+  }
+
+  @override
+  String classBonusFor(String category) {
+    return 'XP for $category tasks';
+  }
+
+  @override
+  String classBonusExample(int from, int to) {
+    return 'Hard task: $from XP becomes $to XP';
+  }
+
+  @override
+  String get classUnlocked => 'Unlocked: choose a class';
+
+  @override
+  String get settings => 'Settings';
+
+  @override
+  String categoryCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'categories',
+      one: 'category',
+    );
+    return '$count $_temp0';
+  }
+
+  @override
+  String get appearance => 'Appearance';
+
+  @override
+  String get themeDevice => 'Match device';
+
+  @override
+  String get themeLight => 'Light';
+
+  @override
+  String get themeDark => 'Dark';
+
+  @override
+  String get themeDeviceInfo => 'Same as the theme of your laptop or phone.';
+
+  @override
+  String get themeLightInfo => 'Light blue and ivory paper.';
+
+  @override
+  String get themeDarkInfo => 'Jade green and soft charcoal.';
+
+  @override
+  String get themeInstant => 'Changes as soon as you pick one.';
+
+  @override
+  String get themeThisDevice => 'Only applies to this device.';
+
+  @override
+  String get accountAndSync => 'Account and Sync';
+
+  @override
+  String get aboutApp => 'About';
+
+  @override
+  String versionLabel(String version) {
+    return 'Version $version';
+  }
+
+  @override
+  String get recordDays => 'day record';
+
+  @override
+  String xpToLevel(int level) {
+    return 'XP to level $level';
+  }
+
+  @override
+  String questsLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'tasks',
+      one: 'task',
+    );
+    return '$count more $_temp0 for bonus XP and your flame.';
+  }
+
+  @override
+  String get questsMet => 'Done! You earned the bonus XP and kept your flame.';
+
+  @override
+  String get syncedInfo => 'Your Android and web data match.';
+
+  @override
+  String get syncedNow => 'Last synced: just now.';
+
+  @override
+  String get syncingInfo => 'Your latest changes are being sent and fetched.';
+
+  @override
+  String get offlineInfo =>
+      'You can keep going. Changes are sent once you are back online.';
+
+  @override
+  String get waitingToSend => 'Waiting to be sent';
+
+  @override
+  String andMore(int count) {
+    return 'and $count more';
+  }
+
+  @override
+  String get onlyYouTitle => 'Only you can see this';
+
+  @override
+  String get onlyYouBody => 'Each account is stored separately.';
+
+  @override
+  String unsentTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'changes are',
+      one: 'change is',
+    );
+    return '$count $_temp0 not saved on the server';
+  }
+
+  @override
+  String get unsentBody =>
+      'If you sign out now, they will be lost. Connect to the internet first.';
+
+  @override
+  String get kindTask => 'task';
+
+  @override
+  String get kindCategory => 'category';
+
+  @override
+  String get kindHabit => 'habit';
+
+  @override
+  String get kindQuestline => 'questline';
+
+  @override
+  String changeAdded(String kind, String name) {
+    return 'New $kind: $name';
+  }
+
+  @override
+  String changeEdited(String kind, String name) {
+    return 'Edited $kind: $name';
+  }
+
+  @override
+  String changeRemoved(String kind) {
+    return 'Deleted a $kind';
+  }
+
+  @override
+  String changeDone(String name) {
+    return '$name completed';
+  }
+
+  @override
+  String changeHabitKept(String name) {
+    return '$name kept';
+  }
+
+  @override
+  String changeHabitLog(String name) {
+    return 'Habit log: $name';
+  }
+
+  @override
+  String get changeHabitCleared => 'Habit log cleared';
+
+  @override
+  String changeClass(String name) {
+    return 'Class changed to $name';
+  }
+
+  @override
+  String get changeReview => 'Weekly review bonus';
+
+  @override
+  String get changeOther => 'Other change';
+
+  @override
+  String get aboutLead => 'Turn your to-do list into an adventure.';
+
+  @override
+  String get aboutBody =>
+      'Plan your week, finish quests, and watch your character grow every day.';
+
+  @override
+  String get madeBy => 'Made by';
+
+  @override
+  String get webVersion => 'Web version';
+
+  @override
+  String get sourceCode => 'Source code';
+
+  @override
+  String get licences => 'Component licences';
+
+  @override
+  String get madeWith => 'Made with Flutter';
+
+  @override
+  String get continueOnWeb => 'Continue on the web';
+
+  @override
+  String get open => 'Open';
+
+  @override
+  String get copyAddress => 'Copy address';
+
+  @override
+  String get addressCopied => 'Address copied.';
+
+  @override
+  String openFailed(String address) {
+    return 'Could not open a browser. The address is $address';
+  }
 }

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
+import '../../core/device/wide_layout.dart';
 import '../../core/l10n/app_localizations.dart';
 import '../../core/theme/relic_colors.dart';
 import '../../core/widgets/relic_button.dart';
@@ -14,13 +14,41 @@ import '../../core/widgets/relic_shapes.dart';
 import '../../core/widgets/relic_sheet.dart';
 import '../../core/widgets/relic_text_box.dart';
 import '../../core/widgets/write_box.dart';
+import '../karakter/account_page.dart';
+import '../karakter/karakter_screen.dart';
 import 'category.dart';
 import 'category_repository.dart';
 import 'class_badge.dart';
 
-/// Layar 19 Kategori. Dibuka dari Karakter dan dari pilihan kategori tugas.
-class KategoriScreen extends ConsumerWidget {
+/// Layar 19 Kategori. Dibuka dari Karakter dan dari pilihan kategori tugas. Di
+/// komputer menjadi bagian dari Karakter.
+class KategoriScreen extends StatelessWidget {
   const KategoriScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    if (wideLayout(context)) {
+      return const KarakterScreen(page: SettingsPage.categories);
+    }
+    final l10n = AppLocalizations.of(context);
+    return RelicPage(
+      title: l10n.categoriesTitle,
+      leading: RelicRoundButton(
+        icon: Icons.chevron_left,
+        tooltip: l10n.back,
+        onPressed: () => backToCharacter(context),
+      ),
+      slivers: const [SliverToBoxAdapter(child: CategoryList())],
+    );
+  }
+}
+
+/// Kategori bawaan dan buatan sendiri.
+class CategoryList extends ConsumerWidget {
+  const CategoryList({super.key, this.compact = false});
+
+  /// Kartu bawaannya mendatar, untuk kotak Pengaturan di komputer.
+  final bool compact;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -35,63 +63,51 @@ class KategoriScreen extends ConsumerWidget {
       textAlign: TextAlign.center,
       style: TextStyle(color: c.textSecondary, fontSize: 14),
     );
+    Widget card(Category category) =>
+        compact ? _RowCard(category) : _DefaultCard(category);
 
-    return RelicPage(
-      tab: 3,
-      title: l10n.categoriesTitle,
-      leading: RelicRoundButton(
-        icon: Icons.chevron_left,
-        tooltip: l10n.back,
-        onPressed: () =>
-            context.canPop() ? context.pop() : context.go('/karakter'),
-      ),
-      slivers: [
-        SliverList.list(
-          children: [
-            note(l10n.categoriesIntro),
-            const SizedBox(height: 14),
-            RelicSectionTitle(
-              l10n.defaultCategories,
-              info: '${defaults.length}',
-            ),
-            const SizedBox(height: 10),
-            for (var i = 0; i < defaults.length; i += 2)
-              Padding(
-                padding: const EdgeInsets.only(bottom: 10),
-                child: IntrinsicHeight(
-                  child: Row(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      Expanded(child: _DefaultCard(defaults[i])),
-                      const SizedBox(width: 10),
-                      Expanded(
-                        child: i + 1 < defaults.length
-                            ? _DefaultCard(defaults[i + 1])
-                            : const SizedBox.shrink(),
-                      ),
-                    ],
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        note(l10n.categoriesIntro),
+        const SizedBox(height: 14),
+        RelicSectionTitle(l10n.defaultCategories, info: '${defaults.length}'),
+        const SizedBox(height: 10),
+        for (var i = 0; i < defaults.length; i += 2)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 10),
+            child: IntrinsicHeight(
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Expanded(child: card(defaults[i])),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: i + 1 < defaults.length
+                        ? card(defaults[i + 1])
+                        : const SizedBox.shrink(),
                   ),
-                ),
+                ],
               ),
-            const SizedBox(height: 12),
-            RelicSectionTitle(l10n.ownCategories, info: '${own.length}'),
-            const SizedBox(height: 10),
-            for (final category in own)
-              Padding(
-                padding: const EdgeInsets.only(bottom: 10),
-                child: _OwnCard(
-                  category,
-                  onMenu: () => _showMenu(context, ref, category),
-                ),
-              ),
-            DashedButton(
-              label: l10n.addCategory,
-              onTap: () => showCategorySheet(context),
             ),
-            const SizedBox(height: 14),
-            note(l10n.defaultCategoriesNote),
-          ],
+          ),
+        const SizedBox(height: 12),
+        RelicSectionTitle(l10n.ownCategories, info: '${own.length}'),
+        const SizedBox(height: 10),
+        for (final category in own)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 10),
+            child: _RowCard(
+              category,
+              onMenu: () => _showMenu(context, ref, category),
+            ),
+          ),
+        DashedButton(
+          label: l10n.addCategory,
+          onTap: () => showCategorySheet(context),
         ),
+        const SizedBox(height: 14),
+        note(l10n.defaultCategoriesNote),
       ],
     );
   }
@@ -204,18 +220,21 @@ class _DefaultCard extends StatelessWidget {
   }
 }
 
-class _OwnCard extends StatelessWidget {
-  const _OwnCard(this.category, {required this.onMenu});
+/// Lambang, nama, dan class dalam satu baris.
+class _RowCard extends StatelessWidget {
+  const _RowCard(this.category, {this.onMenu});
 
   final Category category;
-  final VoidCallback onMenu;
+
+  /// Kosong untuk kategori bawaan, yang tidak bisa diubah.
+  final VoidCallback? onMenu;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final c = context.relic;
     return Semantics(
-      button: true,
+      button: onMenu != null,
       child: Material(
         color: c.panel,
         shape: cutCorners(12, color: c.gold, width: 1.3),
@@ -253,7 +272,7 @@ class _OwnCard extends StatelessWidget {
                     ],
                   ),
                 ),
-                Icon(Icons.more_horiz, color: c.text),
+                if (onMenu != null) Icon(Icons.more_horiz, color: c.text),
               ],
             ),
           ),

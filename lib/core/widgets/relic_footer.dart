@@ -54,6 +54,7 @@ class RelicFooter extends StatelessWidget {
                       child: RelicButton(
                         label: secondary,
                         primary: false,
+                        oneLine: true,
                         onPressed: onSecondary,
                       ),
                     ),
@@ -61,7 +62,11 @@ class RelicFooter extends StatelessWidget {
                   ],
                   Expanded(
                     flex: 3,
-                    child: RelicButton(label: label, onPressed: onPressed),
+                    child: RelicButton(
+                      label: label,
+                      oneLine: true,
+                      onPressed: onPressed,
+                    ),
                   ),
                 ],
               ),

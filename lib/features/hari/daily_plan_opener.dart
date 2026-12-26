@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../core/sync/sync_service.dart';
 import '../../core/time/dates.dart';
 import '../akun/auth_repository.dart';
+import '../habit/habit_repository.dart';
 import 'daily_log_repository.dart';
 
 /// Membuka Rencanakan Hari Ini sekali sehari, saat aplikasinya dibuka atau
@@ -71,6 +72,7 @@ class _DailyPlanOpenerState extends ConsumerState<DailyPlanOpener> {
       );
       _checked = day;
       if (show && _onTop && mounted) context.push('/rencana-hari');
+      await (await ref.read(habitRepositoryProvider.future)).settle();
     } on Object {
       // Tidak sepenting itu sampai mengganggu. Dicoba lagi saat dibuka lagi.
     } finally {

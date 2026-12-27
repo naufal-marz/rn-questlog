@@ -1,0 +1,171 @@
+# Rencana tahap 10: fitur tambahan, perbaikan, dan uji penuh
+
+Status: **urutan dan daftar yang boleh dilepas disetujui Ryal, 28 Desember 2026**, dengan dua perubahan urutan yang sudah dimasukkan. Belum ada kode yang dibuat.
+
+Branch kerja: `build-tahap-10`. Flutter di PC sudah dicek: **3.47.9**, sama dengan proyek dan GitHub Actions.
+
+Desainnya ada di [desain-tahap-10.md](../rancangan-aplikasi/desain-tahap-10.md), aturan tugas Terlewat di [tugas-terlewat.md](tugas-terlewat.md), dan layar lainnya di [daftar-layar.md](../rancangan-aplikasi/daftar-layar.md). Dokumen ini hanya mengatur urutan kerjanya.
+
+## Ringkasan
+
+Ada 10 langkah. Yang paling penting dikerjakan lebih dulu. Tanggalnya target, bukan janji.
+
+| Langkah | Isi | Prioritas | Target |
+| --- | --- | --- | --- |
+| 10.1 | Perubahan database, sekali saja | Wajib | 28 Des |
+| 10.2 | Tugas Terlewat (Missed) | Wajib | 29 Des |
+| 10.3 | Questline | Tinggi | 30 Des |
+| 10.4 | Weekly dan Rencanakan Minggu | Tinggi | 31 Des |
+| 10.5 | Perbaikan kecil, kartu bonus, dan halaman home web | Tinggi | 1 Jan |
+| 10.6 | Rilis dan uji staging pertama | Wajib | 1 Jan |
+| 10.7 | Notifikasi pengingat | Tinggi | 2 Jan |
+| 10.8 | Perkenalan, Selamat Datang, splash, petunjuk | Sedang | 3 Jan |
+| 10.9 | Easter egg Tingle | Boleh dilepas | 3 Jan |
+| 10.10 | Uji penuh dan rilis staging | Wajib | 4 Jan |
+
+Rilis production (tahap 11) tetap 5 Januari, dengan 6 Januari sebagai cadangan.
+
+## Cara kerjanya
+
+- Satu langkah satu kali jalan. Sebelum menulis kode, rincian langkahnya dijelaskan dulu dan menunggu persetujuan Ryal.
+- Tiap langkah diuji (tes otomatis, Chrome, dan emulator), lalu dilaporkan beserta cara mencobanya dan saran pesan commit.
+- Semua Git dikerjakan Ryal.
+
+## Isi tiap langkah
+
+### 10.1 Perubahan database
+
+*Migration* adalah berkas berisi perintah untuk mengubah bentuk database. Semua perubahan tahap 10 dikumpulkan dalam satu berkas:
+
+| Perubahan | Untuk |
+| --- | --- |
+| Kolom `missed_at` di tabel tugas | Tugas Terlewat |
+| Kolom `icon` di tabel questline | Ikon questline. Questline lama memakai ikon bawaan |
+| Daftar petunjuk yang boleh dicatat di `seen_hints` ditambah `swipe_delete`, `drag_drop`, dan `missed` | Petunjuk pertama kali |
+
+Data lama tidak diubah. Bentuk database di aplikasi ikut disesuaikan.
+
+**Selesai kalau:** migration jalan di lokal, tes keamanan dua akun tetap lolos, dan sinkron jalan.
+
+**Hasil uji (28 Desember 2026): selesai, menunggu Ryal commit.**
+
+- Migration jalan di lokal tanpa mengulang database, jadi data lama tetap ada.
+- 25 dari 25 tes database dan 298 tes aplikasi lulus. Pemeriksaan kode dan format bersih.
+- Di Chrome dengan server lokal (Akun B): tugas uji tersimpan ke server, lalu `missed_at` yang diisi di server sampai ke database lokal browser. Tugas ujinya sudah dihapus.
+- Belum diuji: emulator Android, sinkron ikon questline dan petunjuk baru ke aplikasi (baru diuji di database), dan staging.
+
+### 10.2 Tugas Terlewat
+
+1. Satu aturan bersama di kode untuk "tugas ini terlewat atau tidak", supaya tidak ada layar yang lupa.
+2. Tombol Biarkan terlewat dan Buka lagi di Detail Tugas.
+3. Sakelar di Rencanakan Hari Ini langkah 1 dan Review Minggu langkah 2.
+4. Tandanya di Weekly, Fokus Minggu, questline, dan Cari (termasuk bagian dan filter Terlewat).
+5. Disembunyikan dari Hari Ini dan semua perencanaan. Langkah berikutnya di questline melompatinya.
+
+### 10.3 Questline
+
+1. Pilih ikon saat membuat dan mengubah questline, lalu tampil di kartu tugas.
+2. Tugas questline otomatis mengikuti kategori questline-nya, dan tetap bisa diganti per tugas.
+3. Buat Questline langkah 4: nama kelompok tetap di tempatnya, yang diisi disorot.
+4. Daftar questline versi web disamakan dengan mockup.
+5. Detail Questline baru, HP dan web.
+
+### 10.4 Weekly dan Rencanakan Minggu
+
+1. Rencanakan Minggu langkah 2: panel Questline, Tenggat minggu ini, lalu Tugas lain.
+2. Panel Fokus Minggu Ini yang lebih terlihat.
+3. Hari yang sudah lewat diringkas menjadi tanda dan jumlah.
+4. Tanggal yang sudah lewat bisa ditekan untuk melihat tugas hari itu. Di HP sudah bisa, di web dibuat. **Belum ada gambarnya**, jadi di rincian langkah ini akan diusulkan bentuknya.
+
+Nomor 3 dan 4 harus satu paket. Tanpa nomor 4, nama tugas di hari yang lewat tidak bisa dilihat lagi di web.
+
+### 10.5 Perbaikan kecil, kartu bonus, dan home web
+
+1. Pilihan "Minggu ini" di Detail Tugas.
+2. Tulisan Fokus kosong di web dibuat di tengah.
+3. Halaman pembuka hari Senin versi bahasa Inggris: bentuk tunggal kalau tugasnya hanya satu.
+4. Pemilih tanggal dengan gaya aplikasi.
+5. Header mengecil di semua halaman HP yang bisa digulir.
+6. Kartu bonus Daily Quest (+30 XP). Usulan: kalau sekaligus naik level, cukup popup Naik Level yang tampil.
+7. Halaman home web saat belum masuk akun.
+
+### 10.6 Rilis dan uji staging pertama
+
+1. Ryal merilis hasil 10.1 sampai 10.5 ke staging, sekaligus dengan revisi tahap 9.
+2. Ryal mencoba di HP asli dan web, termasuk nomor 18 sampai 23 di [uji-staging-tahap-9.md](../pengujian/uji-staging-tahap-9.md). Daftar ujinya disiapkan Claude.
+
+Database staging diperbarui lebih dulu daripada aplikasinya. Alur rilis staging sudah berurutan begitu.
+
+### 10.7 Notifikasi pengingat (hanya Android)
+
+1. Tiga pengingat: 07.00, 20.00, dan Minggu 18.00, sesuai teks yang sudah disetujui.
+2. Halaman Izin Pengingat (25) dan pengaturan Notifikasi (17-4).
+
+Perlu dua paket Flutter tambahan (paket adalah kode siap pakai), misalnya `flutter_local_notifications` dan `timezone`. Keduanya gratis dan bukan layanan baru.
+
+Risikonya: sebagian HP, termasuk Samsung, bisa menunda pengingat beberapa menit untuk menghemat baterai. Ini hanya bisa diuji di HP asli.
+
+### 10.8 Perkenalan dan petunjuk
+
+1. Lima halaman perkenalan beserta animasinya (Android).
+2. Halaman Selamat Datang setelah mendaftar.
+3. Splash screen saat aplikasi dibuka.
+4. Tujuh petunjuk pertama kali, dan baris Petunjuk di Pengaturan untuk mengulangnya.
+
+### 10.9 Easter egg Tingle
+
+Siluet hijau dan Balon Peta Tersesat.
+
+### 10.10 Uji penuh dan rilis staging
+
+1. Semua syarat di [pengujian-aplikasi.md](../pengujian/pengujian-aplikasi.md): sembilan alur, kecepatan di HP asli, 500 tugas, HP kecil dan huruf besar, dua bahasa, tema gelap, offline, dan dua akun.
+2. Ryal merilis ke staging, lalu mencoba di HP asli.
+
+## Kalau waktunya mepet
+
+Dilepas berurutan dari atas:
+
+| Urutan | Yang dilepas | Akibatnya |
+| --- | --- | --- |
+| 1 | Easter egg Tingle | Tidak ada fungsi yang hilang |
+| 2 | Halaman home web | Web langsung membuka layar Masuk, seperti sekarang |
+| 3 | Animasi perkenalan dan header mengecil di halaman lain | Tampilan diam, fungsi sama |
+| 4 | Detail Questline dan daftar questline versi baru | Tetap memakai tampilan sekarang |
+| 5 | Pemilih tanggal baru dan petunjuk pertama kali | Tetap memakai pemilih sekarang, tanpa penjelasan |
+| 6 | Notifikasi pengingat | Pindah ke versi sesudah 1.0.0 |
+
+**Tidak dilepas:** tugas Terlewat, uji penuh, dan rilisnya.
+
+Kalau sampai 31 Desember langkah 10.3 belum selesai, urutan ini dibicarakan lagi. Easter egg dan home web juga tidak dikerjakan kalau 10.10 terancam mundur.
+
+## Di luar tahap 10
+
+- Hapus otomatis tugas lama, ditunda sampai tahap 10 selesai ([rinciannya](hapus-otomatis-tugas-lama.md)).
+
+## Sudah diputuskan Ryal (28 Desember 2026)
+
+- Halaman home web dikerjakan di 10.5.
+- Easter egg tetap terakhir sebelum uji penuh.
+- Ada rilis dan uji staging setelah 10.5.
+- Dua petunjuk baru (tarik dan lepas, tugas Terlewat) disetujui, termasuk waktu munculnya.
+- Daftar yang boleh dilepas disetujui.
+
+## Hal yang belum masuk rencana
+
+| No | Hal | Kenapa penting | Usulan |
+| --- | --- | --- | --- |
+| 1 | Alur rilis production belum ada. Branch `main` masih kosong, dan proyek Supabase, PowerSync, serta Firebase untuk production belum dibuat | Rilis 5 Januari tidak bisa jalan tanpa ini | Siapkan 2 Januari, jangan menunggu 5 Januari |
+| 2 | Server gratis berhenti kalau sepi. [Supabase](https://supabase.com/docs/guides/platform/free-project-pausing) menjeda proyek yang sepi selama 7 hari, dan [PowerSync](https://powersync.com/pricing) menonaktifkan setelah 1 minggu tidak dipakai | Kalau dosen menilai berminggu-minggu kemudian, daftar, masuk, dan sinkron bisa gagal | Ryal membuka aplikasinya beberapa hari sekali sampai nilai keluar, dan membaca email peringatan |
+| 3 | Syarat pengumpulan dari dosen belum tercatat | Belum jelas apakah cukup APK, perlu laporan, atau demo | Ryal menanyakan atau menuliskannya |
+| 4 | Notifikasi (10.7) baru dirilis ke staging di 10.10 | Penundaan oleh HP hanya bisa diuji di HP asli, dan waktunya tinggal 1 hari | Tambah satu rilis staging kecil setelah 10.7 |
+| 5 | Uji oleh 3 sampai 5 teman ada di rencana pengujian, belum ada di rencana ini | Termasuk ukuran lolos | Dilakukan setelah 10.6 |
+| 6 | Akun demo untuk dosen | Akun baru belum bisa mencoba Review Minggu | Buat akun demo sebelum hari Minggu, 3 Januari |
+
+Jadwalnya masih muat, tetapi cadangannya hanya 6 Januari. Yang paling menentukan adalah seberapa cepat tiap langkah bisa dicoba dan di-commit.
+
+## Dua hal kecil dari tahap 9 yang belum dijawab
+
+Kalau dikerjakan, masuk langkah 10.5.
+
+1. Di web selebar HP, tulisan "Semua tersimpan" disembunyikan kecuali saat offline?
+2. Saat naik level, angka XP langsung berubah sementara garisnya masih bergerak (kurang dari 1 detik). Mau dirapikan?

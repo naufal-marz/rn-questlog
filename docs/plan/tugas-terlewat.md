@@ -92,7 +92,7 @@ Ditetapkan Ryal, 28 Desember 2026. Gambar, warna, dan rinciannya ada di [desain-
 - Kartunya redup seperti tugas selesai, tetapi judulnya tidak dicoret. Tandanya lingkaran merah redup dengan garis pendek di tengah.
 - Saat sakelar menyala, tombol pindah jadwal di kartu itu ikut redup dan tidak bisa ditekan. Tombol Hapus tetap bisa ditekan.
 - Di Cari ada bagian Terlewat sendiri, dan pilihan status di filter.
-- Ada petunjuk pertama kali yang menjelaskan sakelarnya. Gambar dan waktu munculnya menunggu persetujuan Ryal.
+- Ada petunjuk pertama kali yang menjelaskan sakelarnya. Gambar dan waktu munculnya disetujui Ryal.
 
 ## Urutan mengerjakan
 

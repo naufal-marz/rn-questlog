@@ -96,7 +96,7 @@ Disetujui Ryal, 24 Desember 2026. Idenya seperti tutorial di video game: petunju
 | Tarik dan lepas (tahap 10) | HP: membuka hari di Weekly yang berisi tugas belum selesai. Web: membuka Weekly yang berisi tugas belum selesai. Dilewati kalau sudah pernah menarik tugas | "Tekan dan tahan tugas, lalu seret ke hari lain. Lepas di Belum dijadwalkan kalau harinya belum pasti." Di web tanpa "tekan dan tahan" |
 | Tugas Terlewat (tahap 10) | Ada tugas lewat tenggat di Rencanakan Hari Ini langkah 1, Review Minggu langkah 2, atau Detail Tugas | "Sudah tidak bisa dikumpulkan? Nyalakan Terlewat. Tugasnya tetap tercatat, tetapi tidak ditanyakan lagi." |
 
-- Dua petunjuk terakhir diminta Ryal, 28 Desember 2026. Gambarnya di [desain-tahap-10.md](desain-tahap-10.md), menunggu persetujuan.
+- Dua petunjuk terakhir diminta Ryal, 28 Desember 2026. Gambarnya di [desain-tahap-10.md](desain-tahap-10.md), disetujui di hari yang sama.
 - Hanya satu petunjuk yang tampil dalam satu waktu.
 - Petunjuk yang sudah dilihat dicatat di kolom `seen_hints` pada tabel `profiles`, supaya tidak berulang di perangkat lain. Rinciannya ada di [database.md](database.md).
 

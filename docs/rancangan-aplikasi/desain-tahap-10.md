@@ -81,7 +81,7 @@ Warnanya:
 
 Ryal meminta petunjuk untuk tarik dan lepas serta tugas Terlewat (28 Desember 2026). Aturannya sama dengan petunjuk yang sudah ada, di [fitur.md](fitur.md): sekali per akun, satu per satu, dan bisa ditutup dengan **Mengerti** atau mengetuk bagian yang redup. Petunjuk lama digambar ulang supaya sesuai dengan tampilan terbaru.
 
-Waktu munculnya kedua petunjuk baru adalah usulan Claude dan **menunggu persetujuan Ryal**, begitu juga gambarnya.
+Gambar dan waktu munculnya kedua petunjuk baru **disetujui Ryal, 28 Desember 2026**.
 
 | Petunjuk | Muncul saat | Gambar |
 | --- | --- | --- |

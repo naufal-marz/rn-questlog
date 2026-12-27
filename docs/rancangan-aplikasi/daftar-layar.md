@@ -329,7 +329,7 @@ Kotak penjelasan dengan panah ke bagian yang dimaksud, sementara bagian lain dir
 | Tarik dan lepas (08-3), tahap 10 | HP: pertama kali membuka hari di Weekly yang berisi tugas belum selesai. Web: pertama kali membuka Weekly yang berisi tugas belum selesai. Tidak muncul kalau pengguna sudah pernah menarik tugas |
 | Tugas Terlewat (05-4), tahap 10 | Pertama kali ada tugas lewat tenggat di Rencanakan Hari Ini langkah 1, Review Minggu langkah 2, atau Detail Tugas |
 
-Waktu munculnya dua petunjuk terakhir menunggu persetujuan Ryal. Semua gambar petunjuk yang terbaru ada di [desain-tahap-10.md](desain-tahap-10.md).
+Dua petunjuk terakhir beserta waktu munculnya disetujui Ryal, 28 Desember 2026. Semua gambar petunjuk yang terbaru ada di [desain-tahap-10.md](desain-tahap-10.md).
 
 Aturannya ada di [fitur.md](fitur.md), bagian Petunjuk pertama kali.
 

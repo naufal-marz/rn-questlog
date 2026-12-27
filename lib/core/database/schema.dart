@@ -28,6 +28,7 @@ const appSchema = Schema([
     Column.text('due_date'),
     Column.text('focus_week'),
     Column.text('completed_at'),
+    Column.text('icon'),
     ..._timestamps,
   ]),
   Table('questline_sections', [
@@ -55,6 +56,7 @@ const appSchema = Schema([
     Column.text('focus_week'),
     Column.integer('reschedule_count'),
     Column.text('completed_at'),
+    Column.text('missed_at'),
     ..._timestamps,
   ]),
   Table('subtasks', [

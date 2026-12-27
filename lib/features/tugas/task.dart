@@ -11,6 +11,7 @@ class Task {
     required this.id,
     required this.title,
     this.completedAt,
+    this.missedAt,
     this.notes,
     this.plannedDate,
     this.plannedWeek,
@@ -36,6 +37,7 @@ class Task {
     : id = row['id']! as String,
       title = row['title'] as String? ?? '',
       completedAt = row['completed_at'] as String?,
+      missedAt = row['missed_at'] as String?,
       notes = row['notes'] as String?,
       plannedDate = parseIsoDate(row['planned_date']),
       plannedWeek = parseIsoDate(row['planned_week']),
@@ -60,6 +62,9 @@ class Task {
   final String id;
   final String title;
   final String? completedAt;
+
+  /// Waktu tugas dibiarkan terlewat.
+  final String? missedAt;
   final String? notes;
 
   /// Hari dikerjakan. Berbeda dari tenggat, [dueDate].
@@ -105,6 +110,10 @@ class Task {
   final int? earnedXp;
 
   bool get isDone => completedAt != null;
+
+  /// Tugas yang sudah selesai tidak dianggap terlewat, walaupun perangkat lain
+  /// sempat menandainya.
+  bool get isMissed => missedAt != null && !isDone;
 
   /// Masih menunggu di questline bertahap, belum dikirim ke minggu mana pun.
   /// Tugas seperti ini tidak ikut memenuhi Belum dijadwalkan.

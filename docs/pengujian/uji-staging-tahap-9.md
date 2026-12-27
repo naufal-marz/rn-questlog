@@ -21,12 +21,12 @@ Isi kolom Hasil dengan "Lolos" atau tuliskan apa yang terjadi.
 | 5 | Kumpulkan 50 XP | Popup Naik Level muncul sekali di tiap perangkat | done |
 | 6 | Buat habit Latihan, Ikrar, dan Godaan, lalu catat dari Hari Ini | Catatannya sama di tab Habit dan di web | done |
 | 7 | Buka Karakter, lalu Tampilan. Pilih Gelap, tutup aplikasi, dan buka lagi | Tetap gelap. Web tidak ikut berubah, karena temanya disimpan per perangkat | done |
-| 8 | Nyalakan mode pesawat, tambah tugas dan catat habit, lalu buka Akun dan Sinkronisasi | Perubahannya ada di daftar "Menunggu dikirim" | |
-| 9 | Masih mode pesawat, tekan Keluar | Muncul peringatan. Tekan Batal | |
-| 10 | Matikan mode pesawat | Menjadi "Semua tersimpan", dan perubahannya muncul di web | |
+| 8 | Nyalakan mode pesawat, tambah tugas dan catat habit, lalu buka Akun dan Sinkronisasi | Perubahannya ada di daftar "Menunggu dikirim" | done |
+| 9 | Masih mode pesawat, tekan Keluar | Muncul peringatan. Tekan Batal | done |
+| 10 | Matikan mode pesawat | Menjadi "Semua tersimpan", dan perubahannya muncul di web | done |
 | 11 | Di Karakter, gulir ke bawah sampai "Lanjutkan di web", lalu tekan Buka | Web staging terbuka | done |
 | 12 | Tahan tugas di Weekly untuk menariknya ke hari lain | HP bergetar sebentar saat tugasnya mulai terangkat | done |
-| 13 | Masuk dengan akun lain di web | Tidak ada data akun pertama | |
+| 13 | Masuk dengan akun lain di web | Tidak ada data akun pertama | done |
 
 ## Hanya hari Minggu, 27 Desember
 
@@ -34,7 +34,7 @@ Isi kolom Hasil dengan "Lolos" atau tuliskan apa yang terjadi.
 | --- | --- | --- | --- |
 | 14 | Buka Hari Ini | Ada pemberitahuan kecil bahwa Review Minggu siap. Bisa ditutup dengan digeser | done |
 | 15 | Buka Rencanakan Hari Ini | Ada baris yang mengingatkan Review Minggu | done |
-| 16 | Selesaikan Review Minggu | Rekap habit tampil, bonus 50 XP didapat sekali, lalu lanjut merencanakan minggu depan | |
+| 16 | Selesaikan Review Minggu | Rekap habit tampil, bonus 50 XP didapat sekali, lalu lanjut merencanakan minggu depan | done |
 
 ## Hanya hari Senin, 28 Desember
 
@@ -42,7 +42,7 @@ Lewati nomor 16 di satu akun kalau ingin mencoba bagian ini.
 
 | No | Yang dicoba | Seharusnya | Hasil |
 | --- | --- | --- | --- |
-| 17 | Buka Rencanakan Hari Ini | Halaman ajakan Review Minggu tampil lebih dulu. "Nanti saja" melewatinya | |
+| 17 | Buka Rencanakan Hari Ini | Halaman ajakan Review Minggu tampil lebih dulu. "Nanti saja" melewatinya | done |
 
 ## Kalau mencapai level 5
 
@@ -54,7 +54,11 @@ Butuh total 950 XP, jadi biasanya baru tercapai setelah beberapa hari.
 
 ## Kesimpulan
 
-Belum diuji.
+Nomor 1 sampai 17 lolos di staging, diuji Ryal pada 27 dan 28 Desember 2026. Setelah mode pesawat dimatikan, perubahan dari HP langsung tampil di web, dan data dua akun di web tidak tercampur.
+
+Yang belum diuji: nomor 18 (perlu level 5) dan nomor 19 sampai 23 (setelah revisinya dirilis ke staging).
+
+Temuan kecil untuk tahap 10: di halaman pembuka hari Senin, teks bahasa Inggris memakai bentuk jamak walau tugas yang tersisa hanya satu ("1 is still open. Clear them first, so they don't pile up."). Teks bahasa Indonesianya sudah benar.
 
 ## Revisi
 

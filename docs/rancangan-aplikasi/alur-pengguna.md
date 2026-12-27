@@ -25,6 +25,9 @@ Splash screen, setiap aplikasi dibuka
 Perkenalan Aplikasi (24), sekali saja, khusus Android
    |
    v
+Izin Pengingat (25), sekali saja, khusus Android
+   |
+   v
 Masuk (1) <-> Daftar (2) -> Selamat Datang (3)
    |                            |
    +------------+---------------+
@@ -52,6 +55,7 @@ Masuk (1) <-> Daftar (2) -> Selamat Datang (3)
      |- Pilih Class (18)
      |- Kategori (19)
      |- Tampilan (17-2)
+     |- Notifikasi (17-4), khusus Android
      |- Petunjuk: memunculkan lagi semua petunjuk
      |- Akun dan Sinkronisasi (20) -> Keluar -> Masuk (1)
      '- Tentang Aplikasi (17-3)
@@ -59,13 +63,18 @@ Masuk (1) <-> Daftar (2) -> Selamat Datang (3)
    Dari semua tab: tombol + -> Tambah Cepat (21), kecuali tab Habit -> Tambah Habit (15)
    Dari tugas mana pun: ketuk -> Detail Tugas (22)
    Saat XP cukup: Naik Level (23) muncul sendiri. Di level 5 -> Pilih Class (18)
+
+   Ketuk notifikasi di HP:
+     |- Rencanakan harimu -> Rencanakan Hari Ini (5)
+     |- Daily Quest belum selesai -> Hari Ini (4)
+     '- Saatnya Review Minggu -> Review Minggu (10)
 ```
 
 ## Alur 1: Pertama kali memakai aplikasi
 
 **Tujuan:** punya satu tugas untuk dikerjakan dalam waktu kurang dari 2 menit.
 
-1. Buka aplikasi yang baru dipasang. Perkenalan Aplikasi (24) menjelaskan manfaatnya dalam lima halaman, dan bisa dilewati.
+1. Buka aplikasi yang baru dipasang. Perkenalan Aplikasi (24) menjelaskan manfaatnya dalam lima halaman, dan bisa dilewati. Setelahnya, Izin Pengingat (25) menawarkan notifikasi, dan boleh dijawab Nanti saja.
 2. Pilih Daftar (2), atau Masuk (1) jika sudah punya akun.
 3. Isi nama karakter, email kampus, password, dan konfirmasi password.
 4. Selamat Datang (3): pilih Rencanakan hari ini atau Ambil dari Papan Quest.
@@ -120,7 +129,7 @@ Untuk melengkapi tugas, ketuk tugasnya dan buka Detail Tugas (22). Di sana tugas
 
 1. Tab Weekly, pilih Minggu (8), ketuk Rencanakan Minggu (9).
 2. Tentukan nasib sisa minggu lalu.
-3. Pilih 1-3 fokus.
+3. Pilih 0-5 fokus.
 4. Sebar tugas ke hari-hari.
 5. Kembali ke Minggu (8) dengan minggu yang sudah terisi.
 
@@ -130,7 +139,7 @@ Untuk melengkapi tugas, ketuk tugasnya dan buka Detail Tugas (22). Di sana tugas
 
 1. Di hari Minggu, tombol Review ditonjolkan di Minggu (8), ada baris info di Rencanakan Hari Ini (5), dan ada notifikasi di Hari Ini (4). Tombol "Review" di keduanya langsung membuka langkah 2.
 2. Lihat yang selesai.
-3. Putuskan yang tertunda: jadwalkan ulang, simpan, atau hapus.
+3. Putuskan yang tertunda: jadwalkan ulang, simpan, atau hapus. Mulai tahap 10, tugas yang tenggatnya sudah lewat juga bisa dibiarkan terlewat ([tugas-terlewat.md](../plan/tugas-terlewat.md)).
 4. Lihat rekap habit dan terima bonus XP.
 5. Lanjut ke Rencanakan minggu depan (9), atau berhenti di sini.
 
@@ -202,8 +211,8 @@ Pilihan ini hanya berlaku di perangkat tersebut.
 
 ## Alur 12: Keluar dari akun
 
-1. Tab Karakter (17), buka Akun dan Sinkronisasi (20), ketuk **Keluar**.
-2. Jika semua data sudah tersimpan, langsung kembali ke Masuk (1).
+1. Tab Karakter (17), ketuk **Keluar** di ujung bawah. Tombolnya juga ada di Akun dan Sinkronisasi (20).
+2. Muncul pertanyaan "Keluar dari akun?". Ketuk **Keluar** untuk kembali ke Masuk (1).
 
 **Kalau masih ada perubahan yang belum terkirim:** muncul popup (20-3). Pilihan utamanya **Batal**, supaya pengguna bisa menyambungkan internet dulu. Memilih "Tetap keluar dan buang perubahan" akan menghilangkan perubahan itu.
 

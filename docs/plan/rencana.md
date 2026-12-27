@@ -27,7 +27,8 @@ Daftar fitur versi dasar masih usulan.
 - Daftar dan masuk dengan email kampus + password
 - Bisa dipakai offline, tersinkron otomatis saat ada koneksi
 
-**Ditunda:** pengingat/notifikasi (setelah rilis pertama).
+**Pengingat**
+- Notifikasi di Android untuk rencana pagi, Daily Quest, dan Review Minggu. Awalnya ditunda, lalu Ryal memasukkannya ke rilis 1.0.0 (27 Desember 2026). Dikerjakan di tahap 10.
 
 ## Teknologi
 

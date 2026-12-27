@@ -18,6 +18,7 @@ Tahap 2 grandplan. Rancangan fitur selesai didiskusikan (23 Desember 2026); rinc
 - Tugas bisa punya sub-tugas (langkah kecil di dalam tugas), masuk rilis pertama.
 - XP hanya diberikan saat tugas utama selesai, bukan per sub-tugas.
 - Tambah Cepat: ketik judul, lalu pilih hari dan kategori lewat tombol. **Ditunda:** mengenali ketikan seperti "rapat besok".
+- **Terlewat** (disetujui 28 Desember 2026, dikerjakan di tahap 10): tugas yang tenggatnya sudah lewat dan tidak bisa dikerjakan lagi boleh dibiarkan terlewat. Tugasnya tetap tercatat, tetapi tidak muncul lagi di Hari Ini dan perencanaan. Aturannya di [tugas-terlewat.md](../plan/tugas-terlewat.md).
 - Susunan questline: questline, milestone, tugas, lalu sub-tugas. Ada batang kemajuan, tanpa bagan jadwal. Review mingguan berupa daftar dan angka, tanpa grafik.
 
 **Pertama kali dibuka** (diperbarui 24 Desember 2026)
@@ -96,6 +97,15 @@ Disetujui Ryal, 24 Desember 2026. Idenya seperti tutorial di video game: petunju
 - Hanya satu petunjuk yang tampil dalam satu waktu.
 - Petunjuk yang sudah dilihat dicatat di kolom `seen_hints` pada tabel `profiles`, supaya tidak berulang di perangkat lain. Rinciannya ada di [database.md](database.md).
 
+## Notifikasi pengingat
+
+Disetujui Ryal, 27 Desember 2026, untuk rilis 1.0.0. Hanya di Android.
+
+- Ada tiga: rencana pagi (07.00), Daily Quest yang belum selesai (20.00), dan Review Minggu (hari Minggu, 18.00).
+- Yang sudah dikerjakan tidak diingatkan lagi.
+- Jam dan nyala-matinya diatur per HP di Pengaturan, menu Notifikasi.
+- Teks, batasan, dan gambarnya ada di [daftar-layar.md](daftar-layar.md#notifikasi-pengingat).
+
 ## Bahasa
 
 Disetujui Ryal, 24 Desember 2026.
@@ -117,7 +127,7 @@ Ditetapkan Ryal, 24 Desember 2026. Rinciannya ada di [tema-ui.md](tema-ui.md).
 
 ## Alur utama (disukai Ryal)
 
-- **Rencana Mingguan:** lihat sisa minggu lalu, pilih 1-3 fokus minggu ini, lalu sebar tugas ke hari-hari.
+- **Rencana Mingguan:** lihat sisa minggu lalu, pilih 0-5 fokus minggu ini (keputusan Ryal, 27 Desember 2026), lalu sebar tugas ke hari-hari.
 - **Harian:** "Rencanakan Hari Ini" mengambil dari rencana minggu itu.
 - **Review Mingguan:** yang selesai, yang tertunda (jadwalkan ulang atau hapus), rekap habit, dan bonus XP. Dilakukan di hari Minggu, dan diingatkan lagi hari Senin kalau terlewat. Alurnya ada di [alur-pengguna.md](alur-pengguna.md), Alur 6.
 - **Questline:** isi tujuan dan tenggat, dipandu memecah menjadi milestone lalu tugas kecil, dengan progress bar otomatis.

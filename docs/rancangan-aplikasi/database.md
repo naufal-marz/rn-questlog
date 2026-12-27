@@ -80,6 +80,7 @@ Empat kategori bawaan dan baris `profiles` dibuat otomatis oleh server saat peng
 | `focus_week` | Fokus minggu mana | Tidak |
 | `reschedule_count` | Berapa kali tugas dipindah harinya. Awalnya 0 | Ya |
 | `completed_at` | Waktu selesai. Kosong berarti belum selesai | Tidak |
+| `missed_at` | **Belum dibuat, untuk tahap 10.** Waktu tugas dibiarkan terlewat. Kosong berarti tidak terlewat. Aturannya di [tugas-terlewat.md](../plan/tugas-terlewat.md) | Tidak |
 
 ### `subtasks`
 

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../l10n/app_localizations.dart';
 import '../theme/relic_colors.dart';
 import 'relic_shapes.dart';
 
@@ -13,7 +14,11 @@ class RelicCheckbox extends StatelessWidget {
     this.large = false,
     this.dense = false,
     this.ring,
+    this.missed = false,
   });
+
+  /// Tugas Terlewat: lingkaran merah redup bergaris, dan tidak bisa dicentang.
+  final bool missed;
 
   final bool value;
   final ValueChanged<bool>? onChanged;
@@ -33,14 +38,16 @@ class RelicCheckbox extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.relic;
+    final onChanged = missed ? null : this.onChanged;
     return Semantics(
       container: true,
       checked: value,
       enabled: onChanged != null,
       label: label,
+      value: missed ? AppLocalizations.of(context).missed : null,
       child: InkResponse(
         radius: 24,
-        onTap: onChanged == null ? null : () => onChanged!(!value),
+        onTap: onChanged == null ? null : () => onChanged(!value),
         child: SizedBox.square(
           dimension: dense ? 40 : 48,
           child: TweenAnimationBuilder<double>(
@@ -50,7 +57,9 @@ class RelicCheckbox extends StatelessWidget {
                 : const Duration(milliseconds: 180),
             curve: Curves.easeInOut,
             builder: (_, t, _) => CustomPaint(
-              painter: large
+              painter: missed
+                  ? _MissedPainter(c, large ? 12.5 : (dense ? 9 : 11), large)
+                  : large
                   ? _OctagonPainter(c, t, ring)
                   : _CheckPainter(c, t, ring, dense ? 9 : 11),
             ),
@@ -154,6 +163,40 @@ class _OctagonPainter extends CustomPainter {
   @override
   bool shouldRepaint(_OctagonPainter old) =>
       old.t != t || old.ring != ring || old.colors != colors;
+}
+
+/// Garis pendek di tengah lingkaran atau segi delapan. Tidak diisi, jadi
+/// mengikuti warna kartunya.
+class _MissedPainter extends CustomPainter {
+  _MissedPainter(this.colors, this.r, this.eightSided);
+
+  final RelicColors colors;
+  final double r;
+  final bool eightSided;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final center = size.center(Offset.zero);
+    final line = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeCap = StrokeCap.round
+      ..strokeWidth = 2
+      ..color = colors.missedMark;
+    if (eightSided) {
+      canvas.drawPath(octagon(center, r), line);
+    } else {
+      canvas.drawCircle(center, r, line);
+    }
+    canvas.drawLine(
+      center.translate(-r * .45, 0),
+      center.translate(r * .45, 0),
+      line,
+    );
+  }
+
+  @override
+  bool shouldRepaint(_MissedPainter old) =>
+      old.r != r || old.eightSided != eightSided || old.colors != colors;
 }
 
 /// Centang yang seperti sedang ditulis, sejauh [t].

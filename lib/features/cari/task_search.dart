@@ -5,11 +5,22 @@ import '../../core/sync/sync_service.dart';
 import '../tugas/task.dart';
 import '../tugas/today_plan.dart';
 
+/// Keadaan tugas, untuk filter dan bagian hasil.
+enum TaskStatus { open, missed, done }
+
+extension Status on Task {
+  TaskStatus get status => isDone
+      ? TaskStatus.done
+      : isMissed
+      ? TaskStatus.missed
+      : TaskStatus.open;
+}
+
 /// Apa yang dicari di layar Cari. Filter yang kosong berarti semua.
 class TaskSearch {
   const TaskSearch({
     this.text = '',
-    this.done,
+    this.status,
     this.categoryId,
     this.priority,
     this.questlineId,
@@ -17,8 +28,7 @@ class TaskSearch {
 
   final String text;
 
-  /// `true` hanya yang selesai, `false` hanya yang belum.
-  final bool? done;
+  final TaskStatus? status;
   final String? categoryId;
   final Priority? priority;
   final String? questlineId;
@@ -29,7 +39,7 @@ class TaskSearch {
   ];
 
   bool get hasFilter =>
-      done != null ||
+      status != null ||
       categoryId != null ||
       priority != null ||
       questlineId != null;
@@ -39,15 +49,15 @@ class TaskSearch {
   /// Hasilnya selalu mengganti satu isi dan mempertahankan yang lain.
   TaskSearch withText(String text) => TaskSearch(
     text: text,
-    done: done,
+    status: status,
     categoryId: categoryId,
     priority: priority,
     questlineId: questlineId,
   );
 
-  TaskSearch withDone(bool? done) => TaskSearch(
+  TaskSearch withStatus(TaskStatus? status) => TaskSearch(
     text: text,
-    done: done,
+    status: status,
     categoryId: categoryId,
     priority: priority,
     questlineId: questlineId,
@@ -55,7 +65,7 @@ class TaskSearch {
 
   TaskSearch withCategory(String? categoryId) => TaskSearch(
     text: text,
-    done: done,
+    status: status,
     categoryId: categoryId,
     priority: priority,
     questlineId: questlineId,
@@ -63,7 +73,7 @@ class TaskSearch {
 
   TaskSearch withPriority(Priority? priority) => TaskSearch(
     text: text,
-    done: done,
+    status: status,
     categoryId: categoryId,
     priority: priority,
     questlineId: questlineId,
@@ -71,7 +81,7 @@ class TaskSearch {
 
   TaskSearch withQuestline(String? questlineId) => TaskSearch(
     text: text,
-    done: done,
+    status: status,
     categoryId: categoryId,
     priority: priority,
     questlineId: questlineId,
@@ -79,7 +89,7 @@ class TaskSearch {
 
   /// Semua katanya harus ada di nama tugas, dengan urutan bebas.
   bool matches(Task task) {
-    if (done case final done? when done != task.isDone) return false;
+    if (status case final s? when s != task.status) return false;
     if (categoryId case final id? when id != task.categoryId) return false;
     if (priority case final p? when p != task.priority) return false;
     if (questlineId case final id? when id != task.questlineId) return false;
@@ -87,18 +97,23 @@ class TaskSearch {
     return words.every(title.contains);
   }
 
-  /// Yang belum selesai diurutkan dari tanggal terdekat, dan yang tanpa
-  /// tanggal di bawah. Yang selesai diurutkan dari yang terbaru.
-  ({List<Task> open, List<Task> done}) results(List<Task> tasks) {
+  /// Yang belum selesai dan yang terlewat diurutkan dari tanggal terdekat, dan
+  /// yang tanpa tanggal di bawah. Yang selesai diurutkan dari yang terbaru.
+  ({List<Task> open, List<Task> missed, List<Task> done}) results(
+    List<Task> tasks,
+  ) {
     final found = [...tasks.where(matches)];
+    List<Task> byDay(TaskStatus status) =>
+        stableSorted(found.where((task) => task.status == status), (a, b) {
+          final (first, second) = (a.searchDay, b.searchDay);
+          if (first == null || second == null) {
+            return (first == null ? 1 : 0) - (second == null ? 1 : 0);
+          }
+          return first.compareTo(second);
+        });
     return (
-      open: stableSorted(found.where((task) => !task.isDone), (a, b) {
-        final (first, second) = (a.searchDay, b.searchDay);
-        if (first == null || second == null) {
-          return (first == null ? 1 : 0) - (second == null ? 1 : 0);
-        }
-        return first.compareTo(second);
-      }),
+      open: byDay(TaskStatus.open),
+      missed: byDay(TaskStatus.missed),
       done: stableSorted(
         found.where((task) => task.isDone),
         (a, b) => b.completedAt!.compareTo(a.completedAt!),

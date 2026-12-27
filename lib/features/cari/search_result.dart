@@ -27,6 +27,12 @@ String searchInfo(Task task, DateTime today, AppLocalizations l10n) {
   if (task.completedDay case final done?) {
     return l10n.infoDone(day(done)).capitalized;
   }
+  if (task.isMissed) {
+    return (task.dueDate == null
+            ? l10n.missed
+            : l10n.missedSince(day(task.dueDate!)))
+        .capitalized;
+  }
   return [
     if (task.searchDay case final date?)
       day(date)
@@ -88,10 +94,18 @@ class SearchResultCard extends ConsumerWidget {
     return Opacity(
       opacity: task.isDone ? 0.75 : 1,
       child: Material(
-        color: task.isDone ? c.mutedPanel : c.panel,
+        color: task.isDone
+            ? c.mutedPanel
+            : task.isMissed
+            ? c.background
+            : c.panel,
         shape: cutCorners(
           12,
-          color: task.isDone ? c.mutedLine : c.chipBorder,
+          color: task.isDone
+              ? c.mutedLine
+              : task.isMissed
+              ? c.missedLine
+              : c.chipBorder,
           width: 1.3,
         ),
         clipBehavior: Clip.antiAlias,
@@ -106,6 +120,7 @@ class SearchResultCard extends ConsumerWidget {
               children: [
                 RelicCheckbox(
                   value: task.isDone,
+                  missed: task.isMissed,
                   label: task.title,
                   ring: task.ring(c),
                   onChanged: (done) async {
@@ -136,7 +151,7 @@ class SearchResultCard extends ConsumerWidget {
                         maxLines: 3,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
-                          color: task.isDone ? c.textSecondary : c.text,
+                          color: task.isOpen ? c.text : c.textSecondary,
                           fontSize: 16,
                           height: 1.25,
                           fontWeight: FontWeight.w700,
@@ -148,7 +163,11 @@ class SearchResultCard extends ConsumerWidget {
                       Text(
                         searchInfo(task, today, l10n),
                         style: TextStyle(
-                          color: late ? c.danger : c.textSecondary,
+                          color: task.isMissed
+                              ? c.missedText
+                              : late
+                              ? c.danger
+                              : c.textSecondary,
                           fontSize: 13,
                         ),
                       ),

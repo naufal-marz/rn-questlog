@@ -1037,5 +1037,15 @@
   "copyAddress": "Salin alamat",
   "addressCopied": "Alamatnya sudah disalin.",
   "openFailed": "Browser tidak bisa dibuka. Alamatnya: {address}",
-  "@openFailed": {"placeholders": {"address": {"type": "String"}}}
+  "@openFailed": {"placeholders": {"address": {"type": "String"}}},
+  "missed": "Terlewat",
+  "markMissed": "Biarkan terlewat",
+  "missedQuestion": "Sudah tidak bisa dikumpulkan?",
+  "markedMissed": "Dibiarkan terlewat",
+  "missedSince": "terlewat, {date}",
+  "@missedSince": {"placeholders": {"date": {"type": "String"}}},
+  "countMissed": "{count} terlewat",
+  "@countMissed": {"placeholders": {"count": {"type": "int"}}},
+  "missedNote": "Terlewat: tetap tercatat, tidak ditanyakan lagi.",
+  "nothingWaitingTitle": "Tidak ada tugas yang menunggu"
 }

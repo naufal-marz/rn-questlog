@@ -346,7 +346,12 @@ class _QuestlineCard extends ConsumerWidget {
 
   /// Baris abu-abu di bawah: apa yang perlu diperhatikan berikutnya.
   (String?, String?) _hint(AppLocalizations l10n) {
-    if (view.isReadyToClose) return (null, l10n.allTasksDoneTitle);
+    if (view.isReadyToClose) {
+      return (
+        null,
+        view.missed > 0 ? l10n.nothingWaitingTitle : l10n.allTasksDoneTitle,
+      );
+    }
     final next = view.next;
     if (view.questline.shape == QuestShape.list) {
       if (view.nearestDue case final task?) {

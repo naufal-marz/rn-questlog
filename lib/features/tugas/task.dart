@@ -115,6 +115,14 @@ class Task {
   /// sempat menandainya.
   bool get isMissed => missedAt != null && !isDone;
 
+  /// Aturan bersama: masih menunggu dikerjakan. Yang selesai dan yang
+  /// terlewat tidak diminta lagi.
+  bool get isOpen => !isDone && !isMissed;
+
+  /// Pilihan Terlewat hanya ada mulai sehari setelah tenggatnya.
+  bool canBeMissed(DateTime today) =>
+      isOpen && (dueDate?.isBefore(today) ?? false);
+
   /// Masih menunggu di questline bertahap, belum dikirim ke minggu mana pun.
   /// Tugas seperti ini tidak ikut memenuhi Belum dijadwalkan.
   bool get waitsInQuestline =>

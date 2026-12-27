@@ -227,6 +227,7 @@ class _FocusRow extends ConsumerWidget {
     final c = context.relic;
     final info = switch (task) {
       Task(isDone: true) => l10n.done,
+      Task(isMissed: true) => l10n.missed,
       Task(:final subtasksTotal) when subtasksTotal > 0 => l10n.subtaskCount(
         task.subtasksDone,
         subtasksTotal,
@@ -239,6 +240,7 @@ class _FocusRow extends ConsumerWidget {
       children: [
         RelicCheckbox(
           value: task.isDone,
+          missed: task.isMissed,
           label: task.title,
           dense: true,
           ring: task.ring(c),
@@ -264,7 +266,7 @@ class _FocusRow extends ConsumerWidget {
                       struckColor: c.textSecondary,
                       maxLines: 2,
                       style: TextStyle(
-                        color: c.text,
+                        color: task.isMissed ? c.textSecondary : c.text,
                         fontSize: 15.5,
                         height: 1.2,
                         fontWeight: FontWeight.w700,
@@ -277,7 +279,10 @@ class _FocusRow extends ConsumerWidget {
                     child: Text(
                       info,
                       textAlign: TextAlign.end,
-                      style: TextStyle(color: c.textSecondary, fontSize: 13),
+                      style: TextStyle(
+                        color: task.isMissed ? c.missedText : c.textSecondary,
+                        fontSize: 13,
+                      ),
                     ),
                   ),
                 ],

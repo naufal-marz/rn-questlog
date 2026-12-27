@@ -110,6 +110,7 @@ class _TaskRowState extends ConsumerState<TaskRow>
           opacity: muted ? 0.62 : 1,
           child: RelicCheckbox(
             value: task.isDone,
+            missed: task.isMissed,
             label: task.title,
             large: focus,
             ring: task.ring(c),
@@ -134,7 +135,7 @@ class _TaskRowState extends ConsumerState<TaskRow>
                     struckColor: c.textSecondary,
                     maxLines: 3,
                     style: TextStyle(
-                      color: c.text,
+                      color: task.isMissed ? c.textSecondary : c.text,
                       fontSize: 15.5,
                       height: 1.2,
                       fontWeight: muted ? FontWeight.w500 : FontWeight.w700,
@@ -144,7 +145,11 @@ class _TaskRowState extends ConsumerState<TaskRow>
                   Text(
                     info,
                     style: TextStyle(
-                      color: late ? c.danger : c.textSecondary,
+                      color: task.isMissed
+                          ? c.missedText
+                          : late
+                          ? c.danger
+                          : c.textSecondary,
                       fontSize: 13,
                       height: 1.25,
                     ),

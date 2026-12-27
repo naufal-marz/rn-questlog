@@ -94,14 +94,14 @@ class _RencanaMingguScreenState extends ConsumerState<RencanaMingguScreen> {
   List<Task> _toSpread(List<Task> tasks) {
     final choices = [
       for (final task in focusChoices(tasks, _monday))
-        if (!task.isDone) task,
+        if (task.isOpen) task,
     ];
     final known = {for (final task in choices) task.id};
     return [
       ...choices,
       for (final view in focusQuests(_quests, _monday))
         for (final task in view.current?.tasks ?? const <Task>[])
-          if (!task.isDone &&
+          if (task.isOpen &&
               task.plannedDate == null &&
               !known.contains(task.id))
             task,

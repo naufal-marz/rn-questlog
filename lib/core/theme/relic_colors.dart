@@ -37,6 +37,9 @@ class RelicColors extends ThemeExtension<RelicColors> {
     required this.softNumber,
     required this.softGold,
     required this.softRing,
+    required this.missedText,
+    required this.missedMark,
+    required this.missedLine,
     required this.darkness,
   });
 
@@ -83,6 +86,11 @@ class RelicColors extends ThemeExtension<RelicColors> {
   final Color softGold;
   final Color softRing;
 
+  /// Tugas Terlewat: tulisannya, ikon dan keterangan redupnya, dan bingkainya.
+  final Color missedText;
+  final Color missedMark;
+  final Color missedLine;
+
   /// 0 di tema terang, 1 di tema gelap. Dipakai untuk mencampur gambar header.
   final double darkness;
 
@@ -117,6 +125,9 @@ class RelicColors extends ThemeExtension<RelicColors> {
     softNumber: Color(0xFF74797C),
     softGold: Color(0xFFA48C56),
     softRing: Color(0xFFCDBB90),
+    missedText: Color(0xFF9A3A33),
+    missedMark: Color(0xFFBC827B),
+    missedLine: Color(0xFFCF9F98),
     darkness: 0,
   );
 
@@ -151,6 +162,9 @@ class RelicColors extends ThemeExtension<RelicColors> {
     softNumber: Color(0xFFB4B8B2),
     softGold: Color(0xFFC9B587),
     softRing: Color(0xFF8C7C56),
+    missedText: Color(0xFFDC7263),
+    missedMark: Color(0xFFB8746B),
+    missedLine: Color(0xFF8E564E),
     darkness: 1,
   );
 
@@ -192,6 +206,9 @@ class RelicColors extends ThemeExtension<RelicColors> {
       softNumber: mix(softNumber, other.softNumber),
       softGold: mix(softGold, other.softGold),
       softRing: mix(softRing, other.softRing),
+      missedText: mix(missedText, other.missedText),
+      missedMark: mix(missedMark, other.missedMark),
+      missedLine: mix(missedLine, other.missedLine),
       darkness: darkness + (other.darkness - darkness) * t,
     );
   }

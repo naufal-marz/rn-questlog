@@ -61,6 +61,7 @@ String taskInfo(
   required Iterable<Category> categories,
   required QuestClass? playerClass,
   required AppLocalizations l10n,
+  bool? missed,
 }) {
   final category = categories
       .where((category) => category.id == task.categoryId)
@@ -72,6 +73,15 @@ String taskInfo(
     playerClass: playerClass,
   );
   String day(DateTime date) => relativeDay(date, today, l10n);
+  if (missed ?? task.isMissed) {
+    return [
+      ?category?.label(l10n),
+      if (task.dueDate case final date?)
+        l10n.missedSince(day(date))
+      else
+        l10n.missed,
+    ].join(' · ').capitalized;
+  }
   final due = task.isDone ? null : task.dueDate;
   final planned = task.isDone ? null : task.plannedDate;
   // Hari rencana yang lewat hanya disebut kalau itulah alasan terlambatnya.

@@ -58,6 +58,9 @@ class _RencanaHariScreenState extends ConsumerState<RencanaHariScreen> {
 
   final _verdicts = <String, Verdict>{};
 
+  /// Yang sakelar Terlewatnya menyala.
+  final _missed = <String>{};
+
   /// Pilihan untuk Ikrar kemarin yang belum diisi.
   final _marks = <String, HabitMark>{};
 
@@ -193,10 +196,15 @@ class _RencanaHariScreenState extends ConsumerState<RencanaHariScreen> {
     }
     final monday = mondayOf(_today);
     if (days.isNotEmpty) await repository.planDays(monday, days);
-    if (remove.isEmpty && later.isEmpty) return;
+    final missed = [
+      for (final id in _missed)
+        if (left.contains(id) && !remove.contains(id)) id,
+    ];
+    if (remove.isEmpty && later.isEmpty && missed.isEmpty) return;
     final deleted = await repository.settle(
       monday,
       toLater: later,
+      missed: missed,
       remove: remove,
     );
     if (deleted.isEmpty || !messenger.mounted) return;
@@ -230,6 +238,7 @@ class _RencanaHariScreenState extends ConsumerState<RencanaHariScreen> {
           },
           () {
             _verdicts.clear();
+            _missed.clear();
             _marks.clear();
             go(2);
           },
@@ -320,6 +329,18 @@ class _RencanaHariScreenState extends ConsumerState<RencanaHariScreen> {
                         ? _verdicts.remove(task.id)
                         : _verdicts[task.id] = verdict,
                   ),
+                  missed: _missed,
+                  onMissed: (task, missed) => setState(() {
+                    if (!missed) {
+                      _missed.remove(task.id);
+                      return;
+                    }
+                    _missed.add(task.id);
+                    // Pilihan harinya batal. Pilihan Hapus tetap.
+                    if (_verdicts[task.id]?.delete == false) {
+                      _verdicts.remove(task.id);
+                    }
+                  }),
                   vows: _vows(),
                   marks: _marks,
                   onMarked: (id, mark) => setState(

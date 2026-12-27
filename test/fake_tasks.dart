@@ -160,9 +160,13 @@ class FakeTasks implements TaskRepository {
     DateTime week, {
     List<String> toWeek = const [],
     List<String> toLater = const [],
+    List<String> missed = const [],
     List<String> remove = const [],
   }) async {
     write(() {
+      for (final id in missed) {
+        tasks[id]!['missed_at'] = DateTime.now().toIso8601String();
+      }
       for (final id in toWeek) {
         _plan(id, null, week);
       }
@@ -181,7 +185,9 @@ class FakeTasks implements TaskRepository {
   }) async => write(() {
     final date = week.toIso8601String();
     for (final MapEntry(key: id, value: row) in tasks.entries) {
-      if (row['focus_week'] == date) row['focus_week'] = null;
+      if (row['focus_week'] == date && row['missed_at'] == null) {
+        row['focus_week'] = null;
+      }
       if (!ids.contains(id)) continue;
       row['focus_week'] = date;
       if (row['planned_date'] == null) row['planned_week'] = date;
@@ -193,8 +199,14 @@ class FakeTasks implements TaskRepository {
   });
 
   @override
-  Future<void> setDueDate(String id, DateTime? day) =>
-      _set(id, 'due_date', day?.toIso8601String());
+  Future<void> setDueDate(String id, DateTime? day) async => write(() {
+    tasks[id]!['due_date'] = day?.toIso8601String();
+    if (day == null || !day.isBefore(today())) tasks[id]!['missed_at'] = null;
+  });
+
+  @override
+  Future<void> setMissed(String id, {required bool missed}) =>
+      _set(id, 'missed_at', missed ? DateTime.now().toIso8601String() : null);
 
   @override
   Future<void> setPriority(String id, Priority? priority) =>

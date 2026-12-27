@@ -1729,7 +1729,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get markClean => 'Clean';
 
   @override
-  String get markMissed => 'Missed';
+  String get markMissed => 'Mark as missed';
 
   @override
   String get markSlipped => 'Slipped';
@@ -2142,4 +2142,29 @@ class AppLocalizationsEn extends AppLocalizations {
   String openFailed(String address) {
     return 'Could not open a browser. The address is $address';
   }
+
+  @override
+  String get missed => 'Missed';
+
+  @override
+  String get missedQuestion => 'Can\'t hand it in anymore?';
+
+  @override
+  String get markedMissed => 'Marked as missed';
+
+  @override
+  String missedSince(String date) {
+    return 'missed, $date';
+  }
+
+  @override
+  String countMissed(int count) {
+    return '$count missed';
+  }
+
+  @override
+  String get missedNote => 'Missed: stays on record, won\'t ask again.';
+
+  @override
+  String get nothingWaitingTitle => 'No tasks left waiting';
 }

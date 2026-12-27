@@ -155,8 +155,27 @@ class TaskRepository {
     return _set(id, 'notes', text.isEmpty ? null : text);
   }
 
+  /// Tenggat yang diganti ke hari ini atau sesudahnya, atau dihapus,
+  /// membatalkan Terlewat.
   Future<void> setDueDate(String id, DateTime? day) =>
-      _set(id, 'due_date', _date(day));
+      _db.writeTransaction((tx) async {
+        final open = day == null || !day.isBefore(today());
+        await tx.execute(
+          'UPDATE tasks SET due_date = ?'
+          '${open ? ', missed_at = NULL' : ''} WHERE id = ?',
+          [_date(day), id],
+        );
+      });
+
+  /// Menandai tugas dibiarkan terlewat, atau membukanya lagi. Yang sudah
+  /// selesai tidak bisa ditandai.
+  Future<void> setMissed(String id, {required bool missed}) => missed
+      ? _db.execute(
+          'UPDATE tasks SET missed_at = ? WHERE id = ? '
+          'AND completed_at IS NULL AND missed_at IS NULL',
+          [_now(), id],
+        )
+      : _set(id, 'missed_at', null);
 
   Future<void> setPriority(String id, Priority? priority) =>
       _set(id, 'priority', priority?.name);
@@ -227,13 +246,22 @@ class TaskRepository {
       });
 
   /// Memutuskan nasib tugas yang belum selesai. [toWeek] masuk ke minggu
-  /// [week] tanpa hari, [toLater] ke Belum dijadwalkan, dan [remove] dihapus.
+  /// [week] tanpa hari, [toLater] ke Belum dijadwalkan, [missed] dibiarkan
+  /// terlewat, dan [remove] dihapus.
   Future<List<DeletedTask>> settle(
     DateTime week, {
     List<String> toWeek = const [],
     List<String> toLater = const [],
+    List<String> missed = const [],
     List<String> remove = const [],
   }) => _db.writeTransaction((tx) async {
+    for (final id in missed) {
+      await tx.execute(
+        'UPDATE tasks SET missed_at = ? WHERE id = ? '
+        'AND completed_at IS NULL AND missed_at IS NULL',
+        [_now(), id],
+      );
+    }
     for (final id in toWeek) {
       await _plan(tx, id, week: week);
     }
@@ -257,9 +285,14 @@ class TaskRepository {
     final date = _date(week);
     return _db.writeTransaction((tx) async {
       for (final (table, ids) in [('tasks', ids), ('questlines', questlines)]) {
+        // Fokus yang terlewat tidak ikut ditawarkan di perencanaan, tetapi
+        // tetap tercatat di Fokus Minggu.
+        final keep = table == 'tasks'
+            ? ' AND (missed_at IS NULL OR completed_at IS NOT NULL)'
+            : '';
         await tx.execute(
           'UPDATE $table SET focus_week = NULL WHERE focus_week = ? '
-          'AND id NOT IN (${List.filled(ids.length, '?').join(', ')})',
+          'AND id NOT IN (${List.filled(ids.length, '?').join(', ')})$keep',
           [date, ...ids],
         );
         for (final id in ids) {

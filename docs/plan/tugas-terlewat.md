@@ -1,6 +1,6 @@
 # Rancangan tugas "Terlewat"
 
-Status: aturan dan alurnya **disetujui Ryal, 28 Desember 2026**. Tampilannya ditetapkan di hari yang sama. Belum ada kode yang dibuat; dikerjakan di tahap 10 setelah rencana tahap 10 disetujui.
+Status: aturan dan alurnya **disetujui Ryal, 28 Desember 2026**. Tampilannya ditetapkan di hari yang sama. **Sudah dibuat di langkah 10.2 (28 Desember 2026)**, menunggu Ryal mencoba dan commit. Petunjuk pertama kalinya menyusul di langkah 10.8. Hasil ujinya ada di [tahap-10.md](tahap-10.md).
 
 ## Masalahnya
 
@@ -91,7 +91,7 @@ Ditetapkan Ryal, 28 Desember 2026. Gambar, warna, dan rinciannya ada di [desain-
 
 - Kartunya redup seperti tugas selesai, tetapi judulnya tidak dicoret. Tandanya lingkaran merah redup dengan garis pendek di tengah.
 - Saat sakelar menyala, tombol pindah jadwal di kartu itu ikut redup dan tidak bisa ditekan. Tombol Hapus tetap bisa ditekan.
-- Di Cari ada bagian Terlewat sendiri, dan pilihan status di filter.
+- Di Cari ada bagian Terlewat sendiri, dan pilihan status di filter (diputuskan Ryal dibuat, 28 Desember 2026).
 - Ada petunjuk pertama kali yang menjelaskan sakelarnya. Gambar dan waktu munculnya disetujui Ryal.
 
 ## Urutan mengerjakan

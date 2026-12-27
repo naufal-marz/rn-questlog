@@ -236,7 +236,7 @@ class _Section extends ConsumerWidget {
                 key: ValueKey(task.id),
                 info: _info(task, l10n),
                 next: now && task.id == view.next?.id,
-                late: !task.isDone && (task.dueDate?.isBefore(today) ?? false),
+                late: task.isOpen && (task.dueDate?.isBefore(today) ?? false),
               ),
             if (tasks.isEmpty)
               Padding(
@@ -269,6 +269,7 @@ class _Section extends ConsumerWidget {
   }
 
   String? _info(Task task, AppLocalizations l10n) {
+    if (task.isMissed) return l10n.missed;
     if (view.questline.isStaged) {
       return task.isDone ? null : planLabel(task, today, l10n);
     }
@@ -299,14 +300,16 @@ class _TaskCard extends ConsumerWidget {
     return Padding(
       padding: const EdgeInsets.only(top: 7),
       child: Material(
-        color: task.isDone
+        color: !task.isOpen
             ? c.mutedPanel
             : next
             ? Color.lerp(c.panel, c.glow, 0.5)
             : c.panel,
         shape: cutCorners(
           8,
-          color: task.isDone
+          color: task.isMissed
+              ? c.missedLine
+              : task.isDone
               ? c.mutedLine
               : next
               ? c.accent
@@ -322,6 +325,7 @@ class _TaskCard extends ConsumerWidget {
               children: [
                 RelicCheckbox(
                   value: task.isDone,
+                  missed: task.isMissed,
                   label: task.title,
                   dense: true,
                   ring: task.ring(c),
@@ -341,7 +345,7 @@ class _TaskCard extends ConsumerWidget {
                         struckColor: c.textSecondary,
                         maxLines: 3,
                         style: TextStyle(
-                          color: c.text,
+                          color: task.isMissed ? c.textSecondary : c.text,
                           fontSize: 14.5,
                           height: 1.2,
                           fontWeight: FontWeight.w500,
@@ -351,7 +355,9 @@ class _TaskCard extends ConsumerWidget {
                         Text(
                           info,
                           style: TextStyle(
-                            color: late
+                            color: task.isMissed
+                                ? c.missedText
+                                : late
                                 ? c.danger
                                 : next
                                 ? c.accent

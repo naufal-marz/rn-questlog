@@ -1037,5 +1037,15 @@
   "copyAddress": "Copy address",
   "addressCopied": "Address copied.",
   "openFailed": "Could not open a browser. The address is {address}",
-  "@openFailed": {"placeholders": {"address": {"type": "String"}}}
+  "@openFailed": {"placeholders": {"address": {"type": "String"}}},
+  "missed": "Missed",
+  "markMissed": "Mark as missed",
+  "missedQuestion": "Can't hand it in anymore?",
+  "markedMissed": "Marked as missed",
+  "missedSince": "missed, {date}",
+  "@missedSince": {"placeholders": {"date": {"type": "String"}}},
+  "countMissed": "{count} missed",
+  "@countMissed": {"placeholders": {"count": {"type": "int"}}},
+  "missedNote": "Missed: stays on record, won't ask again.",
+  "nothingWaitingTitle": "No tasks left waiting"
 }

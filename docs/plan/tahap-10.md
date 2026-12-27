@@ -62,6 +62,23 @@ Data lama tidak diubah. Bentuk database di aplikasi ikut disesuaikan.
 4. Tandanya di Weekly, Fokus Minggu, questline, dan Cari (termasuk bagian dan filter Terlewat).
 5. Disembunyikan dari Hari Ini dan semua perencanaan. Langkah berikutnya di questline melompatinya.
 
+**Hasil uji (28 Desember 2026): selesai, menunggu Ryal mencoba dan commit.**
+
+- Kelima poin di atas sudah dibuat. Bagian dan filter Terlewat di Cari diputuskan Ryal untuk dibuat.
+- 318 tes aplikasi lulus (20 di antaranya tes baru). Pemeriksaan kode dan format bersih.
+- Di Chrome (Akun B): sakelar di Review Minggu dan Rencanakan Hari Ini, Lewati membatalkan pilihan, Weekly, Fokus Minggu, questline, Cari, Detail Tugas, Buka lagi saat server dimatikan sementara lalu tersinkron, gelap berbahasa Indonesia, dan terang berbahasa Inggris.
+- Di emulator Medium Phone (Akun A): sakelar di Rencanakan Hari Ini saat server dimatikan sementara lalu tersinkron, Hari Ini, Weekly minggu lalu, Cari, Detail Tugas, dan Buka lagi. Data di aplikasi tidak dihapus, dan tugas ujinya sudah dihapus.
+- Belum diuji: Review Minggu, Fokus Minggu, dan questline di emulator, Rencanakan Minggu secara manual (hanya tes otomatis), HP asli, dan staging.
+
+Pilihan yang belum diatur desain:
+
+- Di Rencanakan Hari Ini dan Review Minggu, sakelar baru disimpan saat menekan Lanjut, sama seperti pilihan lain. Lewati membatalkannya.
+- Menghapus tenggat juga membatalkan tanda Terlewat.
+- Rencanakan Minggu tidak mencabut tugas terlewat dari Fokus Minggu, jadi isinya bisa lebih dari 5.
+- Kalau sisa tugas questline hanya yang terlewat, tulisannya "Tidak ada tugas yang menunggu", bukan "Semua tugas selesai".
+- Kartu di Cari menulis "Terlewat, tanggal" tanpa kategori.
+- Tampilan baru Detail Questline (10.3), rekap hari lampau dan Fokus Minggu (10.4), dan petunjuk pertama kali (10.8) belum dikerjakan.
+
 ### 10.3 Questline
 
 1. Pilih ikon saat membuat dan mengubah questline, lalu tampil di kartu tugas.

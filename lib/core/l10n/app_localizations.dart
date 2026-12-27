@@ -2957,7 +2957,7 @@ abstract class AppLocalizations {
   /// No description provided for @markMissed.
   ///
   /// In en, this message translates to:
-  /// **'Missed'**
+  /// **'Mark as missed'**
   String get markMissed;
 
   /// No description provided for @markSlipped.
@@ -3583,6 +3583,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Could not open a browser. The address is {address}'**
   String openFailed(String address);
+
+  /// No description provided for @missed.
+  ///
+  /// In en, this message translates to:
+  /// **'Missed'**
+  String get missed;
+
+  /// No description provided for @missedQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Can\'t hand it in anymore?'**
+  String get missedQuestion;
+
+  /// No description provided for @markedMissed.
+  ///
+  /// In en, this message translates to:
+  /// **'Marked as missed'**
+  String get markedMissed;
+
+  /// No description provided for @missedSince.
+  ///
+  /// In en, this message translates to:
+  /// **'missed, {date}'**
+  String missedSince(String date);
+
+  /// No description provided for @countMissed.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} missed'**
+  String countMissed(int count);
+
+  /// No description provided for @missedNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Missed: stays on record, won\'t ask again.'**
+  String get missedNote;
+
+  /// No description provided for @nothingWaitingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No tasks left waiting'**
+  String get nothingWaitingTitle;
 }
 
 class _AppLocalizationsDelegate

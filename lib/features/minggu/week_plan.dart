@@ -4,13 +4,15 @@ import '../tugas/today_plan.dart';
 
 /// Tugas satu hari di layar Minggu.
 class DayPlan {
-  const DayPlan(this.day, this.open, this.done);
+  const DayPlan(this.day, this.open, this.done, [this.missed = const []]);
 
   final DateTime day;
   final List<Task> open;
   final List<Task> done;
 
-  List<Task> get all => [...open, ...done];
+  final List<Task> missed;
+
+  List<Task> get all => [...open, ...done, ...missed];
 }
 
 /// Isi satu minggu, dari Senin sampai Minggu.
@@ -34,13 +36,15 @@ class WeekPlan {
           day,
           [...all.where((task) => !task.isDone)],
           [...all.where((task) => task.isDone)],
+          [...tasks.where((task) => task.isMissed && task.weekDay == day)],
         );
       }
       final all = tasks.where((task) => task.weekDay == day);
       return DayPlan(
         day,
-        stableSorted(all.where((task) => !task.isDone), _byPriority),
+        stableSorted(all.where((task) => task.isOpen), _byPriority),
         [...all.where((task) => task.isDone)],
+        [...all.where((task) => task.isMissed)],
       );
     }
 
@@ -48,7 +52,7 @@ class WeekPlan {
     // dipilih. Yang tanpa minggu tetap ada di questline, Cari, dan layar
     // perencanaan.
     bool isUnscheduled(Task task) =>
-        !task.isDone && task.plannedDate == null && task.plannedWeek == monday;
+        task.isOpen && task.plannedDate == null && task.plannedWeek == monday;
 
     return WeekPlan._(
       monday: monday,
@@ -77,8 +81,9 @@ int _byPriority(Task a, Task b) =>
 extension WeekTask on Task {
   /// Hari tempat tugas ini tampil di layar Minggu: hari rencananya, atau hari
   /// selesainya kalau tidak pernah direncanakan. Dengan begitu tugas yang
-  /// dicentang tidak berpindah baris.
-  DateTime? get weekDay => plannedDate ?? completedDay;
+  /// dicentang tidak berpindah baris. Yang terlewat tanpa hari rencana tampil
+  /// di hari tenggatnya.
+  DateTime? get weekDay => plannedDate ?? (isMissed ? dueDate : completedDay);
 
   bool isInWeek(DateTime monday) =>
       plannedWeek == monday ||
@@ -91,7 +96,7 @@ extension WeekTask on Task {
 /// Belum selesai, padahal direncanakan sebelum minggu [monday].
 List<Task> leftoversBefore(List<Task> tasks, DateTime monday) => [
   for (final task in tasks)
-    if (!task.isDone &&
+    if (task.isOpen &&
         ((task.plannedDate ?? task.plannedWeek)?.isBefore(monday) ?? false))
       task,
 ];
@@ -119,12 +124,13 @@ List<Task> focusChoices(List<Task> tasks, DateTime monday) {
   return stableSorted(
     tasks.where(
       (task) =>
-          task.focusWeek == monday ||
-          !task.isDone &&
-              (task.isInWeek(monday) ||
-                  task.plannedDate == null &&
-                      task.plannedWeek == null &&
-                      !task.waitsInQuestline),
+          !task.isMissed &&
+          (task.focusWeek == monday ||
+              !task.isDone &&
+                  (task.isInWeek(monday) ||
+                      task.plannedDate == null &&
+                          task.plannedWeek == null &&
+                          !task.waitsInQuestline)),
     ),
     (a, b) {
       final byRank = rank(a).compareTo(rank(b));

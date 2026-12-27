@@ -7,7 +7,7 @@ import '../tugas/task.dart';
 /// dan belum punya hari.
 List<Task> yesterdayLeftovers(List<Task> tasks, DateTime day) => [
   for (final task in tasks)
-    if (!task.isDone &&
+    if (task.isOpen &&
         ((task.plannedDate ?? task.dueDate)?.isBefore(day) ?? false))
       task,
 ];
@@ -42,7 +42,7 @@ class DayChoices {
     final dueSoon = <Task>[];
     final unscheduled = <Task>[];
     for (final task in tasks) {
-      if (task.isDone || late.contains(task.id)) continue;
+      if (!task.isOpen || late.contains(task.id)) continue;
       if (isInWeek(task)) {
         week.add(task);
       } else if (isDueSoon(task)) {

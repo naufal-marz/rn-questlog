@@ -120,7 +120,7 @@ class WeekBoard extends ConsumerWidget {
         ),
         const SizedBox(height: 18),
         TaskDropArea(
-          accepts: (task) => task.plannedDate != null && !task.isDone,
+          accepts: (task) => task.plannedDate != null && task.isOpen,
           onDrop: (task) => move(task, null),
           builder: (context, over) => DecoratedBox(
             decoration: ShapeDecoration(
@@ -190,7 +190,7 @@ class _DayState extends State<_Day> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final c = context.relic;
-    final DayPlan(:day, :open, :done) = widget.plan;
+    final DayPlan(:day, :open, :done, :missed) = widget.plan;
     final now = day == widget.today;
     final past = day.isBefore(widget.today);
     final tasks = widget.plan.all;
@@ -245,6 +245,25 @@ class _DayState extends State<_Day> {
               ),
               const SizedBox(height: 6),
             ],
+            if (missed.isNotEmpty) ...[
+              SizedBox.square(
+                dimension: 28,
+                child: DecoratedBox(
+                  decoration: ShapeDecoration(
+                    color: c.dangerSoft,
+                    shape: cutCorners(8),
+                  ),
+                  child: Icon(Icons.remove, size: 17, color: c.missedText),
+                ),
+              ),
+              const SizedBox(height: 6),
+              Text(
+                l10n.countMissed(missed.length),
+                textAlign: TextAlign.center,
+                style: TextStyle(color: c.textSecondary, fontSize: 13),
+              ),
+              const SizedBox(height: 6),
+            ],
             if (open.isNotEmpty)
               Text(
                 l10n.countOpen(open.length),
@@ -287,7 +306,7 @@ class _DayState extends State<_Day> {
     );
 
     return TaskDropArea(
-      accepts: (task) => !past && !task.isDone && task.plannedDate != day,
+      accepts: (task) => !past && task.isOpen && task.plannedDate != day,
       onDrop: (task) => widget.onMove(task, day),
       builder: (context, over) => ConstrainedBox(
         constraints: const BoxConstraints(minHeight: 400),
@@ -387,6 +406,7 @@ class _TaskLine extends ConsumerWidget {
         children: [
           RelicCheckbox(
             value: task.isDone,
+            missed: task.isMissed,
             label: task.title,
             dense: true,
             ring: task.ring(c),
@@ -409,7 +429,7 @@ class _TaskLine extends ConsumerWidget {
                   struckColor: c.textSecondary,
                   maxLines: 2,
                   style: TextStyle(
-                    color: c.text,
+                    color: task.isMissed ? c.textSecondary : c.text,
                     fontSize: wide ? 15 : 14,
                     height: 1.2,
                     fontWeight: FontWeight.w500,

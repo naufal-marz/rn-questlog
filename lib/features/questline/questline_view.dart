@@ -12,7 +12,9 @@ class SectionView {
   final List<Task> tasks;
 
   int get done => tasks.where((task) => task.isDone).length;
-  bool get isFinished => tasks.isNotEmpty && done == tasks.length;
+
+  /// Tidak ada lagi yang menunggu. Yang terlewat tidak menahan milestone.
+  bool get isFinished => tasks.isNotEmpty && !tasks.any((task) => task.isOpen);
 }
 
 /// Questline beserta tugasnya, dan apa yang perlu dikerjakan berikutnya.
@@ -55,6 +57,9 @@ class QuestlineView {
   Iterable<Task> get tasks => sections.expand((section) => section.tasks);
   int get total => tasks.length;
   int get done => tasks.where((task) => task.isDone).length;
+
+  /// Tetap dihitung belum selesai di persennya.
+  int get missed => tasks.where((task) => task.isMissed).length;
   double get progress => total == 0 ? 0 : done / total;
 
   /// 100 hanya kalau semuanya memang selesai.
@@ -68,14 +73,14 @@ class QuestlineView {
       sections.where((section) => !section.isFinished).firstOrNull;
 
   /// Tugas pertama yang belum selesai di milestone yang sedang berjalan.
-  Task? get next => current?.tasks.where((task) => !task.isDone).firstOrNull;
+  Task? get next => current?.tasks.where((task) => task.isOpen).firstOrNull;
 
   /// Tenggat terdekat dari tugas yang belum selesai.
   Task? get nearestDue {
     Task? nearest;
     for (final task in tasks) {
       final due = task.dueDate;
-      if (task.isDone || due == null) continue;
+      if (!task.isOpen || due == null) continue;
       if (nearest == null || due.isBefore(nearest.dueDate!)) nearest = task;
     }
     return nearest;
@@ -85,9 +90,7 @@ class QuestlineView {
   /// sedang berjalan.
   List<Task> toSend(DateTime monday) => [
     for (final task in current?.tasks ?? const <Task>[])
-      if (!task.isDone &&
-          task.plannedDate == null &&
-          task.plannedWeek != monday)
+      if (task.isOpen && task.plannedDate == null && task.plannedWeek != monday)
         task,
   ];
 

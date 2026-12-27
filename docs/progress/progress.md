@@ -148,3 +148,4 @@
 - 28 Desember 2026: rencana tahap 10 ditulis di ../plan/tahap-10.md (9 langkah, 10.1 sampai 10.9), menunggu persetujuan Ryal. Belum ada kode.
 - 28 Desember 2026: Ryal menyetujui rencana tahap 10 dengan urutan baru (10 langkah: home web di 10.5, rilis staging di 10.6, easter egg di 10.9) serta dua petunjuk baru. Belum ada kode.
 - 28 Desember 2026: langkah 10.1 (perubahan database) selesai dan sudah diuji di server lokal dan Chrome: migration jalan, 25 tes database dan 298 tes aplikasi lulus, dan nilai `missed_at` sampai ke database lokal di browser. Emulator Android dan staging belum diuji. Menunggu Ryal commit.
+- 28 Desember 2026: langkah 10.2 (tugas Terlewat) selesai dibuat dan diuji: 318 tes lulus, dicoba di Chrome dan emulator, termasuk saat offline. Cari juga mendapat bagian dan filter Terlewat (diputuskan Ryal). Lihat ../plan/tahap-10.md. Menunggu Ryal mencoba dan commit.

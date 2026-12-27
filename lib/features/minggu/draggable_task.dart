@@ -15,12 +15,12 @@ class DraggableTask extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Draggable<Task>(
     data: task,
-    maxSimultaneousDrags: task.isDone ? 0 : 1,
+    maxSimultaneousDrags: task.isOpen ? 1 : 0,
     dragAnchorStrategy: pointerDragAnchorStrategy,
     feedback: DraggedTask(task.title, colors: context.relic),
     childWhenDragging: Opacity(opacity: 0.35, child: child),
     child: MouseRegion(
-      cursor: task.isDone ? MouseCursor.defer : SystemMouseCursors.grab,
+      cursor: task.isOpen ? SystemMouseCursors.grab : MouseCursor.defer,
       child: child,
     ),
   );

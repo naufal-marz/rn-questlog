@@ -1612,7 +1612,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get markClean => 'Bersih';
 
   @override
-  String get markMissed => 'Terlewat';
+  String get markMissed => 'Biarkan terlewat';
 
   @override
   String get markSlipped => 'Terlanjur';
@@ -1992,4 +1992,29 @@ class AppLocalizationsId extends AppLocalizations {
   String openFailed(String address) {
     return 'Browser tidak bisa dibuka. Alamatnya: $address';
   }
+
+  @override
+  String get missed => 'Terlewat';
+
+  @override
+  String get missedQuestion => 'Sudah tidak bisa dikumpulkan?';
+
+  @override
+  String get markedMissed => 'Dibiarkan terlewat';
+
+  @override
+  String missedSince(String date) {
+    return 'terlewat, $date';
+  }
+
+  @override
+  String countMissed(int count) {
+    return '$count terlewat';
+  }
+
+  @override
+  String get missedNote => 'Terlewat: tetap tercatat, tidak ditanyakan lagi.';
+
+  @override
+  String get nothingWaitingTitle => 'Tidak ada tugas yang menunggu';
 }

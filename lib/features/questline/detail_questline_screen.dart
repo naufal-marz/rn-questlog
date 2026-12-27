@@ -222,8 +222,17 @@ class _ProgressPanel extends StatelessWidget {
           Row(
             children: [
               Expanded(
-                child: Text(
-                  l10n.questTasksDone(view.done, view.total),
+                child: Text.rich(
+                  TextSpan(
+                    text: l10n.questTasksDone(view.done, view.total),
+                    children: [
+                      if (view.missed > 0)
+                        TextSpan(
+                          text: ', ${l10n.countMissed(view.missed)}',
+                          style: TextStyle(color: c.missedText),
+                        ),
+                    ],
+                  ),
                   style: TextStyle(
                     color: c.text,
                     fontSize: 16,
@@ -433,7 +442,9 @@ class _ReadyToClose extends ConsumerWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Text(
-              l10n.allTasksDoneTitle,
+              view.missed > 0
+                  ? l10n.nothingWaitingTitle
+                  : l10n.allTasksDoneTitle,
               textAlign: TextAlign.center,
               style: TextStyle(
                 color: c.text,
@@ -481,6 +492,7 @@ class _TaskLine extends ConsumerWidget {
       children: [
         RelicCheckbox(
           value: task.isDone,
+          missed: task.isMissed,
           label: task.title,
           dense: true,
           ring: task.ring(c),
@@ -500,7 +512,7 @@ class _TaskLine extends ConsumerWidget {
                       struckColor: c.textSecondary,
                       maxLines: 3,
                       style: TextStyle(
-                        color: c.text,
+                        color: task.isMissed ? c.textSecondary : c.text,
                         fontSize: 15.5,
                         height: 1.2,
                         fontWeight: FontWeight.w500,
@@ -511,10 +523,16 @@ class _TaskLine extends ConsumerWidget {
                   ConstrainedBox(
                     constraints: const BoxConstraints(maxWidth: 124),
                     child: Text(
-                      info,
+                      task.isMissed
+                          ? AppLocalizations.of(context).missed
+                          : info,
                       textAlign: TextAlign.end,
                       style: TextStyle(
-                        color: task.isDone ? c.textSecondary : infoColor,
+                        color: task.isMissed
+                            ? c.missedText
+                            : task.isDone
+                            ? c.textSecondary
+                            : infoColor,
                         fontSize: 13,
                         fontWeight: infoColor == c.textSecondary || task.isDone
                             ? FontWeight.w400

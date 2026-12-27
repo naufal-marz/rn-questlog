@@ -19,6 +19,9 @@ class DeletedTask {
 /// Paling banyak tugas yang bisa menjadi fokus dalam satu hari.
 const maxFocus = 3;
 
+/// Fokus minggu, gabungan tugas dan questline. Boleh kosong.
+const maxWeekFocus = 5;
+
 /// Tugas baru yang ditambahkan sekaligus, misalnya dari Papan Quest.
 typedef NewTask = ({
   String title,
@@ -248,8 +251,8 @@ class TaskRepository {
     List<String> ids, {
     List<String> questlines = const [],
   }) {
-    if (ids.length + questlines.length > maxFocus) {
-      throw ArgumentError.value(ids, 'ids', 'paling banyak $maxFocus');
+    if (ids.length + questlines.length > maxWeekFocus) {
+      throw ArgumentError.value(ids, 'ids', 'paling banyak $maxWeekFocus');
     }
     final date = _date(week);
     return _db.writeTransaction((tx) async {

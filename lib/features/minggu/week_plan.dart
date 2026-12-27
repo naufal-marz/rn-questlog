@@ -60,7 +60,7 @@ class WeekPlan {
 
   final DateTime monday;
 
-  /// Paling banyak tiga, tetapi bisa lebih kalau dua perangkat memilih saat
+  /// Paling banyak lima, tetapi bisa lebih kalau dua perangkat memilih saat
   /// sama-sama offline. Yang sudah selesai tetap di sini.
   final List<Task> focus;
   final List<DayPlan> days;

@@ -218,7 +218,8 @@ void main() {
     tester,
   ) async {
     auth.signedUpAt = addDays(DateTime.now(), -3);
-    await open(tester);
+    // Bukan hari Senin, karena hari itu dimulai dengan halaman pembuka.
+    await open(tester, day: addDays(monday, 2));
     expect(question, findsOneWidget);
     await tap(tester, find.text('Lewati'));
     expect(question, findsNothing);
@@ -288,10 +289,11 @@ void main() {
   });
 
   testWidgets('yang tenggatnya hari ini tidak bisa dilepas', (tester) async {
+    final day = addDays(monday, 2);
     final id = tasks.seed('Kumpul');
     tasks.tasks[id]!['planned_date'] = null;
-    await tasks.setDueDate(id, today());
-    await open(tester);
+    await tasks.setDueDate(id, day);
+    await open(tester, day: day);
     await tap(tester, openPlan);
     final box = tester.widget<RelicCheckbox>(find.byType(RelicCheckbox).first);
     expect((box.value, box.onChanged), (true, null));
@@ -384,6 +386,15 @@ void main() {
       await tap(tester, openPlan);
       expect(info, findsNothing);
       expect(find.text('Rencanakan minggu dulu'), findsOneWidget);
+    });
+
+    testWidgets('minggu yang sudah berisi tugas tidak diajak lagi', (
+      tester,
+    ) async {
+      tasks.seed('Rapat', day: addDays(monday, 6));
+      await open(tester, day: addDays(monday, 5));
+      await tap(tester, openPlan);
+      expect(find.text('Rencanakan minggu dulu'), findsNothing);
     });
 
     testWidgets('daftar hari Minggu: belum diajak review', (tester) async {

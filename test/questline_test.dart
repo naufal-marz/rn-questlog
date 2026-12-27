@@ -185,7 +185,7 @@ void main() {
     expect((task.title, task.sectionId), ('Judul', null));
   });
 
-  test('questline dan tugas berbagi batas tiga fokus minggu', () async {
+  test('questline dan tugas berbagi batas lima fokus minggu', () async {
     final monday = mondayOf(today());
     final id = await questlines.create(draft());
     await tasks.add('Belanja');
@@ -195,7 +195,11 @@ void main() {
     await tasks.setWeekFocus(monday, [task.id], questlines: [id]);
     expect(focusQuests(await read(), monday).single.questline.id, id);
     expect(
-      () => tasks.setWeekFocus(monday, ['a', 'b'], questlines: ['c', 'd']),
+      () => tasks.setWeekFocus(
+        monday,
+        ['a', 'b', 'c'],
+        questlines: ['d', 'e', 'f'],
+      ),
       throwsArgumentError,
     );
     await tasks.setWeekFocus(monday, []);

@@ -44,6 +44,8 @@
   "syncing": "Menyinkronkan...",
   "offline": "Offline",
   "refreshOffline": "Server tidak terjangkau. Datamu tetap tersimpan di perangkat ini.",
+  "signOutTitle": "Keluar dari akun?",
+  "signOutBody": "Untuk masuk lagi, kamu butuh internet.",
   "signOutDiscard": "Tetap keluar dan buang perubahan",
   "offlinePending": "Offline, {count} perubahan menunggu",
   "@offlinePending": {
@@ -213,8 +215,8 @@
       }
     }
   },
-  "notPlannedTitle": "Belum direncanakan",
-  "notPlannedBody": "Pilih 1 sampai 3 fokus dulu.",
+  "noWeekFocusTitle": "Belum ada fokus",
+  "noWeekFocusBody": "Boleh pilih sampai 5.",
   "planWeek": "Rencanakan Minggu",
   "planThisWeek": "Rencanakan minggu ini",
   "planNextWeek": "Rencanakan minggu depan",
@@ -287,7 +289,7 @@
     }
   },
   "weekFocusQuestion": "Apa yang harus beres?",
-  "weekFocusSubtitle": "Pilih 1 sampai 3 tugas yang paling penting.",
+  "weekFocusSubtitle": "Pilih sampai 5 tugas yang paling penting. Boleh kosong.",
   "tasksTitle": "Tugas",
   "writeNewTask": "Tulis tugas baru",
   "noTasksToPick": "Belum ada tugas yang bisa dipilih. Tulis satu dulu.",
@@ -581,7 +583,7 @@
   "withoutSection": "Tugas lain",
   "openQuestline": "Buka questline",
   "noQuestline": "Tanpa questline",
-  "weekFocusSubtitleQuest": "Pilih 1 sampai 3 fokus. Boleh tugas, boleh questline.",
+  "weekFocusSubtitleQuest": "Pilih sampai 5 tugas atau questline. Boleh kosong.",
   "questlineChoose": "Pilih",
   "sectionPick": "Masuk ke bagian mana?",
   "deleteQuestlineOnly": "Hapus questline",

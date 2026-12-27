@@ -20,6 +20,7 @@ import '../kategori/category.dart';
 import '../kategori/class_badge.dart';
 import 'class_picker.dart';
 import 'level_emblem.dart';
+import 'xp_motion.dart';
 import 'xp_repository.dart';
 
 /// Menampilkan popup Naik Level di layar mana pun, sekali untuk tiap level di
@@ -47,6 +48,8 @@ class _LevelUpWatcherState extends ConsumerState<LevelUpWatcher> {
     super.initState();
     ref
       ..listenManual(gameStateProvider, (_, _) => _schedule())
+      // Mencatat posisi garis XP sejak aplikasinya dibuka.
+      ..listenManual(shownXpProvider, (_, _) {})
       ..listenManual(syncStateProvider, (old, next) {
         final loaded = next.value?.loaded ?? false;
         if (loaded && !(old?.value?.loaded ?? false)) _schedule();

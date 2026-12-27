@@ -72,6 +72,8 @@ void main() {
     expect(find.text('tes@contoh.test'), findsOneWidget);
     await tester.tap(find.text('Keluar'));
     await tester.pumpAndSettle();
+    await tester.tap(find.text('Keluar').last);
+    await tester.pumpAndSettle();
     expect(find.text('Selamat datang kembali'), findsOneWidget);
   });
 

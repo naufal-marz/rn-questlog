@@ -210,10 +210,7 @@ class _RencanaMingguScreenState extends ConsumerState<RencanaMingguScreen> {
         wideLayout(context) ? l10n.spreadSubtitleWide : l10n.spreadSubtitle,
       ),
     };
-    final ready =
-        tasks != null &&
-        !_saving &&
-        (step != 2 || _pickedIn(focusChoices(tasks, _monday)).isNotEmpty);
+    final ready = tasks != null && !_saving;
 
     return PopScope(
       canPop: false,
@@ -318,14 +315,14 @@ class _FocusStep extends ConsumerWidget {
     final l10n = AppLocalizations.of(context);
     final c = context.relic;
     final picked = pickedIn(choices);
-    final count = l10n.focusPicked(picked.length, maxFocus);
+    final count = l10n.focusPicked(picked.length, maxWeekFocus);
 
     VoidCallback? toggle(String id) => picked.contains(id)
         ? () => onPicked([
             for (final other in picked)
               if (other != id) other,
           ])
-        : picked.length < maxFocus
+        : picked.length < maxWeekFocus
         ? () => onPicked([...picked, id])
         : null;
 

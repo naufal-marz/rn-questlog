@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -22,6 +23,7 @@ import 'package:rn_questlog/core/widgets/relic_button.dart';
 import 'package:rn_questlog/features/akun/auth_repository.dart';
 import 'package:rn_questlog/features/karakter/character_stats.dart';
 import 'package:rn_questlog/features/karakter/karakter_screen.dart';
+import 'package:rn_questlog/features/karakter/level_emblem.dart';
 import 'package:rn_questlog/features/karakter/web_address.dart';
 import 'package:rn_questlog/features/karakter/xp_repository.dart';
 import 'package:rn_questlog/features/kategori/category.dart';
@@ -178,6 +180,108 @@ void main() {
     });
   });
 
+  testWidgets('tombol Keluar di halaman Karakter', (tester) async {
+    for (final size in [_phone, const Size(500, 900), _web]) {
+      sync = FakeSync();
+      await open(tester, size: size);
+      await tap(tester, find.text('Keluar'));
+      expect(find.text('Keluar dari akun?'), findsOneWidget);
+      await tester.tap(find.text('Batal'));
+      await tester.pumpAndSettle();
+      expect(sync.cleared, isFalse, reason: '$size');
+
+      await tap(tester, find.text('Keluar'));
+      await tester.tap(find.text('Keluar').last);
+      await tester.pumpAndSettle();
+      expect(sync.cleared, isTrue, reason: '$size');
+      expect(find.text('Selamat datang kembali'), findsOneWidget);
+    }
+  });
+
+  group('garis XP', () {
+    LevelEmblem emblem(WidgetTester tester) =>
+        tester.widget(find.byType(LevelEmblem).first);
+
+    /// Posisi garisnya di tiap 50 milidetik.
+    Future<List<double>> frames(WidgetTester tester) async {
+      final all = <double>[];
+      for (var i = 0; i < 20; i++) {
+        await tester.pump(const Duration(milliseconds: 50));
+        all.add(emblem(tester).level + emblem(tester).fraction);
+      }
+      return all;
+    }
+
+    void expectSmooth(
+      List<double> all, {
+      required double from,
+      required double to,
+    }) {
+      expect(all.first, closeTo(from, 0.02));
+      expect(all.last, closeTo(to, 0.001));
+      final between = all.where(
+        (at) => (at - from).abs() > 0.01 && (at - to).abs() > 0.01,
+      );
+      expect(between.length, greaterThan(5));
+    }
+
+    testWidgets('bergerak saat naik, naik level, dan mundur', (tester) async {
+      xp.add(60, day: addDays(day, -1)); // Level 2, 10 dari 200.
+      await open(tester, size: _web);
+      expect(emblem(tester).fraction, closeTo(0.05, 0.001));
+
+      xp.add(100, day: day);
+      expectSmooth(await frames(tester), from: 2.05, to: 2.55);
+
+      // Penuh dulu, lalu mulai dari nol di level 3.
+      xp.add(105, day: day);
+      final up = await frames(tester);
+      expectSmooth(up, from: 2.55, to: 3.05);
+      expect(up.any((at) => at > 2.8 && at < 3), isTrue);
+      await wait(tester);
+      await tester.tap(find.widgetWithText(RelicButton, 'Lanjut'));
+      await tester.pumpAndSettle();
+
+      xp.events.removeLast();
+      await xp.addQuests([]);
+      expectSmooth(await frames(tester), from: 3.05, to: 2.55);
+    });
+
+    testWidgets('di HP diputar saat Karakter dibuka, satu kali', (
+      tester,
+    ) async {
+      xp.add(60, day: addDays(day, -1));
+      await open(tester, path: '/hari-ini');
+      expect(find.byType(LevelEmblem), findsNothing);
+      for (final (from, to) in [(2.05, 2.3), (2.3, 2.55)]) {
+        xp.add(50, day: day);
+        await wait(tester);
+        await tester.tap(find.text('Karakter'));
+        await tester.pump();
+        expectSmooth(await frames(tester), from: from, to: to);
+        router.go('/hari-ini');
+        await tester.pumpAndSettle();
+      }
+      await tester.tap(find.text('Karakter'));
+      await tester.pump();
+      expect((await frames(tester)).toSet(), hasLength(1));
+    });
+
+    testWidgets('langsung pindah kalau animasi dimatikan', (tester) async {
+      tester.platformDispatcher.accessibilityFeaturesTestValue =
+          const FakeAccessibilityFeatures(disableAnimations: true);
+      addTearDown(
+        tester.platformDispatcher.clearAccessibilityFeaturesTestValue,
+      );
+      xp.add(60, day: addDays(day, -1));
+      await open(tester, size: _web);
+      xp.add(100, day: day);
+      await tester.pump();
+      await tester.pump();
+      expect(emblem(tester).fraction, closeTo(0.55, 0.001));
+    });
+  });
+
   group('Pilih Class', () {
     testWidgets('sebelum level 5 hanya bisa dilihat', (tester) async {
       xp.add(100, day: day);
@@ -306,39 +410,66 @@ void main() {
     expect(find.text('Menunggu dikirim'), findsNothing);
   });
 
-  testWidgets('Lanjutkan di web: alamatnya disalin', (tester) async {
+  testWidgets('Lanjutkan di web: tekan alamatnya untuk menyalin', (
+    tester,
+  ) async {
+    const device = MethodChannel('rn_questlog/device');
+    const address = 'rn-questlog-staging.web.app';
+    final messenger = tester.binding.defaultBinaryMessenger;
     String? copied;
-    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
-      SystemChannels.platform,
-      (call) async {
+    final notices = <Object?>[];
+    messenger
+      ..setMockMethodCallHandler(SystemChannels.platform, (call) async {
         if (call.method == 'Clipboard.setData') {
           copied = (call.arguments as Map)['text'] as String;
         }
         return null;
-      },
-    );
+      })
+      ..setMockMethodCallHandler(device, (call) async {
+        notices.add((call.method, call.arguments));
+        return null;
+      });
     addTearDown(
-      () => tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
-        SystemChannels.platform,
-        null,
-      ),
+      () => messenger
+        ..setMockMethodCallHandler(SystemChannels.platform, null)
+        ..setMockMethodCallHandler(device, null),
     );
-    await tester.pumpWidget(
-      MaterialApp(
-        locale: const Locale('id'),
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
-        supportedLocales: AppLocalizations.supportedLocales,
-        theme: buildAppTheme(Brightness.light),
-        home: const Scaffold(
-          body: ContinueOnWeb(url: 'https://contoh.web.app'),
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    for (final (width, text) in [(393.0, 1.0), (320.0, 1.0), (320.0, 2.0)]) {
+      copied = null;
+      notices.clear();
+      tester.view.physicalSize = Size(width, 700);
+      await tester.pumpWidget(
+        MaterialApp(
+          locale: const Locale('id'),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          theme: buildAppTheme(Brightness.light),
+          builder: (context, child) => MediaQuery.withClampedTextScaling(
+            minScaleFactor: text,
+            maxScaleFactor: text,
+            child: child!,
+          ),
+          home: const Scaffold(
+            body: Padding(
+              padding: EdgeInsets.symmetric(horizontal: 16),
+              child: ContinueOnWeb(url: 'https://$address'),
+            ),
+          ),
         ),
-      ),
-    );
-    expect(find.text('contoh.web.app'), findsOneWidget);
-    await tester.tap(find.byTooltip('Salin alamat'));
-    await tester.pumpAndSettle();
-    expect(copied, 'https://contoh.web.app');
-    expect(find.text('Alamatnya sudah disalin.'), findsOneWidget);
+      );
+      final line = tester.renderObject<RenderParagraph>(find.text(address));
+      expect(line.size.height, lessThan(14.5 * text * 1.25 * 1.5));
+      expect(line.didExceedMaxLines, isFalse);
+      expect(find.byIcon(Icons.copy_outlined), findsNothing);
+      await tester.tap(find.text(address));
+      await tester.pumpAndSettle();
+      expect(copied, 'https://$address');
+      expect(notices, [('copied', 'Alamatnya sudah disalin.')]);
+      expect(find.byType(SnackBar), findsNothing);
+      expect(tester.takeException(), isNull);
+    }
   });
 
   test('nomor versi sama dengan pubspec.yaml', () {

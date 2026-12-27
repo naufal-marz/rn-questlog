@@ -30,6 +30,9 @@ class WeekFocusPanel extends ConsumerWidget {
     required this.today,
   });
 
+  /// Di komputer, supaya judulnya tetap terbaca.
+  static const _perRow = 3;
+
   final WeekPlan plan;
 
   /// Questline yang menjadi fokus minggu itu.
@@ -51,6 +54,10 @@ class WeekFocusPanel extends ConsumerWidget {
     final total = plan.focus.length + quests.length;
     final done =
         plan.focusDone + quests.where((view) => view.isFinished).length;
+    final rows = [
+      for (final view in quests) _QuestRow(view),
+      for (final task in plan.focus) _FocusRow(task, today: today),
+    ];
 
     return RelicPanel(
       padding: const EdgeInsets.fromLTRB(6, 4, 14, 10),
@@ -104,7 +111,7 @@ class WeekFocusPanel extends ConsumerWidget {
                   child: Column(
                     children: [
                       Text(
-                        l10n.notPlannedTitle,
+                        l10n.noWeekFocusTitle,
                         textAlign: TextAlign.center,
                         style: TextStyle(
                           color: c.text,
@@ -113,7 +120,7 @@ class WeekFocusPanel extends ConsumerWidget {
                         ),
                       ),
                       Text(
-                        l10n.notPlannedBody,
+                        l10n.noWeekFocusBody,
                         textAlign: TextAlign.center,
                         style: TextStyle(color: c.textSecondary, fontSize: 14),
                       ),
@@ -123,25 +130,25 @@ class WeekFocusPanel extends ConsumerWidget {
               ),
             )
           else if (wideLayout(context))
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                for (final row in [
-                  for (final view in quests) _QuestRow(view),
-                  for (final task in plan.focus) _FocusRow(task, today: today),
-                ])
-                  Expanded(
-                    child: Padding(
-                      padding: const EdgeInsets.only(right: 10),
-                      child: row,
-                    ),
-                  ),
-              ],
-            )
-          else ...[
-            for (final view in quests) _QuestRow(view),
-            for (final task in plan.focus) _FocusRow(task, today: today),
-          ],
+            for (var at = 0; at < rows.length; at += _perRow)
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  for (var i = at; i < at + _perRow; i++)
+                    if (i < rows.length)
+                      Expanded(
+                        child: Padding(
+                          padding: const EdgeInsets.only(right: 10),
+                          child: rows[i],
+                        ),
+                      )
+                    else if (at > 0)
+                      // Lebar kolomnya sama dengan baris di atasnya.
+                      const Spacer(),
+                ],
+              )
+          else
+            ...rows,
         ],
       ),
     );

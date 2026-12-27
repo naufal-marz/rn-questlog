@@ -10,7 +10,7 @@ import '../../core/widgets/relic_shapes.dart';
 import '../../game/daily_quest.dart';
 import '../kategori/category.dart';
 import '../kategori/class_badge.dart';
-import 'level_emblem.dart';
+import 'xp_motion.dart';
 import 'xp_repository.dart';
 
 /// Karakter besar: nama, class, bingkai level, Api semangat, Daily Quest, dan
@@ -55,12 +55,7 @@ class CharacterView extends ConsumerWidget {
                     lineOnRight: true,
                   ),
                 ),
-                LevelEmblem(
-                  level: level.level,
-                  fraction: level.fraction,
-                  questClass: profile.questClass,
-                  size: 146,
-                ),
+                LiveLevelEmblem(game, size: 146),
                 Expanded(
                   child: _Fact(
                     icon: ClassSymbol(

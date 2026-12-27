@@ -1,4 +1,5 @@
 import '../../core/time/dates.dart';
+import '../minggu/week_plan.dart';
 import '../questline/questline_view.dart';
 import '../tugas/task.dart';
 
@@ -82,11 +83,12 @@ class DayChoices {
   Iterable<Task> get all => [...week, ...dueSoon, ...unscheduled];
 }
 
-/// Minggu [monday] sudah punya fokus, berupa tugas atau questline.
-bool hasWeekFocus(
+/// Minggu [monday] sudah punya fokus atau tugas. Fokusnya boleh kosong, jadi
+/// minggu yang sudah berisi tugas dianggap sudah direncanakan.
+bool isWeekPlanned(
   List<Task> tasks,
   List<QuestlineView>? quests,
   DateTime monday,
 ) =>
-    tasks.any((task) => task.focusWeek == monday) ||
+    tasks.any((task) => task.focusWeek == monday || task.isInWeek(monday)) ||
     focusQuests(quests, monday).isNotEmpty;

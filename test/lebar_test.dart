@@ -77,7 +77,10 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
-          authRepositoryProvider.overrideWithValue(FakeAuth(isSignedIn: true)),
+          authRepositoryProvider.overrideWithValue(
+            // Sudah lama daftar, supaya hasilnya sama di hari apa pun.
+            FakeAuth(isSignedIn: true)..signedUpAt = DateTime(2020),
+          ),
           syncServiceProvider.overrideWith((ref) => FakeSync()),
           taskRepositoryProvider.overrideWith((ref) => tasks),
           reviewRepositoryProvider.overrideWith((ref) => reviews),
@@ -275,7 +278,6 @@ void main() {
     final report = tasks.seed('Laporan', day: wednesday);
     await open(tester);
     await show(tester, '/rencana-minggu/${toIsoDate(monday)}');
-    await tap(tester, find.text('Lanjut'));
     await tap(tester, find.text('Laporan'));
     await tap(tester, find.text('Lanjut'));
     await drag(tester, 'Laporan', find.text('${addDays(monday, 4).day}'));

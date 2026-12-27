@@ -147,6 +147,12 @@ class AppLocalizationsId extends AppLocalizations {
       'Server tidak terjangkau. Datamu tetap tersimpan di perangkat ini.';
 
   @override
+  String get signOutTitle => 'Keluar dari akun?';
+
+  @override
+  String get signOutBody => 'Untuk masuk lagi, kamu butuh internet.';
+
+  @override
   String get signOutDiscard => 'Tetap keluar dan buang perubahan';
 
   @override
@@ -430,10 +436,10 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String get notPlannedTitle => 'Belum direncanakan';
+  String get noWeekFocusTitle => 'Belum ada fokus';
 
   @override
-  String get notPlannedBody => 'Pilih 1 sampai 3 fokus dulu.';
+  String get noWeekFocusBody => 'Boleh pilih sampai 5.';
 
   @override
   String get planWeek => 'Rencanakan Minggu';
@@ -530,7 +536,8 @@ class AppLocalizationsId extends AppLocalizations {
   String get weekFocusQuestion => 'Apa yang harus beres?';
 
   @override
-  String get weekFocusSubtitle => 'Pilih 1 sampai 3 tugas yang paling penting.';
+  String get weekFocusSubtitle =>
+      'Pilih sampai 5 tugas yang paling penting. Boleh kosong.';
 
   @override
   String get tasksTitle => 'Tugas';
@@ -925,7 +932,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get weekFocusSubtitleQuest =>
-      'Pilih 1 sampai 3 fokus. Boleh tugas, boleh questline.';
+      'Pilih sampai 5 tugas atau questline. Boleh kosong.';
 
   @override
   String get questlineChoose => 'Pilih';

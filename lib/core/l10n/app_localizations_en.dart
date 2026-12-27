@@ -148,6 +148,12 @@ class AppLocalizationsEn extends AppLocalizations {
       'Can\'t reach the server. Your data is still saved on this device.';
 
   @override
+  String get signOutTitle => 'Sign out of your account?';
+
+  @override
+  String get signOutBody => 'You need the internet to sign in again.';
+
+  @override
   String get signOutDiscard => 'Sign out anyway and discard';
 
   @override
@@ -437,10 +443,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get notPlannedTitle => 'Not planned yet';
+  String get noWeekFocusTitle => 'No focus yet';
 
   @override
-  String get notPlannedBody => 'Pick 1 to 3 focus tasks first.';
+  String get noWeekFocusBody => 'You can pick up to 5.';
 
   @override
   String get planWeek => 'Plan the Week';
@@ -549,7 +555,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get weekFocusQuestion => 'What must get done?';
 
   @override
-  String get weekFocusSubtitle => 'Pick the 1 to 3 tasks that matter most.';
+  String get weekFocusSubtitle =>
+      'Pick up to 5 tasks that matter most. None is fine too.';
 
   @override
   String get tasksTitle => 'Tasks';
@@ -988,7 +995,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get weekFocusSubtitleQuest =>
-      'Pick 1 to 3. Tasks and questlines both work.';
+      'Pick up to 5 tasks or questlines. None is fine too.';
 
   @override
   String get questlineChoose => 'Choose';

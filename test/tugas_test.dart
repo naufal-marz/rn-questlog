@@ -323,7 +323,7 @@ void main() {
     final changed = {for (final e in (await db.getCrudBatch())!.crud) e.id};
     expect(changed, {a, c});
     expect(
-      () => tasks.setWeekFocus(monday, [a, b, c, 'd']),
+      () => tasks.setWeekFocus(monday, [a, b, c, 'd', 'e', 'f']),
       throwsArgumentError,
     );
   });

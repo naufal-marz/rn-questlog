@@ -362,6 +362,18 @@ abstract class AppLocalizations {
   /// **'Can\'t reach the server. Your data is still saved on this device.'**
   String get refreshOffline;
 
+  /// No description provided for @signOutTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out of your account?'**
+  String get signOutTitle;
+
+  /// No description provided for @signOutBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You need the internet to sign in again.'**
+  String get signOutBody;
+
   /// No description provided for @signOutDiscard.
   ///
   /// In en, this message translates to:
@@ -884,17 +896,17 @@ abstract class AppLocalizations {
   /// **'{done} of {total} done'**
   String focusDone(int done, int total);
 
-  /// No description provided for @notPlannedTitle.
+  /// No description provided for @noWeekFocusTitle.
   ///
   /// In en, this message translates to:
-  /// **'Not planned yet'**
-  String get notPlannedTitle;
+  /// **'No focus yet'**
+  String get noWeekFocusTitle;
 
-  /// No description provided for @notPlannedBody.
+  /// No description provided for @noWeekFocusBody.
   ///
   /// In en, this message translates to:
-  /// **'Pick 1 to 3 focus tasks first.'**
-  String get notPlannedBody;
+  /// **'You can pick up to 5.'**
+  String get noWeekFocusBody;
 
   /// No description provided for @planWeek.
   ///
@@ -1061,7 +1073,7 @@ abstract class AppLocalizations {
   /// No description provided for @weekFocusSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Pick the 1 to 3 tasks that matter most.'**
+  /// **'Pick up to 5 tasks that matter most. None is fine too.'**
   String get weekFocusSubtitle;
 
   /// No description provided for @tasksTitle.
@@ -1727,7 +1739,7 @@ abstract class AppLocalizations {
   /// No description provided for @weekFocusSubtitleQuest.
   ///
   /// In en, this message translates to:
-  /// **'Pick 1 to 3. Tasks and questlines both work.'**
+  /// **'Pick up to 5 tasks or questlines. None is fine too.'**
   String get weekFocusSubtitleQuest;
 
   /// No description provided for @questlineChoose.

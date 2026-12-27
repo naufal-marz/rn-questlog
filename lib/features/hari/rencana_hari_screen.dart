@@ -107,14 +107,14 @@ class _RencanaHariScreenState extends ConsumerState<RencanaHariScreen> {
   }
 
   /// Halaman pembuka hari Senin, selama minggu lalu belum direview atau minggu
-  /// ini belum punya fokus. Kosong kalau tidak diperlukan.
+  /// ini belum direncanakan. Kosong kalau tidak diperlukan.
   Widget? _opening(List<Task>? tasks, List<QuestlineView>? quests) {
     if (_started || _today.weekday != DateTime.monday) return null;
     final review = ref.watch(reviewStateProvider);
     if (tasks == null || quests == null || review.loading) {
       return const Scaffold(body: RelicBackground());
     }
-    final planned = hasWeekFocus(tasks, quests, _today);
+    final planned = isWeekPlanned(tasks, quests, _today);
     if (!review.due && planned) {
       _started = true;
       return null;

@@ -18,7 +18,7 @@ import 'review_notice.dart';
 /// - hari Senin, di langkah yang pertama terbuka: hasil akhir minggu lalu,
 ///   kalau ada tugas yang selesai setelah direview;
 /// - selain hari Senin, di langkah kedua: tautan untuk merencanakan minggu ini
-///   selama belum punya fokus. Hari Senin ajakannya ada di halaman pembuka.
+///   selama belum direncanakan. Hari Senin ajakannya ada di halaman pembuka.
 class WeekInfo extends ConsumerWidget {
   const WeekInfo({
     super.key,
@@ -77,7 +77,7 @@ class WeekInfo extends ConsumerWidget {
         if (step == 2 &&
             !isMonday &&
             tasks != null &&
-            !hasWeekFocus(tasks, quests, monday))
+            !isWeekPlanned(tasks, quests, monday))
           link(
             l10n.planWeekFirst,
             Icons.calendar_today_outlined,

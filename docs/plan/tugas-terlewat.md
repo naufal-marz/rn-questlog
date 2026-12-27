@@ -1,6 +1,6 @@
 # Rancangan tugas "Terlewat"
 
-Status: aturan dan alurnya **disetujui Ryal, 28 Desember 2026**. Tampilan tandanya belum diputuskan. Belum ada kode yang dibuat; dikerjakan di tahap 10 setelah rencana tahap 10 disetujui.
+Status: aturan dan alurnya **disetujui Ryal, 28 Desember 2026**. Tampilannya ditetapkan di hari yang sama. Belum ada kode yang dibuat; dikerjakan di tahap 10 setelah rencana tahap 10 disetujui.
 
 ## Masalahnya
 
@@ -29,15 +29,17 @@ Tugas kuliah yang tenggatnya lewat dan tidak bisa dikumpulkan lagi terus tampil 
 ## Alur pengguna
 
 1. Tenggat tugas lewat. Besoknya tugas itu tampil di Terlambat, sama seperti sekarang.
-2. Pengguna menekan **Biarkan terlewat** di **Detail Tugas** atau di **Review Minggu**.
+2. Pengguna menandainya terlewat di salah satu dari tiga tempat: **Detail Tugas**, **Review Minggu**, atau **Rencanakan Hari Ini** langkah 1 (Bereskan sisa kemarin).
 3. Tugasnya hilang dari Hari Ini dan semua layar perencanaan.
 4. Tugasnya tetap terlihat di Weekly dan questline dengan tanda Terlewat.
 5. Kalau berubah pikiran, misalnya dosen memberi perpanjangan, ada dua cara: tekan **Buka lagi**, atau ganti tenggatnya ke hari ini atau sesudahnya. Tugasnya kembali seperti biasa.
 
 ## Aturannya
 
-- Tombol **Biarkan terlewat** hanya ada untuk tugas yang belum selesai dan tenggatnya sudah lewat, mulai sehari setelah tenggat. Tugas yang hanya terlambat dari hari rencananya tidak mendapat tombol ini.
-- Tombolnya **tidak** ada di Rencanakan Hari Ini dan Rencanakan Minggu.
+- Pilihan Terlewat hanya ada untuk tugas yang belum selesai dan tenggatnya sudah lewat, mulai sehari setelah tenggat. Tugas yang hanya terlambat dari hari rencananya tidak mendapat pilihan ini.
+- Di Review Minggu dan Rencanakan Hari Ini, bentuknya **sakelar** (tombol geser nyala-mati) di pojok kanan atas kartu tugas (keputusan Ryal, 28 Desember 2026). Saat dinyalakan, tugasnya menjadi Terlewat dan tulisannya meredup. Saat dimatikan lagi, batal.
+- Tombol **Hapus** di kedua layar itu tetap ada.
+- Rencanakan Minggu **tidak** punya pilihan ini.
 - Tugas yang terlewat tidak bisa dicentang. Buka lagi dulu, baru centang.
 - Tugas yang terlewat tidak bisa ditarik ke hari lain di Weekly.
 - Tugas terlambat yang **belum** ditandai tetap bisa ditarik seperti sekarang. Kalau tenggatnya sudah lewat, tulisan merah di bawah judulnya tetap ada setelah dipindah.
@@ -47,7 +49,7 @@ Tugas kuliah yang tenggatnya lewat dan tidak bisa dikumpulkan lagi terus tampil 
 | Bagian | Yang terjadi |
 | --- | --- |
 | Hari Ini | Tidak tampil. Kalau sedang menjadi fokus hari ini, tempat fokusnya kosong lagi |
-| Rencanakan Hari Ini dan Rencanakan Minggu | Tidak ditawarkan |
+| Rencanakan Hari Ini dan Rencanakan Minggu | Tidak ditawarkan lagi setelah ditandai |
 | Weekly | Tetap di hari rencananya. Kalau tidak punya hari, tampil di hari tenggatnya |
 | Fokus Minggu | Tetap tampil dan dihitung belum selesai, misalnya "2 dari 3 beres" |
 | Review Minggu | Tidak ditanya lagi setelah ditandai |
@@ -71,7 +73,7 @@ Berlaku untuk bentuk Daftar maupun Bertahap.
 | Database | Satu kolom baru di tabel tugas, `missed_at`: kapan tugas dibiarkan terlewat. Kosong berarti tidak terlewat. Data lama tidak perlu diubah | Kecil |
 | Sinkronisasi | Aturannya tidak berubah karena sudah mengambil semua kolom. Bentuk database di aplikasi ditambah kolom yang sama | Kecil |
 | Daftar dan hitungan | Semua tempat yang bertanya "belum selesai?" juga harus bertanya "terlewat?" | Sedang |
-| Layar | Tombol di Detail Tugas, satu pilihan di Review Minggu, dan tanda Terlewat di daftar | Sedang |
+| Layar | Tombol di Detail Tugas, sakelar di Review Minggu dan Rencanakan Hari Ini, dan tanda Terlewat di daftar | Sedang |
 | XP, Daily Quest, streak, pengingat | Tidak ada | Nol |
 
 Biaya layanan tidak bertambah.
@@ -83,9 +85,14 @@ Risiko:
 - **Aplikasi versi lama** tidak mengenal kolom ini, jadi di sana tugasnya masih tampil Terlambat. Tidak ada data yang rusak.
 - **Urutan rilis.** Database staging harus diperbarui sebelum aplikasinya. Alur rilis staging sudah mengerjakannya dalam urutan itu.
 
-## Yang belum diputuskan
+## Tampilannya
 
-Tampilan tanda Terlewat di Weekly, questline, dan Detail Tugas. Dibahas di diskusi desain.
+Ditetapkan Ryal, 28 Desember 2026. Gambar, warna, dan rinciannya ada di [desain-tahap-10.md](../rancangan-aplikasi/desain-tahap-10.md), bagian Tugas Terlewat. Singkatnya:
+
+- Kartunya redup seperti tugas selesai, tetapi judulnya tidak dicoret. Tandanya lingkaran merah redup dengan garis pendek di tengah.
+- Saat sakelar menyala, tombol pindah jadwal di kartu itu ikut redup dan tidak bisa ditekan. Tombol Hapus tetap bisa ditekan.
+- Di Cari ada bagian Terlewat sendiri, dan pilihan status di filter.
+- Ada petunjuk pertama kali yang menjelaskan sakelarnya. Gambar dan waktu munculnya menunggu persetujuan Ryal.
 
 ## Urutan mengerjakan
 

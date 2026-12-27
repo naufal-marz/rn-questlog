@@ -14,12 +14,14 @@ Status: semua layar HP sudah digambar pada 24 Desember 2026, dan disetujui Ryal 
 | `section-d` | Questline | 11 |
 | `section-e` | Habit, Karakter, Tampilan, Notifikasi, Tentang Aplikasi | 7 |
 | `section-f` | Papan Quest, Cari, Detail Habit, Class, Kategori, Akun, Naik Level | 12 |
+| `tahap-10` | Desain baru untuk tahap 10, HP dan web, terang dan gelap. Petunjuk pertama kali ada di `petunjuk/`. Daftar dan aturannya di [desain-tahap-10.md](desain-tahap-10.md) | 23 |
 | `alur` | Flowchart halaman Review dan Rencana, [hari Minggu](../../mockup-hi-fi/alur/alur-hari-minggu.png) dan [hari Senin](../../mockup-hi-fi/alur/alur-hari-senin.png) | - |
 | `loading` | Loading layar penuh (HP dan web), area isi, dalam tombol, dan gagal memuat. Aturannya di [tema-ui.md](tema-ui.md) | - |
 | `notifikasi` | [Semua teks notifikasi pengingat](../../mockup-hi-fi/notifikasi/teks-notifikasi.png), Indonesia dan Inggris. Aturannya di [daftar-layar.md](daftar-layar.md#notifikasi-pengingat) | - |
 | `easter-egg` | Siluet dan Balon Peta Tersesat, gambar diam dan animasi (GIF). Aturannya di [tema-ui.md](tema-ui.md) | - |
 | `logo`, `ikon-aplikasi`, `splash-screen`, `sampul` | Logo dan turunannya. Aturannya di [logo.md](logo.md) | - |
 
+- **Kalau gambar di `tahap-10` berbeda dengan gambar lama untuk layar yang sama, yang berlaku adalah `tahap-10`.** Gambar lama dibiarkan karena aplikasi yang sekarang masih mengikutinya.
 - Versi gelap ada di folder `gelap/` di dalam tiap section, juga di `loading` dan `easter-egg`.
 - `section-b` juga memuat dua contoh berbahasa Inggris: `04-12-en` dan `05-1-en`.
 - Gambar web namanya diawali `w`, misalnya `w01-web-masuk.png`, dan disimpan bersama gambar HP. Ryal meminta semua layar web digambar per section, tema terang saja (24 Desember 2026). Section A sampai D sudah disetujui. Section E sudah digambar, dan Karakter versi web dicukupkan dulu oleh Ryal. Section F disetujui Ryal, 25 Desember 2026.
@@ -68,4 +70,5 @@ Kondisi berikut hanya dijelaskan dengan tulisan. Saat dikerjakan, pakai bentuk p
 - **Tautan "Rencanakan minggu dulu"** di 05-2, untuk hari Selasa sampai Minggu.
 - **Halaman pembuka hari Senin saat minggu ini sudah punya fokus tetapi minggu lalu belum di-review,** dan baris hasil akhir "Minggu lalu: 14 tugas selesai".
 - **Pesan singkat di bawah layar:** saat offline. Bentuknya mengikuti pesan "Tugas dihapus" di `04-6-2`.
-- **Web:** versi gelap semua layar.
+- **Web:** versi gelap semua layar, kecuali yang ada di `tahap-10`.
+- **Weekly:** tugas yang tampil saat tanggal yang sudah lewat ditekan (fitur lanjutan).

@@ -91,7 +91,7 @@ Masuk (1) <-> Daftar (2) -> Selamat Datang (3)
 **Tujuan:** tahu apa yang dikerjakan hari ini.
 
 1. Buka aplikasi. Rencanakan Hari Ini (5) terbuka sendiri, sekali sehari.
-2. Bereskan sisa kemarin, termasuk habit yang lupa diisi.
+2. Bereskan sisa kemarin, termasuk habit yang lupa diisi. Mulai tahap 10, tugas yang tenggatnya sudah lewat juga bisa dibiarkan terlewat ([tugas-terlewat.md](../plan/tugas-terlewat.md)).
 3. Pilih tugas untuk hari ini dari rencana minggu.
 4. Pilih maksimal 3 fokus.
 5. Sampai di Hari Ini (4), siap bekerja.
@@ -226,6 +226,8 @@ Petunjuk muncul di tengah alur, tepat saat dibutuhkan, dan masing-masing hanya s
 | Membuka Questline pertama kali | Questline (11-2) |
 | Membuka tab Habit pertama kali | Tiga jenis habit (14-2) |
 | Membuka Pilih Class pertama kali | Class (18-2) |
+| Membuka hari di Weekly (HP) atau Weekly (web) yang berisi tugas belum selesai | Tarik dan lepas (08-3), tahap 10 |
+| Pertama kali bertemu tugas lewat tenggat di layar yang punya pilihan Terlewat | Tugas Terlewat (05-4), tahap 10 |
 
 Ketuk **Mengerti** atau bagian yang redup untuk menutupnya. Untuk melihatnya lagi, buka Karakter (17), lalu ketuk **Petunjuk**.
 

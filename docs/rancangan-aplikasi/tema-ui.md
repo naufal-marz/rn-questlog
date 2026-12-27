@@ -252,6 +252,8 @@ Perubahannya mengikuti jari selama 90 dp pertama, dan berbalik saat digulir kemb
 
 Tepi bawah header kecil tetap cat air yang tidak rata dan sebagian transparan. Jangan dibuat lurus.
 
+**Tahap 10:** aturan ini berlaku untuk **semua halaman HP yang bisa digulir**, bukan hanya Hari Ini (keputusan Ryal, 27 Desember 2026). Judul halaman pindah ke kiri, dan tombol di header tetap ada. Contoh Weekly dan Rencanakan Minggu: [gambar](../../mockup-hi-fi/tahap-10/00-header-mengecil.png).
+
 ## Animasi Perkenalan
 
 Disetujui Ryal, 24 Desember 2026. Contohnya: [terang](../../mockup-hi-fi/section-a/24-animasi-perkenalan.gif), [gelap](../../mockup-hi-fi/section-a/gelap/24-animasi-perkenalan-gelap.gif). Di GIF, halaman berganti sendiri dan lingkaran samar menandai ketukan jari. Di aplikasi, halaman hanya berganti jika pengguna menekan tombol, mengetuk titik, atau menggeser layar.

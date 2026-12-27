@@ -93,7 +93,10 @@ Disetujui Ryal, 24 Desember 2026. Idenya seperti tutorial di video game: petunju
 | Daily Quest | Menyelesaikan satu tugas | "Selesaikan 3 tugas hari ini untuk bonus 30 XP dan menjaga Api semangat." |
 | Geser untuk hapus (HP) | Membuka Hari Ini setelah petunjuk Daily Quest pernah tampil. Dilewati kalau sudah pernah menggeser | "Geser tugas ke kiri untuk menghapusnya. Salah geser? Ketuk Urungkan yang muncul di bawah." |
 | Class | Membuka Pilih Class | "Class memberi bonus XP 20% untuk tugas yang kategorinya sesuai. Boleh diganti kapan saja." |
+| Tarik dan lepas (tahap 10) | HP: membuka hari di Weekly yang berisi tugas belum selesai. Web: membuka Weekly yang berisi tugas belum selesai. Dilewati kalau sudah pernah menarik tugas | "Tekan dan tahan tugas, lalu seret ke hari lain. Lepas di Belum dijadwalkan kalau harinya belum pasti." Di web tanpa "tekan dan tahan" |
+| Tugas Terlewat (tahap 10) | Ada tugas lewat tenggat di Rencanakan Hari Ini langkah 1, Review Minggu langkah 2, atau Detail Tugas | "Sudah tidak bisa dikumpulkan? Nyalakan Terlewat. Tugasnya tetap tercatat, tetapi tidak ditanyakan lagi." |
 
+- Dua petunjuk terakhir diminta Ryal, 28 Desember 2026. Gambarnya di [desain-tahap-10.md](desain-tahap-10.md), menunggu persetujuan.
 - Hanya satu petunjuk yang tampil dalam satu waktu.
 - Petunjuk yang sudah dilihat dicatat di kolom `seen_hints` pada tabel `profiles`, supaya tidak berulang di perangkat lain. Rinciannya ada di [database.md](database.md).
 

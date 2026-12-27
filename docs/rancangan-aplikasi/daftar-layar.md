@@ -129,7 +129,7 @@ Layar pembuka. Menjawab: "Apa yang harus aku kerjakan sekarang?" Urutan dari ata
 
 ### 5. Rencanakan Hari Ini
 Terbuka sendiri saat aplikasi pertama dibuka tiap hari. Tiga langkah:
-1. **Bereskan kemarin:** tugas yang belum selesai (kerjakan hari ini, pindah hari, atau hapus) dan Ikrar kemarin yang belum diisi. Langkah ini dilewati jika tidak ada sisa.
+1. **Bereskan kemarin:** tugas yang belum selesai (kerjakan hari ini, pindah hari, atau hapus) dan Ikrar kemarin yang belum diisi. Langkah ini dilewati jika tidak ada sisa. Di tahap 10, kartu tugas yang tenggatnya sudah lewat mendapat sakelar **Terlewat** di pojok kanan atas. Tombol Hapus tetap ada ([tugas-terlewat.md](../plan/tugas-terlewat.md)).
 2. **Pilih tugas hari ini:** dari rencana minggu ini dan yang tenggatnya dekat. Bisa menambah tugas baru.
 3. **Pilih fokus:** maksimal 3 tugas. Habit hari ini ditampilkan sebagai pengingat.
 
@@ -155,6 +155,8 @@ Hari Senin, selama minggu lalu belum di-review atau minggu ini belum punya fokus
 ## Tab Weekly
 
 ### 8. Minggu
+Tampilan barunya untuk tahap 10 ada di [desain-tahap-10.md](desain-tahap-10.md).
+
 Menjawab: "Bagaimana mingguku?"
 - Rentang tanggal minggu itu di header, dan pilihan `Minggu | Questline` di bawahnya.
 - Ikon daftar di kiri atas membuka Paket Persiapan (6).
@@ -168,6 +170,8 @@ Menjawab: "Bagaimana mingguku?"
 - **Saat kosong:** ajakan Rencanakan Minggu.
 
 ### 9. Rencanakan Minggu
+Langkah 2 punya susunan baru untuk tahap 10, di [desain-tahap-10.md](desain-tahap-10.md).
+
 Tiga langkah:
 1. **Sisa minggu lalu:** bawa ke minggu ini, simpan ke "Belum dijadwalkan", atau hapus. Dilewati jika Review Minggu sudah membereskannya.
 2. **Pilih 0-5 fokus:** "Apa yang harus beres minggu ini?" Fokus bisa berupa tugas atau questline.
@@ -176,12 +180,14 @@ Tiga langkah:
 ### 10. Review Minggu
 Tiga langkah, tanpa grafik:
 1. **Yang selesai:** jumlah dan daftar tugas, serta XP yang didapat. Sepanjang hari Minggu ada tulisan "Tugas yang kamu selesaikan sampai malam ini tetap dihitung." di bawah angkanya ([gambar](../../mockup-hi-fi/section-c/10-1-2-yang-selesai-hari-minggu.png)). Mulai Senin tulisannya hilang.
-2. **Yang tertunda:** jadwalkan ulang, simpan ke "Belum dijadwalkan", atau hapus. Di tahap 10 ditambah **Biarkan terlewat**, hanya untuk tugas yang tenggatnya sudah lewat ([tugas-terlewat.md](../plan/tugas-terlewat.md)).
+2. **Yang tertunda:** jadwalkan ulang, simpan ke "Belum dijadwalkan", atau hapus. Di tahap 10 ditambah sakelar **Terlewat** di pojok kanan atas kartu, hanya untuk tugas yang tenggatnya sudah lewat. Tombol Hapus tetap ada ([tugas-terlewat.md](../plan/tugas-terlewat.md)).
 3. **Rekap habit** menurut tipenya, misalnya "Membaca 5 kali", "Begadang 1 kali", "Minum obat 6 dari 7 hari". Ditutup dengan bonus XP dan tombol **Rencanakan minggu depan** (9).
 
 Kalau minggunya sudah direview, yang tampil hanya ringkasannya (langkah 1) dengan tombol **Selesai**.
 
 ### 11. Questline
+Di tahap 10, layar 11, 12, dan 13 mendapat ikon questline dan tampilan baru, di [desain-tahap-10.md](desain-tahap-10.md).
+
 - Pilihan `Minggu | Questline` di atas. Tab Weekly mengingat pilihan terakhir.
 - Kartu tiap questline: nama, bentuk, tenggat, dan batang kemajuan. Bentuk Bertahap menampilkan langkah berikutnya, bentuk Daftar menampilkan tenggat terdekat.
 - Di bawah daftar: questline selesai yang dilipat, dan tombol **Buat Questline** (12).
@@ -290,7 +296,7 @@ Tiga tipe habit, dibedakan dari tombolnya:
 - Tombol besar di bawah adalah **Simpan**, untuk menutup Detail Tugas (permintaan Ryal). Setiap perubahan sudah tersimpan otomatis, jadi tidak ada pertanyaan "Simpan atau Buang" saat lembarnya ditutup dengan cara lain.
 - Lingkaran di kiri judul menandai tugas selesai. Perilakunya sama seperti yang sudah ada di kode. Setelah ditandai selesai, judulnya tercoret dan tombol besar di bawah berubah dari **Simpan** menjadi **Selesai** berwarna putih (warna panel di tema gelap). Tombol itu tetap berfungsi menutup lembar.
 - Tombol hapus. Setelah dihapus, ada pilihan "Urungkan" beberapa detik.
-- Tahap 10: tombol **Biarkan terlewat** untuk tugas yang tenggatnya sudah lewat, dan **Buka lagi** untuk membatalkannya. Tugas yang terlewat tidak bisa dicentang sebelum dibuka lagi. Tampilannya belum diputuskan. Aturannya di [tugas-terlewat.md](../plan/tugas-terlewat.md).
+- Tahap 10: tombol **Biarkan terlewat** untuk tugas yang tenggatnya sudah lewat, dan **Buka lagi** untuk membatalkannya. Tugas yang terlewat tidak bisa dicentang sebelum dibuka lagi. Aturannya di [tugas-terlewat.md](../plan/tugas-terlewat.md), tampilannya di [desain-tahap-10.md](desain-tahap-10.md).
 
 ### 23. Naik Level
 - Popup ucapan selamat, level lama dan baru, serta hal baru yang terbuka.
@@ -320,6 +326,10 @@ Kotak penjelasan dengan panah ke bagian yang dimaksud, sementara bagian lain dir
 | Questline (11-2) | Questline pertama kali dibuka |
 | Tiga jenis habit (14-2) | Tab Habit pertama kali dibuka |
 | Class (18-2) | Pilih Class pertama kali dibuka |
+| Tarik dan lepas (08-3), tahap 10 | HP: pertama kali membuka hari di Weekly yang berisi tugas belum selesai. Web: pertama kali membuka Weekly yang berisi tugas belum selesai. Tidak muncul kalau pengguna sudah pernah menarik tugas |
+| Tugas Terlewat (05-4), tahap 10 | Pertama kali ada tugas lewat tenggat di Rencanakan Hari Ini langkah 1, Review Minggu langkah 2, atau Detail Tugas |
+
+Waktu munculnya dua petunjuk terakhir menunggu persetujuan Ryal. Semua gambar petunjuk yang terbaru ada di [desain-tahap-10.md](desain-tahap-10.md).
 
 Aturannya ada di [fitur.md](fitur.md), bagian Petunjuk pertama kali.
 

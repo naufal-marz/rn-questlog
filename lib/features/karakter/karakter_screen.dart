@@ -30,6 +30,9 @@ import 'character_view.dart';
 import 'class_picker.dart';
 import 'daily_quest_panel.dart';
 import 'settings_parts.dart';
+import '../pengingat/reminder_service.dart';
+import '../pengingat/reminder_settings_sheet.dart';
+import '../pengingat/reminder_state.dart';
 import 'theme_picker.dart';
 import 'web_address.dart';
 import 'xp_repository.dart';
@@ -260,12 +263,37 @@ class _SettingsList extends ConsumerWidget {
       );
     }
 
+    // Pengingat hanya ada di Android.
+    final reminders = ref.watch(reminderServiceProvider) == null
+        ? null
+        : ref
+              .watch(reminderSettingsProvider)
+              .values
+              .where((time) => time.on)
+              .length;
+    final divider = Divider(
+      height: wide ? 41 : 1,
+      indent: 46,
+      color: c.divider,
+    );
     return Column(
       children: [
         for (final (i, page) in SettingsPage.values.indexed) ...[
-          if (i > 0)
-            Divider(height: wide ? 41 : 1, indent: 46, color: c.divider),
+          if (i > 0) divider,
           row(page),
+          if (page == SettingsPage.appearance && reminders != null) ...[
+            divider,
+            SettingsRow(
+              badge: const RelicBadge.icon(Icons.notifications_none),
+              title: l10n.notifications,
+              value: reminders == 0
+                  ? l10n.notificationsOff
+                  : l10n.notificationsOnCount(reminders),
+              below: wide,
+              end: Icons.chevron_right,
+              onTap: () => showReminderSettings(context),
+            ),
+          ],
         ],
       ],
     );

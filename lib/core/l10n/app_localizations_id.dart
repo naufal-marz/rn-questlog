@@ -2321,4 +2321,112 @@ class AppLocalizationsId extends AppLocalizations {
   String homeMadeBy(String name) {
     return 'Dibuat oleh $name';
   }
+
+  @override
+  String get reminderPageTitle => 'Pengingat';
+
+  @override
+  String get reminderAsk => 'Mau kami ingatkan?';
+
+  @override
+  String get reminderWhy1 => 'Supaya rencana dan Daily Quest-mu';
+
+  @override
+  String get reminderWhy2 => 'tidak terlewat.';
+
+  @override
+  String get reminderPlan => 'Rencana pagi';
+
+  @override
+  String reminderDailyAt(String time) {
+    return 'Tiap hari $time';
+  }
+
+  @override
+  String reminderSundayAt(String time) {
+    return 'Minggu $time';
+  }
+
+  @override
+  String get reminderQuiet => 'Kalau sudah selesai, kami tidak mengganggumu.';
+
+  @override
+  String get reminderChangeLater => 'Jamnya bisa diubah di Pengaturan.';
+
+  @override
+  String get reminderEnable => 'Nyalakan pengingat';
+
+  @override
+  String get reminderNotNow => 'Nanti saja';
+
+  @override
+  String get notifications => 'Notifikasi';
+
+  @override
+  String notificationsOnCount(int count) {
+    return '$count pengingat menyala';
+  }
+
+  @override
+  String get notificationsOff => 'Mati';
+
+  @override
+  String get reminderDaily => 'Tiap hari';
+
+  @override
+  String get reminderIfNotDone => 'Kalau belum selesai';
+
+  @override
+  String get reminderEverySunday => 'Tiap hari Minggu';
+
+  @override
+  String get notificationsHint => 'Ketuk jamnya untuk mengubah.';
+
+  @override
+  String get notificationsLocal => 'Hanya berlaku di HP ini.';
+
+  @override
+  String get notificationsBlocked => 'Izin notifikasi untuk aplikasi ini mati.';
+
+  @override
+  String get openPhoneSettings => 'Buka pengaturan HP';
+
+  @override
+  String changeTimeOf(String name) {
+    return 'Ubah jam $name';
+  }
+
+  @override
+  String get planReminderTitle => 'Rencanakan harimu';
+
+  @override
+  String get planReminderBody1 => 'Hindari panik dikejar tenggat sore nanti.';
+
+  @override
+  String get planReminderBody2 => 'Selesai lebih awal, malammu bisa santai.';
+
+  @override
+  String get planReminderBody3 =>
+      'Lewati bingung \"mulai dari mana\" hari ini.';
+
+  @override
+  String get questReminderTitle => 'Daily Quest belum selesai';
+
+  @override
+  String get questReminderBody =>
+      'Selesaikan sebelum hari berganti untuk bonus +30 XP.';
+
+  @override
+  String get reviewReminderTitle => 'Saatnya Review Minggu';
+
+  @override
+  String get reviewReminderBody1 => 'Sejauh apa kamu melangkah minggu ini?';
+
+  @override
+  String get reviewReminderBody2 =>
+      'Quest mana yang paling membanggakan minggu ini?';
+
+  @override
+  String get reviewReminderBody3 =>
+      'Penasaran berapa quest yang kamu taklukkan?';
 }

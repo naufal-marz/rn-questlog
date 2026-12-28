@@ -2496,4 +2496,110 @@ class AppLocalizationsEn extends AppLocalizations {
   String homeMadeBy(String name) {
     return 'Made by $name';
   }
+
+  @override
+  String get reminderPageTitle => 'Reminders';
+
+  @override
+  String get reminderAsk => 'Want a reminder?';
+
+  @override
+  String get reminderWhy1 => 'So your plan and Daily Quest';
+
+  @override
+  String get reminderWhy2 => 'don\'t slip by.';
+
+  @override
+  String get reminderPlan => 'Morning plan';
+
+  @override
+  String reminderDailyAt(String time) {
+    return 'Every day $time';
+  }
+
+  @override
+  String reminderSundayAt(String time) {
+    return 'Sundays $time';
+  }
+
+  @override
+  String get reminderQuiet => 'Once it\'s done, we won\'t bother you.';
+
+  @override
+  String get reminderChangeLater => 'You can change the times in Settings.';
+
+  @override
+  String get reminderEnable => 'Turn on reminders';
+
+  @override
+  String get reminderNotNow => 'Not now';
+
+  @override
+  String get notifications => 'Notifications';
+
+  @override
+  String notificationsOnCount(int count) {
+    return '$count on';
+  }
+
+  @override
+  String get notificationsOff => 'Off';
+
+  @override
+  String get reminderDaily => 'Every day';
+
+  @override
+  String get reminderIfNotDone => 'If not finished';
+
+  @override
+  String get reminderEverySunday => 'Every Sunday';
+
+  @override
+  String get notificationsHint => 'Tap a time to change it.';
+
+  @override
+  String get notificationsLocal => 'Applies to this phone only.';
+
+  @override
+  String get notificationsBlocked => 'Notifications are off for this app.';
+
+  @override
+  String get openPhoneSettings => 'Open phone settings';
+
+  @override
+  String changeTimeOf(String name) {
+    return 'Change the time for $name';
+  }
+
+  @override
+  String get planReminderTitle => 'Plan your day';
+
+  @override
+  String get planReminderBody1 => 'Skip the last-minute deadline panic.';
+
+  @override
+  String get planReminderBody2 => 'Finish early and enjoy a free evening.';
+
+  @override
+  String get planReminderBody3 => 'Skip the \"where do I even start?\" today.';
+
+  @override
+  String get questReminderTitle => 'Daily Quest not finished yet';
+
+  @override
+  String get questReminderBody =>
+      'Finish it before the day ends for a +30 XP bonus.';
+
+  @override
+  String get reviewReminderTitle => 'Time for your weekly review';
+
+  @override
+  String get reviewReminderBody1 => 'How far did you get this week?';
+
+  @override
+  String get reviewReminderBody2 =>
+      'Which quest are you proudest of this week?';
+
+  @override
+  String get reviewReminderBody3 => 'Curious how many quests you conquered?';
 }

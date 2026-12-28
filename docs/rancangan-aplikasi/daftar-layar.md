@@ -72,6 +72,7 @@ Disetujui Ryal, 27 Desember 2026. Hanya di Android, muncul sekali setelah Perken
 - **Nyalakan pengingat:** membuka kotak izin bawaan Android.
 - **Nanti saja:** lanjut tanpa pengingat. Bisa dinyalakan kapan saja di Pengaturan, menu Notifikasi (17-4).
 - Halaman ini perlu karena Android membatasi berapa kali izin boleh diminta. Pengguna jadi tahu gunanya dulu sebelum menjawab.
+- Selama Perkenalan (10.8) belum dibuat: muncul sebelum Masuk untuk pemasangan baru, dan satu kali sesudah aplikasi dibuka untuk yang sudah masuk.
 
 ### 1. Masuk
 - Email kampus, password, tombol Masuk.
@@ -340,7 +341,7 @@ Dua petunjuk terakhir beserta waktu munculnya disetujui Ryal, 28 Desember 2026. 
 Aturannya ada di [fitur.md](fitur.md), bagian Petunjuk pertama kali.
 
 ### Notifikasi pengingat
-Disetujui Ryal, 27 Desember 2026. Hanya di Android. Kodenya dibuat di tahap 10, setelah rencananya disetujui.
+Disetujui Ryal, 27 Desember 2026. Hanya di Android. Dibuat di langkah 10.7 (29 Desember 2026); cara kerjanya ada di [tahap-10.md](../plan/tahap-10.md).
 
 | Pengingat | Jam awal | Tidak muncul kalau | Saat diketuk |
 | --- | --- | --- | --- |
@@ -376,6 +377,8 @@ Kejutan kecil yang jarang muncul dan tidak memberi XP. Dikerjakan paling akhir.
 - **Balon Peta Tersesat:** balon melayang di header Hari Ini (4). Kartu "Sahabat Peta" **hanya terbuka jika balonnya diketuk**. Jika dibiarkan, balon pergi sendiri.
 
 Aturan lengkapnya ada di [tema-ui.md](tema-ui.md), bagian Easter egg.
+
+Kedua easter egg muncul di HP dan web (gambar web sedang dibuat, menunggu persetujuan Ryal). Gelar "Sahabat Peta" menetap di akun dan masuk v1.0.0 di langkah 10.9; tempat menampilkannya masih dibahas ([rinciannya](../plan/gelar-sahabat-peta.md)).
 
 ---
 

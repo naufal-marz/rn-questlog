@@ -314,6 +314,8 @@ Penghormatan kecil untuk Tingle dari seri The Legend of Zelda. Ide dan gambarnya
 
 Versi gelapnya ada di folder `gelap/` di tempat yang sama.
 
+Kedua easter egg muncul di HP dan web (gambar web sedang dibuat, menunggu persetujuan Ryal). Gelar "Sahabat Peta" menetap di akun dan masuk v1.0.0 di langkah 10.9; tempat menampilkannya masih dibahas ([rinciannya](../plan/gelar-sahabat-peta.md)).
+
 Usulan gerakannya:
 - **Siluet (sekitar 5 detik):** tangan muncul di tepi menu, kepala naik, menoleh ke kanan dan kiri, lalu cepat bersembunyi lagi.
 - **Balon:** melayang masuk dari kanan, bergoyang pelan, dan menunggu diketuk. Setelah diketuk, kartu cerita terbuka. Ketuk di mana saja untuk menutupnya. Kalau dibiarkan, balon pergi sendiri.

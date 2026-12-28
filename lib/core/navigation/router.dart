@@ -20,10 +20,14 @@ import '../../features/minggu/rencana_minggu_screen.dart';
 import '../../features/minggu/review_minggu_screen.dart';
 import '../../features/papan/paket_persiapan_screen.dart';
 import '../../features/papan/papan_quest_screen.dart';
+import '../../features/pengingat/reminder_intro_screen.dart';
+import '../../features/pengingat/reminder_service.dart';
+import '../../features/pengingat/reminder_state.dart';
 import '../../features/questline/buat_questline_screen.dart';
 import '../../features/questline/detail_questline_screen.dart';
 import '../../features/tugas/hari_ini_screen.dart';
 import '../../features/tugas/pilih_fokus_screen.dart';
+import '../device/device_preferences.dart';
 import '../device/phone_design.dart';
 import '../time/dates.dart';
 import '../widgets/relic_sheet.dart';
@@ -62,9 +66,21 @@ final routerProvider = Provider<GoRouter>((ref) {
       final onAccountPage = _accountPages.contains(location);
       // Halaman home hanya ada di web.
       final home = !phoneDesign && location == '/';
+      // Di HP yang baru dipasang, Izin Pengingat tampil sebelum Masuk. Tahap
+      // 10.8 menaruhnya sesudah Perkenalan Aplikasi.
+      final askReminders =
+          ref.read(reminderServiceProvider) != null &&
+          !reminderIntroDone(ref.read(devicePreferencesProvider));
       if (!auth.isSignedIn) {
+        if (location == '/pengingat') return askReminders ? null : '/masuk';
+        if (location == '/masuk' && askReminders) return '/pengingat';
         if (onAccountPage || home) return null;
         return phoneDesign ? '/masuk' : '/';
+      }
+      // Web tidak punya halamannya.
+      if (location == '/pengingat' &&
+          ref.read(reminderServiceProvider) == null) {
+        return '/hari-ini';
       }
       return onAccountPage || location == '/' ? '/hari-ini' : null;
     },
@@ -99,6 +115,15 @@ final routerProvider = Provider<GoRouter>((ref) {
           context,
           state,
           const DaftarScreen(),
+          entrance: PageEntrance.right,
+        ),
+      ),
+      GoRoute(
+        path: '/pengingat',
+        pageBuilder: (context, state) => motionPage(
+          context,
+          state,
+          const ReminderIntroScreen(),
           entrance: PageEntrance.right,
         ),
       ),

@@ -4165,6 +4165,198 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Made by {name}'**
   String homeMadeBy(String name);
+
+  /// No description provided for @reminderPageTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders'**
+  String get reminderPageTitle;
+
+  /// No description provided for @reminderAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'Want a reminder?'**
+  String get reminderAsk;
+
+  /// No description provided for @reminderWhy1.
+  ///
+  /// In en, this message translates to:
+  /// **'So your plan and Daily Quest'**
+  String get reminderWhy1;
+
+  /// No description provided for @reminderWhy2.
+  ///
+  /// In en, this message translates to:
+  /// **'don\'t slip by.'**
+  String get reminderWhy2;
+
+  /// No description provided for @reminderPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Morning plan'**
+  String get reminderPlan;
+
+  /// No description provided for @reminderDailyAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Every day {time}'**
+  String reminderDailyAt(String time);
+
+  /// No description provided for @reminderSundayAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Sundays {time}'**
+  String reminderSundayAt(String time);
+
+  /// No description provided for @reminderQuiet.
+  ///
+  /// In en, this message translates to:
+  /// **'Once it\'s done, we won\'t bother you.'**
+  String get reminderQuiet;
+
+  /// No description provided for @reminderChangeLater.
+  ///
+  /// In en, this message translates to:
+  /// **'You can change the times in Settings.'**
+  String get reminderChangeLater;
+
+  /// No description provided for @reminderEnable.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on reminders'**
+  String get reminderEnable;
+
+  /// No description provided for @reminderNotNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get reminderNotNow;
+
+  /// No description provided for @notifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get notifications;
+
+  /// No description provided for @notificationsOnCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} on'**
+  String notificationsOnCount(int count);
+
+  /// No description provided for @notificationsOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Off'**
+  String get notificationsOff;
+
+  /// No description provided for @reminderDaily.
+  ///
+  /// In en, this message translates to:
+  /// **'Every day'**
+  String get reminderDaily;
+
+  /// No description provided for @reminderIfNotDone.
+  ///
+  /// In en, this message translates to:
+  /// **'If not finished'**
+  String get reminderIfNotDone;
+
+  /// No description provided for @reminderEverySunday.
+  ///
+  /// In en, this message translates to:
+  /// **'Every Sunday'**
+  String get reminderEverySunday;
+
+  /// No description provided for @notificationsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a time to change it.'**
+  String get notificationsHint;
+
+  /// No description provided for @notificationsLocal.
+  ///
+  /// In en, this message translates to:
+  /// **'Applies to this phone only.'**
+  String get notificationsLocal;
+
+  /// No description provided for @notificationsBlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications are off for this app.'**
+  String get notificationsBlocked;
+
+  /// No description provided for @openPhoneSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Open phone settings'**
+  String get openPhoneSettings;
+
+  /// No description provided for @changeTimeOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Change the time for {name}'**
+  String changeTimeOf(String name);
+
+  /// No description provided for @planReminderTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan your day'**
+  String get planReminderTitle;
+
+  /// No description provided for @planReminderBody1.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip the last-minute deadline panic.'**
+  String get planReminderBody1;
+
+  /// No description provided for @planReminderBody2.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish early and enjoy a free evening.'**
+  String get planReminderBody2;
+
+  /// No description provided for @planReminderBody3.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip the \"where do I even start?\" today.'**
+  String get planReminderBody3;
+
+  /// No description provided for @questReminderTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily Quest not finished yet'**
+  String get questReminderTitle;
+
+  /// No description provided for @questReminderBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish it before the day ends for a +30 XP bonus.'**
+  String get questReminderBody;
+
+  /// No description provided for @reviewReminderTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Time for your weekly review'**
+  String get reviewReminderTitle;
+
+  /// No description provided for @reviewReminderBody1.
+  ///
+  /// In en, this message translates to:
+  /// **'How far did you get this week?'**
+  String get reviewReminderBody1;
+
+  /// No description provided for @reviewReminderBody2.
+  ///
+  /// In en, this message translates to:
+  /// **'Which quest are you proudest of this week?'**
+  String get reviewReminderBody2;
+
+  /// No description provided for @reviewReminderBody3.
+  ///
+  /// In en, this message translates to:
+  /// **'Curious how many quests you conquered?'**
+  String get reviewReminderBody3;
 }
 
 class _AppLocalizationsDelegate

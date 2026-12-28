@@ -289,12 +289,33 @@ Belum diuji: HP asli, server staging, dan hasil cek di komputer GitHub.
 
 ### 10.7 Notifikasi pengingat (hanya Android)
 
-1. Tiga pengingat: 07.00, 20.00, dan Minggu 18.00, sesuai teks yang sudah disetujui.
-2. Halaman Izin Pengingat (25) dan pengaturan Notifikasi (17-4).
+Disetujui Ryal, 29 Desember 2026. **Selesai dibuat dan diuji di emulator, belum diuji di HP asli.**
 
-Perlu dua paket Flutter tambahan (paket adalah kode siap pakai), misalnya `flutter_local_notifications` dan `timezone`. Keduanya gratis dan bukan layanan baru.
+Yang dibuat:
 
-Risikonya: sebagian HP, termasuk Samsung, bisa menunda pengingat beberapa menit untuk menghemat baterai. Ini hanya bisa diuji di HP asli.
+1. Tiga pengingat: rencana pagi (07.00), Daily Quest (20.00), dan Review Minggu (Minggu 18.00), dengan teks yang sudah disetujui, bahasa Indonesia dan Inggris.
+2. Halaman Izin Pengingat (25) dan pengaturan Notifikasi (17-4) di Karakter.
+3. Jadwal dibuat untuk 14 hari ke depan, dan disusun ulang setiap ada perubahan: tugas selesai, fokus dipilih, review dikerjakan, pengaturan atau bahasa diganti, dan aplikasi dibuka lagi.
+4. Pengingat hanya ada selama masuk akun. Keluar akun membatalkan semuanya. Pengaturannya disimpan di HP, tidak ikut ke akun.
+
+Paket tambahan (paket adalah kode siap pakai, semuanya gratis): `flutter_local_notifications` 22, `timezone`, dan `flutter_timezone`. Versi 22 dipilih karena versi 23 meminta perangkat bangun Android yang lebih baru dari yang dipakai proyek.
+
+Cara aplikasi memahami "sudah dikerjakan":
+
+- **Rencana sudah dibuat** kalau hari itu sudah ada tugas fokus, atau Rencanakan Hari Ini sudah diselesaikan di HP itu.
+- **Daily Quest selesai** kalau 3 tugas sudah selesai hari itu.
+- **Review tidak diingatkan** untuk akun yang terlalu baru untuk punya Review.
+
+Ketukan pada notifikasi tidak memindahkan halaman kalau sedang ada lembar atau kotak dialog terbuka, atau sedang membuat questline, supaya isian tidak hilang.
+
+**Wajib ditinjau sebelum terbit di Play Store:** aplikasi memakai izin `USE_EXACT_ALARM` supaya pengingat tepat waktu. Play Store hanya mengizinkannya untuk jenis aplikasi tertentu (alarm dan kalender). Untuk APK yang dibagikan langsung, tidak ada masalah.
+
+Sudah diuji:
+
+- 437 tes lulus (29 di antaranya tes pengingat), web dan APK rilis berhasil dibuild.
+- Di emulator: izin (diizinkan dan ditolak), ketiga notifikasi muncul tepat waktu, ketukan saat aplikasi tertutup dan di latar belakang, yang sudah selesai tidak diingatkan, dan jadwal tetap ada setelah emulator dinyalakan ulang. Review Minggu diuji dengan memajukan jam emulator sebentar, lalu dikembalikan.
+
+Belum diuji: HP asli (penghemat baterai, restart, dan menunggu semalaman), server staging, dan hasil cek di komputer GitHub. Daftarnya ada di [uji-notifikasi.md](../pengujian/uji-notifikasi.md).
 
 ### 10.8 Perkenalan dan petunjuk
 
@@ -305,7 +326,14 @@ Risikonya: sebagian HP, termasuk Samsung, bisa menunda pengingat beberapa menit 
 
 ### 10.9 Easter egg Tingle
 
-Siluet hijau dan Balon Peta Tersesat.
+Isinya, diputuskan Ryal pada 29 Desember 2026 (rencana gabungan 10.7 + 10.9 belum disetujui):
+
+1. Balon Peta Tersesat.
+2. Siluet hijau.
+3. Gelar "Sahabat Peta" yang menetap di akun ([rinciannya](gelar-sahabat-peta.md)). Tempat menampilkannya masih dibahas.
+4. Kedua easter egg muncul di HP dan web. Gambar versi web perlu disetujui Ryal dulu.
+
+Kalau 10.9 dilepas karena waktunya mepet, gelarnya ikut dilepas.
 
 ### 10.10 Uji penuh dan rilis staging
 
@@ -318,7 +346,7 @@ Dilepas berurutan dari atas:
 
 | Urutan | Yang dilepas | Akibatnya |
 | --- | --- | --- |
-| 1 | Easter egg Tingle | Tidak ada fungsi yang hilang |
+| 1 | Easter egg Tingle | Gelar "Sahabat Peta" ikut tidak ada. Fungsi lain tidak hilang |
 | 2 | Halaman home web | Web langsung membuka layar Masuk, seperti sekarang |
 | 3 | Animasi perkenalan dan header mengecil di halaman lain | Tampilan diam, fungsi sama |
 | 4 | Detail Questline dan daftar questline versi baru | Tetap memakai tampilan sekarang |

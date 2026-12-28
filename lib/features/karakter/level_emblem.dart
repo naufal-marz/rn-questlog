@@ -18,6 +18,7 @@ class LevelEmblem extends StatelessWidget {
     required this.fraction,
     this.questClass,
     this.size = 185,
+    this.showWord = true,
   });
 
   final int level;
@@ -28,6 +29,9 @@ class LevelEmblem extends StatelessWidget {
   /// Kosong berarti Novice.
   final QuestClass? questClass;
   final double size;
+
+  /// Tulisan "LEVEL" di bawah angkanya. Disembunyikan kalau emblemnya kecil.
+  final bool showWord;
 
   @override
   Widget build(BuildContext context) {
@@ -62,17 +66,18 @@ class LevelEmblem extends StatelessWidget {
                         fontWeight: FontWeight.w700,
                       ),
                     ),
-                    Text(
-                      word.toUpperCase(),
-                      textScaler: TextScaler.noScaling,
-                      style: TextStyle(
-                        color: c.textSecondary,
-                        fontSize: 10.5 * scale,
-                        height: 1.1,
-                        letterSpacing: 0.8,
-                        fontWeight: FontWeight.w700,
+                    if (showWord)
+                      Text(
+                        word.toUpperCase(),
+                        textScaler: TextScaler.noScaling,
+                        style: TextStyle(
+                          color: c.textSecondary,
+                          fontSize: 10.5 * scale,
+                          height: 1.1,
+                          letterSpacing: 0.8,
+                          fontWeight: FontWeight.w700,
+                        ),
                       ),
-                    ),
                   ],
                 ),
               ),

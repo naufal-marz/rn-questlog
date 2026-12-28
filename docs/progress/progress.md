@@ -155,3 +155,4 @@
 - 28 Desember 2026: langkah 10.5 Bagian A selesai dibuat dan diuji: pemilih tanggal gaya aplikasi, header mengecil di semua halaman HP, kartu bonus Daily Quest, "Minggu ini" di Detail Tugas, logo web ke Hari Ini, dan perbaikan kecil lain. 361 tes lulus, dicoba di Chrome dan emulator. Lihat ../plan/tahap-10.md. Menunggu Ryal mencoba dan commit. Bagian B (home web) sesudah itu.
 - 28 Desember 2026: Ryal sudah mencoba dan commit 10.5 Bagian A.
 - 28 Desember 2026: langkah 10.5 Bagian B (halaman home web) selesai dibuat dan diuji: home dengan lima bagian bergerak, alamat web dirapikan, tanpa "Page Not Found". 385 tes lulus, dicoba di Chrome dan emulator. Lihat ../plan/tahap-10.md. Menunggu Ryal mencoba dan commit.
+- 29 Desember 2026: langkah 10.5 Bagian C (tampilan Masuk dan Daftar) selesai dibuat dan diuji: web lebar, HP, terang dan gelap sesuai mockup. 408 tes lulus, dicoba di Chrome dan emulator. Lihat ../plan/tahap-10.md. Menunggu Ryal mencoba dan commit.

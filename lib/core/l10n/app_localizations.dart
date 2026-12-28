@@ -188,6 +188,12 @@ abstract class AppLocalizations {
   /// **'Create your character'**
   String get signUpTitle;
 
+  /// No description provided for @signUpSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Fill in the details below to start your adventure.'**
+  String get signUpSubtitle;
+
   /// No description provided for @characterPlaceholder.
   ///
   /// In en, this message translates to:

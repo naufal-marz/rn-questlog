@@ -56,6 +56,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get signUpTitle => 'Create your character';
 
   @override
+  String get signUpSubtitle =>
+      'Fill in the details below to start your adventure.';
+
+  @override
   String get characterPlaceholder => 'Your character';
 
   @override

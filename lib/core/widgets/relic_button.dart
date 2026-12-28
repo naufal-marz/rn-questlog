@@ -15,6 +15,8 @@ class RelicButton extends StatelessWidget {
     this.oneLine = false,
     this.large = false,
     this.icon,
+    this.minHeight,
+    this.busyChild,
   });
 
   final String label;
@@ -33,9 +35,16 @@ class RelicButton extends StatelessWidget {
   final bool large;
   final IconData? icon;
 
+  /// Tinggi bidang tombolnya, kalau bukan ukuran biasa.
+  final double? minHeight;
+
+  /// Menggantikan tulisannya selama menunggu. Tombolnya mati tanpa memudar.
+  final Widget? busyChild;
+
   @override
   Widget build(BuildContext context) {
     final c = context.relic;
+    final onTap = busyChild == null ? onPressed : null;
     final color = danger
         ? c.danger
         : primary
@@ -62,11 +71,13 @@ class RelicButton extends StatelessWidget {
         child: Padding(
           padding: const EdgeInsets.all(3),
           child: _Pressable(
-            onTap: onPressed,
+            onTap: onTap,
             color: primary ? c.button : c.panel,
             shape: cutCorners(12, color: c.gold, width: 1.6),
             child: Container(
-              constraints: BoxConstraints(minHeight: large ? 52 : 48),
+              constraints: BoxConstraints(
+                minHeight: minHeight ?? (large ? 52 : 48),
+              ),
               padding: EdgeInsets.symmetric(
                 horizontal: oneLine ? 12 : 20,
                 vertical: 8,
@@ -77,12 +88,17 @@ class RelicButton extends StatelessWidget {
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  if (icon != null) ...[
+                  if (icon != null && busyChild == null) ...[
                     Icon(icon, size: 20, color: color),
                     const SizedBox(width: 8),
                   ],
                   Flexible(
-                    child: oneLine
+                    child: busyChild != null
+                        ? DefaultTextStyle.merge(
+                            style: text.style,
+                            child: busyChild!,
+                          )
+                        : oneLine
                         ? FittedBox(fit: BoxFit.scaleDown, child: text)
                         : text,
                   ),

@@ -219,6 +219,36 @@ Hal yang perlu diketahui:
 - Panah kembali di layar Daftar membuka Masuk, juga kalau datangnya dari home. Tombol Kembali browser tetap ke home.
 - Alamat questline atau habit yang tidak ada baru ditutup sekitar 4 detik setelah halaman dibuka, untuk memberi waktu data masuk.
 
+#### Bagian C: tampilan Masuk dan Daftar
+
+Tampilan Masuk dan Daftar disamakan dengan mockup. Pekerjaan ini sebenarnya sudah dijadwalkan untuk tahap 10 di [todo-list.md](todo-list.md), tetapi terlewat saat rencana tahap 10 ditulis. Ryal menyetujuinya sebagai Bagian C pada 29 Desember 2026. Yang berubah hanya tampilan: cara masuk, pemeriksaan isian, alamat, dan database tetap sama.
+
+**Hasil uji (29 Desember 2026): selesai, menunggu Ryal mencoba dan commit.**
+
+Yang dibuat:
+
+- Web lebar: panel cat air di kiri (logo di Masuk; emblem level 1 dan nama yang ikut saat diketik di Daftar) dan panel isian bersudut ukiran di kanan.
+- HP dan web sempit: header cat air, logo besar di Masuk, serta tombol kembali dan kartu karakter di Daftar.
+- Kolom isian bersudut potong, popup pesan salah berwarna merah, tombol bergaya aplikasi, dan kotak keterangan, peringatan, serta gagal dengan bentuk yang sama.
+- Tema gelap untuk semuanya.
+- Daftar di web lebar tidak memakai logo, mengikuti mockup. Home tetap bisa dibuka lewat Masuk lalu logo, atau tombol Kembali browser.
+- Gambar baru: cat air samping (terang dan gelap) dan logo Masuk (tiga warna), sekitar 300 KB. Tidak ada paket baru.
+
+Hasil uji:
+
+- 408 tes lulus (termasuk tes baru untuk dua layar ini). Pemeriksaan kode dan format bersih.
+- Di Chrome: lebar 360, 390, 600, 1000, 1280, dan 1920, jendela pendek 1280x600, terang dan gelap, Indonesia dan Inggris. Password salah, server tidak terjangkau, masuk dan keluar dengan Akun B, tautan antar halaman, Tab, Enter, serta Kembali dan Maju browser.
+- Di emulator Medium Phone: Masuk (terang dan gelap), Daftar, dan keyboard. Akun A sudah dalam keadaan keluar sebelum pekerjaan ini dimulai (keluar pukul 00.09 WIB), sehingga kedua layar bisa dilihat langsung. Akun tidak dimasukkan lagi.
+- Tangkapan layarnya ada di `build/tangkapan-10-5c` (tidak ikut Git).
+
+Belum diuji: HP asli, Safari dan Firefox, pembaca layar, mendaftar sungguhan sampai akun terbuat (supaya tidak menambah akun), isi otomatis password dari browser atau Android, dan staging.
+
+Perbedaan dari mockup:
+
+- Kolom konfirmasi password tetap punya tombol mata seperti sebelumnya.
+- Popup pesan salah mendorong kolom di bawahnya, bukan menutupinya.
+- Bentuk ikon memakai ikon bawaan Flutter.
+
 ### 10.6 Rilis dan uji staging pertama
 
 1. Ryal merilis hasil 10.1 sampai 10.5 ke staging, sekaligus dengan revisi tahap 9.

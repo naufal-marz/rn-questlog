@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:rn_questlog/core/widgets/relic_button.dart';
 import 'package:rn_questlog/app.dart';
 import 'package:rn_questlog/core/sync/sync_service.dart';
 import 'package:rn_questlog/core/time/dates.dart';
@@ -120,7 +121,9 @@ void main() {
 
     await tester.enterText(find.byType(TextField).at(0), 'a@contoh.test');
     await tester.enterText(find.byType(TextField).at(1), 'apa saja');
-    await tester.tap(find.widgetWithText(FilledButton, 'Masuk'));
+    await tester.ensureVisible(find.widgetWithText(RelicButton, 'Masuk'));
+    await tester.pump();
+    await tester.tap(find.widgetWithText(RelicButton, 'Masuk'));
     await tester.pumpAndSettle();
     expect(find.text('Belajar'), findsOneWidget);
     expect(opened, 2);
@@ -161,7 +164,9 @@ void main() {
     for (final akun in ['a', 'b', 'a', 'a', 'b', 'a']) {
       await tester.enterText(find.byType(TextField).at(0), '$akun@contoh.test');
       await tester.enterText(find.byType(TextField).at(1), 'apa saja');
-      await tester.tap(find.widgetWithText(FilledButton, 'Masuk'));
+      await tester.ensureVisible(find.widgetWithText(RelicButton, 'Masuk'));
+      await tester.pump();
+      await tester.tap(find.widgetWithText(RelicButton, 'Masuk'));
       await tester.pumpAndSettle();
       expect(find.textContaining('Milik '), findsOneWidget);
       expect(find.text('Milik $akun@contoh.test'), findsOneWidget);

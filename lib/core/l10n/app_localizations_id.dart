@@ -53,7 +53,10 @@ class AppLocalizationsId extends AppLocalizations {
   String get haveAccount => 'Sudah punya akun?';
 
   @override
-  String get signUpTitle => 'Buat karaktermu';
+  String get signUpTitle => 'Buat Karaktermu';
+
+  @override
+  String get signUpSubtitle => 'Isi data di bawah untuk mulai bertualang.';
 
   @override
   String get characterPlaceholder => 'Karaktermu';

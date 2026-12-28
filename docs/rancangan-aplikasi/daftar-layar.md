@@ -78,11 +78,15 @@ Disetujui Ryal, 27 Desember 2026. Hanya di Android, muncul sekali setelah Perken
 - Tautan ke Daftar (2).
 - Pesan jika email atau password salah, atau tidak ada internet.
 - Belum ada "Lupa password", karena rilis pertama tidak mengirim email.
+- Di HP: header cat air, logo besar, lalu isian. Logonya hanya gambar di Android, dan membuka halaman home di web.
+- Di web lebar: logo di panel cat air sebelah kiri, isian di panel sebelah kanan. Tema gelap memakai susunan yang sama dengan warna gelap.
 
 ### 2. Daftar
 - Nama karakter, email kampus, password, dan konfirmasi password.
 - Password minimal 8 karakter, wajib ada huruf dan angka. Syaratnya tertulis samar di dalam kolom, dan muncul sebagai popup jika belum terpenuhi. Rinciannya di [fitur.md](fitur.md), bagian Akun dan data.
 - Peringatan singkat: simpan password baik-baik karena belum bisa dipulihkan.
+- Di HP: header "Buat Karaktermu" dengan tombol kembali, kartu karakter level 1 yang namanya ikut saat diketik, lalu isian.
+- Di web lebar: emblem level 1 dan nama di panel kiri, isian di panel kanan. Tidak ada logo dan tombol kembali; pindah ke Masuk lewat tautan di bawah.
 
 ### 3. Selamat Datang
 - Muncul sekali setelah mendaftar, satu layar saja.

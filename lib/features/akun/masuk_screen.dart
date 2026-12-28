@@ -4,9 +4,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/device/phone_design.dart';
+import '../../core/device/wide_layout.dart';
 import '../../core/l10n/app_localizations.dart';
+import '../../core/navigation/page_transitions.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/theme/relic_colors.dart';
+import '../../core/widgets/relic_header.dart';
 import 'account_rules.dart';
 import 'auth_repository.dart';
 import 'widgets/account_field.dart';
@@ -82,36 +85,48 @@ class _MasukScreenState extends ConsumerState<MasukScreen> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final c = context.relic;
+    final wide = wideLayout(context);
     final wrong = _failure == AuthFailure.wrongCredentials;
 
     return AccountPage(
+      panelHeight: 564,
+      side: (width) => HomeLogo(width: width * 387 / 560, onWash: true),
+      header: Column(
+        children: [
+          SizedBox(
+            height: RelicHeader.heightOf(context),
+            child: const RelicWash(),
+          ),
+          const MovingPart(child: HomeLogo()),
+        ],
+      ),
       children: [
-        if (phoneDesign)
-          Text(
-            'RN Quest Log',
+        SizedBox(height: wide ? 43 : 16),
+        Semantics(
+          header: true,
+          child: Text(
+            l10n.signInTitle,
             textAlign: TextAlign.center,
-            style: TextStyle(color: c.textSecondary, letterSpacing: 1),
-          )
-        else
-          const HomeLogo(),
-        const SizedBox(height: 16),
-        Text(
-          l10n.signInTitle,
-          textAlign: TextAlign.center,
-          style: TextStyle(
-            fontFamily: titleFont,
-            fontSize: 26,
-            fontWeight: FontWeight.w700,
-            color: c.goldTitle,
+            style: TextStyle(
+              fontFamily: titleFont,
+              fontSize: wide ? 25 : 21,
+              height: 1.25,
+              fontWeight: FontWeight.w700,
+              color: c.goldTitle,
+            ),
           ),
         ),
-        const SizedBox(height: 4),
+        const SizedBox(height: 1),
         Text(
           l10n.signInSubtitle,
           textAlign: TextAlign.center,
-          style: TextStyle(color: c.textSecondary),
+          style: TextStyle(
+            color: c.textSecondary,
+            fontSize: wide ? 15.5 : 15,
+            height: 1.25,
+          ),
         ),
-        const SizedBox(height: 32),
+        SizedBox(height: wide ? 24.5 : 17),
         AccountField(
           label: l10n.emailLabel,
           icon: Icons.mail_outline,
@@ -120,6 +135,7 @@ class _MasukScreenState extends ConsumerState<MasukScreen> {
           autofillHints: const [AutofillHints.email],
           error: _emailInvalid ? l10n.errorInvalidEmail : null,
         ),
+        const SizedBox(height: 12),
         AccountField(
           label: l10n.passwordLabel,
           icon: Icons.lock_outline,
@@ -134,14 +150,15 @@ class _MasukScreenState extends ConsumerState<MasukScreen> {
               ? l10n.errorRequired
               : null,
         ),
+        SizedBox(height: wide ? 27 : 23),
         if (_failure != null && !wrong) ...[
           FailureBox(failure: _failure!, onRetry: _busy ? null : _submit),
           const SizedBox(height: 16),
         ],
         SubmitButton(label: l10n.signIn, busy: _busy, onPressed: _submit),
-        const SizedBox(height: 16),
-        InfoBox(text: l10n.signInOnlineInfo),
-        const SizedBox(height: 24),
+        SizedBox(height: wide ? 21 : 19),
+        NoteBox(text: l10n.signInOnlineInfo),
+        SizedBox(height: wide ? 28 : 31),
         SwitchPageLink(
           question: l10n.noAccountYet,
           label: l10n.signUp,

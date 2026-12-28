@@ -15,6 +15,7 @@
   "noAccountYet": "No account yet?",
   "haveAccount": "Already have an account?",
   "signUpTitle": "Create your character",
+  "signUpSubtitle": "Fill in the details below to start your adventure.",
   "characterPlaceholder": "Your character",
   "characterNameLabel": "Character name",
   "emailLabel": "Campus email",

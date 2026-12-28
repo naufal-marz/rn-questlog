@@ -103,7 +103,8 @@ void main() {
       expect(find.byType(MasukScreen), findsOneWidget);
       await go(tester, '/tidak-ada');
       expect(find.byType(MasukScreen), findsOneWidget);
-      expect(find.byType(HomeLogo), findsNothing);
+      // Logonya ada, tetapi hanya gambar.
+      expect(find.byTooltip('Ke halaman home'), findsNothing);
     });
 
     testWidgets('sudah masuk: "/" dan alamat ngawur ke Hari Ini', (
@@ -161,6 +162,8 @@ void main() {
       await open(tester);
       await tap(tester, find.text('Mulai gratis').first);
       expect(find.byType(DaftarScreen), findsOneWidget);
+      // Daftar di komputer tanpa logo: lewat Masuk dulu.
+      await tap(tester, find.widgetWithText(TextButton, 'Masuk'));
       await tap(tester, find.byType(HomeLogo));
       expect(find.byType(HomeScreen), findsOneWidget);
 
@@ -168,7 +171,7 @@ void main() {
       expect(find.byType(MasukScreen), findsOneWidget);
       await tap(tester, find.text('Daftar').last);
       expect(find.byType(DaftarScreen), findsOneWidget);
-      await tap(tester, find.byIcon(Icons.arrow_back));
+      await tap(tester, find.widgetWithText(TextButton, 'Masuk'));
       expect(find.byType(MasukScreen), findsOneWidget);
     });
 

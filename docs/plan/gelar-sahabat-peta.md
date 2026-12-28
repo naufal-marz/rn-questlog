@@ -1,6 +1,6 @@
 # Gelar "Sahabat Peta"
 
-Status: **masuk v1.0.0, di langkah 10.9.** Diputuskan Ryal, 29 Desember 2026. Tempat menampilkannya masih dibahas, dan rencana 10.7 + 10.9 belum disetujui. Belum ada kode yang dibuat.
+Status: **masuk v1.0.0, di langkah 10.9.** Diputuskan Ryal, 29 Desember 2026. Desain dan aturannya sudah disetujui Ryal pada hari yang sama. Pengodean 10.9 belum disetujui, dan belum ada kode yang dibuat.
 
 ## Tujuan
 
@@ -12,7 +12,7 @@ Orang yang menemukan easter egg Balon Peta Tersesat mendapat kenang-kenangan yan
 - Gelarnya menetap di akun: sama di HP dan web, dan tetap ada setelah keluar lalu masuk lagi.
 - Gelarnya diperlihatkan di dalam aplikasi.
 - Tidak memberi XP, sesuai aturan easter egg yang sudah ada.
-- Balon dan siluet muncul di HP **dan web**. Gambar versi web sedang dibuat dan perlu disetujui Ryal dulu.
+- Balon dan siluet muncul di HP **dan web**. Gambarnya sudah disetujui, dan aturan munculnya ada di [tema-ui.md](../rancangan-aplikasi/tema-ui.md), bagian Easter egg.
 
 ## Database
 
@@ -24,8 +24,13 @@ Orang yang menemukan easter egg Balon Peta Tersesat mendapat kenang-kenangan yan
 - Bisa didapat saat offline, lalu tersinkron belakangan.
 - Dirilis lewat alur staging: database dulu, baru aplikasi.
 
-## Yang masih dibahas
+## Tampilan
 
-- Gelarnya ditampilkan di mana. Usulan: layar Karakter, di bawah nama. Gambar rancangannya dibuat dulu.
-- Apakah Class dan gelar tampil bersamaan.
-- Nama gelar dalam bahasa Inggris.
+Diputuskan Ryal, 29 Desember 2026.
+
+- Tempatnya di layar Karakter, di dekat nama. Class dan gelar tampil bersamaan.
+- **Web:** satu baris dengan ikon balon kecil, di bawah lambang Class ([gambar](../../mockup-hi-fi/easter-egg/w-gelar-sahabat-peta.png)).
+- **HP:** di header, di bawah nama. Headernya 20 piksel lebih tinggi ([gambar](../../mockup-hi-fi/easter-egg/gelar-sahabat-peta.png)).
+- Nama dalam bahasa Inggris: "Friend of Maps".
+- Akun yang belum mengetuk balon tidak melihat petunjuk apa pun tentang gelar ini.
+- Setelah balon diketuk, balon tidak muncul lagi di akun itu. Balon yang dibiarkan lewat bisa datang lagi.

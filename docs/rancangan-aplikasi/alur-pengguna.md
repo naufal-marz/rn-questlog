@@ -233,10 +233,11 @@ Ketuk **Mengerti** atau bagian yang redup untuk menutupnya. Untuk melihatnya lag
 
 ## Easter egg: Balon Peta Tersesat
 
-1. Sesekali, balon pembawa peta melayang masuk di header Hari Ini (4).
-2. Pengguna **mengetuk balonnya**, lalu kartu "Sahabat Peta" terbuka.
-3. Ketuk di mana saja untuk menutup kartu dan kembali ke Hari Ini.
+1. Sesekali, balon pembawa peta terbang masuk dari pojok kanan atas dan berhenti di header. Ini bisa terjadi di kelima tab, di HP dan web.
+2. Pengguna **mengetuk balonnya**, lalu kartu cerita terbuka dan akunnya mendapat gelar "Sahabat Peta".
+3. Ketuk di mana saja untuk menutup kartu dan kembali ke halaman tadi.
+4. Gelarnya terlihat di Karakter (17), di dekat nama. Balon tidak muncul lagi di akun itu.
 
-**Kalau balonnya tidak diketuk:** balon pergi sendiri dan kartunya tidak muncul.
+**Kalau balonnya tidak diketuk:** balon pergi sendiri dan kartunya tidak muncul. Balon bisa datang lagi di lain waktu.
 
 Easter egg kedua, siluet hijau, hanya mengintip sebentar lalu bersembunyi. Tidak ada layar yang terbuka. Aturannya ada di [tema-ui.md](tema-ui.md), bagian Easter egg.

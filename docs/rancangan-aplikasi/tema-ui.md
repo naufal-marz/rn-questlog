@@ -309,23 +309,49 @@ Penghormatan kecil untuk Tingle dari seri The Legend of Zelda. Ide dan gambarnya
 
 | Easter egg | Yang terlihat | Gambar |
 | --- | --- | --- |
-| Siluet hijau | Sosok berkepala runcing dan berhidung merah lembut mengintip dari balik menu bawah | [Diam](../../mockup-hi-fi/easter-egg/siluet-mengintip.png), [animasi](../../mockup-hi-fi/easter-egg/siluet-animasi.gif) |
-| Balon Peta Tersesat | Balon merah pembawa gulungan peta melayang di header Hari Ini. Jika diketuk, muncul kartu cerita dan gelar "Sahabat Peta" | [Balon](../../mockup-hi-fi/easter-egg/balon-peta.png), [kartu](../../mockup-hi-fi/easter-egg/kartu-sahabat-peta.png), [animasi](../../mockup-hi-fi/easter-egg/balon-animasi.gif) |
+| Siluet hijau | Sosok berkepala runcing dan berhidung merah lembut mengintip, lalu bersembunyi lagi. Di HP dari balik menu bawah, di web dari balik kartu akun di menu samping | [HP](../../mockup-hi-fi/easter-egg/siluet-mengintip.png), [web](../../mockup-hi-fi/easter-egg/w-siluet-mengintip.png) |
+| Balon Peta Tersesat | Balon merah pembawa gulungan peta terbang dari pojok kanan atas. Jika diketuk, muncul kartu cerita dan gelar "Sahabat Peta" | Kartu: [HP](../../mockup-hi-fi/easter-egg/kartu-sahabat-peta.png), [web](../../mockup-hi-fi/easter-egg/w-kartu-sahabat-peta.png) |
+| Jalur balon | Garis terbang dan tempat berhentinya di tiap tab | HP: [Hari Ini](../../mockup-hi-fi/easter-egg/balon-hari-ini-jalur.png), [Weekly](../../mockup-hi-fi/easter-egg/balon-weekly-jalur.png), [Questline](../../mockup-hi-fi/easter-egg/balon-questline-jalur.png), [Habit](../../mockup-hi-fi/easter-egg/balon-habit-jalur.png). Web: [Hari Ini](../../mockup-hi-fi/easter-egg/w-balon-hari-ini-jalur.png), [Weekly](../../mockup-hi-fi/easter-egg/w-balon-weekly-jalur.png), [Questline](../../mockup-hi-fi/easter-egg/w-balon-questline-jalur.png), [Habit](../../mockup-hi-fi/easter-egg/w-balon-habit-jalur.png) |
+| Gelar "Sahabat Peta" | Tertulis di layar Karakter, di dekat nama | [HP](../../mockup-hi-fi/easter-egg/gelar-sahabat-peta.png), [web](../../mockup-hi-fi/easter-egg/w-gelar-sahabat-peta.png) |
 
-Versi gelapnya ada di folder `gelap/` di tempat yang sama.
+Versi gelapnya ada di folder `gelap/` di tempat yang sama. Animasinya (berkas `*-animasi.gif`) hanya ada di PC, karena berkas GIF tidak ikut Git.
 
-Kedua easter egg muncul di HP dan web (gambar web sedang dibuat, menunggu persetujuan Ryal). Gelar "Sahabat Peta" menetap di akun dan masuk v1.0.0 di langkah 10.9; tempat menampilkannya masih dibahas ([rinciannya](../plan/gelar-sahabat-peta.md)).
+Semua gambar dan aturan di bawah disetujui Ryal, 29 Desember 2026. Dikerjakan di langkah 10.9.
 
-Usulan gerakannya:
-- **Siluet (sekitar 5 detik):** tangan muncul di tepi menu, kepala naik, menoleh ke kanan dan kiri, lalu cepat bersembunyi lagi.
-- **Balon:** melayang masuk dari kanan, bergoyang pelan, dan menunggu diketuk. Setelah diketuk, kartu cerita terbuka. Ketuk di mana saja untuk menutupnya. Kalau dibiarkan, balon pergi sendiri.
-- Kalau pengguna mematikan animasi di HP, keduanya tidak muncul.
+**Kapan muncul:**
+- Keduanya muncul di HP dan web, dan bisa muncul di kelima tab: Hari Ini, Weekly, Questline, Habit, dan Karakter.
+- Undiannya satu kali setiap aplikasi dibuka, bukan setiap pindah halaman. Peluang masing-masing 1 dari 30.
+- Keduanya tidak pernah muncul bersamaan. Kalau sama-sama terpilih, balon yang muncul.
+- Balon terus punya peluang muncul sampai diketuk. Setelah diketuk, balon tidak muncul lagi di akun itu. Siluet tetap muncul sesekali.
+- Tidak muncul di halaman isian, popup, Review Minggu, Rencanakan Hari Ini, Rencanakan Minggu, Masuk, dan Daftar. Kalau terpilih saat pengguna ada di sana, easter egg menunggu sampai pengguna kembali ke salah satu tab.
+- Kalau pengguna mematikan animasi di perangkatnya, keduanya tidak muncul.
 
-Usulan aturannya:
-- Muncul sesekali saja. Contoh untuk balon: peluang 1 dari 30 setiap aplikasi dibuka.
-- Siluet bersembunyi lagi setelah beberapa detik atau saat disentuh.
-- Tidak pernah menutupi tugas atau tombol. Siluet hanya muncul jika area di atas menu bawah kosong.
-- Tidak memberi XP, supaya XP tetap berasal dari menyelesaikan tugas.
-- Dikerjakan paling akhir, setelah fitur inti selesai.
+**Gerakan balon:**
+- Masuk dari pojok kanan atas dan terbang sekitar 6 detik **di belakang** tombol, teks, dan kartu.
+- Berhenti di bagian header yang kosong, terlihat utuh, dan menunggu diketuk. Kartu cerita terbuka setelah diketuk. Ketuk di mana saja untuk menutupnya.
+- Kalau dibiarkan, balon pergi sendiri.
+
+Titik berhentinya, dihitung dari kiri atas area layar pada gambar:
+
+| Tab | HP (lebar 390) | Web (lebar 1280) |
+| --- | --- | --- |
+| Hari Ini | x 306, y 34 | x 640, y 37 |
+| Weekly | x 306, y 34 | x 740, y 37 |
+| Questline | x 306, y 34 | x 800, y 37 |
+| Habit | x 322, y 36 | x 640, y 37 |
+
+Tab Karakter tidak digambar dan mengikuti pola yang sama. Di lebar layar lain, yang diikuti adalah prinsipnya: berhenti di ruang kosong header, tidak menutupi teks atau tombol. Di Questline versi web, balon sempat tertutup penuh oleh kartu pertama selama 1-2 detik.
+
+**Gerakan siluet (sekitar 5 detik):**
+- Tangan muncul di tepi, kepala naik, menoleh ke kanan dan kiri, lalu cepat bersembunyi lagi. Siluet juga bersembunyi saat disentuh.
+- Tidak menutupi tugas atau tombol. Di HP, siluet hanya muncul jika area di atas menu bawah kosong.
+- Di web, siluet tidak muncul saat menu samping diperkecil. Balon tetap bisa muncul.
+
+**Gelar "Sahabat Peta"** (Inggris: "Friend of Maps"):
+- Didapat dengan mengetuk balon, dan menetap di akun ([rinciannya](../plan/gelar-sahabat-peta.md)).
+- Di web, gelar menjadi satu baris dengan ikon balon kecil di bawah lambang Class. Di HP, gelar ada di header di bawah nama, dan headernya 20 piksel lebih tinggi.
+- Sebelum balon diketuk, tidak ada petunjuk apa pun tentang gelar ini.
+
+Easter egg tidak memberi XP, supaya XP tetap berasal dari menyelesaikan tugas.
 
 Tingle adalah karakter milik Nintendo. Sebelum aplikasi dirilis ke publik di luar tugas kuliah, bentuk siluetnya perlu ditinjau lagi.

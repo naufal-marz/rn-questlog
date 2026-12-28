@@ -326,12 +326,12 @@ Belum diuji: HP asli (penghemat baterai, restart, dan menunggu semalaman), serve
 
 ### 10.9 Easter egg Tingle
 
-Isinya, diputuskan Ryal pada 29 Desember 2026 (rencana gabungan 10.7 + 10.9 belum disetujui):
+Isinya, diputuskan Ryal pada 29 Desember 2026 (desainnya sudah disetujui, pengodeannya belum):
 
 1. Balon Peta Tersesat.
 2. Siluet hijau.
-3. Gelar "Sahabat Peta" yang menetap di akun ([rinciannya](gelar-sahabat-peta.md)). Tempat menampilkannya masih dibahas.
-4. Kedua easter egg muncul di HP dan web. Gambar versi web perlu disetujui Ryal dulu.
+3. Gelar "Sahabat Peta" yang menetap di akun ([rinciannya](gelar-sahabat-peta.md)). Tempatnya di layar Karakter, di dekat nama.
+4. Kedua easter egg muncul di HP dan web. Gambarnya di `mockup-hi-fi/easter-egg/`, dan aturannya di [tema-ui.md](../rancangan-aplikasi/tema-ui.md), bagian Easter egg.
 
 Kalau 10.9 dilepas karena waktunya mepet, gelarnya ikut dilepas.
 

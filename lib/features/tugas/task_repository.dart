@@ -42,6 +42,7 @@ class TaskRepository {
       .watch(
         'SELECT t.*, s.done AS subtasks_done, s.total AS subtasks_total, '
         'q.name AS questline_name, q.shape AS questline_shape, '
+        'q.icon AS questline_icon, '
         'x.amount AS earned_xp '
         'FROM tasks t LEFT JOIN questlines q ON q.id = t.questline_id '
         'LEFT JOIN ('

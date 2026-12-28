@@ -36,7 +36,7 @@ Future<bool> _confirmDelete(
   );
 }
 
-enum _QuestAction { edit, finish, reopen, delete }
+enum _QuestAction { addSection, edit, finish, reopen, delete }
 
 /// Menu titik tiga di header.
 Future<void> showQuestlineMenu(
@@ -50,6 +50,12 @@ Future<void> showQuestlineMenu(
     context,
     title: questline.name,
     items: [
+      (
+        value: _QuestAction.addSection,
+        icon: Icons.add,
+        label: questline.isStaged ? l10n.addMilestone : l10n.addGroup,
+        danger: false,
+      ),
       (
         value: _QuestAction.edit,
         icon: Icons.edit_outlined,
@@ -80,6 +86,14 @@ Future<void> showQuestlineMenu(
   );
   if (action == null || !context.mounted) return;
   switch (action) {
+    case _QuestAction.addSection:
+      final name = await showRelicTextSheet(
+        context,
+        label: questline.isStaged ? l10n.milestone : l10n.group,
+      );
+      if (name != null && context.mounted) {
+        await changeQuestline(ref, (r) => r.addSection(questline.id, name));
+      }
     case _QuestAction.edit:
       await showQuestlineEditSheet(context, questline);
     case _QuestAction.finish || _QuestAction.reopen:

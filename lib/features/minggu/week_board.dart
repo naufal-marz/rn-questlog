@@ -12,6 +12,7 @@ import '../../core/widgets/relic_checkbox.dart';
 import '../../core/widgets/relic_shapes.dart';
 import '../../core/widgets/strike_text.dart';
 import '../tugas/quick_add_sheet.dart';
+import '../questline/questline_icons.dart';
 import '../tugas/task.dart';
 import '../tugas/task_detail_sheet.dart';
 import '../tugas/task_labels.dart';
@@ -156,6 +157,7 @@ class WeekBoard extends ConsumerWidget {
                   ),
                   Expanded(
                     child: DraggableChips(
+                      showQuest: true,
                       plan.unscheduled,
                       onTap: (task) => showTaskDetailSheet(context, task.id),
                     ),
@@ -438,6 +440,12 @@ class _TaskLine extends ConsumerWidget {
               ),
             ),
           ),
+          if (task.questlineName case final quest? when !task.isDone)
+            Padding(
+              // Sejajar dengan baris pertama nama tugasnya.
+              padding: const EdgeInsets.only(left: 4, top: 8),
+              child: QuestBadge(task.questlineIcon, name: quest, size: 22),
+            ),
         ],
       ),
     );

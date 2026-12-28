@@ -793,15 +793,6 @@ class AppLocalizationsId extends AppLocalizations {
   String get addNextTask => 'Tulis tugas berikutnya';
 
   @override
-  String get otherMilestones => 'Milestone lain';
-
-  @override
-  String get otherGroups => 'Kelompok lain';
-
-  @override
-  String get fillLater => 'Boleh diisi nanti';
-
-  @override
   String removeItem(String name) {
     return 'Hapus $name';
   }
@@ -2017,4 +2008,112 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get nothingWaitingTitle => 'Tidak ada tugas yang menunggu';
+
+  @override
+  String get iconLabel => 'Ikon';
+
+  @override
+  String get iconTitle => 'Ikon questline';
+
+  @override
+  String get iconInfo => 'Tampil di setiap tugas dari questline ini.';
+
+  @override
+  String get iconExample => 'Revisi bab 1';
+
+  @override
+  String get iconExampleInfo => 'Contoh di kartu tugas';
+
+  @override
+  String get useIcon => 'Pakai ikon ini';
+
+  @override
+  String get iconMap => 'Peta';
+
+  @override
+  String get iconBook => 'Buku terbuka';
+
+  @override
+  String get iconSchool => 'Topi wisuda';
+
+  @override
+  String get iconWork => 'Tas kerja';
+
+  @override
+  String get iconRocket => 'Roket';
+
+  @override
+  String get iconFlag => 'Bendera';
+
+  @override
+  String get iconStar => 'Bintang';
+
+  @override
+  String get iconHeart => 'Hati';
+
+  @override
+  String get iconHome => 'Rumah';
+
+  @override
+  String get iconCode => 'Kode';
+
+  @override
+  String get iconBrush => 'Kuas';
+
+  @override
+  String get iconMusic => 'Not musik';
+
+  @override
+  String get iconCamera => 'Kamera';
+
+  @override
+  String get iconSend => 'Pesawat kertas';
+
+  @override
+  String get iconDumbbell => 'Dumbel';
+
+  @override
+  String get iconCompass => 'Kompas';
+
+  @override
+  String get iconTrophy => 'Piala';
+
+  @override
+  String get iconLeaf => 'Daun';
+
+  @override
+  String questlineBadge(String name) {
+    return 'Questline $name';
+  }
+
+  @override
+  String get fillingNow => 'Sedang diisi';
+
+  @override
+  String get notFilled => 'Belum diisi';
+
+  @override
+  String get dueSoon => 'Tenggat terdekat';
+
+  @override
+  String get dueSoonShort => 'Tenggat dekat';
+
+  @override
+  String get nextUpShort => 'Berikutnya';
+
+  @override
+  String daysLate(int count) {
+    return 'terlambat $count hari';
+  }
+
+  @override
+  String countNotDone(int count) {
+    return '$count belum';
+  }
+
+  @override
+  String get fillWhenNear => 'Isi setelah bagian sebelumnya hampir selesai.';
+
+  @override
+  String get percentDoneLabel => 'selesai';
 }

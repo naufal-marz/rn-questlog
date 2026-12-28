@@ -28,6 +28,7 @@ import '../kategori/category_repository.dart';
 import '../tugas/task.dart';
 import '../tugas/task_labels.dart';
 import 'questline.dart';
+import 'questline_icons.dart';
 import 'questline_repository.dart';
 import 'shape_card.dart';
 
@@ -205,11 +206,23 @@ class _BuatQuestlineScreenState extends ConsumerState<BuatQuestlineScreen> {
     final left = Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        RelicTextBox(
-          controller: _name,
-          label: l10n.questlineName,
-          hint: l10n.questlineNameHint,
-          textInputAction: TextInputAction.next,
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.end,
+          children: [
+            QuestIconField(
+              value: _draft.icon,
+              onChanged: (icon) => setState(() => _draft.icon = icon),
+            ),
+            const SizedBox(width: 10),
+            Expanded(
+              child: RelicTextBox(
+                controller: _name,
+                label: l10n.questlineName,
+                hint: l10n.questlineNameHint,
+                textInputAction: TextInputAction.next,
+              ),
+            ),
+          ],
         ),
         const SizedBox(height: 12),
         RelicTextBox(
@@ -478,103 +491,229 @@ class _BuatQuestlineScreenState extends ConsumerState<BuatQuestlineScreen> {
     );
   }
 
+  Future<void> _openSection(int index) async {
+    await _finishTyping();
+    if (mounted) setState(() => _open = index);
+  }
+
+  /// Nama bagian tetap di tempatnya, dan yang sedang diisi disorot. Di HP
+  /// tugasnya ada di bawah namanya, di komputer di kolom sebelah kiri.
   Widget _taskStep(AppLocalizations l10n) {
-    final c = context.relic;
     final sections = _draft.sections;
+    final wide = wideLayout(context);
     final section = sections[_open];
-    final list = Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        RelicPanel(
-          padding: const EdgeInsets.fromLTRB(14, 12, 8, 12),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
+    final tasks = _DraftTasks(
+      section: section,
+      staged: _staged,
+      controller: _newTask,
+      onChanged: () => setState(() {}),
+    );
+    final list = RelicPanel(
+      padding: const EdgeInsets.fromLTRB(12, 12, 12, 12),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 4),
+            child: RelicSectionTitle(
+              _staged ? l10n.milestone : l10n.group,
+              info: _staged
+                  ? l10n.countOf(sections.length, _maxMilestones)
+                  : l10n.groupCount(sections.length),
+            ),
+          ),
+          const SizedBox(height: 6),
+          for (final (i, other) in sections.indexed) ...[
+            _SectionPick(
+              key: ObjectKey(other),
+              other,
+              number: _staged ? i + 1 : null,
+              open: i == _open,
+              onTap: i == _open ? null : () => _openSection(i),
+            ),
+            if (!wide && i == _open)
               Padding(
-                padding: const EdgeInsets.only(right: 6),
-                child: RelicSectionTitle(
-                  _staged ? '${_open + 1}. ${section.name}' : section.name,
-                  info: l10n.countTasks(section.tasks.length),
+                padding: const EdgeInsets.only(left: 16),
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    border: Border(
+                      left: BorderSide(
+                        color: context.relic.accentSoft,
+                        width: 2,
+                      ),
+                    ),
+                  ),
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(12, 4, 0, 8),
+                    child: tasks,
+                  ),
                 ),
               ),
-              for (final (i, task) in section.tasks.indexed) ...[
-                if (i > 0) Divider(height: 1, color: c.divider),
-                _DraftTaskRow(
-                  key: ObjectKey(task),
-                  task,
-                  staged: _staged,
-                  onChanged: () => setState(() {}),
-                  onRemove: () => setState(() => section.tasks.remove(task)),
-                ),
-              ],
-              if (section.tasks.isEmpty) const SizedBox(height: 6),
-            ],
-          ),
+          ],
+        ],
+      ),
+    );
+    if (!wide) return list;
+    return TwoColumns(
+      left: RelicPanel(
+        padding: const EdgeInsets.fromLTRB(20, 16, 20, 18),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            RelicSectionTitle(
+              _staged ? '${_open + 1}. ${section.name}' : section.name,
+              info: l10n.countTasks(section.tasks.length),
+            ),
+            const SizedBox(height: 6),
+            tasks,
+          ],
         ),
-        const SizedBox(height: 16),
+      ),
+      right: list,
+      gap: 22,
+    );
+  }
+}
+
+/// Tugas bagian yang sedang diisi, dan isian untuk tugas berikutnya.
+class _DraftTasks extends StatelessWidget {
+  const _DraftTasks({
+    required this.section,
+    required this.staged,
+    required this.controller,
+    required this.onChanged,
+  });
+
+  final DraftSection section;
+  final bool staged;
+  final TextEditingController controller;
+  final VoidCallback onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final c = context.relic;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        for (final (i, task) in section.tasks.indexed) ...[
+          if (i > 0) Divider(height: 1, color: c.divider),
+          _DraftTaskRow(
+            key: ObjectKey(task),
+            task,
+            staged: staged,
+            onChanged: onChanged,
+            onRemove: () {
+              section.tasks.remove(task);
+              onChanged();
+            },
+          ),
+        ],
+        const SizedBox(height: 8),
         WriteBox(
           key: ObjectKey(section),
-          controller: _newTask,
+          controller: controller,
           label: section.tasks.isEmpty ? l10n.addTaskHere : l10n.addNextTask,
-          onAdd: (title) => setState(() => section.tasks.add(DraftTask(title))),
+          onAdd: (title) {
+            section.tasks.add(DraftTask(title));
+            onChanged();
+          },
         ),
       ],
     );
-    if (sections.length < 2) return list;
-    final others = Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 4),
-          child: RelicSectionTitle(
-            _staged ? l10n.otherMilestones : l10n.otherGroups,
-            info: l10n.fillLater,
-          ),
-        ),
-        for (final (i, other) in sections.indexed)
-          if (i != _open)
-            Semantics(
-              button: true,
-              child: InkWell(
-                onTap: () async {
-                  await _finishTyping();
-                  if (mounted) setState(() => _open = i);
-                },
-                child: Container(
-                  constraints: const BoxConstraints(minHeight: 48),
-                  decoration: BoxDecoration(
-                    border: Border(bottom: BorderSide(color: c.divider)),
-                  ),
-                  child: Row(
-                    children: [
-                      if (_staged)
-                        RelicBadge.number(i + 1)
-                      else
-                        const RelicBadge.icon(Icons.folder_outlined),
-                      const SizedBox(width: 10),
-                      Expanded(
-                        child: Text(
-                          other.name,
-                          style: TextStyle(color: c.text, fontSize: 15.5),
-                        ),
-                      ),
-                      if (other.tasks.isNotEmpty)
+  }
+}
+
+/// Satu baris nama milestone atau kelompok di langkah terakhir.
+class _SectionPick extends StatelessWidget {
+  const _SectionPick(
+    this.section, {
+    super.key,
+    required this.number,
+    required this.open,
+    required this.onTap,
+  });
+
+  final DraftSection section;
+
+  /// Kosong untuk kelompok.
+  final int? number;
+  final bool open;
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final c = context.relic;
+    final wide = wideLayout(context);
+    final count = section.tasks.length;
+    final info = open
+        ? l10n.fillingNow
+        : count == 0
+        ? l10n.notFilled
+        : l10n.countTasks(count);
+    return Semantics(
+      button: true,
+      selected: open,
+      child: Material(
+        color: open ? c.glow : c.glow.withValues(alpha: 0),
+        shape: cutCorners(10, color: open ? c.accent : null, width: 1.6),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: onTap,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: 52),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 6),
+              child: Row(
+                children: [
+                  if (number case final number?)
+                    RelicBadge.number(number, lit: open)
+                  else
+                    RelicBadge.icon(Icons.folder_outlined, lit: open),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    // Huruf besar: keterangannya turun ke bawah namanya.
+                    child: Wrap(
+                      alignment: WrapAlignment.spaceBetween,
+                      crossAxisAlignment: WrapCrossAlignment.center,
+                      spacing: 8,
+                      children: [
                         Text(
-                          l10n.countTasks(other.tasks.length),
+                          section.name,
                           style: TextStyle(
-                            color: c.textSecondary,
+                            color: open ? c.accent : c.text,
+                            fontSize: 15.5,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                        Text(
+                          info,
+                          style: TextStyle(
+                            color: open ? c.accent : c.textSecondary,
                             fontSize: 13,
                           ),
                         ),
-                      Icon(Icons.chevron_right, size: 20, color: c.gold),
-                    ],
+                      ],
+                    ),
                   ),
-                ),
+                  if (!open)
+                    Icon(
+                      wide ? Icons.chevron_right : Icons.keyboard_arrow_down,
+                      size: 20,
+                      color: c.gold,
+                    )
+                  else if (!wide)
+                    Icon(Icons.keyboard_arrow_up, size: 20, color: c.accent)
+                  else
+                    const SizedBox(width: 20),
+                ],
               ),
             ),
-      ],
+          ),
+        ),
+      ),
     );
-    return TwoColumns(left: list, right: _framed(others), gap: 22);
   }
 }
 

@@ -9,17 +9,16 @@ import '../../core/theme/app_theme.dart';
 import '../../core/theme/relic_colors.dart';
 import '../../core/time/current_day.dart';
 import '../../core/time/dates.dart';
+import '../../core/widgets/focus_box.dart';
 import '../../core/widgets/fold.dart';
 import '../../core/widgets/relic_badge.dart';
 import '../../core/widgets/relic_button.dart';
 import '../../core/widgets/relic_checkbox.dart';
-import '../../core/widgets/relic_frame.dart';
 import '../../core/widgets/relic_header.dart';
 import '../../core/widgets/relic_page.dart';
 import '../../core/widgets/relic_panel.dart';
-import '../../core/widgets/relic_progress_line.dart';
+import '../../core/widgets/relic_shapes.dart';
 import '../../core/widgets/strike_text.dart';
-import '../../core/widgets/write_box.dart';
 import '../kategori/category_repository.dart';
 import '../tugas/quick_add_sheet.dart';
 import '../tugas/task.dart';
@@ -27,6 +26,8 @@ import '../tugas/task_detail_sheet.dart';
 import '../tugas/task_labels.dart';
 import '../tugas/task_repository.dart';
 import 'questline.dart';
+import 'quest_journey.dart';
+import 'quest_star.dart';
 import 'questline_actions.dart';
 import 'questline_labels.dart';
 import 'questline_repository.dart';
@@ -126,140 +127,302 @@ class _Content extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
+    final c = context.relic;
     final questline = view.questline;
     final today = ref.watch(currentDayProvider);
-
-    if (wideLayout(context)) {
-      return Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          if (_nextStep(l10n) case final frame?)
-            Row(
-              children: [
-                Expanded(flex: 5, child: _ProgressPanel(view)),
-                const SizedBox(width: 26),
-                Expanded(flex: 6, child: frame),
-              ],
-            )
-          else
-            _ProgressPanel(view),
-          const SizedBox(height: 18),
-          SectionColumns(view, today: today),
-        ],
-      );
-    }
+    final wide = wideLayout(context);
+    final counts = [
+      if (!questline.isStaged) ...[
+        _Count(Icons.check_circle, c.accent, l10n.countDone(view.done), c.text),
+        _Count(
+          Icons.radio_button_unchecked,
+          c.gold,
+          l10n.countNotDone(view.total - view.done - view.missed),
+          c.text,
+        ),
+      ],
+      if (view.missed > 0)
+        _Count(
+          Icons.remove_circle_outline,
+          c.missedText,
+          l10n.countMissed(view.missed),
+          c.missedText,
+        ),
+    ];
+    final countRow = Wrap(spacing: 18, runSpacing: 4, children: counts);
+    final top = <Widget>[
+      // Judul di header dipotong, jadi nama lengkapnya ditulis di sini.
+      if (questline.name.characters.length > _titleLength)
+        Padding(
+          padding: const EdgeInsets.fromLTRB(4, 0, 4, 10),
+          child: Text(
+            questline.name,
+            style: TextStyle(
+              color: c.text,
+              fontSize: 16.5,
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+        ),
+      QuestJourney(
+        // Kuncinya menjaga animasi saat isi di atasnya berubah.
+        key: const ValueKey('journey'),
+        view,
+        wide: wide,
+        counts: wide && counts.isNotEmpty ? countRow : null,
+      ),
+      if (!wide && counts.isNotEmpty)
+        Padding(
+          padding: const EdgeInsets.fromLTRB(8, 10, 8, 0),
+          child: countRow,
+        ),
+      if (questline.isDone)
+        Padding(
+          padding: const EdgeInsets.only(top: 6),
+          child: Text(
+            l10n.questlineDoneInfo,
+            textAlign: TextAlign.center,
+            style: TextStyle(color: c.textSecondary, fontSize: 13.5),
+          ),
+        ),
+      if (_panel() case final panel?) ...[const SizedBox(height: 14), panel],
+      const SizedBox(height: 16),
+    ];
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        _ProgressPanel(view),
-        if (_nextStep(l10n) case final frame?) ...[
-          const SizedBox(height: 18),
-          frame,
+        ...top,
+        if (wide)
+          SectionColumns(view, today: today)
+        else ...[
+          if (questline.isStaged)
+            _Milestones(view, today: today)
+          else
+            for (final section in view.sections)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 16),
+                child: _GroupPanel(questline, section, today: today),
+              ),
         ],
-        const SizedBox(height: 18),
-        if (questline.isStaged)
-          _Milestones(view, today: today)
-        else
-          for (final section in view.sections)
-            Padding(
-              padding: const EdgeInsets.only(bottom: 16),
-              child: _GroupPanel(questline, section, today: today),
-            ),
-        if (questline.isStaged) const SizedBox(height: 14),
-        WriteBox(
-          label: questline.isStaged ? l10n.addMilestone : l10n.addGroup,
-          onAdd: (name) =>
-              changeQuestline(ref, (r) => r.addSection(questline.id, name)),
-        ),
       ],
     );
   }
 
-  Widget? _nextStep(AppLocalizations l10n) {
+  /// Bertahap menampilkan langkah berikutnya, daftar menampilkan tenggat
+  /// terdekat. Keduanya tidak pernah bersamaan.
+  Widget? _panel() {
     if (view.isReadyToClose) return _ReadyToClose(view);
-    if (view.questline.isDone || !view.questline.isStaged) return null;
+    if (view.questline.isDone) return null;
+    if (!view.questline.isStaged) {
+      return view.nearestDue == null ? null : _DueSoon(view);
+    }
     return view.current == null ? null : _NextStep(view);
   }
 }
 
-class _ProgressPanel extends StatelessWidget {
-  const _ProgressPanel(this.view);
+/// Satu hitungan di bawah garis, misalnya "4 selesai".
+class _Count extends StatelessWidget {
+  const _Count(this.icon, this.iconColor, this.label, this.color);
 
-  final QuestlineView view;
+  final IconData icon;
+  final Color iconColor;
+  final String label;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) => Row(
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      // Di komputer sedikit lebih besar, seperti mockup.
+      Icon(icon, size: wideLayout(context) ? 24 : 20, color: iconColor),
+      const SizedBox(width: 5),
+      Flexible(
+        child: Text(
+          label,
+          style: TextStyle(
+            color: color,
+            fontSize: wideLayout(context) ? 17 : 14.5,
+            fontWeight: FontWeight.w700,
+          ),
+        ),
+      ),
+    ],
+  );
+}
+
+/// Isi panel Langkah berikutnya dan Tenggat terdekat: satu kotak di HP,
+/// satu baris selebar halaman di komputer.
+class _Step extends StatelessWidget {
+  const _Step({
+    required this.label,
+    required this.leading,
+    required this.title,
+    required this.info,
+    required this.onTap,
+    this.infoColor,
+    this.action,
+  });
+
+  final String label;
+  final Widget leading;
+  final String title;
+  final String info;
+  final Color? infoColor;
+  final VoidCallback onTap;
+  final Widget? action;
 
   @override
   Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
     final c = context.relic;
-    final questline = view.questline;
-    final due = view.nearestDue;
-    final note = switch (questline) {
-      Questline(isDone: true) => l10n.questlineDoneInfo,
-      Questline(isStaged: false) when due != null =>
-        '${l10n.nearestDue} ${due.title}, '
-            '${shortDate(due.dueDate!, l10n.localeName)}',
-      Questline(:final goal?) => l10n.goalLine(goal),
-      _ => null,
-    };
-    return RelicPanel(
-      padding: const EdgeInsets.fromLTRB(22, 14, 22, 12),
+    final wide = wideLayout(context);
+    final titleText = Text(
+      title,
+      maxLines: 3,
+      overflow: TextOverflow.ellipsis,
+      style: TextStyle(
+        color: c.text,
+        fontSize: 16.5,
+        height: 1.25,
+        fontWeight: FontWeight.w700,
+      ),
+    );
+    final infoText = Text(
+      info,
+      style: TextStyle(color: infoColor ?? c.accent, fontSize: 13.5),
+    );
+    final chevron = Icon(Icons.chevron_right, size: 22, color: c.gold);
+
+    if (wide) {
+      return FocusBox(
+        padding: const EdgeInsets.fromLTRB(14, 7, 14, 7),
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: 54),
+          child: Row(
+            children: [
+              leading,
+              const SizedBox(width: 6),
+              Expanded(
+                child: InkWell(
+                  onTap: onTap,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      _Label(label),
+                      Wrap(
+                        spacing: 32,
+                        crossAxisAlignment: WrapCrossAlignment.end,
+                        children: [titleText, infoText],
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              const SizedBox(width: 12),
+              if (action case final action?)
+                SizedBox(width: 260, child: action)
+              else
+                chevron,
+            ],
+          ),
+        ),
+      );
+    }
+
+    return FocusBox(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          if (questline.name.characters.length > _titleLength)
-            Padding(
-              padding: const EdgeInsets.only(bottom: 6),
-              child: Text(
-                questline.name,
-                style: TextStyle(
-                  color: c.text,
-                  fontSize: 16.5,
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
-            ),
+          RelicSectionTitle(label),
+          const SizedBox(height: 4),
           Row(
             children: [
+              leading,
+              const SizedBox(width: 6),
               Expanded(
-                child: Text.rich(
-                  TextSpan(
-                    text: l10n.questTasksDone(view.done, view.total),
-                    children: [
-                      if (view.missed > 0)
-                        TextSpan(
-                          text: ', ${l10n.countMissed(view.missed)}',
-                          style: TextStyle(color: c.missedText),
+                child: InkWell(
+                  onTap: onTap,
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 6),
+                    child: Row(
+                      children: [
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [titleText, infoText],
+                          ),
                         ),
-                    ],
+                        chevron,
+                      ],
+                    ),
                   ),
-                  style: TextStyle(
-                    color: c.text,
-                    fontSize: 16,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-              ),
-              Text(
-                '${view.percent}%',
-                style: TextStyle(
-                  fontFamily: titleFont,
-                  color: c.accent,
-                  fontSize: 20,
-                  fontWeight: FontWeight.w700,
                 ),
               ),
             ],
           ),
-          const SizedBox(height: 2),
-          RelicProgressLine(value: view.progress),
-          if (note != null)
-            Text(
-              note,
-              style: TextStyle(color: c.textSecondary, fontSize: 13.5),
-            ),
+          if (action case final action?) ...[const SizedBox(height: 4), action],
         ],
       ),
+    );
+  }
+}
+
+class _Label extends StatelessWidget {
+  const _Label(this.text);
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+    header: true,
+    child: Text(
+      text.toUpperCase(),
+      style: TextStyle(
+        fontFamily: titleFont,
+        color: context.relic.goldTitle,
+        fontSize: 12,
+        fontWeight: FontWeight.w700,
+        letterSpacing: 1.2,
+      ),
+    ),
+  );
+}
+
+/// Panel "Tenggat terdekat" untuk questline berbentuk daftar.
+class _DueSoon extends ConsumerWidget {
+  const _DueSoon(this.view);
+
+  final QuestlineView view;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    final today = ref.watch(currentDayProvider);
+    final task = view.nearestDue!;
+    final due = task.dueDate!;
+    final days = daysBetween(today, due);
+    final group = view.questline.sections
+        .where((section) => section.id == task.sectionId)
+        .firstOrNull;
+    return _Step(
+      label: l10n.dueSoon,
+      leading: const Padding(
+        padding: EdgeInsets.all(7),
+        child: RelicBadge.icon(Icons.calendar_today_outlined),
+      ),
+      title: task.title,
+      info: [
+        ?group?.name,
+        shortDate(due, l10n.localeName),
+        if (days == 0)
+          l10n.dayTodayInline
+        else if (days < 0)
+          l10n.daysLate(-days)
+        else
+          l10n.daysLeft(days),
+      ].join(' · '),
+      infoColor: days < 0 ? context.relic.danger : null,
+      onTap: () => showTaskDetailSheet(context, task.id),
     );
   }
 }
@@ -283,39 +446,37 @@ class _NextStep extends ConsumerWidget {
       // Milestone ini belum punya tugas.
       final index = view.sections.indexOf(section);
       final name = section.section?.name ?? '';
-      return RelicFrame(
-        title: l10n.nextStepTitle,
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(20, 14, 20, 4),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              if (index > 0)
-                Text(
-                  l10n.milestoneDone(view.sections[index - 1].section!.name),
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    color: c.text,
-                    fontSize: 16.5,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
+      return FocusBox(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            RelicSectionTitle(l10n.nextStepTitle),
+            const SizedBox(height: 10),
+            if (index > 0)
               Text(
-                index > 0 ? l10n.fillNext(name) : l10n.fillFirst(name),
+                l10n.milestoneDone(view.sections[index - 1].section!.name),
                 textAlign: TextAlign.center,
-                style: TextStyle(color: c.textSecondary, fontSize: 14.5),
-              ),
-              const SizedBox(height: 12),
-              RelicButton(
-                label: l10n.addTaskHere,
-                onPressed: () => showQuickAddSheet(
-                  context,
-                  questlineId: view.questline.id,
-                  sectionId: section.section?.id,
+                style: TextStyle(
+                  color: c.text,
+                  fontSize: 16.5,
+                  fontWeight: FontWeight.w700,
                 ),
               ),
-            ],
-          ),
+            Text(
+              index > 0 ? l10n.fillNext(name) : l10n.fillFirst(name),
+              textAlign: TextAlign.center,
+              style: TextStyle(color: c.textSecondary, fontSize: 14.5),
+            ),
+            const SizedBox(height: 12),
+            RelicButton(
+              label: l10n.addTaskHere,
+              onPressed: () => showQuickAddSheet(
+                context,
+                questlineId: view.questline.id,
+                sectionId: section.section?.id,
+              ),
+            ),
+          ],
         ),
       );
     }
@@ -331,73 +492,25 @@ class _NextStep extends ConsumerWidget {
       if (task.subtasksTotal > 0)
         l10n.subtaskCount(task.subtasksDone, task.subtasksTotal).toLowerCase(),
     ].join(' · ');
-    return RelicFrame(
-      title: l10n.nextStepTitle,
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(8, 6, 12, 2),
-        child: Column(
-          children: [
-            Row(
-              children: [
-                RelicCheckbox(
-                  value: task.isDone,
-                  label: task.title,
-                  large: true,
-                  ring: task.ring(c),
-                  onChanged: (done) => _setDone(ref, task, done: done),
-                ),
-                const SizedBox(width: 6),
-                Expanded(
-                  child: InkWell(
-                    onTap: () => showTaskDetailSheet(context, task.id),
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 6),
-                      child: Row(
-                        children: [
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  task.title,
-                                  maxLines: 3,
-                                  overflow: TextOverflow.ellipsis,
-                                  style: TextStyle(
-                                    color: c.text,
-                                    fontSize: 16.5,
-                                    height: 1.25,
-                                    fontWeight: FontWeight.w700,
-                                  ),
-                                ),
-                                Text(
-                                  info,
-                                  style: TextStyle(
-                                    color: c.textSecondary,
-                                    fontSize: 13.5,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                          Icon(Icons.chevron_right, size: 22, color: c.gold),
-                        ],
-                      ),
-                    ),
-                  ),
-                ),
-              ],
-            ),
-            if (sendable.isNotEmpty)
-              Padding(
-                padding: const EdgeInsets.only(left: 6, top: 4),
-                child: RelicButton(
-                  label: l10n.sendToWeek(sendable.length),
-                  onPressed: () => _send(context, ref, sendable, monday),
-                ),
-              ),
-          ],
-        ),
+    return _Step(
+      label: l10n.nextStepTitle,
+      leading: RelicCheckbox(
+        value: task.isDone,
+        label: task.title,
+        large: true,
+        ring: task.ring(c),
+        onChanged: (done) => _setDone(ref, task, done: done),
       ),
+      title: task.title,
+      info: info,
+      onTap: () => showTaskDetailSheet(context, task.id),
+      action: sendable.isEmpty
+          ? null
+          : RelicButton(
+              label: l10n.sendToWeek(sendable.length),
+              primary: false,
+              onPressed: () => _send(context, ref, sendable, monday),
+            ),
     );
   }
 
@@ -434,39 +547,35 @@ class _ReadyToClose extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final c = context.relic;
-    return RelicFrame(
-      title: l10n.done,
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(20, 14, 20, 4),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Text(
-              view.missed > 0
-                  ? l10n.nothingWaitingTitle
-                  : l10n.allTasksDoneTitle,
-              textAlign: TextAlign.center,
-              style: TextStyle(
-                color: c.text,
-                fontSize: 16.5,
-                fontWeight: FontWeight.w700,
-              ),
+    return FocusBox(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          RelicSectionTitle(l10n.done),
+          const SizedBox(height: 10),
+          Text(
+            view.missed > 0 ? l10n.nothingWaitingTitle : l10n.allTasksDoneTitle,
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              color: c.text,
+              fontSize: 16.5,
+              fontWeight: FontWeight.w700,
             ),
-            Text(
-              l10n.allTasksDoneBody,
-              textAlign: TextAlign.center,
-              style: TextStyle(color: c.textSecondary, fontSize: 14.5),
+          ),
+          Text(
+            l10n.allTasksDoneBody,
+            textAlign: TextAlign.center,
+            style: TextStyle(color: c.textSecondary, fontSize: 14.5),
+          ),
+          const SizedBox(height: 12),
+          RelicButton(
+            label: l10n.markQuestlineDone,
+            onPressed: () => changeQuestline(
+              ref,
+              (r) => r.setDone(view.questline.id, done: true),
             ),
-            const SizedBox(height: 12),
-            RelicButton(
-              label: l10n.markQuestlineDone,
-              onPressed: () => changeQuestline(
-                ref,
-                (r) => r.setDone(view.questline.id, done: true),
-              ),
-            ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }
@@ -488,7 +597,7 @@ class _TaskLine extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final c = context.relic;
-    return Row(
+    final row = Row(
       children: [
         RelicCheckbox(
           value: task.isDone,
@@ -537,9 +646,6 @@ class _TaskLine extends ConsumerWidget {
                         fontWeight: infoColor == c.textSecondary || task.isDone
                             ? FontWeight.w400
                             : FontWeight.w700,
-                        decoration: task.isDone && info.isNotEmpty
-                            ? TextDecoration.lineThrough
-                            : null,
                       ),
                     ),
                   ),
@@ -549,6 +655,16 @@ class _TaskLine extends ConsumerWidget {
           ),
         ),
       ],
+    );
+    if (!task.isMissed) return row;
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 2),
+      child: DecoratedBox(
+        decoration: ShapeDecoration(
+          shape: cutCorners(9, color: c.missedLine, width: 1.2),
+        ),
+        child: Padding(padding: const EdgeInsets.only(right: 6), child: row),
+      ),
     );
   }
 }
@@ -598,7 +714,6 @@ class _MilestonesState extends State<_Milestones> {
               key: ValueKey(section.section?.id),
               questline: view.questline,
               section: section,
-              number: i + 1,
               today: widget.today,
               isCurrent: section == current && !view.questline.isDone,
               open: _open[section.section?.id] ?? section == current,
@@ -617,7 +732,6 @@ class _Milestone extends ConsumerWidget {
     super.key,
     required this.questline,
     required this.section,
-    required this.number,
     required this.today,
     required this.isCurrent,
     required this.open,
@@ -626,7 +740,6 @@ class _Milestone extends ConsumerWidget {
 
   final Questline questline;
   final SectionView section;
-  final int number;
   final DateTime today;
   final bool isCurrent;
   final bool open;
@@ -656,10 +769,11 @@ class _Milestone extends ConsumerWidget {
                       children: [
                         if (section.section == null)
                           const RelicBadge.icon(Icons.more_horiz)
-                        else if (section.isFinished)
-                          const RelicBadge.icon(Icons.check, lit: true)
                         else
-                          RelicBadge.number(number, lit: isCurrent),
+                          QuestStar(
+                            finished: section.isFinished,
+                            current: isCurrent,
+                          ),
                         const SizedBox(width: 10),
                         Expanded(
                           child: Text(
@@ -714,37 +828,28 @@ class _Milestone extends ConsumerWidget {
         Fold(
           visible: open,
           child: Padding(
-            padding: const EdgeInsets.only(left: 16, bottom: 4),
-            child: DecoratedBox(
-              // Garis yang menyambung nomor milestone dengan tugasnya.
-              decoration: BoxDecoration(
-                border: Border(left: BorderSide(color: c.goldPale, width: 1.6)),
-              ),
-              child: Padding(
-                padding: const EdgeInsets.only(left: 16, right: 8),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    for (final task in tasks)
-                      _TaskLine(
-                        key: ValueKey(task.id),
-                        task,
-                        info: task.isDone ? '' : planLabel(task, today, l10n),
-                        infoColor: task.plannedDate == today
-                            ? c.accent
-                            : c.textSecondary,
-                      ),
-                    if (section.section case final target?)
-                      _AddLine(
-                        onTap: () => showQuickAddSheet(
-                          context,
-                          questlineId: questline.id,
-                          sectionId: target.id,
-                        ),
-                      ),
-                  ],
-                ),
-              ),
+            padding: const EdgeInsets.only(left: 24, right: 8, bottom: 4),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                for (final task in tasks)
+                  _TaskLine(
+                    key: ValueKey(task.id),
+                    task,
+                    info: task.isDone ? '' : planLabel(task, today, l10n),
+                    infoColor: task.plannedDate == today
+                        ? c.accent
+                        : c.textSecondary,
+                  ),
+                if (section.section case final target?)
+                  _AddLine(
+                    onTap: () => showQuickAddSheet(
+                      context,
+                      questlineId: questline.id,
+                      sectionId: target.id,
+                    ),
+                  ),
+              ],
             ),
           ),
         ),
@@ -892,7 +997,11 @@ class _GroupPanel extends ConsumerWidget {
     return _TaskLine(
       key: ValueKey(task.id),
       task,
-      info: due == null ? '' : shortDate(due, l10n.localeName),
+      info: task.isDone
+          ? l10n.done
+          : due == null
+          ? ''
+          : shortDate(due, l10n.localeName),
       infoColor: due != null && due.isBefore(today) ? c.danger : c.accent,
     );
   }

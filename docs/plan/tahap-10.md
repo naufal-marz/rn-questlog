@@ -87,6 +87,33 @@ Pilihan yang belum diatur desain:
 4. Daftar questline versi web disamakan dengan mockup.
 5. Detail Questline baru, HP dan web.
 
+**Hasil uji (28 Desember 2026): selesai, menunggu Ryal mencoba dan commit.**
+
+- Kelima poin di atas sudah dibuat. Database tidak diubah.
+- 329 tes aplikasi lulus (11 di antaranya tes baru). Pemeriksaan kode dan format bersih.
+- Di Chrome (Akun B): pilih ikon, Buat Questline sampai jadi, daftar, detail kedua bentuk, Weekly, Hari Ini, ubah ikon dan kategori saat server dimatikan sementara lalu tersinkron, gelap berbahasa Indonesia, dan terang.
+- Di emulator Medium Phone (Akun A): ikon di kartu, daftar, detail kedua bentuk termasuk tugas Terlewat, ubah ikon dan kategori saat server dimatikan sementara lalu tersinkron, Buat Questline langkah 4, Review Minggu dan Fokus Minggu (tugas Terlewat tidak ikut ditawarkan), terang dan gelap, Indonesia dan Inggris. Data uji sudah dihapus.
+- Belum diuji: HP asli, staging, pembaca layar (TalkBack), Review Minggu sampai disimpan, dan tampilan Chrome setelah dua perbaikan kecil terakhir.
+
+**Revisi 10.3 (disetujui Ryal, 28 Desember 2026): selesai, menunggu Ryal mencoba dan commit.**
+
+1. Tambah milestone atau kelompok pindah ke menu titik tiga halaman (web dan HP).
+2. Isi milestone kosong di web berada di tengah, dengan lampu biru.
+3. Tulisan "x dari y" di bawah persen dihapus.
+4. Garis perjalanan digambar ulang mengikuti mockup, dan cahaya segi enam milestone dipertipis.
+5. Bentuk Daftar di web: hitungan selesai, belum, dan terlewat ada di bawah garis.
+6. 18 ikon diganti ikon garis baru. Kotak pilih ikon di web mengikuti mockup dan tetap terbuka setelah memilih.
+7. Garis, persen, dan medali bergerak saat tugas dicentang (sebelumnya poin 8 di langkah 10.5).
+
+Hasil uji revisi: 334 tes aplikasi lulus, pemeriksaan kode dan format bersih. Dicoba di Chrome (Akun B) dan emulator Medium Phone (Akun A), terang dan gelap. Belum diuji: HP asli, staging, pembaca layar (TalkBack), animasi di emulator, dan kotak pilih ikon versi gelap. Tangkapan layarnya ada di `build/tangkapan-10-3` (tidak ikut Git).
+
+Pilihan yang belum diatur desain:
+
+- Di HP, baris milestone tetap punya menu titik tiga dan Tambah tugas.
+- Di HP bentuk Bertahap, tulisan "x dari y tasks" di bawah medali masih ada.
+- Cari, Review, dan pemilih tugas tetap menulis nama questline, seperti mockup Cari.
+- Titik kemajuan di garis perjalanan disembunyikan selama belum ada tugas selesai.
+
 ### 10.4 Weekly dan Rencanakan Minggu
 
 1. Rencanakan Minggu langkah 2: panel Questline, Tenggat minggu ini, lalu Tugas lain.
@@ -105,6 +132,7 @@ Nomor 3 dan 4 harus satu paket. Tanpa nomor 4, nama tugas di hari yang lewat tid
 5. Header mengecil di semua halaman HP yang bisa digulir.
 6. Kartu bonus Daily Quest (+30 XP). Usulan: kalau sekaligus naik level, cukup popup Naik Level yang tampil.
 7. Halaman home web saat belum masuk akun.
+8. Web: alamat yang tidak dikenal diarahkan ke Hari Ini, menggantikan halaman "Page Not Found". Disetujui Ryal, 28 Desember 2026.
 
 ### 10.6 Rilis dan uji staging pertama
 

@@ -37,6 +37,7 @@ class FakeQuestlines implements QuestlineRepository {
         'goal': draft.goal.trim().isEmpty ? null : draft.goal.trim(),
         'shape': draft.shape.name,
         'category_id': draft.categoryId,
+        'icon': draft.icon,
         'due_date': draft.dueDate?.toIso8601String(),
       },
     );
@@ -64,13 +65,22 @@ class FakeQuestlines implements QuestlineRepository {
     required String goal,
     required String? categoryId,
     required DateTime? dueDate,
-  }) async => data.write(
-    () => data.questlines[id]!
+    required String? icon,
+  }) async => data.write(() {
+    final before = data.questlines[id]!['category_id'];
+    data.questlines[id]!
       ..['name'] = name
       ..['goal'] = goal
       ..['category_id'] = categoryId
-      ..['due_date'] = dueDate?.toIso8601String(),
-  );
+      ..['icon'] = icon
+      ..['due_date'] = dueDate?.toIso8601String();
+    for (final row in data.tasks.values) {
+      if (row['questline_id'] == id &&
+          (row['category_id'] == null || row['category_id'] == before)) {
+        row['category_id'] = categoryId;
+      }
+    }
+  });
 
   @override
   Future<void> setDone(String id, {required bool done}) async => data.write(

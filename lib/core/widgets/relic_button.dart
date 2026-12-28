@@ -132,9 +132,13 @@ class RelicChip extends StatelessWidget {
     required this.selected,
     required this.onTap,
     this.oneLine = false,
+    this.trailing,
   });
 
   final String label;
+
+  /// Di kanan tulisannya, misalnya ikon questline.
+  final Widget? trailing;
 
   /// Tulisan panjang dipotong, untuk nama tugas.
   final bool oneLine;
@@ -151,15 +155,26 @@ class RelicChip extends StatelessWidget {
       shape: cutCorners(8, color: selected ? c.gold : c.chipBorder, width: 1.3),
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
-        child: Text(
-          label,
-          maxLines: oneLine ? 1 : null,
-          overflow: oneLine ? TextOverflow.ellipsis : null,
-          style: TextStyle(
-            color: selected ? c.panel : c.text,
-            fontSize: 13.5,
-            fontWeight: FontWeight.w500,
-          ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Flexible(
+              child: Text(
+                label,
+                maxLines: oneLine ? 1 : null,
+                overflow: oneLine ? TextOverflow.ellipsis : null,
+                style: TextStyle(
+                  color: selected ? c.panel : c.text,
+                  fontSize: 13.5,
+                  fontWeight: FontWeight.w500,
+                ),
+              ),
+            ),
+            if (trailing case final trailing?) ...[
+              const SizedBox(width: 8),
+              trailing,
+            ],
+          ],
         ),
       ),
     );

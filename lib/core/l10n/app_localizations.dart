@@ -1514,24 +1514,6 @@ abstract class AppLocalizations {
   /// **'Write the next task'**
   String get addNextTask;
 
-  /// No description provided for @otherMilestones.
-  ///
-  /// In en, this message translates to:
-  /// **'Other milestones'**
-  String get otherMilestones;
-
-  /// No description provided for @otherGroups.
-  ///
-  /// In en, this message translates to:
-  /// **'Other groups'**
-  String get otherGroups;
-
-  /// No description provided for @fillLater.
-  ///
-  /// In en, this message translates to:
-  /// **'Can be filled later'**
-  String get fillLater;
-
   /// No description provided for @removeItem.
   ///
   /// In en, this message translates to:
@@ -3625,6 +3607,210 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No tasks left waiting'**
   String get nothingWaitingTitle;
+
+  /// No description provided for @iconLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Icon'**
+  String get iconLabel;
+
+  /// No description provided for @iconTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Questline icon'**
+  String get iconTitle;
+
+  /// No description provided for @iconInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Shows on every task from this questline.'**
+  String get iconInfo;
+
+  /// No description provided for @iconExample.
+  ///
+  /// In en, this message translates to:
+  /// **'Revise chapter 1'**
+  String get iconExample;
+
+  /// No description provided for @iconExampleInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Example on a task card'**
+  String get iconExampleInfo;
+
+  /// No description provided for @useIcon.
+  ///
+  /// In en, this message translates to:
+  /// **'Use this icon'**
+  String get useIcon;
+
+  /// No description provided for @iconMap.
+  ///
+  /// In en, this message translates to:
+  /// **'Map'**
+  String get iconMap;
+
+  /// No description provided for @iconBook.
+  ///
+  /// In en, this message translates to:
+  /// **'Open book'**
+  String get iconBook;
+
+  /// No description provided for @iconSchool.
+  ///
+  /// In en, this message translates to:
+  /// **'Graduation cap'**
+  String get iconSchool;
+
+  /// No description provided for @iconWork.
+  ///
+  /// In en, this message translates to:
+  /// **'Briefcase'**
+  String get iconWork;
+
+  /// No description provided for @iconRocket.
+  ///
+  /// In en, this message translates to:
+  /// **'Rocket'**
+  String get iconRocket;
+
+  /// No description provided for @iconFlag.
+  ///
+  /// In en, this message translates to:
+  /// **'Flag'**
+  String get iconFlag;
+
+  /// No description provided for @iconStar.
+  ///
+  /// In en, this message translates to:
+  /// **'Star'**
+  String get iconStar;
+
+  /// No description provided for @iconHeart.
+  ///
+  /// In en, this message translates to:
+  /// **'Heart'**
+  String get iconHeart;
+
+  /// No description provided for @iconHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Home'**
+  String get iconHome;
+
+  /// No description provided for @iconCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Code'**
+  String get iconCode;
+
+  /// No description provided for @iconBrush.
+  ///
+  /// In en, this message translates to:
+  /// **'Brush'**
+  String get iconBrush;
+
+  /// No description provided for @iconMusic.
+  ///
+  /// In en, this message translates to:
+  /// **'Music note'**
+  String get iconMusic;
+
+  /// No description provided for @iconCamera.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera'**
+  String get iconCamera;
+
+  /// No description provided for @iconSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Paper plane'**
+  String get iconSend;
+
+  /// No description provided for @iconDumbbell.
+  ///
+  /// In en, this message translates to:
+  /// **'Dumbbell'**
+  String get iconDumbbell;
+
+  /// No description provided for @iconCompass.
+  ///
+  /// In en, this message translates to:
+  /// **'Compass'**
+  String get iconCompass;
+
+  /// No description provided for @iconTrophy.
+  ///
+  /// In en, this message translates to:
+  /// **'Trophy'**
+  String get iconTrophy;
+
+  /// No description provided for @iconLeaf.
+  ///
+  /// In en, this message translates to:
+  /// **'Leaf'**
+  String get iconLeaf;
+
+  /// No description provided for @questlineBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Questline {name}'**
+  String questlineBadge(String name);
+
+  /// No description provided for @fillingNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Filling in'**
+  String get fillingNow;
+
+  /// No description provided for @notFilled.
+  ///
+  /// In en, this message translates to:
+  /// **'Not filled yet'**
+  String get notFilled;
+
+  /// No description provided for @dueSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Due soon'**
+  String get dueSoon;
+
+  /// No description provided for @dueSoonShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Due soon'**
+  String get dueSoonShort;
+
+  /// No description provided for @nextUpShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get nextUpShort;
+
+  /// No description provided for @daysLate.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 day late} other{{count} days late}}'**
+  String daysLate(int count);
+
+  /// No description provided for @countNotDone.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} not done'**
+  String countNotDone(int count);
+
+  /// No description provided for @fillWhenNear.
+  ///
+  /// In en, this message translates to:
+  /// **'Fill in once the part before is nearly done.'**
+  String get fillWhenNear;
+
+  /// No description provided for @percentDoneLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'done'**
+  String get percentDoneLabel;
 }
 
 class _AppLocalizationsDelegate

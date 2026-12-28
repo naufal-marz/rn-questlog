@@ -68,6 +68,9 @@ class QuestlineDraft {
   String name = '';
   String goal = '';
   String? categoryId;
+
+  /// Kosong berarti ikon bawaan.
+  String? icon;
   QuestShape shape = QuestShape.staged;
   DateTime? dueDate;
   List<DraftSection> sections = [];

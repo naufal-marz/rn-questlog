@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../core/l10n/app_localizations.dart';
 import '../../core/theme/relic_colors.dart';
 import '../../core/widgets/relic_shapes.dart';
+import '../questline/questline_icons.dart';
 import '../tugas/task.dart';
 
 /// Tugas yang bisa ditarik dengan mouse ke [TaskDropArea].
@@ -95,7 +96,11 @@ class DraggableChips extends StatefulWidget {
     super.key,
     required this.onTap,
     this.selected,
+    this.showQuest = false,
   });
+
+  /// Menampilkan ikon questline-nya.
+  final bool showQuest;
 
   final List<Task> tasks;
   final ValueChanged<Task> onTap;
@@ -128,6 +133,13 @@ class _DraggableChipsState extends State<DraggableChips> {
               task.title,
               selected: task.id == widget.selected,
               handle: true,
+              trailing: widget.showQuest && task.questlineName != null
+                  ? QuestBadge(
+                      task.questlineIcon,
+                      name: task.questlineName,
+                      size: 22,
+                    )
+                  : null,
               onTap: () => widget.onTap(task),
             ),
           ),
@@ -149,7 +161,11 @@ class DraggableBox extends StatelessWidget {
     required this.selected,
     required this.onTap,
     this.handle = false,
+    this.trailing,
   });
+
+  /// Di kanan namanya, misalnya ikon questline.
+  final Widget? trailing;
 
   final String title;
   final bool selected;
@@ -198,6 +214,10 @@ class DraggableBox extends StatelessWidget {
                     ),
                   ),
                 ),
+                if (trailing case final trailing?) ...[
+                  const SizedBox(width: 8),
+                  trailing,
+                ],
               ],
             ),
           ),

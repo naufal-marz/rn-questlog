@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:rn_questlog/app.dart';
+import 'package:rn_questlog/core/widgets/relic_badge.dart';
 import 'package:rn_questlog/core/widgets/relic_button.dart';
 import 'package:rn_questlog/features/minggu/review_repository.dart';
 import 'package:rn_questlog/features/tugas/highlighted_task.dart';
@@ -290,10 +291,13 @@ void main() {
   testWidgets('milestone berdampingan', (tester) async {
     await open(tester);
     await show(tester, '/questline/${tasks.questlines.keys.single}');
+    // Nomor di kepala kolom, sejajar di kedua milestone.
     expect(
-      tester.getTopLeft(find.text('Bab 1')).dy,
-      tester.getTopLeft(find.text('Bab 2')).dy,
+      tester.getTopLeft(find.byType(RelicBadge).at(0)).dy,
+      tester.getTopLeft(find.byType(RelicBadge).at(1)).dy,
     );
+    expect(find.text('Tambah milestone'), findsNothing);
+    await tap(tester, find.byTooltip('Menu questline'));
     expect(find.text('Tambah milestone'), findsOneWidget);
   });
 
@@ -361,7 +365,9 @@ void main() {
         '/questline/${tasks.questlines.keys.first}',
       ]) {
         await show(tester, path);
-        expect(tester.takeException(), isNull, reason: '$path $text');
+        final error = tester.takeException();
+        if (error is FlutterError) debugPrint(error.toStringDeep());
+        expect(error, isNull, reason: '$path $text');
       }
       await tester.pumpWidget(const SizedBox());
     }

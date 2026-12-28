@@ -45,6 +45,12 @@ Semua gambarnya ada di [mockup-hi-fi/tahap-10](../../mockup-hi-fi/tahap-10), ver
 - **HP:** milestone memakai bintang empat sudut dari logo. Terisi berarti selesai, lebih besar dan bercahaya berarti sedang dikerjakan, garis tepi saja berarti belum. Tombol kirimnya selebar panel.
 - **Web:** milestone tetap memakai angka. Panel Langkah berikutnya atau Tenggat terdekat selebar isi halaman, tingginya 68.
 - **Kartu tugas di web:** yang aktif bergaris krem tipis tanpa biru, seperti di staging. Yang selesai berlatar abu-abu dan tercoret.
+- **Menambah milestone atau kelompok** (web dan HP): lewat menu titik tiga di pojok kanan atas halaman, bukan lewat tombol di isi halaman.
+- **Milestone kosong di web:** lampu dan tulisannya di tengah ruang yang tersisa.
+- **Di bawah angka persen di web** tidak ada tulisan "x dari y". Hitungan per milestone atau kelompok tetap ada.
+- **Bentuk Daftar di web:** hitungan selesai, belum, dan terlewat ada di bawah garis, di kiri, sebaris dengan tulisan tujuan.
+- **Animasi:** garis, angka persen, dan lingkaran medali bergerak bersama selama 0,8 detik saat tugas dicentang. Tidak ada animasi saat halaman baru dibuka, atau kalau animasi di perangkat dimatikan.
+- **Kotak pilih ikon di web:** tetap terbuka setelah memilih, ditutup dengan tombol X, tombol Esc, atau klik di luarnya.
 
 ## Tugas Terlewat (Missed)
 

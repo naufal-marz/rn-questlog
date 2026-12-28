@@ -261,6 +261,9 @@ void main() {
     await tap(tester, find.text('Pindah ke atas'));
     expect(questlines.all.single.sections.first.name, 'Sidang');
 
+    // Menambah milestone lewat menu titik tiga.
+    expect(find.text('Tambah milestone'), findsNothing);
+    await tap(tester, find.byTooltip('Menu questline'));
     await tap(tester, find.text('Tambah milestone'));
     await tester.enterText(find.byType(TextField).last, 'Revisi');
     await tester.testTextInput.receiveAction(TextInputAction.done);

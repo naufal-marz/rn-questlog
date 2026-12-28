@@ -32,6 +32,7 @@ class FakeTasks implements TaskRepository {
         ...row,
         'questline_name': questlines[row['questline_id']]?['name'],
         'questline_shape': questlines[row['questline_id']]?['shape'],
+        'questline_icon': questlines[row['questline_id']]?['icon'],
         'subtasks_total': stepsOf(row['id']! as String).length,
         'subtasks_done': stepsOf(row['id']! as String)
             .where((step) => step.isDone)

@@ -4,9 +4,12 @@ import '../theme/relic_colors.dart';
 
 /// Garis cahaya datar yang menunjukkan kemajuan, dari 0 sampai 1.
 class RelicProgressLine extends StatelessWidget {
-  const RelicProgressLine({super.key, required this.value});
+  const RelicProgressLine({super.key, required this.value, this.missed = 0});
 
   final double value;
+
+  /// Bagian di ujung yang merah, untuk tugas yang terlewat.
+  final double missed;
 
   @override
   Widget build(BuildContext context) {
@@ -22,7 +25,7 @@ class RelicProgressLine extends StatelessWidget {
         curve: Curves.easeInOut,
         builder: (_, t, _) => CustomPaint(
           size: const Size(double.infinity, 14),
-          painter: RelicLinePainter(c, t),
+          painter: RelicLinePainter(c, t, missed: missed.clamp(0.0, 1 - t)),
         ),
       ),
     );
@@ -31,10 +34,11 @@ class RelicProgressLine extends StatelessWidget {
 
 /// Dipakai juga oleh garis di layar loading.
 class RelicLinePainter extends CustomPainter {
-  RelicLinePainter(this.colors, this.t);
+  RelicLinePainter(this.colors, this.t, {this.missed = 0});
 
   final RelicColors colors;
   final double t;
+  final double missed;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -50,6 +54,10 @@ class RelicLinePainter extends CustomPainter {
       ..color = color;
 
     canvas.drawLine(start, end, line(c.goldPale, 1.4));
+    if (missed > 0) {
+      final from = Offset.lerp(start, end, 1 - missed)!;
+      canvas.drawLine(from, end, line(c.missedText, 2.4));
+    }
     if (t <= 0) return;
     final tip = Offset.lerp(start, end, t)!;
     canvas
@@ -61,5 +69,5 @@ class RelicLinePainter extends CustomPainter {
 
   @override
   bool shouldRepaint(RelicLinePainter old) =>
-      old.t != t || old.colors != colors;
+      old.t != t || old.missed != missed || old.colors != colors;
 }

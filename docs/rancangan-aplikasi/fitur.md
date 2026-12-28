@@ -72,6 +72,8 @@ Disetujui Ryal, 24 Desember 2026. Idenya dari kebiasaan mencatat tugas kuliah da
 - Bentuknya dipilih saat membuat questline.
 - Pada bentuk Daftar, tugas yang selesai tetap terlihat dan tercoret, supaya enak di-screenshot untuk dibagikan. Fitur berbagi di dalam aplikasi tidak dibuat.
 - Tugas baru di dalam questline otomatis mengikuti kategori questline-nya, dan bisa diubah per tugas. Jadi filter Kuliah di layar Cari menampilkan semua tugas kuliah, baik di dalam maupun di luar questline.
+- Kalau kategori questline diganti, tugas di dalamnya yang tanpa kategori atau masih berkategori lama ikut ganti. Tugas yang kategorinya sudah dipilih lain tetap.
+- Setiap questline punya ikon (18 pilihan bawaan), dipilih di samping nama saat membuat atau mengubahnya. Kalau tidak dipilih, ikonnya peta. Di kartu tugas (Hari Ini, Weekly, Belum dijadwalkan, dan daftar questline) ikon itu menggantikan tulisan nama questline.
 - Tab Weekly mengingat pilihan terakhir (`Minggu` atau `Questline`), supaya daftar tugas cepat dibuka saat musim ujian.
 
 ## Petunjuk pertama kali

@@ -27,6 +27,7 @@ class Task {
     this.sectionId,
     this.position = 0,
     this.questlineName,
+    this.questlineIcon,
     this.inStages = false,
     this.subtasksDone = 0,
     this.subtasksTotal = 0,
@@ -54,6 +55,7 @@ class Task {
       sectionId = row['section_id'] as String?,
       position = row['position'] as int? ?? 0,
       questlineName = row['questline_name'] as String?,
+      questlineIcon = row['questline_icon'] as String?,
       inStages = row['questline_shape'] == 'staged',
       subtasksDone = row['subtasks_done'] as int? ?? 0,
       subtasksTotal = row['subtasks_total'] as int? ?? 0,
@@ -98,6 +100,7 @@ class Task {
   /// Hanya terisi kalau tugasnya dibaca sebagai daftar, seperti hitungan
   /// sub-tugas di bawah.
   final String? questlineName;
+  final String? questlineIcon;
 
   /// Bagian dari questline bertahap.
   final bool inStages;

@@ -833,15 +833,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get addNextTask => 'Write the next task';
 
   @override
-  String get otherMilestones => 'Other milestones';
-
-  @override
-  String get otherGroups => 'Other groups';
-
-  @override
-  String get fillLater => 'Can be filled later';
-
-  @override
   String removeItem(String name) {
     return 'Remove $name';
   }
@@ -2167,4 +2158,118 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get nothingWaitingTitle => 'No tasks left waiting';
+
+  @override
+  String get iconLabel => 'Icon';
+
+  @override
+  String get iconTitle => 'Questline icon';
+
+  @override
+  String get iconInfo => 'Shows on every task from this questline.';
+
+  @override
+  String get iconExample => 'Revise chapter 1';
+
+  @override
+  String get iconExampleInfo => 'Example on a task card';
+
+  @override
+  String get useIcon => 'Use this icon';
+
+  @override
+  String get iconMap => 'Map';
+
+  @override
+  String get iconBook => 'Open book';
+
+  @override
+  String get iconSchool => 'Graduation cap';
+
+  @override
+  String get iconWork => 'Briefcase';
+
+  @override
+  String get iconRocket => 'Rocket';
+
+  @override
+  String get iconFlag => 'Flag';
+
+  @override
+  String get iconStar => 'Star';
+
+  @override
+  String get iconHeart => 'Heart';
+
+  @override
+  String get iconHome => 'Home';
+
+  @override
+  String get iconCode => 'Code';
+
+  @override
+  String get iconBrush => 'Brush';
+
+  @override
+  String get iconMusic => 'Music note';
+
+  @override
+  String get iconCamera => 'Camera';
+
+  @override
+  String get iconSend => 'Paper plane';
+
+  @override
+  String get iconDumbbell => 'Dumbbell';
+
+  @override
+  String get iconCompass => 'Compass';
+
+  @override
+  String get iconTrophy => 'Trophy';
+
+  @override
+  String get iconLeaf => 'Leaf';
+
+  @override
+  String questlineBadge(String name) {
+    return 'Questline $name';
+  }
+
+  @override
+  String get fillingNow => 'Filling in';
+
+  @override
+  String get notFilled => 'Not filled yet';
+
+  @override
+  String get dueSoon => 'Due soon';
+
+  @override
+  String get dueSoonShort => 'Due soon';
+
+  @override
+  String get nextUpShort => 'Next';
+
+  @override
+  String daysLate(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days late',
+      one: '1 day late',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String countNotDone(int count) {
+    return '$count not done';
+  }
+
+  @override
+  String get fillWhenNear => 'Fill in once the part before is nearly done.';
+
+  @override
+  String get percentDoneLabel => 'done';
 }

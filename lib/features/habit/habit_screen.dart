@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 
-import '../../core/device/phone_design.dart';
 import '../../core/device/wide_layout.dart';
 import '../../core/l10n/app_localizations.dart';
 import '../../core/sync/sync_service.dart';
@@ -44,7 +43,6 @@ class HabitScreen extends ConsumerWidget {
 
     return RelicPage(
       tab: 2,
-      shrinks: phoneDesign,
       title: l10n.tabHabit,
       subtitle: DateFormat('EEEE, d MMMM', l10n.localeName).format(today),
       wide: WidePage(

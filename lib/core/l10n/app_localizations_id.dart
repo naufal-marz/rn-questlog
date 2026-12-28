@@ -53,7 +53,10 @@ class AppLocalizationsId extends AppLocalizations {
   String get haveAccount => 'Sudah punya akun?';
 
   @override
-  String get signUpTitle => 'Buat karaktermu';
+  String get signUpTitle => 'Buat Karaktermu';
+
+  @override
+  String get signUpSubtitle => 'Isi data di bawah untuk mulai bertualang.';
 
   @override
   String get characterPlaceholder => 'Karaktermu';
@@ -145,6 +148,12 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get refreshOffline =>
       'Server tidak terjangkau. Datamu tetap tersimpan di perangkat ini.';
+
+  @override
+  String get signOutTitle => 'Keluar dari akun?';
+
+  @override
+  String get signOutBody => 'Untuk masuk lagi, kamu butuh internet.';
 
   @override
   String get signOutDiscard => 'Tetap keluar dan buang perubahan';
@@ -328,11 +337,6 @@ class AppLocalizationsId extends AppLocalizations {
   String get focusSubtitle => 'Fokus tampil paling atas di Hari Ini.';
 
   @override
-  String focusPicked(int count, int max) {
-    return '$count dari $max dipilih';
-  }
-
-  @override
   String get todayTasksTitle => 'Tugas hari ini';
 
   @override
@@ -430,10 +434,10 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String get notPlannedTitle => 'Belum direncanakan';
+  String get noWeekFocusTitle => 'Belum ada fokus';
 
   @override
-  String get notPlannedBody => 'Pilih 1 sampai 3 fokus dulu.';
+  String get noWeekFocusBody => 'Boleh pilih sampai 5.';
 
   @override
   String get planWeek => 'Rencanakan Minggu';
@@ -455,6 +459,9 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get noTasksYet => 'Belum ada tugas';
+
+  @override
+  String get addFirstTaskBelow => 'Tulis tugas pertamanya di bawah.';
 
   @override
   String get noTasksThatDay => 'Tidak ada tugas';
@@ -528,9 +535,6 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get weekFocusQuestion => 'Apa yang harus beres?';
-
-  @override
-  String get weekFocusSubtitle => 'Pilih 1 sampai 3 tugas yang paling penting.';
 
   @override
   String get tasksTitle => 'Tugas';
@@ -713,6 +717,34 @@ class AppLocalizationsId extends AppLocalizations {
   String get followingMonth => 'Bulan berikutnya';
 
   @override
+  String get pickDayTitle => 'Pilih hari';
+
+  @override
+  String get pickDueTitle => 'Pilih tenggat';
+
+  @override
+  String get useThisDate => 'Pakai tanggal ini';
+
+  @override
+  String get thisFriday => 'Jumat ini';
+
+  @override
+  String daysAgo(int count) {
+    return '$count hari lalu';
+  }
+
+  @override
+  String get noFocusThatWeek => 'Tidak ada fokus minggu itu';
+
+  @override
+  String get questCardTitle => 'Daily Quest selesai!';
+
+  @override
+  String questCardStreak(int count) {
+    return 'Api semangatmu jadi $count hari.';
+  }
+
+  @override
   String get milestoneQuestion => 'Apa saja bagian besarnya?';
 
   @override
@@ -784,15 +816,6 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get addNextTask => 'Tulis tugas berikutnya';
-
-  @override
-  String get otherMilestones => 'Milestone lain';
-
-  @override
-  String get otherGroups => 'Kelompok lain';
-
-  @override
-  String get fillLater => 'Boleh diisi nanti';
 
   @override
   String removeItem(String name) {
@@ -924,10 +947,6 @@ class AppLocalizationsId extends AppLocalizations {
   String get noQuestline => 'Tanpa questline';
 
   @override
-  String get weekFocusSubtitleQuest =>
-      'Pilih 1 sampai 3 fokus. Boleh tugas, boleh questline.';
-
-  @override
   String get questlineChoose => 'Pilih';
 
   @override
@@ -1028,7 +1047,9 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String get lastWeekClear => 'Bereskan dulu, supaya tidak menumpuk.';
+  String lastWeekClear(int count) {
+    return 'Bereskan dulu, supaya tidak menumpuk.';
+  }
 
   @override
   String get lastWeekLook =>
@@ -1605,7 +1626,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get markClean => 'Bersih';
 
   @override
-  String get markMissed => 'Terlewat';
+  String get markMissed => 'Biarkan terlewat';
 
   @override
   String get markSlipped => 'Terlanjur';
@@ -1984,5 +2005,320 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String openFailed(String address) {
     return 'Browser tidak bisa dibuka. Alamatnya: $address';
+  }
+
+  @override
+  String get missed => 'Terlewat';
+
+  @override
+  String get missedQuestion => 'Sudah tidak bisa dikumpulkan?';
+
+  @override
+  String get markedMissed => 'Dibiarkan terlewat';
+
+  @override
+  String missedSince(String date) {
+    return 'terlewat, $date';
+  }
+
+  @override
+  String countMissed(int count) {
+    return '$count terlewat';
+  }
+
+  @override
+  String get missedNote => 'Terlewat: tetap tercatat, tidak ditanyakan lagi.';
+
+  @override
+  String get nothingWaitingTitle => 'Tidak ada tugas yang menunggu';
+
+  @override
+  String get iconLabel => 'Ikon';
+
+  @override
+  String get iconTitle => 'Ikon questline';
+
+  @override
+  String get iconInfo => 'Tampil di setiap tugas dari questline ini.';
+
+  @override
+  String get iconExample => 'Revisi bab 1';
+
+  @override
+  String get iconExampleInfo => 'Contoh di kartu tugas';
+
+  @override
+  String get useIcon => 'Pakai ikon ini';
+
+  @override
+  String get iconMap => 'Peta';
+
+  @override
+  String get iconBook => 'Buku terbuka';
+
+  @override
+  String get iconSchool => 'Topi wisuda';
+
+  @override
+  String get iconWork => 'Tas kerja';
+
+  @override
+  String get iconRocket => 'Roket';
+
+  @override
+  String get iconFlag => 'Bendera';
+
+  @override
+  String get iconStar => 'Bintang';
+
+  @override
+  String get iconHeart => 'Hati';
+
+  @override
+  String get iconHome => 'Rumah';
+
+  @override
+  String get iconCode => 'Kode';
+
+  @override
+  String get iconBrush => 'Kuas';
+
+  @override
+  String get iconMusic => 'Not musik';
+
+  @override
+  String get iconCamera => 'Kamera';
+
+  @override
+  String get iconSend => 'Pesawat kertas';
+
+  @override
+  String get iconDumbbell => 'Dumbel';
+
+  @override
+  String get iconCompass => 'Kompas';
+
+  @override
+  String get iconTrophy => 'Piala';
+
+  @override
+  String get iconLeaf => 'Daun';
+
+  @override
+  String questlineBadge(String name) {
+    return 'Questline $name';
+  }
+
+  @override
+  String get fillingNow => 'Sedang diisi';
+
+  @override
+  String get notFilled => 'Belum diisi';
+
+  @override
+  String get dueSoon => 'Tenggat terdekat';
+
+  @override
+  String get dueSoonShort => 'Tenggat dekat';
+
+  @override
+  String get nextUpShort => 'Berikutnya';
+
+  @override
+  String daysLate(int count) {
+    return 'terlambat $count hari';
+  }
+
+  @override
+  String countNotDone(int count) {
+    return '$count belum';
+  }
+
+  @override
+  String get fillWhenNear => 'Isi setelah bagian sebelumnya hampir selesai.';
+
+  @override
+  String get percentDoneLabel => 'selesai';
+
+  @override
+  String get dueThisWeek => 'Tenggat minggu ini';
+
+  @override
+  String lateSince(String date) {
+    return 'terlambat, $date';
+  }
+
+  @override
+  String get pickWhich => 'Mau mengerjakan yang mana minggu ini?';
+
+  @override
+  String get pickWhichShort => 'Mau mengerjakan yang mana?';
+
+  @override
+  String lateCount(int count) {
+    return '$count terlambat';
+  }
+
+  @override
+  String dueWeekCount(int count) {
+    return '$count tenggat minggu ini';
+  }
+
+  @override
+  String pickUpTo(int max, int count) {
+    return 'Pilih sampai $max fokus. $count sudah dipilih.';
+  }
+
+  @override
+  String get fromLastWeek => 'dari minggu lalu';
+
+  @override
+  String focusPicked(int count, int max) {
+    return '$count dari $max dipilih';
+  }
+
+  @override
+  String get homeLogo => 'Ke halaman home';
+
+  @override
+  String get homeFeatures => 'Fitur';
+
+  @override
+  String get homeAbout => 'Tentang';
+
+  @override
+  String get homeHeroTitle => 'Ubah daftar tugasmu\nmenjadi petualangan';
+
+  @override
+  String get homeHeroSubtitle =>
+      'Rencanakan minggumu, selesaikan quest,\ndan lihat karaktermu tumbuh setiap hari.';
+
+  @override
+  String get homeStart => 'Mulai gratis';
+
+  @override
+  String get homeOneAccount => 'Satu akun untuk Android dan web';
+
+  @override
+  String get homeAppPicture => 'Tampilan halaman Hari Ini di web';
+
+  @override
+  String get homeSectionTitle => 'Dari rencana sampai naik level';
+
+  @override
+  String get homeSectionSubtitle =>
+      'Lima cara RN Quest Log membantumu menyelesaikan pekerjaan.';
+
+  @override
+  String get intro1Title => 'Selesaikan yang penting';
+
+  @override
+  String get intro1Text =>
+      'Catat tugasmu, pilih fokus hari ini,\nlalu bereskan satu per satu.';
+
+  @override
+  String get intro2Title => 'Rencanakan minggumu';
+
+  @override
+  String get intro2Text =>
+      'Bingung mulai dari mana?\nKami bantu susun rencananya.';
+
+  @override
+  String get intro3Title => 'Pecah pekerjaan besar';
+
+  @override
+  String get intro3Text =>
+      'Ubah project besar jadi langkah kecil\nyang bisa selesai hari ini.';
+
+  @override
+  String get intro4Title => 'Naik level';
+
+  @override
+  String get intro4Text =>
+      'Selesaikan tugas dan jaga kebiasaan,\nkaraktermu ikut berkembang.';
+
+  @override
+  String get intro5Title => 'Satu akun, di mana saja';
+
+  @override
+  String get intro5Text =>
+      'Data tersinkron di Android dan web.\nTiap akun punya datanya sendiri.';
+
+  @override
+  String get introFocusTitle => 'Fokus hari ini';
+
+  @override
+  String get introFocusLeft => 'Tinggal 1 tugas lagi';
+
+  @override
+  String get introTaskReport => 'Kirim laporan';
+
+  @override
+  String get introTaskBill => 'Bayar tagihan internet';
+
+  @override
+  String get introTaskBackground => 'Tulis latar belakang';
+
+  @override
+  String get introTaskGroceries => 'Belanja bulanan';
+
+  @override
+  String get introTaskPapers => 'Cari 5 jurnal';
+
+  @override
+  String get introThisWeek => 'Minggu ini';
+
+  @override
+  String get introThesis => 'Skripsi';
+
+  @override
+  String get introBigWork => 'Pekerjaan besar';
+
+  @override
+  String get introFlameDays => 'hari Api';
+
+  @override
+  String get introTraining => 'Latihan';
+
+  @override
+  String get introRecordDays => 'rekor hari';
+
+  @override
+  String get introSeparate => 'Data tiap akun terpisah';
+
+  @override
+  String get homeReadyTitle => 'Siap memulai petualanganmu?';
+
+  @override
+  String get homeReadySubtitle =>
+      'Buat karaktermu, lalu selesaikan quest pertamamu hari ini.';
+
+  @override
+  String get homeHaveAccount => 'Sudah punya akun?';
+
+  @override
+  String get homeBuiltWith => 'Dibuat dengan Flutter';
+
+  @override
+  String get homeSource => 'Kode sumber di GitHub';
+
+  @override
+  String introChapter(int number) {
+    return 'Bab $number';
+  }
+
+  @override
+  String introTaskCount(int count) {
+    return '$count tugas';
+  }
+
+  @override
+  String introOnly(String name) {
+    return 'Hanya $name';
+  }
+
+  @override
+  String homeMadeBy(String name) {
+    return 'Dibuat oleh $name';
   }
 }

@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../core/device/phone_design.dart';
 import '../../core/device/wide_layout.dart';
 import '../../core/l10n/app_localizations.dart';
 import '../../core/sync/change_timer.dart';
@@ -89,7 +88,6 @@ class MingguScreen extends ConsumerWidget {
           ],
         ],
       ),
-      shrinks: phoneDesign,
       title: l10n.tabWeekly,
       subtitle: showsWeek
           ? weekRange(monday, l10n.localeName)
@@ -170,17 +168,13 @@ class _Week extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final today = ref.watch(currentDayProvider);
     final plan = WeekPlan.of(tasks, monday, today);
-    final past = monday.isBefore(mondayOf(today));
     final quests = focusQuests(ref.watch(questlineViewsProvider), monday);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        // Minggu yang sudah lewat tidak perlu diajak merencanakan.
-        if (!past || plan.focus.isNotEmpty || quests.isNotEmpty) ...[
-          WeekFocusPanel(plan: plan, quests: quests, today: today),
-          const SizedBox(height: 14),
-        ],
+        WeekFocusPanel(plan: plan, quests: quests, today: today),
+        const SizedBox(height: 14),
         if (wideLayout(context))
           WeekBoard(plan: plan, today: today)
         else ...[

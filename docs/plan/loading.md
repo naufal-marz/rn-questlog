@@ -31,7 +31,7 @@ Sesaat setelah Masuk, sempat tertulis "Offline" padahal aplikasi baru menyambung
 ## Yang belum
 
 - Splash screen dengan animasi tebasan pedang: tahap 10. Di sini logonya diam.
-- Masuk dan Daftar baru tombolnya saja. Tampilan lainnya disamakan dengan mockup di tahap 10.
+- Masuk dan Daftar: tampilan lainnya sudah disamakan dengan mockup di tahap 10.5 Bagian C (selesai).
 - Layar Weekly, Questline, dan lainnya: loading-nya dipasang saat layarnya dibuat.
 
 ## Berkas yang ditulis

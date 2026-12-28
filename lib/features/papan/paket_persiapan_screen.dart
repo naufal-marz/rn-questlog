@@ -9,12 +9,12 @@ import '../../core/theme/app_theme.dart';
 import '../../core/theme/relic_colors.dart';
 import '../../core/time/current_day.dart';
 import '../../core/time/dates.dart';
+import '../../core/widgets/relic_date_picker.dart';
 import '../../core/widgets/relic_button.dart';
 import '../../core/widgets/relic_calendar.dart';
 import '../../core/widgets/relic_footer.dart';
 import '../../core/widgets/relic_header.dart';
 import '../../core/widgets/relic_medallion.dart';
-import '../../core/widgets/relic_options.dart';
 import '../../core/widgets/relic_page.dart';
 import '../../core/widgets/relic_panel.dart';
 import '../../core/widgets/relic_shapes.dart';
@@ -62,7 +62,12 @@ class _PaketPersiapanScreenState extends ConsumerState<PaketPersiapanScreen> {
   ];
 
   Future<void> _pickStart(DateTime start) async {
-    final day = await pickRelicDate(context, initial: start);
+    final choice = await showRelicDatePicker(
+      context,
+      title: AppLocalizations.of(context).pickDayTitle,
+      initial: start,
+    );
+    final day = choice?.value;
     if (day != null) setState(() => _chosen = day);
   }
 

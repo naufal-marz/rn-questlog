@@ -77,7 +77,7 @@ class _DayRowsState extends ConsumerState<DayRows> {
   Widget _draggable(Task task, Widget child) => LongPressDraggable<Task>(
     key: ValueKey(task.id),
     data: task,
-    maxSimultaneousDrags: task.isDone ? 0 : 1,
+    maxSimultaneousDrags: task.isOpen ? 1 : 0,
     // Getarnya diatur sendiri, yang bawaan terlalu halus.
     hapticFeedbackOnStart: false,
     dragAnchorStrategy: pointerDragAnchorStrategy,
@@ -122,7 +122,7 @@ class _DayRowsState extends ConsumerState<DayRows> {
                 TaskDropArea(
                   accepts: (task) =>
                       !plan.day.isBefore(today) &&
-                      !task.isDone &&
+                      task.isOpen &&
                       task.plannedDate != plan.day,
                   onDrop: (task) => _move(task, plan.day),
                   builder: (context, over) => _DayRow(
@@ -143,7 +143,7 @@ class _DayRowsState extends ConsumerState<DayRows> {
         if (unscheduled.isNotEmpty || _dragging) ...[
           const SizedBox(height: 20),
           TaskDropArea(
-            accepts: (task) => !task.isDone && task.plannedDate != null,
+            accepts: (task) => task.isOpen && task.plannedDate != null,
             onDrop: (task) => _move(task, null),
             builder: (context, over) => DecoratedBox(
               decoration: ShapeDecoration(
@@ -208,18 +208,21 @@ class _DayRow extends StatelessWidget {
     AppLocalizations l10n, {
     required bool past,
   }) {
-    final DayPlan(:open, :done) = plan;
-    if (open.isEmpty && done.isEmpty) {
+    final DayPlan(:open, :done, :missed) = plan;
+    if (plan.all.isEmpty) {
       return (past ? l10n.noTasksThatDay : l10n.noTasksYet, 0);
     }
-    if (open.isEmpty) return (l10n.countDone(done.length), null);
-    if (past) {
+    if (open.isEmpty && missed.isEmpty) {
+      return (l10n.countDone(done.length), null);
+    }
+    if (past || open.isEmpty) {
       return (
         [
           if (done.isNotEmpty) l10n.countDone(done.length),
-          l10n.countOpen(open.length),
+          if (open.isNotEmpty) l10n.countOpen(open.length),
+          if (missed.isNotEmpty) l10n.countMissed(missed.length),
         ].join(', '),
-        open.length,
+        open.length + missed.length,
       );
     }
     return (
@@ -267,9 +270,14 @@ class _DayRow extends StatelessWidget {
                 MediaQuery.withClampedTextScaling(
                   maxScaleFactor: 1.5,
                   child: SizedBox(
-                    width: MediaQuery.textScalerOf(context)
-                        .clamp(maxScaleFactor: 1.5)
-                        .scale(60),
+                    // Dihitung dari ukuran hurufnya. Android memperbesar angka
+                    // besar lebih sedikit, jadi scale(60) tidak cukup lebar.
+                    width:
+                        MediaQuery.textScalerOf(context)
+                            .clamp(maxScaleFactor: 1.5)
+                            .scale(14) *
+                        60 /
+                        14,
                     child: Text.rich(
                       TextSpan(
                         children: [

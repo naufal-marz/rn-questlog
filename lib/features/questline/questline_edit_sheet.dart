@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/l10n/app_localizations.dart';
 import '../../core/theme/relic_colors.dart';
 import '../../core/time/dates.dart';
+import '../../core/widgets/relic_date_picker.dart';
 import '../../core/widgets/relic_button.dart';
 import '../../core/widgets/relic_options.dart';
 import '../../core/widgets/relic_sheet.dart';
@@ -11,6 +12,7 @@ import '../../core/widgets/relic_text_box.dart';
 import '../kategori/category_repository.dart';
 import 'questline.dart';
 import 'questline_actions.dart';
+import 'questline_icons.dart';
 
 /// Mengubah nama, hasil akhir, kategori, dan tenggat. Bentuknya tidak bisa
 /// diubah lagi. Baru tersimpan saat menekan Simpan.
@@ -36,6 +38,7 @@ class _EditSheetState extends ConsumerState<_EditSheet> {
   late final _name = TextEditingController(text: widget.questline.name);
   late final _goal = TextEditingController(text: widget.questline.goal);
   late var _categoryId = widget.questline.categoryId;
+  late var _icon = widget.questline.icon;
   late var _dueDate = widget.questline.dueDate;
 
   @override
@@ -47,11 +50,12 @@ class _EditSheetState extends ConsumerState<_EditSheet> {
 
   Future<void> _pickDueDate() async {
     final l10n = AppLocalizations.of(context);
-    final choice = await showRelicDateOptions(
+    final choice = await showRelicDatePicker(
       context,
-      title: l10n.fieldDueDate,
+      title: l10n.pickDueTitle,
+      initial: _dueDate,
       noneLabel: l10n.noDueDate,
-      selected: _dueDate,
+      subject: widget.questline.name,
     );
     if (choice != null && mounted) setState(() => _dueDate = choice.value);
   }
@@ -65,6 +69,7 @@ class _EditSheetState extends ConsumerState<_EditSheet> {
         goal: _goal.text,
         categoryId: _categoryId,
         dueDate: _dueDate,
+        icon: _icon,
       ),
     );
     if (mounted) Navigator.pop(context);
@@ -78,7 +83,19 @@ class _EditSheetState extends ConsumerState<_EditSheet> {
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        RelicTextBox(controller: _name, label: l10n.questlineName),
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.end,
+          children: [
+            QuestIconField(
+              value: _icon,
+              onChanged: (icon) => setState(() => _icon = icon),
+            ),
+            const SizedBox(width: 10),
+            Expanded(
+              child: RelicTextBox(controller: _name, label: l10n.questlineName),
+            ),
+          ],
+        ),
         const SizedBox(height: 12),
         RelicTextBox(
           controller: _goal,

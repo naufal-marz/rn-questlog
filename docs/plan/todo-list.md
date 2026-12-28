@@ -19,7 +19,7 @@ Pengguna bisa mencatat tugas, merencanakan hari dan minggu, serta memecah pekerj
 | Perkenalan aplikasi (dengan animasi), Selamat Datang, petunjuk pertama kali, Tentang Aplikasi, splash screen, easter egg Tingle | Tahap 10 |
 | Ikon aplikasi Android dan ikon tab browser | Tahap 9 (dimajukan atas permintaan Ryal) |
 | Halaman home web, dan alamat versi web di aplikasi Android ([daftar-layar.md](../rancangan-aplikasi/daftar-layar.md)) | Tahap 10 (usulan) |
-| Tampilan Masuk dan Daftar disamakan dengan mockup (sekarang masih polos) | Tahap 10 |
+| Tampilan Masuk dan Daftar disamakan dengan mockup | Tahap 10.5 (selesai) |
 
 Kesulitan tugas (mudah, sedang, sulit) sudah disimpan sejak tahap ini, sehingga tahap 9 tinggal menghitung XP-nya.
 

@@ -25,7 +25,7 @@ Semua tabel juga punya kolom ini, jadi tidak ditulis ulang di bawah:
 | --- | --- | --- |
 | `character_name` | Nama karakter | Ya |
 | `class` | `novice`, `scholar`, `warrior`, `monk`, atau `druid`. Awalnya `novice` | Ya |
-| `seen_hints` | Petunjuk pertama kali yang sudah dilihat: `questline`, `habit`, `daily_quest`, `class`, `swipe_delete`. Dikosongkan saat pengguna memilih Petunjuk di Pengaturan, sehingga semuanya muncul lagi | Tidak |
+| `seen_hints` | Petunjuk pertama kali yang sudah dilihat: `questline`, `habit`, `daily_quest`, `class`, `swipe_delete`, dan untuk tahap 10 `drag_drop` serta `missed`. Dikosongkan saat pengguna memilih Petunjuk di Pengaturan, sehingga semuanya muncul lagi | Tidak |
 
 Email dan password disimpan Supabase di tempat terpisah, bukan di tabel ini.
 
@@ -52,6 +52,7 @@ Empat kategori bawaan dan baris `profiles` dibuat otomatis oleh server saat peng
 | `due_date` | Tenggat | Tidak |
 | `focus_week` | Diisi jika menjadi fokus minggu tertentu | Tidak |
 | `completed_at` | Waktu ditandai selesai | Tidak |
+| `icon` | Nama ikon pilihan pengguna. Kosong berarti ikon bawaan | Tidak |
 
 ### `questline_sections`: milestone atau kelompok
 
@@ -80,6 +81,7 @@ Empat kategori bawaan dan baris `profiles` dibuat otomatis oleh server saat peng
 | `focus_week` | Fokus minggu mana | Tidak |
 | `reschedule_count` | Berapa kali tugas dipindah harinya. Awalnya 0 | Ya |
 | `completed_at` | Waktu selesai. Kosong berarti belum selesai | Tidak |
+| `missed_at` | Waktu tugas dibiarkan terlewat. Kosong berarti tidak terlewat. Aturannya di [tugas-terlewat.md](../plan/tugas-terlewat.md) | Tidak |
 
 ### `subtasks`
 

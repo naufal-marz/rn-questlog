@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:rn_questlog/core/widgets/relic_button.dart';
 import 'package:rn_questlog/app.dart';
 import 'package:rn_questlog/core/sync/sync_service.dart';
 import 'package:rn_questlog/core/time/dates.dart';
@@ -227,15 +228,17 @@ void main() {
       auth: auth,
     );
     await tester.pumpAndSettle();
-    final button = find.byType(FilledButton);
+    final button = find.byType(RelicButton);
     final width = tester.getSize(button).width;
     await tester.enterText(find.byType(TextField).at(0), 'a@contoh.test');
     await tester.enterText(find.byType(TextField).at(1), 'apa saja');
+    await tester.ensureVisible(button);
+    await tester.pump();
     await tester.tap(button);
     await wait(tester, 50);
     expect(find.byType(LoadingDots), findsOneWidget);
     expect(find.text('Sedang memuat'), findsOneWidget);
-    expect(tester.widget<FilledButton>(button).onPressed, isNull);
+    expect(tester.widget<RelicButton>(button).busyChild, isNotNull);
     expect(tester.getSize(button).width, width);
     auth.answer.complete();
     for (var i = 0; i < 4; i++) {

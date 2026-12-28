@@ -154,7 +154,13 @@ class RelicSectionTitle extends StatelessWidget {
     this.info,
     this.danger = false,
     this.collapsed,
+    this.dot,
+    this.dotGlow,
   });
+
+  /// Warna titiknya, kalau bukan biru atau merah.
+  final Color? dot;
+  final Color? dotGlow;
 
   final String title;
 
@@ -214,12 +220,12 @@ class RelicSectionTitle extends StatelessWidget {
               height: 12,
               padding: const EdgeInsets.all(3),
               decoration: BoxDecoration(
-                color: danger ? c.dangerSoft : c.glow,
+                color: dotGlow ?? (danger ? c.dangerSoft : c.glow),
                 shape: BoxShape.circle,
               ),
               child: DecoratedBox(
                 decoration: BoxDecoration(
-                  color: danger ? c.danger : c.accent,
+                  color: dot ?? (danger ? c.danger : c.accent),
                   shape: BoxShape.circle,
                 ),
               ),

@@ -13,7 +13,10 @@ class RelicButton extends StatelessWidget {
     this.primary = true,
     this.danger = false,
     this.oneLine = false,
+    this.large = false,
     this.icon,
+    this.minHeight,
+    this.busyChild,
   });
 
   final String label;
@@ -27,11 +30,21 @@ class RelicButton extends StatelessWidget {
 
   /// Tulisannya selalu satu baris, dan mengecil kalau tidak muat.
   final bool oneLine;
+
+  /// Lebih tinggi dan tulisannya lebih besar, untuk halaman home.
+  final bool large;
   final IconData? icon;
+
+  /// Tinggi bidang tombolnya, kalau bukan ukuran biasa.
+  final double? minHeight;
+
+  /// Menggantikan tulisannya selama menunggu. Tombolnya mati tanpa memudar.
+  final Widget? busyChild;
 
   @override
   Widget build(BuildContext context) {
     final c = context.relic;
+    final onTap = busyChild == null ? onPressed : null;
     final color = danger
         ? c.danger
         : primary
@@ -40,7 +53,11 @@ class RelicButton extends StatelessWidget {
     final text = Text(
       label,
       textAlign: TextAlign.center,
-      style: TextStyle(color: color, fontSize: 16, fontWeight: FontWeight.w700),
+      style: TextStyle(
+        color: color,
+        fontSize: large ? 19 : 16,
+        fontWeight: FontWeight.w700,
+      ),
     );
 
     return Opacity(
@@ -54,11 +71,13 @@ class RelicButton extends StatelessWidget {
         child: Padding(
           padding: const EdgeInsets.all(3),
           child: _Pressable(
-            onTap: onPressed,
+            onTap: onTap,
             color: primary ? c.button : c.panel,
             shape: cutCorners(12, color: c.gold, width: 1.6),
             child: Container(
-              constraints: const BoxConstraints(minHeight: 48),
+              constraints: BoxConstraints(
+                minHeight: minHeight ?? (large ? 52 : 48),
+              ),
               padding: EdgeInsets.symmetric(
                 horizontal: oneLine ? 12 : 20,
                 vertical: 8,
@@ -69,12 +88,17 @@ class RelicButton extends StatelessWidget {
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  if (icon != null) ...[
+                  if (icon != null && busyChild == null) ...[
                     Icon(icon, size: 20, color: color),
                     const SizedBox(width: 8),
                   ],
                   Flexible(
-                    child: oneLine
+                    child: busyChild != null
+                        ? DefaultTextStyle.merge(
+                            style: text.style,
+                            child: busyChild!,
+                          )
+                        : oneLine
                         ? FittedBox(fit: BoxFit.scaleDown, child: text)
                         : text,
                   ),
@@ -132,9 +156,13 @@ class RelicChip extends StatelessWidget {
     required this.selected,
     required this.onTap,
     this.oneLine = false,
+    this.trailing,
   });
 
   final String label;
+
+  /// Di kanan tulisannya, misalnya ikon questline.
+  final Widget? trailing;
 
   /// Tulisan panjang dipotong, untuk nama tugas.
   final bool oneLine;
@@ -151,15 +179,26 @@ class RelicChip extends StatelessWidget {
       shape: cutCorners(8, color: selected ? c.gold : c.chipBorder, width: 1.3),
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
-        child: Text(
-          label,
-          maxLines: oneLine ? 1 : null,
-          overflow: oneLine ? TextOverflow.ellipsis : null,
-          style: TextStyle(
-            color: selected ? c.panel : c.text,
-            fontSize: 13.5,
-            fontWeight: FontWeight.w500,
-          ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Flexible(
+              child: Text(
+                label,
+                maxLines: oneLine ? 1 : null,
+                overflow: oneLine ? TextOverflow.ellipsis : null,
+                style: TextStyle(
+                  color: selected ? c.panel : c.text,
+                  fontSize: 13.5,
+                  fontWeight: FontWeight.w500,
+                ),
+              ),
+            ),
+            if (trailing case final trailing?) ...[
+              const SizedBox(width: 8),
+              trailing,
+            ],
+          ],
         ),
       ),
     );

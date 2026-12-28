@@ -8,17 +8,20 @@ Status: semua layar HP sudah digambar pada 24 Desember 2026, dan disetujui Ryal 
 
 | Folder | Isi | Layar HP |
 |---|---|---|
-| `section-a` | Perkenalan (dengan animasi GIF), Masuk, Daftar | 8 |
+| `section-a` | Perkenalan (dengan animasi GIF), Izin Pengingat, Masuk, Daftar | 9 |
 | `section-b` | Hari Ini, Rencanakan Hari Ini, Tambah Cepat, Detail Tugas | 25, ditambah 4 animasi GIF |
 | `section-c` | Weekly, Rencanakan Minggu, Review Minggu | 9 |
 | `section-d` | Questline | 11 |
-| `section-e` | Habit, Karakter, Tampilan, Tentang Aplikasi | 6 |
+| `section-e` | Habit, Karakter, Tampilan, Notifikasi, Tentang Aplikasi | 7 |
 | `section-f` | Papan Quest, Cari, Detail Habit, Class, Kategori, Akun, Naik Level | 12 |
+| `tahap-10` | Desain baru untuk tahap 10, HP dan web, terang dan gelap. Petunjuk pertama kali ada di `petunjuk/`. Daftar dan aturannya di [desain-tahap-10.md](desain-tahap-10.md) | 23 |
 | `alur` | Flowchart halaman Review dan Rencana, [hari Minggu](../../mockup-hi-fi/alur/alur-hari-minggu.png) dan [hari Senin](../../mockup-hi-fi/alur/alur-hari-senin.png) | - |
 | `loading` | Loading layar penuh (HP dan web), area isi, dalam tombol, dan gagal memuat. Aturannya di [tema-ui.md](tema-ui.md) | - |
+| `notifikasi` | [Semua teks notifikasi pengingat](../../mockup-hi-fi/notifikasi/teks-notifikasi.png), Indonesia dan Inggris. Aturannya di [daftar-layar.md](daftar-layar.md#notifikasi-pengingat) | - |
 | `easter-egg` | Siluet dan Balon Peta Tersesat, gambar diam dan animasi (GIF). Aturannya di [tema-ui.md](tema-ui.md) | - |
 | `logo`, `ikon-aplikasi`, `splash-screen`, `sampul` | Logo dan turunannya. Aturannya di [logo.md](logo.md) | - |
 
+- **Kalau gambar di `tahap-10` berbeda dengan gambar lama untuk layar yang sama, yang berlaku adalah `tahap-10`.** Gambar lama dibiarkan karena aplikasi yang sekarang masih mengikutinya.
 - Versi gelap ada di folder `gelap/` di dalam tiap section, juga di `loading` dan `easter-egg`.
 - `section-b` juga memuat dua contoh berbahasa Inggris: `04-12-en` dan `05-1-en`.
 - Gambar web namanya diawali `w`, misalnya `w01-web-masuk.png`, dan disimpan bersama gambar HP. Ryal meminta semua layar web digambar per section, tema terang saja (24 Desember 2026). Section A sampai D sudah disetujui. Section E sudah digambar, dan Karakter versi web dicukupkan dulu oleh Ryal. Section F disetujui Ryal, 25 Desember 2026.
@@ -39,6 +42,7 @@ Status: semua layar HP sudah digambar pada 24 Desember 2026, dan disetujui Ryal 
 | Semua layar | Warna hitam di wireframe menjadi warna aksen: biru di tema terang, hijau giok di tema gelap | Mengikuti tema |
 | 04 Hari Ini | Bingkai level besar diganti satu baris pendek di bawah header. Terlambat, Tugas lain, dan Habit hari ini menjadi satu bingkai dan bisa diciutkan. Menghapus dengan menggeser kartu, dan header mengecil saat digulir. Gambar tambahannya `04-5` sampai `04-11` | Permintaan Ryal, supaya fokus ke tugas |
 | 04, 05 Ajakan mingguan | Hari Minggu: notifikasi mengambang di Hari Ini (`04-12`) dan baris info di Rencanakan Hari Ini (`05-0-3`). Hari Senin: halaman pembuka (`05-0`, `05-0-2`). Disetujui Ryal, 25 Desember 2026 | Permintaan Ryal |
+| 04 Bonus Daily Quest | Gambar tambahan `04-13`: kotak kecil "+30 XP" saat Daily Quest selesai. Disetujui Ryal, 27 Desember 2026 | Supaya bonusnya terlihat |
 | 10-1 Review Minggu | Hari Minggu ada tulisan bahwa tugas sampai malam tetap dihitung (`10-1-2`) | Minggunya belum selesai |
 | 21 Tambah Cepat | Ada gambar tambahan `21-2`, saat tugas baru saja ditambahkan. Tulisannya di tengah. Ada pilihan Prioritas | Permintaan Ryal |
 | 22 Detail Tugas | Tombol besar di bawah menjadi Simpan. Tugas diselesaikan lewat lingkaran di kiri judul. Setelah selesai, tombolnya menjadi Selesai berwarna putih (`22-2`) | Permintaan Ryal |
@@ -51,6 +55,7 @@ Status: semua layar HP sudah digambar pada 24 Desember 2026, dan disetujui Ryal 
 | Semua tab | Tombol + ada di tengah menu bawah | Mengikuti tema yang sudah disetujui |
 | 24-1 sampai 24-5 Perkenalan | Tombol Lanjut diganti baris bawah: tombol kiri, lima titik, tombol kanan. Ada animasi masuk dan keluar | Permintaan Ryal |
 | 17-3 Tentang Aplikasi | Layar baru, tidak ada di wireframe | Permintaan Ryal |
+| 25 Izin Pengingat, 17-4 Notifikasi | Layar baru, tidak ada di wireframe. Disetujui Ryal, 27 Desember 2026 | Permintaan Ryal, untuk notifikasi pengingat |
 | 02-2 Daftar | Popup password berwarna merah | Merah menandai isian yang perlu diperbaiki |
 | 03, 17, 17-3, 24-5 | Ada alamat versi web. Karakter jadi lebih panjang dari layar, jadi ada gambar tambahan `17-1` saat digulir | Permintaan Ryal |
 | 02 Daftar | Tidak memakai logo | Tempatnya dipakai kartu karakter dan empat isian |
@@ -65,4 +70,4 @@ Kondisi berikut hanya dijelaskan dengan tulisan. Saat dikerjakan, pakai bentuk p
 - **Tautan "Rencanakan minggu dulu"** di 05-2, untuk hari Selasa sampai Minggu.
 - **Halaman pembuka hari Senin saat minggu ini sudah punya fokus tetapi minggu lalu belum di-review,** dan baris hasil akhir "Minggu lalu: 14 tugas selesai".
 - **Pesan singkat di bawah layar:** saat offline. Bentuknya mengikuti pesan "Tugas dihapus" di `04-6-2`.
-- **Web:** versi gelap semua layar.
+- **Web:** versi gelap semua layar, kecuali yang ada di `tahap-10`.

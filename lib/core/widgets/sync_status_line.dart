@@ -11,7 +11,11 @@ class SyncStatusLine extends StatelessWidget {
     required this.state,
     this.refreshing = false,
     this.onRefresh,
+    this.hideSaved = false,
   });
+
+  /// Saat semuanya tersimpan, hanya tombol muat ulangnya yang tampil.
+  final bool hideSaved;
 
   final SyncState? state;
   final bool refreshing;
@@ -38,16 +42,28 @@ class SyncStatusLine extends StatelessWidget {
       _ => (Icons.sync, l10n.syncing),
     };
 
+    final hidden =
+        hideSaved &&
+        !refreshing &&
+        state != null &&
+        state!.online &&
+        !state!.offline &&
+        state!.pending == 0;
+
     return Row(
       children: [
-        Icon(icon, size: 16, color: c.textSecondary),
-        const SizedBox(width: 8),
-        Expanded(
-          child: Text(
-            text,
-            style: TextStyle(color: c.textSecondary, fontSize: 13),
+        if (hidden)
+          const Spacer()
+        else ...[
+          Icon(icon, size: 16, color: c.textSecondary),
+          const SizedBox(width: 8),
+          Expanded(
+            child: Text(
+              text,
+              style: TextStyle(color: c.textSecondary, fontSize: 13),
+            ),
           ),
-        ),
+        ],
         if (onRefresh != null)
           IconButton(
             tooltip: l10n.refresh,

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:rn_questlog/core/widgets/relic_button.dart';
 import 'package:rn_questlog/app.dart';
 import 'package:rn_questlog/core/sync/sync_service.dart';
 import 'package:rn_questlog/core/time/dates.dart';
@@ -72,12 +73,20 @@ void main() {
     expect(find.textContaining('Datamu tetap tersimpan'), findsOneWidget);
   });
 
-  testWidgets('keluar tanpa perubahan tertunda: tanpa peringatan', (
-    tester,
-  ) async {
+  testWidgets('keluar tanpa perubahan tertunda: ditanya dulu', (tester) async {
     final sync = FakeSync();
     await open(tester, sync);
     await tapSignOut(tester);
+    expect(find.text('Keluar dari akun?'), findsOneWidget);
+    await tester.tap(find.text('Batal'));
+    await tester.pumpAndSettle();
+    expect(sync.cleared, isFalse);
+    expect(auth.isSignedIn, isTrue);
+
+    await tester.tap(find.text('Keluar'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Keluar').last);
+    await tester.pumpAndSettle();
     expect(sync.cleared, isTrue);
     expect(find.text('Selamat datang kembali'), findsOneWidget);
   });
@@ -107,10 +116,14 @@ void main() {
     await open(tester, FakeSync());
     expect(opened, 1);
     await tapSignOut(tester);
+    await tester.tap(find.text('Keluar').last);
+    await tester.pumpAndSettle();
 
     await tester.enterText(find.byType(TextField).at(0), 'a@contoh.test');
     await tester.enterText(find.byType(TextField).at(1), 'apa saja');
-    await tester.tap(find.widgetWithText(FilledButton, 'Masuk'));
+    await tester.ensureVisible(find.widgetWithText(RelicButton, 'Masuk'));
+    await tester.pump();
+    await tester.tap(find.widgetWithText(RelicButton, 'Masuk'));
     await tester.pumpAndSettle();
     expect(find.text('Belajar'), findsOneWidget);
     expect(opened, 2);
@@ -151,11 +164,15 @@ void main() {
     for (final akun in ['a', 'b', 'a', 'a', 'b', 'a']) {
       await tester.enterText(find.byType(TextField).at(0), '$akun@contoh.test');
       await tester.enterText(find.byType(TextField).at(1), 'apa saja');
-      await tester.tap(find.widgetWithText(FilledButton, 'Masuk'));
+      await tester.ensureVisible(find.widgetWithText(RelicButton, 'Masuk'));
+      await tester.pump();
+      await tester.tap(find.widgetWithText(RelicButton, 'Masuk'));
       await tester.pumpAndSettle();
       expect(find.textContaining('Milik '), findsOneWidget);
       expect(find.text('Milik $akun@contoh.test'), findsOneWidget);
       await tapSignOut(tester);
+      await tester.tap(find.text('Keluar').last);
+      await tester.pumpAndSettle();
       expect(find.text('Selamat datang kembali'), findsOneWidget);
     }
     expect(owners, hasLength(6));

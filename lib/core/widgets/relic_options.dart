@@ -4,6 +4,7 @@ import '../l10n/app_localizations.dart';
 import '../theme/relic_colors.dart';
 import '../time/dates.dart';
 import 'relic_button.dart';
+import 'relic_date_picker.dart';
 import 'relic_sheet.dart';
 import 'relic_text_box.dart';
 
@@ -124,61 +125,64 @@ Future<({T value})?> showRelicOptions<T>(
   ),
 );
 
-/// Kalender untuk memilih satu tanggal. Hasilnya `null` kalau dibatalkan.
-Future<DateTime?> pickRelicDate(BuildContext context, {DateTime? initial}) {
-  final now = today();
-  final start = initial ?? now;
-  final first = start.isBefore(now) ? start : now;
-  return showDatePicker(
-    context: context,
-    initialDate: start,
-    // Tanggal lama tetap bisa ditampilkan, walau yang baru mulai hari ini.
-    firstDate: first,
-    lastDate: DateTime(now.year + 5, 12, 31),
-  );
-}
+enum _DayChoice { today, tomorrow, week, pick, none }
 
-enum _DateChoice { today, tomorrow, pick, none }
-
-/// Memilih tanggal lewat pilihan cepat atau kalender. Seperti
+/// Memilih hari rencana lewat pilihan cepat atau kalender. Seperti
 /// [showRelicOptions], hasilnya `null` kalau ditutup tanpa memilih.
-Future<({DateTime? value})?> showRelicDateOptions(
+/// `thisWeek` berarti masuk minggu ini tanpa hari.
+Future<({DateTime? value, bool thisWeek})?> showRelicDayOptions(
   BuildContext context, {
   required String title,
-  required String noneLabel,
   required DateTime? selected,
+  required bool inThisWeek,
+  required bool noDay,
+  String? subject,
 }) async {
   final l10n = AppLocalizations.of(context);
   final now = today();
-  final choice = await showRelicOptions<_DateChoice>(
+  final choice = await showRelicOptions<_DayChoice>(
     context,
     title: title,
     options: [
-      (_DateChoice.today, l10n.dayToday),
-      (_DateChoice.tomorrow, l10n.dayTomorrow),
-      (_DateChoice.pick, l10n.pickDate),
-      (_DateChoice.none, noneLabel),
+      (_DayChoice.today, l10n.dayToday),
+      (_DayChoice.tomorrow, l10n.dayTomorrow),
+      (_DayChoice.week, l10n.thisWeek),
+      (_DayChoice.pick, l10n.pickDate),
+      (_DayChoice.none, l10n.noDay),
     ],
     selected: switch (selected) {
-      null => _DateChoice.none,
-      _ when selected == now => _DateChoice.today,
-      _ when selected == addDays(now, 1) => _DateChoice.tomorrow,
-      _ => _DateChoice.pick,
+      null when inThisWeek => _DayChoice.week,
+      null when noDay => _DayChoice.none,
+      null => null,
+      _ when selected == now => _DayChoice.today,
+      _ when selected == addDays(now, 1) => _DayChoice.tomorrow,
+      _ => _DayChoice.pick,
     },
   );
   switch (choice?.value) {
     case null:
       return null;
-    case _DateChoice.none:
-      return (value: null);
-    case _DateChoice.today:
-      return (value: today());
-    case _DateChoice.tomorrow:
-      return (value: addDays(today(), 1));
-    case _DateChoice.pick:
+    case _DayChoice.none:
+      return (value: null, thisWeek: false);
+    case _DayChoice.week:
+      return (value: null, thisWeek: true);
+    case _DayChoice.today:
+      return (value: today(), thisWeek: false);
+    case _DayChoice.tomorrow:
+      return (value: addDays(today(), 1), thisWeek: false);
+    case _DayChoice.pick:
       if (!context.mounted) return null;
-      final day = await pickRelicDate(context, initial: selected);
-      return day == null ? null : (value: day);
+      final picked = await showRelicDatePicker(
+        context,
+        title: l10n.pickDayTitle,
+        initial: selected,
+        asked: true,
+        subject: subject,
+      );
+      return switch (picked?.value) {
+        final day? => (value: day, thisWeek: false),
+        null => null,
+      };
   }
 }
 

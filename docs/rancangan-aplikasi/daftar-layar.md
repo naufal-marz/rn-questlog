@@ -6,11 +6,11 @@ Dokumen ini menjawab "layar apa saja yang ada dan apa isinya". Cara pengguna ber
 
 ## Ringkasan
 
-Ada **24 layar**. Nomornya sama di wireframe dan mockup, jadi saat memberi masukan cukup sebut, misalnya, "layar 9". Angka tambahan seperti 17-2 berarti bagian atau keadaan lain dari layar 17.
+Ada **25 layar**. Nomornya sama di wireframe dan mockup, jadi saat memberi masukan cukup sebut, misalnya, "layar 9". Angka tambahan seperti 17-2 berarti bagian atau keadaan lain dari layar 17.
 
 | Bagian | Layar |
 | --- | --- |
-| Awal | 24 Perkenalan Aplikasi, 1 Masuk, 2 Daftar, 3 Selamat Datang |
+| Awal | 24 Perkenalan Aplikasi, 25 Izin Pengingat, 1 Masuk, 2 Daftar, 3 Selamat Datang |
 | Tab Hari Ini | **4 Hari Ini**, 5 Rencanakan Hari Ini, 6 Template Quest, 7 Cari dan Filter |
 | Tab Weekly | **8 Minggu**, 9 Rencanakan Minggu, 10 Review Minggu, **11 Questline**, 12 Buat Questline, 13 Detail Questline |
 | Tab Habit | **14 Habit**, 15 Tambah/Ubah Habit, 16 Detail Habit |
@@ -19,21 +19,21 @@ Ada **24 layar**. Nomornya sama di wireframe dan mockup, jadi saat memberi masuk
 
 Yang dicetak tebal adalah layar yang langsung terlihat saat sebuah tab dibuka. Layar 8 dan 11 berada di tab yang sama, dipilih lewat tombol `Minggu | Questline`.
 
-Perkenalan Aplikasi mendapat nomor 24 karena ditambahkan belakangan, supaya nomor layar lain tidak bergeser. Urutan tampilnya tetap paling awal.
+Perkenalan Aplikasi mendapat nomor 24 karena ditambahkan belakangan, supaya nomor layar lain tidak bergeser. Urutan tampilnya tetap paling awal. Begitu juga Izin Pengingat (25), yang tampil tepat sesudahnya.
 
-Semua layar sudah punya wireframe dan mockup hi-fi, terang dan gelap.
+Semua layar sudah punya wireframe dan mockup hi-fi, terang dan gelap. Izin Pengingat (25) dan Notifikasi (17-4) langsung digambar sebagai mockup, tanpa wireframe.
 
 Versi web punya satu tampilan tambahan, yaitu [halaman home](#halaman-home-web).
 
-Selain 24 layar itu, ada empat tampilan tanpa nomor: **splash screen** saat aplikasi dibuka, **loading**, **petunjuk pertama kali**, dan dua **easter egg**. Penjelasannya ada di bagian [Tampilan tanpa nomor](#tampilan-tanpa-nomor).
+Selain 25 layar itu, ada lima tampilan tanpa nomor: **splash screen** saat aplikasi dibuka, **loading**, **petunjuk pertama kali**, **notifikasi pengingat**, dan dua **easter egg**. Penjelasannya ada di bagian [Tampilan tanpa nomor](#tampilan-tanpa-nomor).
 
 ## Empat bentuk layar
 
 | Bentuk | Artinya | Dipakai di |
 | --- | --- | --- |
-| Layar penuh | Menutupi seluruh layar | 1, 2, 3, 4, 6, 7, 8, 11, 13, 14, 16, 17, 17-3, 19, 20, 24 |
+| Layar penuh | Menutupi seluruh layar | 1, 2, 3, 4, 6, 7, 8, 11, 13, 14, 16, 17, 17-3, 19, 20, 24, 25 |
 | Panduan langkah | Satu pertanyaan per langkah, dengan tombol Lanjut, Kembali, dan Lewati | 5, 9, 10, 12 |
-| Lembar bawah (*bottom sheet*) | Panel yang muncul dari bawah; layar sebelumnya masih terlihat | 15, 17-2, 18, 21, 22 |
+| Lembar bawah (*bottom sheet*) | Panel yang muncul dari bawah; layar sebelumnya masih terlihat | 15, 17-2, 17-4, 18, 21, 22 |
 | Popup | Kotak di tengah layar; bagian lain diredupkan | 13-3 (hapus), 20-3 (keluar), 23 |
 
 ## Yang selalu ada
@@ -66,16 +66,27 @@ Layar pertama setelah aplikasi dipasang di Android, sebelum Masuk atau Daftar. B
 - Halaman kelima menampilkan alamat versi web, di antara kalimat dan tombol Daftar.
 - Di web tidak ada halaman perkenalan terpisah. Isinya menjadi bagian dari [halaman home](#halaman-home-web).
 
+### 25. Izin Pengingat
+Disetujui Ryal, 27 Desember 2026. Hanya di Android, muncul sekali setelah Perkenalan (24) dan sebelum Masuk atau Daftar. Gambarnya `section-a/25-izin-notifikasi`.
+- Judul "Mau kami ingatkan?" dan daftar ketiga pengingat beserta jamnya.
+- **Nyalakan pengingat:** membuka kotak izin bawaan Android.
+- **Nanti saja:** lanjut tanpa pengingat. Bisa dinyalakan kapan saja di Pengaturan, menu Notifikasi (17-4).
+- Halaman ini perlu karena Android membatasi berapa kali izin boleh diminta. Pengguna jadi tahu gunanya dulu sebelum menjawab.
+
 ### 1. Masuk
 - Email kampus, password, tombol Masuk.
 - Tautan ke Daftar (2).
 - Pesan jika email atau password salah, atau tidak ada internet.
 - Belum ada "Lupa password", karena rilis pertama tidak mengirim email.
+- Di HP: header cat air, logo besar, lalu isian. Logonya hanya gambar di Android, dan membuka halaman home di web.
+- Di web lebar: logo di panel cat air sebelah kiri, isian di panel sebelah kanan. Tema gelap memakai susunan yang sama dengan warna gelap.
 
 ### 2. Daftar
 - Nama karakter, email kampus, password, dan konfirmasi password.
 - Password minimal 8 karakter, wajib ada huruf dan angka. Syaratnya tertulis samar di dalam kolom, dan muncul sebagai popup jika belum terpenuhi. Rinciannya di [fitur.md](fitur.md), bagian Akun dan data.
 - Peringatan singkat: simpan password baik-baik karena belum bisa dipulihkan.
+- Di HP: header "Buat Karaktermu" dengan tombol kembali, kartu karakter level 1 yang namanya ikut saat diketik, lalu isian.
+- Di web lebar: emblem level 1 dan nama di panel kiri, isian di panel kanan. Tidak ada logo dan tombol kembali; pindah ke Masuk lewat tautan di bawah.
 
 ### 3. Selamat Datang
 - Muncul sekali setelah mendaftar, satu layar saja.
@@ -117,11 +128,14 @@ Layar pembuka. Menjawab: "Apa yang harus aku kerjakan sekarang?" Urutan dari ata
   - Header tetap diam saat digulir, karena sudah tipis.
   - Tugas yang sedang dibuka di panel, atau yang baru ditambahkan, diberi bingkai biru.
 - **Hari Minggu**, ada notifikasi mengambang berisi judul "Review minggumu sudah siap!", ajakan "Yuk, lihat performamu minggu ini.", dan tombol kecil "Review" (permintaan Ryal, 25 Desember 2026). Letaknya tepat di atas tombol tambah, dan di web di tengah bawah. Tombol "Review" atau bagian mana pun dari kartunya membuka Review Minggu (10). Tidak ada tanda X: notifikasi ditutup dengan digeser ke kiri atau ke kanan, dan makin pudar selama digeser. Di web, geser dengan mouse. Notifikasinya tidak ikut tergulir, jadi daftar diberi ruang kosong di bawah supaya isi terakhirnya tidak tertutup. Saat pesan "Tugas dihapus" muncul, pesan itu menggantikannya sementara. Gambarnya: [HP](../../mockup-hi-fi/section-b/04-12-ajakan-minggu.png), [saat digeser](../../mockup-hi-fi/section-b/04-12-2-ajakan-minggu-digeser.png), [web](../../mockup-hi-fi/section-b/w04-12-web-ajakan-minggu.png). Aturan kapan munculnya ada di [gamifikasi-habit.md](../plan/gamifikasi-habit.md).
+- **Bonus Daily Quest** (disetujui Ryal, 27 Desember 2026): saat tugas ketiga hari itu selesai, muncul kotak kecil berisi "Daily Quest selesai!", kabar Api semangat, misalnya "Api semangatmu jadi 6 hari.", dan "+30 XP". Letaknya di atas tombol tambah, dan di web di tengah bawah. Kotaknya naik sedikit dari bawah, diam 3 detik, lalu memudar sendiri. Tidak ada tombol yang harus ditekan, dan isi halaman tidak bergeser. Gambarnya: [HP](../../mockup-hi-fi/section-b/04-13-bonus-daily-quest.png), [gelap](../../mockup-hi-fi/section-b/gelap/04-13-bonus-daily-quest-gelap.png), [web](../../mockup-hi-fi/section-b/w04-13-web-bonus-daily-quest.png). Kalau pengguna sekaligus naik level, cukup popup Naik Level (23) yang tampil (diputuskan Ryal, 28 Desember 2026).
+- **Logo di web** (diputuskan Ryal, 28 Desember 2026): logo di kiri atas membuka Hari Ini. Di Buat Questline yang sudah terisi, ditanya dulu seperti tombol Batal.
+- **"Semua tersimpan"** (diputuskan Ryal, 28 Desember 2026): di web selebar HP tidak ditulis. Tombol muat ulang, tulisan offline, dan tulisan menyinkronkan tetap ada.
 - **Saat kosong:** "Apa satu hal terpenting hari ini?" dengan tombol Rencanakan Hari Ini dan Ambil dari Papan Quest.
 
 ### 5. Rencanakan Hari Ini
 Terbuka sendiri saat aplikasi pertama dibuka tiap hari. Tiga langkah:
-1. **Bereskan kemarin:** tugas yang belum selesai (kerjakan hari ini, pindah hari, atau hapus) dan Ikrar kemarin yang belum diisi. Langkah ini dilewati jika tidak ada sisa.
+1. **Bereskan kemarin:** tugas yang belum selesai (kerjakan hari ini, pindah hari, atau hapus) dan Ikrar kemarin yang belum diisi. Langkah ini dilewati jika tidak ada sisa. Di tahap 10, kartu tugas yang tenggatnya sudah lewat mendapat sakelar **Terlewat** di pojok kanan atas. Tombol Hapus tetap ada ([tugas-terlewat.md](../plan/tugas-terlewat.md)).
 2. **Pilih tugas hari ini:** dari rencana minggu ini dan yang tenggatnya dekat. Bisa menambah tugas baru.
 3. **Pilih fokus:** maksimal 3 tugas. Habit hari ini ditampilkan sebagai pengingat.
 
@@ -147,11 +161,13 @@ Hari Senin, selama minggu lalu belum di-review atau minggu ini belum punya fokus
 ## Tab Weekly
 
 ### 8. Minggu
+Tampilan barunya untuk tahap 10 ada di [desain-tahap-10.md](desain-tahap-10.md).
+
 Menjawab: "Bagaimana mingguku?"
 - Rentang tanggal minggu itu di header, dan pilihan `Minggu | Questline` di bawahnya.
 - Ikon daftar di kiri atas membuka Paket Persiapan (6).
 - Deretan hari dan tanggal Senin sampai Minggu, dengan tanggal hari ini dilingkari. Digeser ke kiri atau kanan untuk pindah minggu; daftar hari di bawahnya ikut berganti.
-- **1-3 fokus minggu ini** beserta kemajuannya.
+- **Fokus minggu ini**, paling banyak 5 dan boleh kosong, beserta kemajuannya. Di web tersusun paling banyak 3 per baris. Kalau kosong, panelnya menulis "Belum ada fokus" dan bisa diketuk untuk memilih.
 - Daftar hari Senin sampai Minggu dengan tugasnya.
 - **Belum dijadwalkan:** tugas yang direncanakan untuk minggu itu, tetapi harinya belum dipilih (revisi Ryal, 25 Desember 2026, sudah dikodekan).
 - Tugas bisa ditekan, ditahan, lalu diseret ke hari lain, juga di HP (revisi Ryal, 25 Desember 2026, sudah dikodekan).
@@ -160,20 +176,24 @@ Menjawab: "Bagaimana mingguku?"
 - **Saat kosong:** ajakan Rencanakan Minggu.
 
 ### 9. Rencanakan Minggu
+Langkah 2 punya susunan baru untuk tahap 10, di [desain-tahap-10.md](desain-tahap-10.md).
+
 Tiga langkah:
 1. **Sisa minggu lalu:** bawa ke minggu ini, simpan ke "Belum dijadwalkan", atau hapus. Dilewati jika Review Minggu sudah membereskannya.
-2. **Pilih 1-3 fokus:** "Apa yang harus beres minggu ini?" Fokus bisa berupa tugas atau questline.
+2. **Pilih 0-5 fokus:** "Apa yang harus beres minggu ini?" Fokus bisa berupa tugas atau questline.
 3. **Sebar ke hari:** pilih hari untuk setiap tugas. Jumlah tugas per hari terlihat agar tidak menumpuk.
 
 ### 10. Review Minggu
 Tiga langkah, tanpa grafik:
 1. **Yang selesai:** jumlah dan daftar tugas, serta XP yang didapat. Sepanjang hari Minggu ada tulisan "Tugas yang kamu selesaikan sampai malam ini tetap dihitung." di bawah angkanya ([gambar](../../mockup-hi-fi/section-c/10-1-2-yang-selesai-hari-minggu.png)). Mulai Senin tulisannya hilang.
-2. **Yang tertunda:** jadwalkan ulang, simpan ke "Belum dijadwalkan", atau hapus.
+2. **Yang tertunda:** jadwalkan ulang, simpan ke "Belum dijadwalkan", atau hapus. Di tahap 10 ditambah sakelar **Terlewat** di pojok kanan atas kartu, hanya untuk tugas yang tenggatnya sudah lewat. Tombol Hapus tetap ada ([tugas-terlewat.md](../plan/tugas-terlewat.md)).
 3. **Rekap habit** menurut tipenya, misalnya "Membaca 5 kali", "Begadang 1 kali", "Minum obat 6 dari 7 hari". Ditutup dengan bonus XP dan tombol **Rencanakan minggu depan** (9).
 
 Kalau minggunya sudah direview, yang tampil hanya ringkasannya (langkah 1) dengan tombol **Selesai**.
 
 ### 11. Questline
+Di tahap 10, layar 11, 12, dan 13 mendapat ikon questline dan tampilan baru, di [desain-tahap-10.md](desain-tahap-10.md).
+
 - Pilihan `Minggu | Questline` di atas. Tab Weekly mengingat pilihan terakhir.
 - Kartu tiap questline: nama, bentuk, tenggat, dan batang kemajuan. Bentuk Bertahap menampilkan langkah berikutnya, bentuk Daftar menampilkan tenggat terdekat.
 - Di bawah daftar: questline selesai yang dilipat, dan tombol **Buat Questline** (12).
@@ -245,9 +265,12 @@ Tiga tipe habit, dibedakan dari tombolnya:
 - Bagian Pengaturan, berisi semua menu di bawah ini.
 - Menu ke Pilih Class (18), Kategori (19), serta Akun dan Sinkronisasi (20).
 - Menu **Tampilan** (17-2): lembar bawah kecil untuk memilih tema Ikuti perangkat, Terang, atau Gelap. Rinciannya ada di [tema-ui.md](tema-ui.md).
+- Menu **Notifikasi** (17-4), hanya di Android: lembar bawah untuk menyalakan, mematikan, dan mengubah jam tiap pengingat. Berlaku untuk HP itu saja. Isi pengingatnya ada di bagian [Notifikasi pengingat](#notifikasi-pengingat).
 - Menu **Petunjuk**: membuat semua petunjuk pertama kali muncul lagi.
 - Menu **Tentang Aplikasi** (17-3): logo dengan tebasan pedang, nomor versi, kalimat singkat tentang aplikasi, pembuat (Naufal Marz), alamat versi web, tautan kode sumber di GitHub, dan lisensi komponen.
-- Paling bawah, setelah Pengaturan: panel **Lanjutkan di web**, hanya di Android. Isinya alamat versi web, tombol salin alamat, dan tombol Buka. Tampilannya dibuat kalem. Aturannya ada di bagian [Alamat versi web](#alamat-versi-web).
+- Paling bawah, setelah Pengaturan: panel **Lanjutkan di web**, hanya di Android. Isinya alamat versi web dalam satu baris dan tombol Buka. Menekan alamatnya menyalinnya, dan kabarnya memakai pemberitahuan bawaan Android (revisi Ryal, 27 Desember 2026). Tampilannya dibuat kalem. Aturannya ada di bagian [Alamat versi web](#alamat-versi-web).
+- Tombol **Keluar** di ujung bawah halaman. Di komputer letaknya di bawah kotak Pengaturan. Aturannya sama dengan tombol di layar 20.
+- Garis XP bergerak halus saat XP berubah. Saat naik level, garisnya penuh dulu lalu mulai dari nol. Di HP, gerakannya diputar saat Karakter dibuka.
 
 ### 18. Pilih Class
 - Empat kartu: Scholar, Warrior, Monk, Druid, dengan kategori tugas masing-masing.
@@ -262,7 +285,7 @@ Tiga tipe habit, dibedakan dari tombolnya:
 ### 20. Akun dan Sinkronisasi
 - Nama dan email.
 - Status: "Semua tersimpan", "Menyinkronkan", atau "Offline, 3 perubahan menunggu".
-- Tombol Keluar. Jika semua sudah tersimpan, langsung keluar. Jika masih ada perubahan yang menunggu, muncul popup (20-3) "3 perubahan belum tersimpan di server" dengan tombol utama Batal dan pilihan "Tetap keluar dan buang perubahan".
+- Tombol Keluar. Jika semua sudah tersimpan, muncul pertanyaan "Keluar dari akun?" dengan tombol utama Batal. Jika masih ada perubahan yang menunggu, muncul popup (20-3) "3 perubahan belum tersimpan di server" dengan tombol utama Batal dan pilihan "Tetap keluar dan buang perubahan".
 
 ## Dipakai di semua tab
 
@@ -279,6 +302,7 @@ Tiga tipe habit, dibedakan dari tombolnya:
 - Tombol besar di bawah adalah **Simpan**, untuk menutup Detail Tugas (permintaan Ryal). Setiap perubahan sudah tersimpan otomatis, jadi tidak ada pertanyaan "Simpan atau Buang" saat lembarnya ditutup dengan cara lain.
 - Lingkaran di kiri judul menandai tugas selesai. Perilakunya sama seperti yang sudah ada di kode. Setelah ditandai selesai, judulnya tercoret dan tombol besar di bawah berubah dari **Simpan** menjadi **Selesai** berwarna putih (warna panel di tema gelap). Tombol itu tetap berfungsi menutup lembar.
 - Tombol hapus. Setelah dihapus, ada pilihan "Urungkan" beberapa detik.
+- Tahap 10: tombol **Biarkan terlewat** untuk tugas yang tenggatnya sudah lewat, dan **Buka lagi** untuk membatalkannya. Tugas yang terlewat tidak bisa dicentang sebelum dibuka lagi. Aturannya di [tugas-terlewat.md](../plan/tugas-terlewat.md), tampilannya di [desain-tahap-10.md](desain-tahap-10.md).
 
 ### 23. Naik Level
 - Popup ucapan selamat, level lama dan baru, serta hal baru yang terbuka.
@@ -308,8 +332,43 @@ Kotak penjelasan dengan panah ke bagian yang dimaksud, sementara bagian lain dir
 | Questline (11-2) | Questline pertama kali dibuka |
 | Tiga jenis habit (14-2) | Tab Habit pertama kali dibuka |
 | Class (18-2) | Pilih Class pertama kali dibuka |
+| Tarik dan lepas (08-3), tahap 10 | HP: pertama kali membuka hari di Weekly yang berisi tugas belum selesai. Web: pertama kali membuka Weekly yang berisi tugas belum selesai. Tidak muncul kalau pengguna sudah pernah menarik tugas |
+| Tugas Terlewat (05-4), tahap 10 | Pertama kali ada tugas lewat tenggat di Rencanakan Hari Ini langkah 1, Review Minggu langkah 2, atau Detail Tugas |
+
+Dua petunjuk terakhir beserta waktu munculnya disetujui Ryal, 28 Desember 2026. Semua gambar petunjuk yang terbaru ada di [desain-tahap-10.md](desain-tahap-10.md).
 
 Aturannya ada di [fitur.md](fitur.md), bagian Petunjuk pertama kali.
+
+### Notifikasi pengingat
+Disetujui Ryal, 27 Desember 2026. Hanya di Android. Kodenya dibuat di tahap 10, setelah rencananya disetujui.
+
+| Pengingat | Jam awal | Tidak muncul kalau | Saat diketuk |
+| --- | --- | --- | --- |
+| Rencana pagi | Tiap hari, 07.00 | Rencana hari ini sudah dibuat | Rencanakan Hari Ini (5) |
+| Daily Quest | Tiap hari, 20.00 | Daily Quest sudah selesai | Hari Ini (4) |
+| Review Minggu | Tiap hari Minggu, 18.00 | Minggu ini sudah di-review | Review Minggu (10) |
+
+**Teksnya.** Judul selalu sama. Rencana pagi dan Review Minggu punya tiga isi, dan setiap kali muncul **dipilih satu secara acak** supaya tidak membosankan.
+
+| Pengingat | Bahasa Indonesia | Bahasa Inggris |
+| --- | --- | --- |
+| **Rencana pagi**, judul | **Rencanakan harimu** | **Plan your day** |
+| Isi 1 | Hindari panik dikejar tenggat sore nanti. | Skip the last-minute deadline panic. |
+| Isi 2 | Selesai lebih awal, malammu bisa santai. | Finish early and enjoy a free evening. |
+| Isi 3 | Lewati bingung "mulai dari mana" hari ini. | Skip the "where do I even start?" today. |
+| **Daily Quest**, judul | **Daily Quest belum selesai** | **Daily Quest not finished yet** |
+| Isi | Selesaikan sebelum hari berganti untuk bonus +30 XP. | Finish it before the day ends for a +30 XP bonus. |
+| **Review Minggu**, judul | **Saatnya Review Minggu** | **Time for your weekly review** |
+| Isi 1 | Sejauh apa kamu melangkah minggu ini? | How far did you get this week? |
+| Isi 2 | Quest mana yang paling membanggakan minggu ini? | Which quest are you proudest of this week? |
+| Isi 3 | Penasaran berapa quest yang kamu taklukkan? | Curious how many quests you conquered? |
+
+- Bahasanya mengikuti bahasa HP, sama seperti aplikasinya.
+- Bentuk kartunya ditentukan HP (misalnya Samsung). Aplikasi hanya menentukan ikon, warna, judul, dan isi.
+- Ikonnya lambang RN Quest Log putih tanpa bingkai segi delapan, di atas biru `#5497C4`.
+- **Batasan yang diterima Ryal untuk rilis 1.0.0:** kalau tugas diselesaikan di web dan aplikasi di HP belum dibuka lagi, pengingat di HP bisa tetap muncul. Cara yang mengirim pengingat dari server terlalu besar untuk rilis ini.
+
+Gambarnya: [semua teks](../../mockup-hi-fi/notifikasi/teks-notifikasi.png), [pengaturan (17-4)](../../mockup-hi-fi/section-e/17-4-notifikasi.png), dan [izin pengingat (25)](../../mockup-hi-fi/section-a/25-izin-notifikasi.png).
 
 ### Easter egg
 Kejutan kecil yang jarang muncul dan tidak memberi XP. Dikerjakan paling akhir.
@@ -361,6 +420,8 @@ Halaman pertama yang terlihat saat alamat web dibuka dan belum ada akun yang mas
 - Fitur menggulir halaman ke nomor 3, dan Tentang ke nomor 4. Keduanya tidak membuka halaman baru.
 - Jarak antar bagian dibuat rapat: gambar dan teks berselang-seling, sehingga di layar laptop selalu terlihat dua bagian sekaligus.
 - Logo di layar Masuk dan Daftar bisa ditekan untuk kembali ke halaman home.
+- Alamat web yang tidak dikenal membuka home kalau belum masuk, atau Hari Ini kalau sudah masuk. Tidak ada halaman "Page Not Found".
+- Di layar selebar HP isinya satu kolom: nomor, judul, teks, lalu gambar. Garis tengahnya tidak ditampilkan.
 
 ## Alamat versi web
 

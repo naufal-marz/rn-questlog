@@ -18,6 +18,7 @@ Tahap 2 grandplan. Rancangan fitur selesai didiskusikan (23 Desember 2026); rinc
 - Tugas bisa punya sub-tugas (langkah kecil di dalam tugas), masuk rilis pertama.
 - XP hanya diberikan saat tugas utama selesai, bukan per sub-tugas.
 - Tambah Cepat: ketik judul, lalu pilih hari dan kategori lewat tombol. **Ditunda:** mengenali ketikan seperti "rapat besok".
+- **Terlewat** (disetujui 28 Desember 2026, dikerjakan di tahap 10): tugas yang tenggatnya sudah lewat dan tidak bisa dikerjakan lagi boleh dibiarkan terlewat. Tugasnya tetap tercatat, tetapi tidak muncul lagi di Hari Ini dan perencanaan. Aturannya di [tugas-terlewat.md](../plan/tugas-terlewat.md).
 - Susunan questline: questline, milestone, tugas, lalu sub-tugas. Ada batang kemajuan, tanpa bagan jadwal. Review mingguan berupa daftar dan angka, tanpa grafik.
 
 **Pertama kali dibuka** (diperbarui 24 Desember 2026)
@@ -71,6 +72,8 @@ Disetujui Ryal, 24 Desember 2026. Idenya dari kebiasaan mencatat tugas kuliah da
 - Bentuknya dipilih saat membuat questline.
 - Pada bentuk Daftar, tugas yang selesai tetap terlihat dan tercoret, supaya enak di-screenshot untuk dibagikan. Fitur berbagi di dalam aplikasi tidak dibuat.
 - Tugas baru di dalam questline otomatis mengikuti kategori questline-nya, dan bisa diubah per tugas. Jadi filter Kuliah di layar Cari menampilkan semua tugas kuliah, baik di dalam maupun di luar questline.
+- Kalau kategori questline diganti, tugas di dalamnya yang tanpa kategori atau masih berkategori lama ikut ganti. Tugas yang kategorinya sudah dipilih lain tetap.
+- Setiap questline punya ikon (18 pilihan bawaan), dipilih di samping nama saat membuat atau mengubahnya. Kalau tidak dipilih, ikonnya peta. Di kartu tugas (Hari Ini, Weekly, Belum dijadwalkan, dan daftar questline) ikon itu menggantikan tulisan nama questline.
 - Tab Weekly mengingat pilihan terakhir (`Minggu` atau `Questline`), supaya daftar tugas cepat dibuka saat musim ujian.
 
 ## Petunjuk pertama kali
@@ -92,9 +95,26 @@ Disetujui Ryal, 24 Desember 2026. Idenya seperti tutorial di video game: petunju
 | Daily Quest | Menyelesaikan satu tugas | "Selesaikan 3 tugas hari ini untuk bonus 30 XP dan menjaga Api semangat." |
 | Geser untuk hapus (HP) | Membuka Hari Ini setelah petunjuk Daily Quest pernah tampil. Dilewati kalau sudah pernah menggeser | "Geser tugas ke kiri untuk menghapusnya. Salah geser? Ketuk Urungkan yang muncul di bawah." |
 | Class | Membuka Pilih Class | "Class memberi bonus XP 20% untuk tugas yang kategorinya sesuai. Boleh diganti kapan saja." |
+| Tarik dan lepas (tahap 10) | HP: membuka hari di Weekly yang berisi tugas belum selesai. Web: membuka Weekly yang berisi tugas belum selesai. Dilewati kalau sudah pernah menarik tugas | "Tekan dan tahan tugas, lalu seret ke hari lain. Lepas di Belum dijadwalkan kalau harinya belum pasti." Di web tanpa "tekan dan tahan" |
+| Tugas Terlewat (tahap 10) | Ada tugas lewat tenggat di Rencanakan Hari Ini langkah 1, Review Minggu langkah 2, atau Detail Tugas | "Sudah tidak bisa dikumpulkan? Nyalakan Terlewat. Tugasnya tetap tercatat, tetapi tidak ditanyakan lagi." |
 
+- Dua petunjuk terakhir diminta Ryal, 28 Desember 2026. Gambarnya di [desain-tahap-10.md](desain-tahap-10.md), disetujui di hari yang sama.
 - Hanya satu petunjuk yang tampil dalam satu waktu.
 - Petunjuk yang sudah dilihat dicatat di kolom `seen_hints` pada tabel `profiles`, supaya tidak berulang di perangkat lain. Rinciannya ada di [database.md](database.md).
+
+## Hari dikerjakan "Minggu ini" dan kartu bonus (tahap 10.5)
+
+- Di Detail Tugas, hari dikerjakan bisa diisi "Minggu ini": tugasnya masuk minggu ini tanpa hari tertentu, dan tampil di Belum dijadwalkan.
+- Kartu bonus Daily Quest tampil sekali sehari, hanya saat bonusnya benar-benar didapat dari centang di perangkat itu. Kalau sekaligus naik level, cukup popup Naik Level.
+
+## Notifikasi pengingat
+
+Disetujui Ryal, 27 Desember 2026, untuk rilis 1.0.0. Hanya di Android.
+
+- Ada tiga: rencana pagi (07.00), Daily Quest yang belum selesai (20.00), dan Review Minggu (hari Minggu, 18.00).
+- Yang sudah dikerjakan tidak diingatkan lagi.
+- Jam dan nyala-matinya diatur per HP di Pengaturan, menu Notifikasi.
+- Teks, batasan, dan gambarnya ada di [daftar-layar.md](daftar-layar.md#notifikasi-pengingat).
 
 ## Bahasa
 
@@ -117,7 +137,11 @@ Ditetapkan Ryal, 24 Desember 2026. Rinciannya ada di [tema-ui.md](tema-ui.md).
 
 ## Alur utama (disukai Ryal)
 
-- **Rencana Mingguan:** lihat sisa minggu lalu, pilih 1-3 fokus minggu ini, lalu sebar tugas ke hari-hari.
+- **Rencana Mingguan:** lihat sisa minggu lalu, pilih 0-5 fokus minggu ini (keputusan Ryal, 27 Desember 2026), lalu sebar tugas ke hari-hari.
+  - Langkah 2 dibagi tiga kelompok: **Questline**, **Tenggat minggu ini** (termasuk yang sudah lewat tenggat), dan **Tugas lain**. Kelompok yang kosong tidak ditampilkan.
+  - Questline yang dipilih jadi fokus membuka daftar tugasnya. Yang dicentang masuk minggu ini tanpa hari, dan yang hilang centangnya keluar dari minggu ini. Perubahan baru disimpan saat menekan Lanjut.
+  - Langkah 3 hanya menampilkan tugas questline yang dicentang atau memang sudah ada di minggu itu, bukan semua tugas yang belum punya hari.
+  - Di web, hari yang sudah lewat diringkas jadi tanda dan jumlah. Ditekan, kolomnya melebar dan menampilkan tugas hari itu: selesai, belum selesai, lalu terlewat (urutan ditetapkan Ryal, 28 Desember 2026).
 - **Harian:** "Rencanakan Hari Ini" mengambil dari rencana minggu itu.
 - **Review Mingguan:** yang selesai, yang tertunda (jadwalkan ulang atau hapus), rekap habit, dan bonus XP. Dilakukan di hari Minggu, dan diingatkan lagi hari Senin kalau terlewat. Alurnya ada di [alur-pengguna.md](alur-pengguna.md), Alur 6.
 - **Questline:** isi tujuan dan tenggat, dipandu memecah menjadi milestone lalu tugas kecil, dengan progress bar otomatis.

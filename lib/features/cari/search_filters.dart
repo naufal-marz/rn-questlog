@@ -41,10 +41,11 @@ List<SearchFilter> searchFilters(
   }
 
   return [
-    filter(l10n.filterStatus, search.done, [
-      (false, l10n.statusOpen),
-      (true, l10n.statusDone),
-    ], search.withDone),
+    filter(l10n.filterStatus, search.status, [
+      (TaskStatus.open, l10n.statusOpen),
+      (TaskStatus.missed, l10n.missed),
+      (TaskStatus.done, l10n.statusDone),
+    ], search.withStatus),
     filter(l10n.fieldCategory, search.categoryId, [
       for (final category in categories) (category.id, category.label(l10n)),
     ], search.withCategory),

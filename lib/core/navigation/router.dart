@@ -10,6 +10,7 @@ import '../../features/habit/habit_detail.dart';
 import '../../features/habit/habit_screen.dart';
 import '../../features/hari/daily_plan_opener.dart';
 import '../../features/hari/rencana_hari_screen.dart';
+import '../../features/home/home_screen.dart';
 import '../../features/karakter/account_page.dart';
 import '../../features/karakter/karakter_screen.dart';
 import '../../features/karakter/tentang_screen.dart';
@@ -23,6 +24,7 @@ import '../../features/questline/buat_questline_screen.dart';
 import '../../features/questline/detail_questline_screen.dart';
 import '../../features/tugas/hari_ini_screen.dart';
 import '../../features/tugas/pilih_fokus_screen.dart';
+import '../device/phone_design.dart';
 import '../time/dates.dart';
 import '../widgets/relic_sheet.dart';
 import 'app_shell.dart';
@@ -56,11 +58,30 @@ final routerProvider = Provider<GoRouter>((ref) {
     initialLocation: '/hari-ini',
     refreshListenable: authChanged,
     redirect: (context, state) {
-      final onAccountPage = _accountPages.contains(state.matchedLocation);
-      if (!auth.isSignedIn) return onAccountPage ? null : '/masuk';
-      return onAccountPage ? '/hari-ini' : null;
+      final location = state.matchedLocation;
+      final onAccountPage = _accountPages.contains(location);
+      // Halaman home hanya ada di web.
+      final home = !phoneDesign && location == '/';
+      if (!auth.isSignedIn) {
+        if (onAccountPage || home) return null;
+        return phoneDesign ? '/masuk' : '/';
+      }
+      return onAccountPage || location == '/' ? '/hari-ini' : null;
     },
+    // Alamat yang tidak dikenal tidak berhenti di "Page Not Found".
+    onException: (context, state, router) => router.go(
+      auth.isSignedIn ? '/hari-ini' : (phoneDesign ? '/masuk' : '/'),
+    ),
     routes: [
+      GoRoute(
+        path: '/',
+        pageBuilder: (context, state) => motionPage(
+          context,
+          state,
+          const HomeScreen(),
+          entrance: PageEntrance.bottom,
+        ),
+      ),
       GoRoute(
         path: '/masuk',
         pageBuilder: (context, state) =>

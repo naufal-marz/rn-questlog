@@ -7,8 +7,8 @@ import '../../core/l10n/app_localizations.dart';
 import '../../core/sync/change_timer.dart';
 import '../../core/theme/relic_colors.dart';
 import '../../core/time/dates.dart';
+import '../../core/widgets/relic_date_picker.dart';
 import '../../core/widgets/relic_button.dart';
-import '../../core/widgets/relic_options.dart';
 import '../../core/widgets/relic_shapes.dart';
 import '../../core/widgets/relic_sheet.dart';
 import '../kategori/category_repository.dart';
@@ -166,7 +166,14 @@ class _QuickAddState extends ConsumerState<_QuickAdd> {
   Future<void> _tapDay(_Day day) async {
     if (_day == day) return setState(() => _day = null);
     if (day == _Day.custom) {
-      final picked = await pickRelicDate(context, initial: _customDay);
+      final choice = await showRelicDatePicker(
+        context,
+        title: AppLocalizations.of(context).pickDayTitle,
+        initial: _customDay,
+        asked: true,
+        subject: _subject,
+      );
+      final picked = choice?.value;
       if (picked == null || !mounted) return;
       _customDay = picked;
     }
@@ -186,8 +193,19 @@ class _QuickAddState extends ConsumerState<_QuickAdd> {
 
   Future<void> _pickDueDate() async {
     if (_dueDate != null) return setState(() => _dueDate = null);
-    final picked = await pickRelicDate(context);
-    if (picked != null && mounted) setState(() => _dueDate = picked);
+    final l10n = AppLocalizations.of(context);
+    final choice = await showRelicDatePicker(
+      context,
+      title: l10n.pickDueTitle,
+      noneLabel: l10n.noDueDate,
+      subject: _subject,
+    );
+    if (choice != null && mounted) setState(() => _dueDate = choice.value);
+  }
+
+  String? get _subject {
+    final title = _title.text.trim();
+    return title.isEmpty ? null : title;
   }
 
   @override

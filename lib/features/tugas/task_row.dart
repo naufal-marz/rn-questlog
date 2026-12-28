@@ -10,11 +10,11 @@ import '../../core/time/current_day.dart';
 import '../../core/widgets/fold.dart';
 import '../../core/widgets/relic_checkbox.dart';
 import '../../core/widgets/relic_shapes.dart';
-import '../../core/widgets/relic_tag.dart';
 import '../../core/widgets/strike_text.dart';
 import '../../core/widgets/swipe_to_delete.dart';
 import '../karakter/xp_repository.dart';
 import '../kategori/category_repository.dart';
+import '../questline/questline_icons.dart';
 import 'delete_task.dart';
 import 'highlighted_task.dart';
 import 'subtask.dart';
@@ -110,6 +110,7 @@ class _TaskRowState extends ConsumerState<TaskRow>
           opacity: muted ? 0.62 : 1,
           child: RelicCheckbox(
             value: task.isDone,
+            missed: task.isMissed,
             label: task.title,
             large: focus,
             ring: task.ring(c),
@@ -134,7 +135,7 @@ class _TaskRowState extends ConsumerState<TaskRow>
                     struckColor: c.textSecondary,
                     maxLines: 3,
                     style: TextStyle(
-                      color: c.text,
+                      color: task.isMissed ? c.textSecondary : c.text,
                       fontSize: 15.5,
                       height: 1.2,
                       fontWeight: muted ? FontWeight.w500 : FontWeight.w700,
@@ -144,7 +145,11 @@ class _TaskRowState extends ConsumerState<TaskRow>
                   Text(
                     info,
                     style: TextStyle(
-                      color: late ? c.danger : c.textSecondary,
+                      color: task.isMissed
+                          ? c.missedText
+                          : late
+                          ? c.danger
+                          : c.textSecondary,
                       fontSize: 13,
                       height: 1.25,
                     ),
@@ -157,10 +162,7 @@ class _TaskRowState extends ConsumerState<TaskRow>
         if (task.questlineName case final quest? when !task.isDone)
           Padding(
             padding: const EdgeInsets.only(left: 6),
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 96),
-              child: RelicTag(quest),
-            ),
+            child: QuestBadge(task.questlineIcon, name: quest),
           ),
         // Di komputer tempat sampahnya baru terlihat saat mouse di barisnya.
         // Di layar sempit (browser HP) tidak ada mouse, jadi selalu ada.

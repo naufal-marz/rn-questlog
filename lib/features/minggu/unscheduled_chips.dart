@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../core/l10n/app_localizations.dart';
 import '../../core/theme/relic_colors.dart';
 import '../../core/widgets/relic_button.dart';
+import '../questline/questline_icons.dart';
 import '../tugas/task.dart';
 import '../tugas/task_detail_sheet.dart';
 
@@ -28,6 +29,7 @@ class UnscheduledChips extends StatelessWidget {
         TaskChips(
           tasks,
           wrap: wrap,
+          showQuest: true,
           onTap: (task) => showTaskDetailSheet(context, task.id),
         ),
       ],
@@ -44,9 +46,13 @@ class TaskChips extends StatefulWidget {
     required this.onTap,
     this.selected,
     this.wrap,
+    this.showQuest = false,
   });
 
   final Widget Function(Task task, Widget chip)? wrap;
+
+  /// Menampilkan ikon questline-nya.
+  final bool showQuest;
 
   final List<Task> tasks;
   final ValueChanged<Task> onTap;
@@ -69,6 +75,9 @@ class _TaskChipsState extends State<TaskChips> {
       oneLine: true,
       selected: task.id == widget.selected,
       onTap: () => widget.onTap(task),
+      trailing: widget.showQuest && task.questlineName != null
+          ? QuestBadge(task.questlineIcon, name: task.questlineName, size: 22)
+          : null,
     );
     return widget.wrap?.call(task, chip) ?? chip;
   }

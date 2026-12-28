@@ -56,6 +56,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get signUpTitle => 'Create your character';
 
   @override
+  String get signUpSubtitle =>
+      'Fill in the details below to start your adventure.';
+
+  @override
   String get characterPlaceholder => 'Your character';
 
   @override
@@ -146,6 +150,12 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get refreshOffline =>
       'Can\'t reach the server. Your data is still saved on this device.';
+
+  @override
+  String get signOutTitle => 'Sign out of your account?';
+
+  @override
+  String get signOutBody => 'You need the internet to sign in again.';
 
   @override
   String get signOutDiscard => 'Sign out anyway and discard';
@@ -335,11 +345,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get focusSubtitle => 'Your focus shows at the top of Today.';
 
   @override
-  String focusPicked(int count, int max) {
-    return '$count of $max picked';
-  }
-
-  @override
   String get todayTasksTitle => 'Today\'s tasks';
 
   @override
@@ -437,10 +442,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get notPlannedTitle => 'Not planned yet';
+  String get noWeekFocusTitle => 'No focus yet';
 
   @override
-  String get notPlannedBody => 'Pick 1 to 3 focus tasks first.';
+  String get noWeekFocusBody => 'You can pick up to 5.';
 
   @override
   String get planWeek => 'Plan the Week';
@@ -462,6 +467,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get noTasksYet => 'No tasks yet';
+
+  @override
+  String get addFirstTaskBelow => 'Add its first task below.';
 
   @override
   String get noTasksThatDay => 'No tasks';
@@ -547,9 +555,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get weekFocusQuestion => 'What must get done?';
-
-  @override
-  String get weekFocusSubtitle => 'Pick the 1 to 3 tasks that matter most.';
 
   @override
   String get tasksTitle => 'Tasks';
@@ -743,6 +748,46 @@ class AppLocalizationsEn extends AppLocalizations {
   String get followingMonth => 'Next month';
 
   @override
+  String get pickDayTitle => 'Pick a day';
+
+  @override
+  String get pickDueTitle => 'Pick a due date';
+
+  @override
+  String get useThisDate => 'Use this date';
+
+  @override
+  String get thisFriday => 'This Friday';
+
+  @override
+  String daysAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days ago',
+      one: '1 day ago',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get noFocusThatWeek => 'No focus that week';
+
+  @override
+  String get questCardTitle => 'Daily Quest complete!';
+
+  @override
+  String questCardStreak(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days',
+      one: '1 day',
+    );
+    return 'Your flame is now $_temp0.';
+  }
+
+  @override
   String get milestoneQuestion => 'What are the big parts?';
 
   @override
@@ -824,15 +869,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get addNextTask => 'Write the next task';
-
-  @override
-  String get otherMilestones => 'Other milestones';
-
-  @override
-  String get otherGroups => 'Other groups';
-
-  @override
-  String get fillLater => 'Can be filled later';
 
   @override
   String removeItem(String name) {
@@ -987,10 +1023,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get noQuestline => 'No questline';
 
   @override
-  String get weekFocusSubtitleQuest =>
-      'Pick 1 to 3. Tasks and questlines both work.';
-
-  @override
   String get questlineChoose => 'Choose';
 
   @override
@@ -1121,7 +1153,15 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get lastWeekClear => 'Clear them first, so they don\'t pile up.';
+  String lastWeekClear(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Clear them first, so they don\'t pile up.',
+      one: 'Clear it first, so it doesn\'t pile up.',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get lastWeekLook =>
@@ -1722,7 +1762,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get markClean => 'Clean';
 
   @override
-  String get markMissed => 'Missed';
+  String get markMissed => 'Mark as missed';
 
   @override
   String get markSlipped => 'Slipped';
@@ -2134,5 +2174,326 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String openFailed(String address) {
     return 'Could not open a browser. The address is $address';
+  }
+
+  @override
+  String get missed => 'Missed';
+
+  @override
+  String get missedQuestion => 'Can\'t hand it in anymore?';
+
+  @override
+  String get markedMissed => 'Marked as missed';
+
+  @override
+  String missedSince(String date) {
+    return 'missed, $date';
+  }
+
+  @override
+  String countMissed(int count) {
+    return '$count missed';
+  }
+
+  @override
+  String get missedNote => 'Missed: stays on record, won\'t ask again.';
+
+  @override
+  String get nothingWaitingTitle => 'No tasks left waiting';
+
+  @override
+  String get iconLabel => 'Icon';
+
+  @override
+  String get iconTitle => 'Questline icon';
+
+  @override
+  String get iconInfo => 'Shows on every task from this questline.';
+
+  @override
+  String get iconExample => 'Revise chapter 1';
+
+  @override
+  String get iconExampleInfo => 'Example on a task card';
+
+  @override
+  String get useIcon => 'Use this icon';
+
+  @override
+  String get iconMap => 'Map';
+
+  @override
+  String get iconBook => 'Open book';
+
+  @override
+  String get iconSchool => 'Graduation cap';
+
+  @override
+  String get iconWork => 'Briefcase';
+
+  @override
+  String get iconRocket => 'Rocket';
+
+  @override
+  String get iconFlag => 'Flag';
+
+  @override
+  String get iconStar => 'Star';
+
+  @override
+  String get iconHeart => 'Heart';
+
+  @override
+  String get iconHome => 'Home';
+
+  @override
+  String get iconCode => 'Code';
+
+  @override
+  String get iconBrush => 'Brush';
+
+  @override
+  String get iconMusic => 'Music note';
+
+  @override
+  String get iconCamera => 'Camera';
+
+  @override
+  String get iconSend => 'Paper plane';
+
+  @override
+  String get iconDumbbell => 'Dumbbell';
+
+  @override
+  String get iconCompass => 'Compass';
+
+  @override
+  String get iconTrophy => 'Trophy';
+
+  @override
+  String get iconLeaf => 'Leaf';
+
+  @override
+  String questlineBadge(String name) {
+    return 'Questline $name';
+  }
+
+  @override
+  String get fillingNow => 'Filling in';
+
+  @override
+  String get notFilled => 'Not filled yet';
+
+  @override
+  String get dueSoon => 'Due soon';
+
+  @override
+  String get dueSoonShort => 'Due soon';
+
+  @override
+  String get nextUpShort => 'Next';
+
+  @override
+  String daysLate(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days late',
+      one: '1 day late',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String countNotDone(int count) {
+    return '$count not done';
+  }
+
+  @override
+  String get fillWhenNear => 'Fill in once the part before is nearly done.';
+
+  @override
+  String get percentDoneLabel => 'done';
+
+  @override
+  String get dueThisWeek => 'Due this week';
+
+  @override
+  String lateSince(String date) {
+    return 'overdue, $date';
+  }
+
+  @override
+  String get pickWhich => 'Which ones do you want to do this week?';
+
+  @override
+  String get pickWhichShort => 'Which ones will you do?';
+
+  @override
+  String lateCount(int count) {
+    return '$count overdue';
+  }
+
+  @override
+  String dueWeekCount(int count) {
+    return '$count due this week';
+  }
+
+  @override
+  String pickUpTo(int max, int count) {
+    return 'Pick up to $max focuses. $count picked.';
+  }
+
+  @override
+  String get fromLastWeek => 'from last week';
+
+  @override
+  String focusPicked(int count, int max) {
+    return '$count of $max picked';
+  }
+
+  @override
+  String get homeLogo => 'Back to the home page';
+
+  @override
+  String get homeFeatures => 'Features';
+
+  @override
+  String get homeAbout => 'About';
+
+  @override
+  String get homeHeroTitle => 'Turn your task list\ninto an adventure';
+
+  @override
+  String get homeHeroSubtitle =>
+      'Plan your week, finish your quests,\nand watch your character grow every day.';
+
+  @override
+  String get homeStart => 'Start for free';
+
+  @override
+  String get homeOneAccount => 'One account for Android and web';
+
+  @override
+  String get homeAppPicture => 'The Today page on the web';
+
+  @override
+  String get homeSectionTitle => 'From planning to levelling up';
+
+  @override
+  String get homeSectionSubtitle =>
+      'Five ways RN Quest Log helps you get your work done.';
+
+  @override
+  String get intro1Title => 'Finish what matters';
+
+  @override
+  String get intro1Text =>
+      'Write down your tasks, pick today’s focus,\nthen clear them one by one.';
+
+  @override
+  String get intro2Title => 'Plan your week';
+
+  @override
+  String get intro2Text =>
+      'Not sure where to start?\nWe help you make the plan.';
+
+  @override
+  String get intro3Title => 'Break down big work';
+
+  @override
+  String get intro3Text =>
+      'Turn a big project into small steps\nyou can finish today.';
+
+  @override
+  String get intro4Title => 'Level up';
+
+  @override
+  String get intro4Text =>
+      'Finish tasks and keep your habits,\nand your character grows with you.';
+
+  @override
+  String get intro5Title => 'One account, anywhere';
+
+  @override
+  String get intro5Text =>
+      'Your data syncs between Android and web.\nEach account has its own data.';
+
+  @override
+  String get introFocusTitle => 'Today’s focus';
+
+  @override
+  String get introFocusLeft => '1 task to go';
+
+  @override
+  String get introTaskReport => 'Send the report';
+
+  @override
+  String get introTaskBill => 'Pay the internet bill';
+
+  @override
+  String get introTaskBackground => 'Write the background';
+
+  @override
+  String get introTaskGroceries => 'Monthly groceries';
+
+  @override
+  String get introTaskPapers => 'Find 5 papers';
+
+  @override
+  String get introThisWeek => 'This week';
+
+  @override
+  String get introThesis => 'Thesis';
+
+  @override
+  String get introBigWork => 'Big project';
+
+  @override
+  String get introFlameDays => 'day streak';
+
+  @override
+  String get introTraining => 'Training';
+
+  @override
+  String get introRecordDays => 'best streak';
+
+  @override
+  String get introSeparate => 'Separate data per account';
+
+  @override
+  String get homeReadyTitle => 'Ready to start your adventure?';
+
+  @override
+  String get homeReadySubtitle =>
+      'Create your character, then finish your first quest today.';
+
+  @override
+  String get homeHaveAccount => 'Already have an account?';
+
+  @override
+  String get homeBuiltWith => 'Built with Flutter';
+
+  @override
+  String get homeSource => 'Source code on GitHub';
+
+  @override
+  String introChapter(int number) {
+    return 'Part $number';
+  }
+
+  @override
+  String introTaskCount(int count) {
+    return '$count tasks';
+  }
+
+  @override
+  String introOnly(String name) {
+    return 'Only $name';
+  }
+
+  @override
+  String homeMadeBy(String name) {
+    return 'Made by $name';
   }
 }

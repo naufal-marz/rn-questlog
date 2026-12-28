@@ -87,7 +87,7 @@ RLS [tidak berlaku saat PowerSync mengunduh data](https://docs.powersync.com/int
 - Kunci rahasia server tidak disimpan di aplikasi atau GitHub. Aplikasi hanya memakai kunci publik.
 
 **Saat menekan Keluar:**
-- Semua perubahan sudah terkirim: langsung keluar, **tanpa peringatan**.
+- Semua perubahan sudah terkirim: muncul pertanyaan "Keluar dari akun?" (keputusan Ryal, 27 Desember 2026), **tanpa peringatan** kehilangan data.
 - Masih ada perubahan yang belum terkirim: muncul peringatan berisi jumlahnya, dengan pilihan Batal (tombol utama) atau Tetap keluar dan buang perubahan.
 
 **Pembuktian saat demo:**

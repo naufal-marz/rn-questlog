@@ -127,8 +127,8 @@ void main() {
       await open(tester);
       await tap(tester, add);
       await tap(tester, chip('Pilih tanggal').last);
-      expect(find.byType(DatePickerDialog), findsOneWidget);
-      await tap(tester, find.text('OKE'));
+      expect(find.text('Pilih tenggat'), findsOneWidget);
+      await tap(tester, find.text('Pakai tanggal ini'));
       expect(selected(tester, 'Tanpa tenggat'), isFalse);
       await tester.enterText(title, 'Laporan');
       await tester.pump();
@@ -213,7 +213,9 @@ void main() {
       }
 
       await choose('Hari dikerjakan', 'Besok');
-      await choose('Tenggat', 'Hari ini');
+      // Tenggat langsung membuka pemilih tanggal, yang menyorot hari ini.
+      await tap(tester, find.text('Tenggat'));
+      await tap(tester, find.text('Pakai tanggal ini'));
       await choose('Prioritas', 'Tinggi');
       await choose('Kesulitan', 'Sulit');
       await choose('Kategori', 'Kuliah');

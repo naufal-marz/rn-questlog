@@ -14,7 +14,11 @@ class RelicFooter extends StatelessWidget {
     required this.onPressed,
     this.secondaryLabel,
     this.onSecondary,
+    this.above,
   });
+
+  /// Tetap terlihat di atas tombol, dipisah garis emas tipis.
+  final Widget? above;
 
   final String label;
 
@@ -24,8 +28,13 @@ class RelicFooter extends StatelessWidget {
   final VoidCallback? onSecondary;
 
   @override
-  Widget build(BuildContext context) => ColoredBox(
-    color: context.relic.background,
+  Widget build(BuildContext context) => DecoratedBox(
+    decoration: BoxDecoration(
+      color: context.relic.background,
+      border: above == null
+          ? null
+          : Border(top: BorderSide(color: context.relic.goldPale)),
+    ),
     child: MovingPart(
       child: SafeArea(
         top: false,
@@ -36,39 +45,42 @@ class RelicFooter extends StatelessWidget {
             20,
             wideLayout(context) ? 26 : 12,
           ),
-          child: Center(
-            heightFactor: 1,
-            child: ConstrainedBox(
-              constraints: BoxConstraints(
-                maxWidth: !wideLayout(context)
-                    ? RelicPage.maxWidth
-                    : secondaryLabel == null
-                    ? 250
-                    : 420,
-              ),
-              child: Row(
-                children: [
-                  if (secondaryLabel case final secondary?) ...[
+          child: _withAbove(
+            context,
+            Center(
+              heightFactor: 1,
+              child: ConstrainedBox(
+                constraints: BoxConstraints(
+                  maxWidth: !wideLayout(context)
+                      ? RelicPage.maxWidth
+                      : secondaryLabel == null
+                      ? 250
+                      : 420,
+                ),
+                child: Row(
+                  children: [
+                    if (secondaryLabel case final secondary?) ...[
+                      Expanded(
+                        flex: 2,
+                        child: RelicButton(
+                          label: secondary,
+                          primary: false,
+                          oneLine: true,
+                          onPressed: onSecondary,
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                    ],
                     Expanded(
-                      flex: 2,
+                      flex: 3,
                       child: RelicButton(
-                        label: secondary,
-                        primary: false,
+                        label: label,
                         oneLine: true,
-                        onPressed: onSecondary,
+                        onPressed: onPressed,
                       ),
                     ),
-                    const SizedBox(width: 8),
                   ],
-                  Expanded(
-                    flex: 3,
-                    child: RelicButton(
-                      label: label,
-                      oneLine: true,
-                      onPressed: onPressed,
-                    ),
-                  ),
-                ],
+                ),
               ),
             ),
           ),
@@ -76,4 +88,13 @@ class RelicFooter extends StatelessWidget {
       ),
     ),
   );
+
+  Widget _withAbove(BuildContext context, Widget buttons) {
+    final above = this.above;
+    if (above == null) return buttons;
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [above, const SizedBox(height: 10), buttons],
+    );
+  }
 }

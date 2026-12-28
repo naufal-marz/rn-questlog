@@ -6,7 +6,6 @@ import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
 import '../../core/device/device_preferences.dart';
-import '../../core/device/phone_design.dart';
 import '../../core/device/wide_layout.dart';
 import '../../core/l10n/app_localizations.dart';
 import '../../core/sync/change_timer.dart';
@@ -112,7 +111,6 @@ class HariIniScreen extends ConsumerWidget {
                 ],
               ),
       ),
-      shrinks: phoneDesign,
       title: l10n.tabToday,
       subtitle: DateFormat(
         'EEEE, d MMMM',

@@ -2,7 +2,7 @@
 -- Semua data di sini dibatalkan lagi di akhir (rollback).
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(21);
+select plan(25);
 
 insert into auth.users (instance_id, id, aud, role, email, raw_user_meta_data) values
   ('00000000-0000-0000-0000-000000000000', '11111111-1111-4111-8111-111111111111',
@@ -47,6 +47,19 @@ select throws_ok(
 delete from public.categories where default_key = 'study';
 select is((select count(*)::int from public.categories where default_key is not null),
   4, 'kategori bawaan tidak bisa dihapus');
+
+select lives_ok(
+  $$update public.profiles set seen_hints = 'questline,swipe_delete,drag_drop,missed'$$,
+  'tiga petunjuk tahap 10 diterima');
+select throws_ok(
+  $$update public.profiles set seen_hints = 'questline,lainnya'$$,
+  '23514', null, 'petunjuk yang tidak dikenal ditolak');
+select lives_ok(
+  $$update public.tasks set missed_at = now()$$,
+  'tugas bisa ditandai terlewat');
+select lives_ok(
+  $$update public.questlines set icon = 'book'$$,
+  'questline bisa diberi ikon');
 
 -- ===== Masuk sebagai akun Dua =====
 select set_config('request.jwt.claims',

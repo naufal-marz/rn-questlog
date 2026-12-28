@@ -185,7 +185,7 @@ void main() {
     expect((task.title, task.sectionId), ('Judul', null));
   });
 
-  test('questline dan tugas berbagi batas tiga fokus minggu', () async {
+  test('questline dan tugas berbagi batas lima fokus minggu', () async {
     final monday = mondayOf(today());
     final id = await questlines.create(draft());
     await tasks.add('Belanja');
@@ -195,12 +195,74 @@ void main() {
     await tasks.setWeekFocus(monday, [task.id], questlines: [id]);
     expect(focusQuests(await read(), monday).single.questline.id, id);
     expect(
-      () => tasks.setWeekFocus(monday, ['a', 'b'], questlines: ['c', 'd']),
+      () => tasks.setWeekFocus(
+        monday,
+        ['a', 'b', 'c'],
+        questlines: ['d', 'e', 'f'],
+      ),
       throwsArgumentError,
     );
     await tasks.setWeekFocus(monday, []);
     expect(focusQuests(await read(), monday), isEmpty);
   });
+
+  test('ikon tersimpan dan ikut terbaca di tugasnya', () async {
+    final id = await questlines.create(draft()..icon = 'school');
+    var view = (await read()).single;
+    expect(view.questline.icon, 'school');
+    expect(view.next!.questlineIcon, 'school');
+
+    await questlines.edit(
+      id,
+      name: 'Skripsi',
+      goal: '',
+      categoryId: 'k1',
+      dueDate: null,
+      icon: 'rocket',
+    );
+    view = (await read()).single;
+    expect(view.next!.questlineIcon, 'rocket');
+  });
+
+  test(
+    'kategori baru hanya diikuti tugas yang belum diganti sendiri',
+    () async {
+      final id = await questlines.create(draft());
+      final all = (await read()).single.tasks.toList();
+      await tasks.setCategory(all[0].id, 'sendiri');
+      await tasks.setCategory(all[1].id, null);
+      await tasks.add('Luar', categoryId: 'k1');
+
+      Future<void> change(String? category) => questlines.edit(
+        id,
+        name: 'Skripsi',
+        goal: '',
+        categoryId: category,
+        dueDate: null,
+        icon: null,
+      );
+      Future<Map<String, String?>> categories() async => {
+        for (final task in await tasks.watchAll().first)
+          task.title: task.categoryId,
+      };
+
+      await change('k2');
+      expect(await categories(), {
+        'Judul': 'sendiri',
+        'Jurnal': 'k2',
+        'Teori': 'k2',
+        'Luar': 'k1',
+      });
+      // Kategorinya dilepas: yang mengikuti ikut lepas.
+      await change(null);
+      expect(await categories(), {
+        'Judul': 'sendiri',
+        'Jurnal': null,
+        'Teori': null,
+        'Luar': 'k1',
+      });
+    },
+  );
 
   test('questline dengan tenggat terdekat tampil lebih dulu', () async {
     final now = DateTime.now();

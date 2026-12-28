@@ -9,6 +9,8 @@ import '../../core/theme/app_theme.dart';
 import '../../core/theme/relic_colors.dart';
 import '../../core/widgets/relic_shapes.dart';
 import '../../game/daily_quest.dart';
+import '../../game/level.dart';
+import 'xp_motion.dart';
 import 'xp_repository.dart';
 
 /// Baris ringkas di atas Hari Ini: Api semangat, level dan class dengan garis
@@ -82,7 +84,9 @@ class LevelRow extends ConsumerWidget {
                                     ),
                                   ),
                                   const SizedBox(height: 2),
-                                  _SoftLine(game?.level.fraction ?? 0),
+                                  game == null
+                                      ? const SizedBox(height: 10)
+                                      : _SoftLine(game.level),
                                 ],
                               ),
                             ),
@@ -241,22 +245,18 @@ class _BadgePainter extends CustomPainter {
 
 /// Garis XP yang lebih tipis dan pudar daripada garis kemajuan biasa.
 class _SoftLine extends StatelessWidget {
-  const _SoftLine(this.value);
+  const _SoftLine(this.level);
 
-  final double value;
+  final LevelProgress level;
 
   @override
   Widget build(BuildContext context) => Semantics(
-    value: '${(value * 100).round()}%',
-    child: TweenAnimationBuilder<double>(
-      tween: Tween(end: value),
-      duration: MediaQuery.disableAnimationsOf(context)
-          ? Duration.zero
-          : const Duration(milliseconds: 500),
-      curve: Curves.easeInOut,
-      builder: (_, t, _) => CustomPaint(
+    value: '${(level.fraction * 100).round()}%',
+    child: XpMotion(
+      level: level,
+      builder: (_, fraction) => CustomPaint(
         size: const Size(double.infinity, 10),
-        painter: _SoftLinePainter(context.relic, t),
+        painter: _SoftLinePainter(context.relic, fraction),
       ),
     ),
   );

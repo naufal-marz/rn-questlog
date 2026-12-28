@@ -14,6 +14,7 @@ import 'package:rn_questlog/core/widgets/relic_header.dart';
 import 'package:rn_questlog/features/akun/auth_repository.dart';
 import 'package:rn_questlog/features/kategori/category_repository.dart';
 import 'package:rn_questlog/features/minggu/review_repository.dart';
+import 'package:rn_questlog/features/minggu/week_focus_panel.dart';
 import 'package:rn_questlog/features/tugas/task.dart';
 import 'package:rn_questlog/features/tugas/task_repository.dart';
 
@@ -190,10 +191,7 @@ void main() {
     expect([for (final t in tasks.all) t.title], isNot(contains('Lama C')));
     expect(find.text('1 tugas dihapus'), findsOneWidget);
 
-    // Langkah kedua butuh paling sedikit satu fokus.
-    expect(find.text('Apa yang harus beres?'), findsOneWidget);
-    await tester.tap(find.text('Lanjut'));
-    await tester.pumpAndSettle();
+    // Langkah kedua: tugas dan questline yang harus beres.
     expect(find.text('Apa yang harus beres?'), findsOneWidget);
     await tap(tester, find.text('Lama B'));
     await tap(tester, find.text('Rapat'));
@@ -213,7 +211,65 @@ void main() {
     expect(find_('Lama B').plannedDate, addDays(monday, 5));
     expect(find_('Rapat').plannedDate, isNull);
     expect(find_('Rapat').plannedWeek, monday);
-    expect(find.text('0 dari 2 beres'), findsOneWidget);
+    expect(find.text('0 / 2'), findsOneWidget);
+  });
+
+  testWidgets('fokus minggu: nol sampai lima', (tester) async {
+    for (var i = 1; i <= 6; i++) {
+      tasks.seed('F$i', day: addDays(monday, 4));
+    }
+    Iterable<Task> focus() => tasks.all.where((t) => t.focusWeek == monday);
+    await open(tester);
+    expect(find.text('Belum ada fokus'), findsOneWidget);
+
+    await tap(tester, find.text('Rencanakan Minggu'));
+    for (var i = 1; i <= 6; i++) {
+      await tap(tester, find.text('F$i'));
+    }
+    expect(find.text('Pilih sampai 5 fokus. 5 sudah dipilih.'), findsOneWidget);
+    await tap(tester, find.text('Lanjut'));
+    expect({for (final t in focus()) t.title}, {'F1', 'F2', 'F3', 'F4', 'F5'});
+    await tap(tester, find.text('Simpan rencana'));
+    expect(find.text('0 / 5'), findsOneWidget);
+
+    // Boleh dilepas semua.
+    await tap(tester, find.text('Rencanakan Minggu'));
+    for (var i = 1; i <= 5; i++) {
+      await tap(tester, find.text('F$i'));
+    }
+    await tap(tester, find.text('Lanjut'));
+    expect(focus(), isEmpty);
+    await tap(tester, find.text('Simpan rencana'));
+    expect(find.text('Belum ada fokus'), findsOneWidget);
+  });
+
+  testWidgets('komputer: lima fokus dalam dua baris', (tester) async {
+    debugPhoneDesign = false;
+    addTearDown(() => debugPhoneDesign = null);
+    final ids = [
+      for (var i = 1; i <= 5; i++)
+        tasks.seed('Fokus nomor $i yang judulnya cukup panjang'),
+    ];
+    await tasks.setWeekFocus(monday, ids);
+    for (final width in [1000.0, 1440.0]) {
+      await open(tester, size: Size(width, 900));
+      expect(tester.takeException(), isNull);
+      final at = [
+        for (var i = 1; i <= 5; i++)
+          tester.getTopLeft(
+            find
+                .descendant(
+                  of: find.byType(WeekFocusPanel),
+                  matching: find.textContaining('nomor $i'),
+                )
+                .first,
+          ),
+      ];
+      expect(at[2].dy, at[0].dy);
+      expect(at[3].dy, greaterThan(at[0].dy + 20));
+      // Kolomnya sejajar.
+      expect((at[3].dx, at[4].dx), (at[0].dx, at[1].dx));
+    }
   });
 
   testWidgets('tanpa sisa, langsung ke pilih fokus; Kembali keluar', (

@@ -7,13 +7,16 @@ import 'package:go_router/go_router.dart';
 import '../../core/l10n/app_localizations.dart';
 import '../../core/sync/change_timer.dart';
 import '../../core/theme/relic_colors.dart';
+import '../../core/time/current_day.dart';
 import '../../core/time/dates.dart';
 import '../../core/widgets/inline_text_field.dart';
 import '../../core/widgets/relic_button.dart';
 import '../../core/widgets/relic_checkbox.dart';
+import '../../core/widgets/relic_date_picker.dart';
 import '../../core/widgets/relic_options.dart';
 import '../../core/widgets/relic_panel.dart';
 import '../../core/widgets/relic_progress_line.dart';
+import '../../core/widgets/relic_shapes.dart';
 import '../../core/widgets/relic_sheet.dart';
 import '../kategori/category_repository.dart';
 import '../questline/quest_home.dart';
@@ -97,25 +100,40 @@ class _TaskDetailState extends ConsumerState<_TaskDetail> {
 
   Future<void> _pickPlannedDate(Task task) async {
     final l10n = AppLocalizations.of(context);
-    final choice = await showRelicDateOptions(
+    final week = mondayOf(today());
+    final inThisWeek = task.plannedDate == null && task.plannedWeek == week;
+    final noDay = task.plannedDate == null && task.plannedWeek == null;
+    final choice = await showRelicDayOptions(
       context,
       title: l10n.fieldPlannedDate,
-      noneLabel: l10n.noDay,
       selected: task.plannedDate,
+      inThisWeek: inThisWeek,
+      noDay: noDay,
+      subject: task.title,
     );
-    if (choice == null || choice.value == task.plannedDate) return;
+    if (choice == null) return;
+    if (choice.thisWeek) {
+      if (!inThisWeek) {
+        await _change(ref, (r) => r.planDays(week, {_id: null}));
+      }
+      return;
+    }
+    if (choice.value == task.plannedDate && (choice.value != null || noDay)) {
+      return;
+    }
     await _change(ref, (r) => r.setPlannedDate(_id, choice.value));
   }
 
   Future<void> _pickDueDate(Task task) async {
     final l10n = AppLocalizations.of(context);
-    final choice = await showRelicDateOptions(
+    final choice = await showRelicDatePicker(
       context,
-      title: l10n.fieldDueDate,
+      title: l10n.pickDueTitle,
+      initial: task.dueDate,
       noneLabel: l10n.noDueDate,
-      selected: task.dueDate,
+      subject: task.title,
     );
-    if (choice != null) {
+    if (choice != null && choice.value != task.dueDate) {
       await _change(ref, (r) => r.setDueDate(_id, choice.value));
     }
   }
@@ -253,6 +271,7 @@ class _TaskDetailState extends ConsumerState<_TaskDetail> {
                 offset: const Offset(-10, 0),
                 child: RelicCheckbox(
                   value: task.isDone,
+                  missed: task.isMissed,
                   label: task.title,
                   ring: task.ring(c),
                   onChanged: (done) =>
@@ -266,7 +285,7 @@ class _TaskDetailState extends ConsumerState<_TaskDetail> {
                   onChanged: (title) =>
                       _change(ref, (r) => r.rename(_id, title)),
                   style: TextStyle(
-                    color: task.isDone ? c.textSecondary : c.text,
+                    color: task.isOpen ? c.text : c.textSecondary,
                     fontSize: 20,
                     fontWeight: FontWeight.w700,
                     decoration: task.isDone ? TextDecoration.lineThrough : null,
@@ -332,6 +351,73 @@ class _TaskDetailState extends ConsumerState<_TaskDetail> {
             value: task.notes ?? l10n.noNotes,
             filled: task.notes != null,
             onTap: () => _editNotes(task),
+          ),
+          if (task.isMissed || task.canBeMissed(ref.watch(currentDayProvider)))
+            _MissedBox(
+              missed: task.isMissed,
+              onPressed: () =>
+                  _change(ref, (r) => r.setMissed(_id, missed: !task.isMissed)),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Kotak di bawah rincian: menandai tugas yang lewat tenggat sebagai
+/// Terlewat, atau membukanya lagi.
+class _MissedBox extends StatelessWidget {
+  const _MissedBox({required this.missed, required this.onPressed});
+
+  final bool missed;
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final c = context.relic;
+    return Container(
+      margin: const EdgeInsets.only(top: 16),
+      padding: const EdgeInsets.fromLTRB(16, 6, 10, 6),
+      decoration: ShapeDecoration(
+        shape: cutCorners(
+          12,
+          color: missed ? c.missedLine : c.chipBorder,
+          width: 1.3,
+        ),
+      ),
+      child: Row(
+        children: [
+          Expanded(
+            child: Text(
+              missed ? l10n.markedMissed : l10n.missedQuestion,
+              style: TextStyle(
+                color: missed ? c.missedText : c.text,
+                fontSize: 14.5,
+                fontWeight: FontWeight.w500,
+              ),
+            ),
+          ),
+          const SizedBox(width: 10),
+          Flexible(
+            child: OutlinedButton(
+              onPressed: onPressed,
+              style: OutlinedButton.styleFrom(
+                foregroundColor: c.accent,
+                side: BorderSide(color: c.gold, width: 1.3),
+                shape: cutCorners(9),
+                minimumSize: const Size(48, 44),
+                padding: const EdgeInsets.symmetric(horizontal: 14),
+              ),
+              child: Text(
+                missed ? l10n.reopen : l10n.markMissed,
+                textAlign: TextAlign.center,
+                style: const TextStyle(
+                  fontSize: 14,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+            ),
           ),
         ],
       ),

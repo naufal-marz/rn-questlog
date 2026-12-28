@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -30,27 +31,27 @@ void main() {
     await folder.delete(recursive: true);
   });
 
+  /// Menunggu kabar berikutnya dari [stream] dan memeriksa isinya. Perubahan
+  /// berikutnya baru dibuat sesudahnya, jadi tesnya tidak bergantung pada
+  /// seberapa cepat komputer yang menjalankannya.
+  Future<void> expectNext<T>(StreamIterator<T> stream, T expected) async {
+    expect(await stream.moveNext(), isTrue);
+    expect(stream.current, expected);
+  }
+
   test('perubahan langsung terlihat tanpa jaringan', () async {
-    final titles = tasks.watchAll().map(
-      (all) => [for (final t in all) t.title],
+    final titles = StreamIterator(
+      tasks.watchAll().map((all) => [for (final t in all) t.title]),
     );
-    final seen = expectLater(
-      titles,
-      emitsInOrder([
-        <String>[],
-        ['Belajar'],
-        ['Belajar SQL'],
-        <String>[],
-      ]),
-    );
-    await Future<void>.delayed(const Duration(milliseconds: 100));
+    await expectNext(titles, <String>[]);
     await tasks.add('  Belajar  ');
-    await Future<void>.delayed(const Duration(milliseconds: 100));
+    await expectNext(titles, ['Belajar']);
     final id = (await db.get('SELECT id FROM tasks'))['id'] as String;
     await tasks.rename(id, 'Belajar SQL');
-    await Future<void>.delayed(const Duration(milliseconds: 100));
+    await expectNext(titles, ['Belajar SQL']);
     await tasks.delete(id);
-    await seen;
+    await expectNext(titles, <String>[]);
+    await titles.cancel();
   });
 
   test('hanya kolom yang berubah yang dikirim ke server', () async {
@@ -113,6 +114,23 @@ void main() {
       expect(await events(), hasLength(4));
       await tasks.setDone(ids.first, done: false);
       expect(await events(), [('task', 10), ('task', 10)]);
+    });
+
+    test('kabar bonus hanya dari centang di perangkat ini', () async {
+      var earned = 0;
+      final local = TaskRepository(db, account, onQuest: () => earned++);
+      final ids = [
+        for (final t in ['a', 'b', 'c', 'd']) await add(t),
+      ];
+      await local.setDone(ids[0], done: true);
+      await local.setDone(ids[1], done: true);
+      expect(earned, 0);
+      await local.setDone(ids[2], done: true);
+      expect(earned, 1);
+      // Tugas keempat dan centang yang sama tidak mengabarkan lagi.
+      await local.setDone(ids[3], done: true);
+      await local.setDone(ids[2], done: true);
+      expect(earned, 1);
     });
 
     test('bonus class, dan batas harian', () async {
@@ -323,7 +341,7 @@ void main() {
     final changed = {for (final e in (await db.getCrudBatch())!.crud) e.id};
     expect(changed, {a, c});
     expect(
-      () => tasks.setWeekFocus(monday, [a, b, c, 'd']),
+      () => tasks.setWeekFocus(monday, [a, b, c, 'd', 'e', 'f']),
       throwsArgumentError,
     );
   });
@@ -436,15 +454,11 @@ void main() {
   group('fokus', () {
     final day = DateTime(2026, 12, 24);
 
-    Future<List<String>> addAll(List<String> titles) async {
-      for (final title in titles) {
-        await tasks.add(title, plannedDate: day);
-      }
-      return [
-        for (final task in await tasks.watchAll().first)
-          if (titles.contains(task.title)) task.id,
-      ];
-    }
+    // ID-nya sesuai urutan [titles]. Urutan daftar tugas tidak bisa dipakai:
+    // dua tugas bisa tercatat pada waktu yang persis sama.
+    Future<List<String>> addAll(List<String> titles) async => [
+      for (final title in titles) await tasks.add(title, plannedDate: day),
+    ];
 
     Future<Map<String, int?>> focus() async => {
       for (final task in await tasks.watchAll().first)
@@ -492,31 +506,31 @@ void main() {
     final step = (await tasks.watchSubtasks(id).first).first;
 
     // Dicentang di Detail Tugas, dan daftarnya ikut berubah.
-    final counts = tasks.watchAll().map(
-      (all) => (all.single.subtasksDone, all.single.subtasksTotal),
+    final counts = StreamIterator(
+      tasks.watchAll().map(
+        (all) => (all.single.subtasksDone, all.single.subtasksTotal),
+      ),
     );
-    final seen = expectLater(counts, emitsInOrder([(0, 2), (1, 2)]));
-    await Future<void>.delayed(const Duration(milliseconds: 100));
+    await expectNext(counts, (0, 2));
     await tasks.setSubtaskDone(step.id, done: true);
-    await seen;
+    await expectNext(counts, (1, 2));
+    await counts.cancel();
   });
 
+  // Batasnya dibuat longgar (2 detik), supaya kabar pertama pasti datang
+  // sebelum batas itu walau komputernya lambat.
+  const offlineAfter = Duration(seconds: 2);
+
   test('baru tersambung: "menyambung" dulu, baru offline', () async {
-    final sync = SyncService(
-      db,
-      offlineAfter: const Duration(milliseconds: 300),
-    );
+    final sync = SyncService(db, offlineAfter: offlineAfter);
     final states = sync.watchState().map((s) => (s.connecting, s.offline));
     await expectLater(states, emitsThrough((true, false)));
-    await Future<void>.delayed(const Duration(milliseconds: 300));
+    await Future<void>.delayed(offlineAfter);
     expect((await sync.watchState().first).offline, isTrue);
   });
 
   test('kabar offline datang sendiri setelah batas waktunya', () async {
-    final sync = SyncService(
-      db,
-      offlineAfter: const Duration(milliseconds: 200),
-    );
+    final sync = SyncService(db, offlineAfter: offlineAfter);
     await expectLater(
       sync.watchState().map((state) => state.offline),
       emitsInOrder([false, emitsThrough(true)]),

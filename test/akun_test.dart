@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:rn_questlog/core/widgets/relic_button.dart';
 import 'package:rn_questlog/app.dart';
 import 'package:rn_questlog/core/widgets/relic_header.dart';
 import 'package:rn_questlog/core/sync/sync_service.dart';
@@ -41,7 +42,7 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  Finder button(String label) => find.widgetWithText(FilledButton, label);
+  Finder button(String label) => find.widgetWithText(RelicButton, label);
   Future<void> type(WidgetTester tester, int index, String text) =>
       tester.enterText(find.byType(TextField).at(index), text);
 
@@ -51,7 +52,7 @@ void main() {
     await tester.ensureVisible(link);
     await tester.tap(link);
     await tester.pumpAndSettle();
-    expect(find.text('Buat karaktermu'), findsOneWidget);
+    expect(find.text('Buat Karaktermu'), findsOneWidget);
   }
 
   testWidgets('masuk, lalu keluar', (tester) async {
@@ -61,6 +62,8 @@ void main() {
 
     await type(tester, 0, 'a@contoh.test');
     await type(tester, 1, 'apa saja');
+    await tester.ensureVisible(button('Masuk'));
+    await tester.pump();
     await tester.tap(button('Masuk'));
     await tester.pumpAndSettle();
     expect(find.widgetWithText(RelicHeader, 'Hari Ini'), findsOneWidget);
@@ -72,6 +75,8 @@ void main() {
     expect(find.text('tes@contoh.test'), findsOneWidget);
     await tester.tap(find.text('Keluar'));
     await tester.pumpAndSettle();
+    await tester.tap(find.text('Keluar').last);
+    await tester.pumpAndSettle();
     expect(find.text('Selamat datang kembali'), findsOneWidget);
   });
 
@@ -81,6 +86,8 @@ void main() {
     await open(tester, FakeAuth()..failWith = AuthFailure.wrongCredentials);
     await type(tester, 0, 'a@contoh.test');
     await type(tester, 1, 'salah');
+    await tester.ensureVisible(button('Masuk'));
+    await tester.pump();
     await tester.tap(button('Masuk'));
     await tester.pumpAndSettle();
     expect(find.text('Email atau password salah.'), findsOneWidget);
@@ -92,6 +99,8 @@ void main() {
     await open(tester, auth);
     await type(tester, 0, 'a@contoh.test');
     await type(tester, 1, 'abcd1234');
+    await tester.ensureVisible(button('Masuk'));
+    await tester.pump();
     await tester.tap(button('Masuk'));
     await tester.pumpAndSettle();
     auth.failWith = null;
@@ -125,12 +134,16 @@ void main() {
     await type(tester, 1, 'arka@contoh.test');
     await type(tester, 2, 'abcd1234');
     await type(tester, 3, 'abcd9999');
+    await tester.ensureVisible(button('Daftar'));
+    await tester.pump();
     await tester.tap(button('Daftar'));
     await tester.pumpAndSettle();
     expect(find.text('Password belum sama.'), findsOneWidget);
     expect(auth.calls, 0);
 
     await type(tester, 3, 'abcd1234');
+    await tester.ensureVisible(button('Daftar'));
+    await tester.pump();
     await tester.tap(button('Daftar'));
     await tester.pumpAndSettle();
     expect(auth.calls, 1);

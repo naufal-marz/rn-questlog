@@ -60,7 +60,6 @@ class KarakterScreen extends ConsumerWidget {
 
     return RelicPage(
       tab: 3,
-      shrinks: phoneDesign,
       wide: const WidePage(maxWidth: 1240),
       title: wide || name.isEmpty ? l10n.tabCharacter : name,
       subtitle: wide
@@ -137,6 +136,8 @@ class KarakterScreen extends ConsumerWidget {
                   const SizedBox(height: 18),
                   ContinueOnWeb(url: webUrl),
                 ],
+                const SizedBox(height: 20),
+                const SignOutButton(),
               ],
             ),
           ),
@@ -329,7 +330,11 @@ class _SettingsBoxState extends State<_SettingsBox> {
         const AccountDetails(boxed: false),
         const SignOutButton(),
       ),
-      _ => (null, _SettingsList(wide: true, onOpen: _open), null),
+      _ => (
+        null,
+        _SettingsList(wide: true, onOpen: _open),
+        const SignOutButton(),
+      ),
     };
 
     return RelicPanel(

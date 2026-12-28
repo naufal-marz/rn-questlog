@@ -45,12 +45,15 @@ void main() {
 
     test('filter digabung dengan kata', () {
       const bab = TaskSearch(text: 'bab');
-      expect(find(bab.withDone(true)), ['c']);
-      expect(find(bab.withDone(false)), ['a']);
-      expect(find(bab.withCategory('k1').withDone(true)), isEmpty);
+      expect(find(bab.withStatus(TaskStatus.done)), ['c']);
+      expect(find(bab.withStatus(TaskStatus.open)), ['a']);
+      expect(find(bab.withCategory('k1').withStatus(TaskStatus.done)), isEmpty);
       expect(find(const TaskSearch().withPriority(Priority.high)), ['b']);
       expect(find(const TaskSearch().withQuestline('q')), ['c']);
-      expect(bab.withDone(true).withDone(null).hasFilter, isFalse);
+      expect(
+        bab.withStatus(TaskStatus.done).withStatus(null).hasFilter,
+        isFalse,
+      );
     });
 
     test('tanggal terdekat di atas, tanpa tanggal di bawah', () {

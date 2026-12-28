@@ -22,7 +22,7 @@ Future<void> changeSubtaskDone(
   await repository.setSubtaskDone(step.id, done: done);
   final finished =
       done && steps.every((other) => other.id == step.id || other.isDone);
-  if (!finished || task.isDone || !context.mounted) return;
+  if (!finished || !task.isOpen || !context.mounted) return;
   final yes = await showDialog<bool>(
     context: context,
     builder: (_) => const _AllDoneDialog(),

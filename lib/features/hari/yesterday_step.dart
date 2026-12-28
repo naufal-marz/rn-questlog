@@ -5,6 +5,7 @@ import '../../core/l10n/app_localizations.dart';
 import '../../core/theme/relic_colors.dart';
 import '../../core/time/current_day.dart';
 import '../../core/time/dates.dart';
+import '../../core/widgets/relic_date_picker.dart';
 import '../../core/widgets/relic_button.dart';
 import '../../core/widgets/relic_options.dart';
 import '../../core/widgets/relic_panel.dart';
@@ -15,6 +16,7 @@ import '../habit/habit.dart';
 import '../habit/habit_today.dart';
 import '../karakter/xp_repository.dart';
 import '../kategori/category_repository.dart';
+import '../tugas/missed_switch.dart';
 import '../tugas/task.dart';
 import '../tugas/task_labels.dart';
 
@@ -40,7 +42,13 @@ class YesterdayStep extends ConsumerWidget {
     required this.vows,
     required this.marks,
     required this.onMarked,
+    required this.missed,
+    required this.onMissed,
   });
+
+  /// Yang sakelar Terlewatnya menyala. Baru disimpan saat menekan Lanjut.
+  final Set<String> missed;
+  final void Function(Task task, bool missed) onMissed;
 
   final List<Task> tasks;
   final Map<String, Verdict> verdicts;
@@ -72,7 +80,14 @@ class YesterdayStep extends ConsumerWidget {
         onChanged(task, const Verdict.move(null));
       case _Move.pick:
         if (!context.mounted) return;
-        final day = await pickRelicDate(context, initial: addDays(today, 1));
+        final picked = await showRelicDatePicker(
+          context,
+          title: l10n.pickDayTitle,
+          initial: addDays(today, 1),
+          asked: true,
+          subject: task.title,
+        );
+        final day = picked?.value;
         if (day != null) onChanged(task, Verdict.move(day));
     }
   }
@@ -100,32 +115,52 @@ class YesterdayStep extends ConsumerWidget {
                   if (i > 0) Divider(height: 1, color: c.divider),
                   const SizedBox(height: 14),
                   TaskAndChoices(
-                    about: Column(
+                    about: Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(
-                          task.title,
-                          style: TextStyle(
-                            color: c.text,
-                            fontSize: 15.5,
-                            height: 1.25,
-                            fontWeight: FontWeight.w700,
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                task.title,
+                                style: TextStyle(
+                                  color: missed.contains(task.id)
+                                      ? c.textSecondary
+                                      : c.text,
+                                  fontSize: 15.5,
+                                  height: 1.25,
+                                  fontWeight: FontWeight.w700,
+                                ),
+                              ),
+                              Text(
+                                taskInfo(
+                                  task,
+                                  today: today,
+                                  categories: categories,
+                                  playerClass: ref.watch(playerClassProvider),
+                                  l10n: l10n,
+                                  missed: missed.contains(task.id),
+                                ),
+                                style: TextStyle(
+                                  color: missed.contains(task.id)
+                                      ? c.missedMark
+                                      : c.textSecondary,
+                                  fontSize: 13,
+                                  height: 1.25,
+                                ),
+                              ),
+                            ],
                           ),
                         ),
-                        Text(
-                          taskInfo(
-                            task,
-                            today: today,
-                            categories: categories,
-                            playerClass: ref.watch(playerClassProvider),
-                            l10n: l10n,
+                        if (task.canBeMissed(today)) ...[
+                          const SizedBox(width: 10),
+                          MissedSwitch(
+                            value: missed.contains(task.id),
+                            task: task.title,
+                            onChanged: (value) => onMissed(task, value),
                           ),
-                          style: TextStyle(
-                            color: c.textSecondary,
-                            fontSize: 13,
-                            height: 1.25,
-                          ),
-                        ),
+                        ],
                       ],
                     ),
                     choices: _choices(context, task, today),
@@ -160,25 +195,37 @@ class YesterdayStep extends ConsumerWidget {
     final delete = verdict?.delete ?? false;
     final now = verdict != null && !delete && verdict.day == today;
     final moved = verdict != null && !delete && !now;
+    // Yang terlewat tidak dijadwalkan lagi, tetapi masih bisa dihapus.
+    final off = missed.contains(task.id);
+    Widget dimmed(Widget chip) => Opacity(opacity: off ? 0.4 : 1, child: chip);
     return Wrap(
       spacing: 8,
       children: [
-        RelicChip(
-          label: l10n.dayToday,
-          selected: now,
-          onTap: () => onChanged(task, now ? null : Verdict.move(today)),
+        dimmed(
+          RelicChip(
+            label: l10n.dayToday,
+            selected: now,
+            onTap: off
+                ? null
+                : () => onChanged(task, now ? null : Verdict.move(today)),
+          ),
         ),
-        RelicChip(
-          label: !moved
-              ? l10n.moveDay
-              : switch (verdict.day) {
-                  null => l10n.noDay,
-                  final day when day == addDays(today, 1) => l10n.dayTomorrow,
-                  final day => shortDate(day, l10n.localeName),
-                },
-          selected: moved,
-          onTap: () =>
-              moved ? onChanged(task, null) : _move(context, task, today),
+        dimmed(
+          RelicChip(
+            label: !moved
+                ? l10n.moveDay
+                : switch (verdict.day) {
+                    null => l10n.noDay,
+                    final day when day == addDays(today, 1) => l10n.dayTomorrow,
+                    final day => shortDate(day, l10n.localeName),
+                  },
+            selected: moved,
+            onTap: off
+                ? null
+                : () => moved
+                      ? onChanged(task, null)
+                      : _move(context, task, today),
+          ),
         ),
         RelicChip(
           label: l10n.deleteChoice,

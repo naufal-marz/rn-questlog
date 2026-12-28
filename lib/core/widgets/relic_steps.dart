@@ -27,7 +27,12 @@ class RelicSteps extends StatefulWidget {
     required this.onSkip,
     this.total = 3,
     this.skipLabel,
+    this.onHome,
   });
+
+  /// Logo di komputer. Kosong berarti langsung ke Hari Ini, sama seperti
+  /// Lewati membuang pilihan yang belum disimpan.
+  final VoidCallback? onHome;
 
   /// Lebar isinya di tampilan komputer, cukup untuk dua kolom.
   static const wideWidth = 940.0;
@@ -86,80 +91,91 @@ class _RelicStepsState extends State<RelicSteps> {
       value: SystemUiOverlayStyle.light,
       child: Scaffold(
         bottomNavigationBar: widget.footer,
-        body: Stack(
-          children: [
-            const Positioned.fill(child: RelicBackground()),
-            Positioned.fill(
-              child: MovingPart(
-                child: AnimatedSwitcher(
-                  duration: MediaQuery.disableAnimationsOf(context)
-                      ? Duration.zero
-                      : const Duration(milliseconds: 300),
-                  switchInCurve: Curves.easeInOut,
-                  switchOutCurve: Curves.easeInOut,
-                  transitionBuilder: (child, animation) => AnimatedBuilder(
-                    animation: animation,
-                    builder: (_, child) {
-                      final away = 36.0 * _direction * (1 - animation.value);
-                      return Opacity(
-                        opacity: animation.value,
-                        child: Transform.translate(
-                          // Isi lama pergi ke arah yang berlawanan.
-                          offset: Offset(child!.key == key ? away : -away, 0),
-                          child: child,
-                        ),
-                      );
-                    },
-                    child: child,
-                  ),
-                  child: CustomScrollView(
-                    key: key,
-                    primary: false,
-                    slivers: [
-                      SliverPadding(
-                        padding: EdgeInsets.fromLTRB(
-                          side > 16 ? side : 16,
-                          RelicHeader.heightOf(context) + 2,
-                          side > 16 ? side : 16,
-                          24,
-                        ),
-                        sliver: SliverMainAxisGroup(
-                          slivers: [
-                            SliverToBoxAdapter(
-                              child: _Question(
-                                step: widget.step,
-                                total: widget.total,
-                                question: widget.question,
-                                subtitle: widget.subtitle,
+        body: ShrinkOnScroll(
+          page: widget.step,
+          builder: (context, shrink) => Stack(
+            children: [
+              const Positioned.fill(child: RelicBackground()),
+              Positioned.fill(
+                child: MovingPart(
+                  child: AnimatedSwitcher(
+                    duration: MediaQuery.disableAnimationsOf(context)
+                        ? Duration.zero
+                        : const Duration(milliseconds: 300),
+                    switchInCurve: Curves.easeInOut,
+                    switchOutCurve: Curves.easeInOut,
+                    transitionBuilder: (child, animation) => AnimatedBuilder(
+                      animation: animation,
+                      builder: (_, child) {
+                        final away = 36.0 * _direction * (1 - animation.value);
+                        return Opacity(
+                          opacity: animation.value,
+                          child: Transform.translate(
+                            // Isi lama pergi ke arah yang berlawanan.
+                            offset: Offset(child!.key == key ? away : -away, 0),
+                            child: child,
+                          ),
+                        );
+                      },
+                      child: child,
+                    ),
+                    child: CustomScrollView(
+                      key: key,
+                      primary: false,
+                      slivers: [
+                        SliverPadding(
+                          padding: EdgeInsets.fromLTRB(
+                            side > 16 ? side : 16,
+                            RelicHeader.heightOf(context) + 2,
+                            side > 16 ? side : 16,
+                            24,
+                          ),
+                          sliver: SliverMainAxisGroup(
+                            slivers: [
+                              SliverToBoxAdapter(
+                                child: _Question(
+                                  step: widget.step,
+                                  total: widget.total,
+                                  question: widget.question,
+                                  subtitle: widget.subtitle,
+                                ),
                               ),
-                            ),
-                            ...widget.slivers,
-                          ],
+                              ...widget.slivers,
+                            ],
+                          ),
                         ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
                 ),
               ),
-            ),
-            Positioned(
-              top: 0,
-              left: 0,
-              right: 0,
-              child: wide
-                  ? WideHeader(title: widget.title, actions: [skip])
-                  : RelicHeader(
-                      title: widget.title,
-                      titleSize: 18.5,
-                      leading: RelicRoundButton(
-                        icon: Icons.chevron_left,
-                        tooltip: l10n.back,
-                        onPressed: widget.onBack,
+              Positioned(
+                top: 0,
+                left: 0,
+                right: 0,
+                child: wide
+                    ? WideHeader(
+                        title: widget.title,
+                        actions: [skip],
+                        onHome: widget.onHome,
+                      )
+                    : ValueListenableBuilder(
+                        valueListenable: shrink,
+                        builder: (_, value, _) => RelicHeader(
+                          title: widget.title,
+                          titleSize: 18.5,
+                          shrink: value,
+                          leading: RelicRoundButton(
+                            icon: Icons.chevron_left,
+                            tooltip: l10n.back,
+                            onPressed: widget.onBack,
+                          ),
+                          trailing: skip,
+                        ),
                       ),
-                      trailing: skip,
-                    ),
-            ),
-          ],
+              ),
+            ],
+          ),
         ),
       ),
     );

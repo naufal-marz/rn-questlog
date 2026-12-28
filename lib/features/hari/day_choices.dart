@@ -1,4 +1,5 @@
 import '../../core/time/dates.dart';
+import '../minggu/week_plan.dart';
 import '../questline/questline_view.dart';
 import '../tugas/task.dart';
 
@@ -6,7 +7,7 @@ import '../tugas/task.dart';
 /// dan belum punya hari.
 List<Task> yesterdayLeftovers(List<Task> tasks, DateTime day) => [
   for (final task in tasks)
-    if (!task.isDone &&
+    if (task.isOpen &&
         ((task.plannedDate ?? task.dueDate)?.isBefore(day) ?? false))
       task,
 ];
@@ -41,7 +42,7 @@ class DayChoices {
     final dueSoon = <Task>[];
     final unscheduled = <Task>[];
     for (final task in tasks) {
-      if (task.isDone || late.contains(task.id)) continue;
+      if (!task.isOpen || late.contains(task.id)) continue;
       if (isInWeek(task)) {
         week.add(task);
       } else if (isDueSoon(task)) {
@@ -82,11 +83,12 @@ class DayChoices {
   Iterable<Task> get all => [...week, ...dueSoon, ...unscheduled];
 }
 
-/// Minggu [monday] sudah punya fokus, berupa tugas atau questline.
-bool hasWeekFocus(
+/// Minggu [monday] sudah punya fokus atau tugas. Fokusnya boleh kosong, jadi
+/// minggu yang sudah berisi tugas dianggap sudah direncanakan.
+bool isWeekPlanned(
   List<Task> tasks,
   List<QuestlineView>? quests,
   DateTime monday,
 ) =>
-    tasks.any((task) => task.focusWeek == monday) ||
+    tasks.any((task) => task.focusWeek == monday || task.isInWeek(monday)) ||
     focusQuests(quests, monday).isNotEmpty;

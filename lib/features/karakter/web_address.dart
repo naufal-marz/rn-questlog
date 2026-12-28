@@ -2,12 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../../core/device/copy_text.dart';
 import '../../core/l10n/app_localizations.dart';
 import '../../core/theme/relic_colors.dart';
 import '../../core/widgets/relic_badge.dart';
 import '../../core/widgets/relic_button.dart';
 import '../../core/widgets/relic_panel.dart';
-import '../../core/widgets/relic_shapes.dart';
 
 /// Alamat tanpa `https://`, supaya mudah diketik ulang di laptop.
 String shortAddress(String url) => url.replaceFirst(RegExp('^https?://'), '');
@@ -28,20 +28,12 @@ Future<void> openAddress(BuildContext context, String url) async {
     ..showSnackBar(SnackBar(content: Text(failed)));
 }
 
-/// Panel "Lanjutkan di web" di bawah Pengaturan, khusus Android.
+/// Panel "Lanjutkan di web" di bawah Pengaturan, khusus Android. Alamatnya
+/// disalin dengan menekannya.
 class ContinueOnWeb extends StatelessWidget {
   const ContinueOnWeb({super.key, required this.url});
 
   final String url;
-
-  Future<void> _copy(BuildContext context) async {
-    final messenger = ScaffoldMessenger.of(context);
-    final text = AppLocalizations.of(context).addressCopied;
-    await Clipboard.setData(ClipboardData(text: url));
-    messenger
-      ..hideCurrentSnackBar()
-      ..showSnackBar(SnackBar(content: Text(text)));
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -54,38 +46,45 @@ class ContinueOnWeb extends StatelessWidget {
           const RelicBadge.icon(Icons.language),
           const SizedBox(width: 12),
           Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  l10n.continueOnWeb,
-                  style: TextStyle(color: c.textSecondary, fontSize: 13.5),
-                ),
-                Text(
-                  shortAddress(url),
-                  style: TextStyle(
-                    color: c.accent,
-                    fontSize: 14.5,
-                    height: 1.25,
-                    fontWeight: FontWeight.w600,
+            child: Semantics(
+              button: true,
+              onTapHint: l10n.copyAddress,
+              child: InkWell(
+                onTap: () => copyText(url, message: l10n.addressCopied),
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(minHeight: 48),
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        l10n.continueOnWeb,
+                        style: TextStyle(
+                          color: c.textSecondary,
+                          fontSize: 13.5,
+                        ),
+                      ),
+                      // Selalu satu baris, mengecil kalau tidak muat.
+                      FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Text(
+                          shortAddress(url),
+                          maxLines: 1,
+                          style: TextStyle(
+                            color: c.accent,
+                            fontSize: 14.5,
+                            height: 1.25,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
                 ),
-              ],
+              ),
             ),
           ),
-          const SizedBox(width: 6),
-          IconButton(
-            tooltip: l10n.copyAddress,
-            onPressed: () => _copy(context),
-            style: IconButton.styleFrom(
-              fixedSize: const Size.square(38),
-              minimumSize: const Size.square(38),
-              foregroundColor: c.accent,
-              shape: cutCorners(9),
-              side: BorderSide(color: c.gold, width: 1.2),
-            ),
-            icon: const Icon(Icons.copy_outlined, size: 18),
-          ),
+          const SizedBox(width: 8),
           RelicChip(
             label: l10n.open,
             selected: false,

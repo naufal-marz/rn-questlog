@@ -45,6 +45,9 @@ class _ReviewMingguScreenState extends ConsumerState<ReviewMingguScreen> {
   var _saving = false;
   final _fates = <String, Fate>{};
 
+  /// Yang sakelar Terlewatnya menyala.
+  final _missed = <String>{};
+
   /// Sudah direview sebelum layarnya dibuka. Kosong sampai catatannya terbaca,
   /// lalu tidak berubah lagi, supaya review yang sedang berjalan tetap utuh.
   bool? _summary;
@@ -85,12 +88,14 @@ class _ReviewMingguScreenState extends ConsumerState<ReviewMingguScreen> {
             for (final MapEntry(:key, :value) in _fates.entries)
               if (left.contains(key)) key: value,
           },
+          missed: _missed.intersection(left),
         );
       }
       await _markReviewed();
       if (mounted) {
         setState(() {
           _fates.clear();
+          _missed.clear();
           _step = 3;
         });
       }
@@ -186,6 +191,15 @@ class _ReviewMingguScreenState extends ConsumerState<ReviewMingguScreen> {
                   today: today,
                   bringLabel: nextIsNow ? l10n.thisWeek : l10n.nextWeek,
                   fates: _fates,
+                  missed: _missed,
+                  onMissed: (task, missed) => setState(() {
+                    if (!missed) {
+                      _missed.remove(task.id);
+                      return;
+                    }
+                    _missed.add(task.id);
+                    if (_fates[task.id] != Fate.delete) _fates.remove(task.id);
+                  }),
                   onChanged: (task, fate) => setState(
                     () => fate == null
                         ? _fates.remove(task.id)
@@ -288,7 +302,10 @@ class _FinishedState extends ConsumerState<_Finished> {
                   _Line(
                     title: task.title,
                     isDone: task.isDone,
-                    info: task.questlineName ?? category(task),
+                    isMissed: task.isMissed,
+                    info: task.isMissed
+                        ? l10n.missed
+                        : task.questlineName ?? category(task),
                   ),
                 ],
               ],
@@ -449,10 +466,16 @@ class _BigNumber extends StatelessWidget {
 
 /// Satu tugas dengan centang tipis. Yang belum selesai bergaris putus samar.
 class _Line extends StatelessWidget {
-  const _Line({required this.title, required this.isDone, required this.info});
+  const _Line({
+    required this.title,
+    required this.isDone,
+    required this.info,
+    this.isMissed = false,
+  });
 
   final String title;
   final bool isDone;
+  final bool isMissed;
   final String info;
 
   @override
@@ -463,9 +486,17 @@ class _Line extends StatelessWidget {
       child: Row(
         children: [
           Icon(
-            isDone ? Icons.check : Icons.remove,
+            isMissed
+                ? Icons.remove_circle_outline
+                : isDone
+                ? Icons.check
+                : Icons.remove,
             size: 20,
-            color: isDone ? c.accent : c.gold,
+            color: isMissed
+                ? c.missedMark
+                : isDone
+                ? c.accent
+                : c.gold,
           ),
           const SizedBox(width: 12),
           Expanded(
@@ -487,7 +518,10 @@ class _Line extends StatelessWidget {
             child: Text(
               info,
               textAlign: TextAlign.end,
-              style: TextStyle(color: c.textSecondary, fontSize: 13.5),
+              style: TextStyle(
+                color: isMissed ? c.missedText : c.textSecondary,
+                fontSize: 13.5,
+              ),
             ),
           ),
         ],

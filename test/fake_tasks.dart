@@ -183,6 +183,8 @@ class FakeTasks implements TaskRepository {
     DateTime week,
     List<String> ids, {
     List<String> questlines = const [],
+    List<String> take = const [],
+    List<String> drop = const [],
   }) async => write(() {
     final date = week.toIso8601String();
     for (final MapEntry(key: id, value: row) in tasks.entries) {
@@ -191,11 +193,21 @@ class FakeTasks implements TaskRepository {
       }
       if (!ids.contains(id)) continue;
       row['focus_week'] = date;
+      final day = DateTime.tryParse(row['planned_date'] as String? ?? '');
+      if (day != null && row['completed_at'] == null && mondayOf(day) != week) {
+        _plan(id, null, week);
+      }
       if (row['planned_date'] == null) row['planned_week'] = date;
     }
     for (final MapEntry(key: id, value: row) in this.questlines.entries) {
       if (row['focus_week'] == date) row['focus_week'] = null;
       if (questlines.contains(id)) row['focus_week'] = date;
+    }
+    for (final id in take) {
+      _plan(id, null, week);
+    }
+    for (final id in drop) {
+      _plan(id, null, null);
     }
   });
 

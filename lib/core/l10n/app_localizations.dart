@@ -716,12 +716,6 @@ abstract class AppLocalizations {
   /// **'Your focus shows at the top of Today.'**
   String get focusSubtitle;
 
-  /// No description provided for @focusPicked.
-  ///
-  /// In en, this message translates to:
-  /// **'{count} of {max} picked'**
-  String focusPicked(int count, int max);
-
   /// No description provided for @todayTasksTitle.
   ///
   /// In en, this message translates to:
@@ -1069,12 +1063,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'What must get done?'**
   String get weekFocusQuestion;
-
-  /// No description provided for @weekFocusSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Pick up to 5 tasks that matter most. None is fine too.'**
-  String get weekFocusSubtitle;
 
   /// No description provided for @tasksTitle.
   ///
@@ -1717,12 +1705,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No questline'**
   String get noQuestline;
-
-  /// No description provided for @weekFocusSubtitleQuest.
-  ///
-  /// In en, this message translates to:
-  /// **'Pick up to 5 tasks or questlines. None is fine too.'**
-  String get weekFocusSubtitleQuest;
 
   /// No description provided for @questlineChoose.
   ///
@@ -3811,6 +3793,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'done'**
   String get percentDoneLabel;
+
+  /// No description provided for @dueThisWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Due this week'**
+  String get dueThisWeek;
+
+  /// No description provided for @lateSince.
+  ///
+  /// In en, this message translates to:
+  /// **'overdue, {date}'**
+  String lateSince(String date);
+
+  /// No description provided for @pickWhich.
+  ///
+  /// In en, this message translates to:
+  /// **'Which ones do you want to do this week?'**
+  String get pickWhich;
+
+  /// No description provided for @pickWhichShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Which ones will you do?'**
+  String get pickWhichShort;
+
+  /// No description provided for @lateCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} overdue'**
+  String lateCount(int count);
+
+  /// No description provided for @dueWeekCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} due this week'**
+  String dueWeekCount(int count);
+
+  /// No description provided for @pickUpTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick up to {max} focuses. {count} picked.'**
+  String pickUpTo(int max, int count);
+
+  /// No description provided for @fromLastWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'from last week'**
+  String get fromLastWeek;
+
+  /// No description provided for @focusPicked.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} of {max} picked'**
+  String focusPicked(int count, int max);
 }
 
 class _AppLocalizationsDelegate

@@ -281,11 +281,11 @@ void main() {
     await tap(tester, find.text('Skripsi: Bab 1'));
     await tap(tester, footer('Lanjut'));
     expect(tasks.questlines[id]!['focus_week'], isNotNull);
-    // Langkah dari milestone yang sedang berjalan ikut ditawarkan.
-    expect(find.text('Judul'), findsOneWidget);
+    // Tugas questline yang tidak dicentang tidak ikut disebar ke hari.
+    expect(find.text('Judul'), findsNothing);
     await tap(tester, footer('Simpan rencana'));
     expect(find.text('0 dari 2 tugas'), findsOneWidget);
-    // Yang tidak disebar tetap menunggu di questline-nya.
+    // Yang tidak dicentang tetap menunggu di questline-nya.
     expect(find.text('Judul'), findsNothing);
   });
 

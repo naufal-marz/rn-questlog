@@ -134,17 +134,6 @@
   "pickFocus": "Pilih fokus",
   "focusQuestion": "Mana 3 yang paling penting?",
   "focusSubtitle": "Fokus tampil paling atas di Hari Ini.",
-  "focusPicked": "{count} dari {max} dipilih",
-  "@focusPicked": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      },
-      "max": {
-        "type": "int"
-      }
-    }
-  },
   "todayTasksTitle": "Tugas hari ini",
   "noTasksToday": "Belum ada tugas untuk hari ini.",
   "startToday": "Mulai hari ini",
@@ -289,7 +278,6 @@
     }
   },
   "weekFocusQuestion": "Apa yang harus beres?",
-  "weekFocusSubtitle": "Pilih sampai 5 tugas yang paling penting. Boleh kosong.",
   "tasksTitle": "Tugas",
   "writeNewTask": "Tulis tugas baru",
   "noTasksToPick": "Belum ada tugas yang bisa dipilih. Tulis satu dulu.",
@@ -580,7 +568,6 @@
   "withoutSection": "Tugas lain",
   "openQuestline": "Buka questline",
   "noQuestline": "Tanpa questline",
-  "weekFocusSubtitleQuest": "Pilih sampai 5 tugas atau questline. Boleh kosong.",
   "questlineChoose": "Pilih",
   "sectionPick": "Masuk ke bagian mana?",
   "deleteQuestlineOnly": "Hapus questline",
@@ -1078,5 +1065,19 @@
   "daysLate": "terlambat {count} hari",
   "countNotDone": "{count} belum",
   "fillWhenNear": "Isi setelah bagian sebelumnya hampir selesai.",
-  "percentDoneLabel": "selesai"
+  "percentDoneLabel": "selesai",
+  "dueThisWeek": "Tenggat minggu ini",
+  "lateSince": "terlambat, {date}",
+  "@lateSince": {"placeholders":{"date":{"type":"String"}}},
+  "pickWhich": "Mau mengerjakan yang mana minggu ini?",
+  "pickWhichShort": "Mau mengerjakan yang mana?",
+  "lateCount": "{count} terlambat",
+  "@lateCount": {"placeholders":{"count":{"type":"int"}}},
+  "dueWeekCount": "{count} tenggat minggu ini",
+  "@dueWeekCount": {"placeholders":{"count":{"type":"int"}}},
+  "pickUpTo": "Pilih sampai {max} fokus. {count} sudah dipilih.",
+  "@pickUpTo": {"placeholders":{"max":{"type":"int"},"count":{"type":"int"}}},
+  "fromLastWeek": "dari minggu lalu",
+  "focusPicked": "{count} dari {max} dipilih",
+  "@focusPicked": {"placeholders": {"count": {"type": "int"}, "max": {"type": "int"}}}
 }

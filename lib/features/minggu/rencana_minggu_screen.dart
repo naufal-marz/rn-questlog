@@ -5,23 +5,18 @@ import 'package:go_router/go_router.dart';
 import '../../core/device/wide_layout.dart';
 import '../../core/l10n/app_localizations.dart';
 import '../../core/sync/change_timer.dart';
-import '../../core/theme/relic_colors.dart';
 import '../../core/time/current_day.dart';
 import '../../core/time/dates.dart';
 import '../../core/widgets/relic_footer.dart';
-import '../../core/widgets/relic_panel.dart';
 import '../../core/widgets/relic_steps.dart';
 import '../../core/widgets/write_box.dart';
-import '../kategori/category_repository.dart';
 import '../tugas/hari_ini_screen.dart';
-import '../questline/questline_labels.dart';
 import '../questline/questline_repository.dart';
 import '../questline/questline_view.dart';
 import '../tugas/quick_add_sheet.dart';
 import '../tugas/task.dart';
-import '../tugas/task_choice_card.dart';
-import '../tugas/task_labels.dart';
 import '../tugas/task_repository.dart';
+import 'focus_step.dart';
 import 'leftovers_step.dart';
 import 'spread_step.dart';
 import 'week_plan.dart';
@@ -49,6 +44,12 @@ class _RencanaMingguScreenState extends ConsumerState<RencanaMingguScreen> {
 
   /// Kosong berarti belum diubah, jadi mengikuti fokus yang tersimpan.
   List<String>? _picked;
+
+  /// Centang tugas questline yang diubah di langkah kedua.
+  final _ticks = <String, bool>{};
+
+  /// Yang dibawa dari minggu lalu di langkah pertama.
+  final _brought = <String>{};
 
   /// Hari baru untuk tugas yang dipindah di langkah ketiga.
   final _days = <String, DateTime?>{};
@@ -87,25 +88,6 @@ class _RencanaMingguScreenState extends ConsumerState<RencanaMingguScreen> {
             if (task.focusWeek == _monday) task.id,
         ];
     return [...picked.where(known.contains)];
-  }
-
-  /// Yang bisa disebar ke hari: tugas minggu itu, yang belum dijadwalkan, dan
-  /// langkah berikutnya dari questline yang menjadi fokus.
-  List<Task> _toSpread(List<Task> tasks) {
-    final choices = [
-      for (final task in focusChoices(tasks, _monday))
-        if (task.isOpen) task,
-    ];
-    final known = {for (final task in choices) task.id};
-    return [
-      ...choices,
-      for (final view in focusQuests(_quests, _monday))
-        for (final task in view.current?.tasks ?? const <Task>[])
-          if (task.isOpen &&
-              task.plannedDate == null &&
-              !known.contains(task.id))
-            task,
-    ];
   }
 
   void _close() => context.canPop() ? context.pop() : context.go('/weekly');
@@ -154,6 +136,10 @@ class _RencanaMingguScreenState extends ConsumerState<RencanaMingguScreen> {
             },
           ),
           () {
+            _brought.addAll([
+              for (final MapEntry(:key, :value) in _fates.entries)
+                if (value == Fate.bring) key,
+            ]);
             _fates.clear();
             go(2);
           },
@@ -161,14 +147,25 @@ class _RencanaMingguScreenState extends ConsumerState<RencanaMingguScreen> {
       case 2:
         final picked = _pickedIn(focusChoices(tasks, _monday));
         final quests = {for (final view in _quests) view.questline.id};
+        final (:take, :drop) = tickChanges(
+          [
+            for (final view in _quests)
+              if (picked.contains(view.questline.id)) ...view.pickable,
+          ],
+          _ticks,
+          _monday,
+        );
         _save(
           (r) => r.setWeekFocus(
             _monday,
             [...picked.where((id) => !quests.contains(id))],
             questlines: [...picked.where(quests.contains)],
+            take: take,
+            drop: drop,
           ),
           () {
             _picked = null;
+            _ticks.clear();
             go(3);
           },
         );
@@ -189,7 +186,7 @@ class _RencanaMingguScreenState extends ConsumerState<RencanaMingguScreen> {
     final l10n = AppLocalizations.of(context);
     final today = ref.watch(currentDayProvider);
     final tasks = ref.watch(tasksProvider).value;
-    final quests = ref.watch(questlineViewsProvider);
+    ref.watch(questlineViewsProvider);
     final step = tasks == null ? 1 : _stepFor(tasks);
     final now = _monday == mondayOf(today);
     final weekName = switch (_monday) {
@@ -197,14 +194,12 @@ class _RencanaMingguScreenState extends ConsumerState<RencanaMingguScreen> {
       _ when _monday == addDays(mondayOf(today), 7) => l10n.nextWeek,
       _ => l10n.tabWeek,
     };
+    final picked = tasks == null
+        ? const <String>[]
+        : _pickedIn(focusChoices(tasks, _monday));
     final (question, subtitle) = switch (step) {
       1 => (l10n.leftoverQuestion, l10n.leftoverSubtitle),
-      2 => (
-        l10n.weekFocusQuestion,
-        quests == null || quests.isEmpty
-            ? l10n.weekFocusSubtitle
-            : l10n.weekFocusSubtitleQuest,
-      ),
+      2 => (l10n.weekFocusQuestion, l10n.pickUpTo(maxWeekFocus, picked.length)),
       _ => (
         l10n.spreadQuestion,
         wideLayout(context) ? l10n.spreadSubtitleWide : l10n.spreadSubtitle,
@@ -225,6 +220,12 @@ class _RencanaMingguScreenState extends ConsumerState<RencanaMingguScreen> {
         onBack: _back,
         onSkip: _close,
         footer: RelicFooter(
+          above: step == 2 && !wideLayout(context)
+              ? DashedButton(
+                  label: l10n.writeNewTask,
+                  onTap: () => showQuickAddSheet(context, week: _monday),
+                )
+              : null,
           secondaryLabel: step == 1 ? null : l10n.back,
           onSecondary: _back,
           label: step == 3 ? l10n.savePlan : l10n.next,
@@ -246,17 +247,36 @@ class _RencanaMingguScreenState extends ConsumerState<RencanaMingguScreen> {
                   ),
                 ),
               ),
-              2 => _FocusStep(
+              2 => FocusStep(
                 quests: _quests,
-                choices: focusChoices(tasks, _monday),
-                pickedIn: _pickedIn,
+                tasks: tasks,
+                picked: picked,
+                ticks: _ticks,
+                brought: _brought,
                 monday: _monday,
                 today: today,
-                onPicked: (picked) => setState(() => _picked = picked),
+                onToggle: (id) => setState(() {
+                  _picked = picked.contains(id)
+                      ? [
+                          for (final other in picked)
+                            if (other != id) other,
+                        ]
+                      : [...picked, id];
+                  // Melepas questline membuang centang yang belum disimpan.
+                  for (final view in _quests) {
+                    if (view.questline.id == id && picked.contains(id)) {
+                      for (final task in view.tasks) {
+                        _ticks.remove(task.id);
+                      }
+                    }
+                  }
+                }),
+                onTick: (task, ticked) =>
+                    setState(() => _ticks[task.id] = ticked),
               ),
               _ => SliverToBoxAdapter(
                 child: SpreadStep(
-                  tasks: _toSpread(tasks),
+                  tasks: spreadTasks(tasks, _monday),
                   dayOf: (task) => _days.containsKey(task.id)
                       ? _days[task.id]
                       : task.plannedDate,
@@ -270,177 +290,6 @@ class _RencanaMingguScreenState extends ConsumerState<RencanaMingguScreen> {
           ),
         ],
       ),
-    );
-  }
-}
-
-/// Langkah kedua: kartu tugas bernomor, dan "Tulis tugas baru".
-class _FocusStep extends ConsumerWidget {
-  const _FocusStep({
-    required this.quests,
-    required this.choices,
-    required this.pickedIn,
-    required this.monday,
-    required this.today,
-    required this.onPicked,
-  });
-
-  final List<QuestlineView> quests;
-  final List<Task> choices;
-  final List<String> Function(List<Task> choices) pickedIn;
-  final DateTime monday;
-  final DateTime today;
-  final ValueChanged<List<String>> onPicked;
-
-  String _info(Task task, AppLocalizations l10n, WidgetRef ref) {
-    final category = (ref.watch(categoriesProvider).value ?? const [])
-        .where((category) => category.id == task.categoryId)
-        .firstOrNull;
-    return [
-      ?category?.label(l10n),
-      if (task.isDone) l10n.done.toLowerCase(),
-      if (task.dueDate case final due? when !task.isDone)
-        l10n.dueDay(relativeDay(due, today, l10n)),
-      if (!task.isDone)
-        switch (task.plannedDate) {
-          final day? => shortDate(day, l10n.localeName),
-          null when task.plannedWeek != monday => l10n.unscheduledInline,
-          null => l10n.noDay.toLowerCase(),
-        },
-    ].join(' · ').capitalized;
-  }
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = AppLocalizations.of(context);
-    final c = context.relic;
-    final picked = pickedIn(choices);
-    final count = l10n.focusPicked(picked.length, maxWeekFocus);
-
-    VoidCallback? toggle(String id) => picked.contains(id)
-        ? () => onPicked([
-            for (final other in picked)
-              if (other != id) other,
-          ])
-        : picked.length < maxWeekFocus
-        ? () => onPicked([...picked, id])
-        : null;
-
-    final questPanel = RelicPanelSliver(
-      padding: const EdgeInsets.fromLTRB(8, 8, 8, 6),
-      sliver: SliverMainAxisGroup(
-        slivers: [
-          SliverToBoxAdapter(
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(8, 4, 8, 10),
-              child: RelicSectionTitle(l10n.tabQuestline, info: count),
-            ),
-          ),
-          SliverList.builder(
-            itemCount: quests.length,
-            itemBuilder: (_, index) {
-              final view = quests[index];
-              final id = view.questline.id;
-              return ChoiceCard(
-                key: ValueKey(id),
-                title: view.focusTitle,
-                isDone: view.isFinished,
-                info: [
-                  view.focusCount(l10n),
-                  if (view.questline.dueDate case final due?)
-                    l10n.dueDay(relativeDay(due, today, l10n)),
-                ].join(' · '),
-                number: picked.indexOf(id) + 1,
-                onTap: toggle(id),
-              );
-            },
-          ),
-        ],
-      ),
-    );
-    final taskPanel = RelicPanelSliver(
-      padding: const EdgeInsets.fromLTRB(8, 8, 8, 6),
-      sliver: SliverMainAxisGroup(
-        slivers: [
-          SliverToBoxAdapter(
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(8, 4, 8, 10),
-              child: RelicSectionTitle(
-                l10n.tasksTitle,
-                info: quests.isEmpty ? count : null,
-              ),
-            ),
-          ),
-          if (choices.isEmpty)
-            SliverToBoxAdapter(
-              child: Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 16,
-                  vertical: 24,
-                ),
-                child: Text(
-                  l10n.noTasksToPick,
-                  textAlign: TextAlign.center,
-                  style: TextStyle(color: c.textSecondary, fontSize: 15),
-                ),
-              ),
-            ),
-          SliverList.builder(
-            itemCount: choices.length,
-            itemBuilder: (_, index) {
-              final task = choices[index];
-              return ChoiceCard(
-                key: ValueKey(task.id),
-                title: task.title,
-                isDone: task.isDone,
-                info: _info(task, l10n, ref),
-                number: picked.indexOf(task.id) + 1,
-                onTap: toggle(task.id),
-              );
-            },
-          ),
-        ],
-      ),
-    );
-    final newTask = SliverToBoxAdapter(
-      child: Padding(
-        padding: const EdgeInsets.only(top: 18),
-        child: DashedButton(
-          label: l10n.writeNewTask,
-          onTap: () => showQuickAddSheet(context, week: monday),
-        ),
-      ),
-    );
-
-    if (quests.isNotEmpty && wideLayout(context)) {
-      return SliverCrossAxisGroup(
-        slivers: [
-          SliverCrossAxisExpanded(
-            flex: 1,
-            sliver: SliverPadding(
-              padding: const EdgeInsets.only(right: 13),
-              sliver: SliverMainAxisGroup(slivers: [questPanel, newTask]),
-            ),
-          ),
-          SliverCrossAxisExpanded(
-            flex: 1,
-            sliver: SliverPadding(
-              padding: const EdgeInsets.only(left: 13),
-              sliver: taskPanel,
-            ),
-          ),
-        ],
-      );
-    }
-    return SliverMainAxisGroup(
-      slivers: [
-        if (quests.isNotEmpty) ...[
-          questPanel,
-          const SliverPadding(padding: EdgeInsets.only(top: 18)),
-        ],
-        taskPanel,
-        newTask,
-      ],
     );
   }
 }

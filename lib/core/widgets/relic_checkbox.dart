@@ -15,7 +15,11 @@ class RelicCheckbox extends StatelessWidget {
     this.dense = false,
     this.ring,
     this.missed = false,
+    this.box,
   });
+
+  /// Area sentuh yang lebih kecil, untuk baris yang sangat rapat.
+  final Size? box;
 
   /// Tugas Terlewat: lingkaran merah redup bergaris, dan tidak bisa dicentang.
   final bool missed;
@@ -48,8 +52,8 @@ class RelicCheckbox extends StatelessWidget {
       child: InkResponse(
         radius: 24,
         onTap: onChanged == null ? null : () => onChanged(!value),
-        child: SizedBox.square(
-          dimension: dense ? 40 : 48,
+        child: SizedBox.fromSize(
+          size: box ?? Size.square(dense ? 40 : 48),
           child: TweenAnimationBuilder<double>(
             tween: Tween(end: value ? 1 : 0),
             duration: MediaQuery.disableAnimationsOf(context)

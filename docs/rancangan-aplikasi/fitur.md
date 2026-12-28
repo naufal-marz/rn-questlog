@@ -133,6 +133,10 @@ Ditetapkan Ryal, 24 Desember 2026. Rinciannya ada di [tema-ui.md](tema-ui.md).
 ## Alur utama (disukai Ryal)
 
 - **Rencana Mingguan:** lihat sisa minggu lalu, pilih 0-5 fokus minggu ini (keputusan Ryal, 27 Desember 2026), lalu sebar tugas ke hari-hari.
+  - Langkah 2 dibagi tiga kelompok: **Questline**, **Tenggat minggu ini** (termasuk yang sudah lewat tenggat), dan **Tugas lain**. Kelompok yang kosong tidak ditampilkan.
+  - Questline yang dipilih jadi fokus membuka daftar tugasnya. Yang dicentang masuk minggu ini tanpa hari, dan yang hilang centangnya keluar dari minggu ini. Perubahan baru disimpan saat menekan Lanjut.
+  - Langkah 3 hanya menampilkan tugas questline yang dicentang atau memang sudah ada di minggu itu, bukan semua tugas yang belum punya hari.
+  - Di web, hari yang sudah lewat diringkas jadi tanda dan jumlah. Ditekan, kolomnya melebar dan menampilkan tugas hari itu: selesai, belum selesai, lalu terlewat (urutan ditetapkan Ryal, 28 Desember 2026).
 - **Harian:** "Rencanakan Hari Ini" mengambil dari rencana minggu itu.
 - **Review Mingguan:** yang selesai, yang tertunda (jadwalkan ulang atau hapus), rekap habit, dan bonus XP. Dilakukan di hari Minggu, dan diingatkan lagi hari Senin kalau terlewat. Alurnya ada di [alur-pengguna.md](alur-pengguna.md), Alur 6.
 - **Questline:** isi tujuan dan tenggat, dipandu memecah menjadi milestone lalu tugas kecil, dengan progress bar otomatis.

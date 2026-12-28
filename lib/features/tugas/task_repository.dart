@@ -279,6 +279,8 @@ class TaskRepository {
     DateTime week,
     List<String> ids, {
     List<String> questlines = const [],
+    List<String> take = const [],
+    List<String> drop = const [],
   }) {
     if (ids.length + questlines.length > maxWeekFocus) {
       throw ArgumentError.value(ids, 'ids', 'paling banyak $maxWeekFocus');
@@ -305,12 +307,28 @@ class TaskRepository {
         }
       }
       for (final id in ids) {
+        // Fokus minggu ini yang harinya di minggu lain dibawa ke minggu ini.
+        final row = await tx.getOptional(
+          'SELECT planned_date FROM tasks '
+          'WHERE id = ? AND completed_at IS NULL',
+          [id],
+        );
+        final day = parseIsoDate(row?['planned_date']);
+        if (day != null && mondayOf(day) != week) {
+          await _plan(tx, id, week: week);
+        }
         await tx.execute(
           'UPDATE tasks SET planned_week = ? WHERE id = ? '
           'AND planned_date IS NULL AND planned_week IS NOT ? '
           'AND completed_at IS NULL',
           [date, id, date],
         );
+      }
+      for (final id in take) {
+        await _plan(tx, id, week: week);
+      }
+      for (final id in drop) {
+        await _plan(tx, id);
       }
     });
   }

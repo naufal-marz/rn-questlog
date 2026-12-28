@@ -134,17 +134,6 @@
   "pickFocus": "Pick focus",
   "focusQuestion": "Which 3 matter most?",
   "focusSubtitle": "Your focus shows at the top of Today.",
-  "focusPicked": "{count} of {max} picked",
-  "@focusPicked": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      },
-      "max": {
-        "type": "int"
-      }
-    }
-  },
   "todayTasksTitle": "Today's tasks",
   "noTasksToday": "No tasks for today yet.",
   "startToday": "Start the day",
@@ -234,7 +223,6 @@
   "noDueDateInline": "no due date",
   "tasksDeletedCount": "{count, plural, =1{1 task deleted} other{{count} tasks deleted}}",
   "weekFocusQuestion": "What must get done?",
-  "weekFocusSubtitle": "Pick up to 5 tasks that matter most. None is fine too.",
   "tasksTitle": "Tasks",
   "writeNewTask": "Write a new task",
   "noTasksToPick": "No tasks to pick yet. Write one first.",
@@ -580,7 +568,6 @@
   "withoutSection": "Other tasks",
   "openQuestline": "Open questline",
   "noQuestline": "No questline",
-  "weekFocusSubtitleQuest": "Pick up to 5 tasks or questlines. None is fine too.",
   "questlineChoose": "Choose",
   "sectionPick": "Which part does it go in?",
   "deleteQuestlineOnly": "Delete questline",
@@ -1081,5 +1068,19 @@
   "countNotDone": "{count} not done",
   "@countNotDone": {"placeholders": {"count": {"type": "int"}}},
   "fillWhenNear": "Fill in once the part before is nearly done.",
-  "percentDoneLabel": "done"
+  "percentDoneLabel": "done",
+  "dueThisWeek": "Due this week",
+  "lateSince": "overdue, {date}",
+  "@lateSince": {"placeholders":{"date":{"type":"String"}}},
+  "pickWhich": "Which ones do you want to do this week?",
+  "pickWhichShort": "Which ones will you do?",
+  "lateCount": "{count} overdue",
+  "@lateCount": {"placeholders":{"count":{"type":"int"}}},
+  "dueWeekCount": "{count} due this week",
+  "@dueWeekCount": {"placeholders":{"count":{"type":"int"}}},
+  "pickUpTo": "Pick up to {max} focuses. {count} picked.",
+  "@pickUpTo": {"placeholders":{"max":{"type":"int"},"count":{"type":"int"}}},
+  "fromLastWeek": "from last week",
+  "focusPicked": "{count} of {max} picked",
+  "@focusPicked": {"placeholders": {"count": {"type": "int"}, "max": {"type": "int"}}}
 }

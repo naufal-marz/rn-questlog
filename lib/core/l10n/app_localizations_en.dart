@@ -341,11 +341,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get focusSubtitle => 'Your focus shows at the top of Today.';
 
   @override
-  String focusPicked(int count, int max) {
-    return '$count of $max picked';
-  }
-
-  @override
   String get todayTasksTitle => 'Today\'s tasks';
 
   @override
@@ -553,10 +548,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get weekFocusQuestion => 'What must get done?';
-
-  @override
-  String get weekFocusSubtitle =>
-      'Pick up to 5 tasks that matter most. None is fine too.';
 
   @override
   String get tasksTitle => 'Tasks';
@@ -983,10 +974,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get noQuestline => 'No questline';
-
-  @override
-  String get weekFocusSubtitleQuest =>
-      'Pick up to 5 tasks or questlines. None is fine too.';
 
   @override
   String get questlineChoose => 'Choose';
@@ -2272,4 +2259,41 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get percentDoneLabel => 'done';
+
+  @override
+  String get dueThisWeek => 'Due this week';
+
+  @override
+  String lateSince(String date) {
+    return 'overdue, $date';
+  }
+
+  @override
+  String get pickWhich => 'Which ones do you want to do this week?';
+
+  @override
+  String get pickWhichShort => 'Which ones will you do?';
+
+  @override
+  String lateCount(int count) {
+    return '$count overdue';
+  }
+
+  @override
+  String dueWeekCount(int count) {
+    return '$count due this week';
+  }
+
+  @override
+  String pickUpTo(int max, int count) {
+    return 'Pick up to $max focuses. $count picked.';
+  }
+
+  @override
+  String get fromLastWeek => 'from last week';
+
+  @override
+  String focusPicked(int count, int max) {
+    return '$count of $max picked';
+  }
 }

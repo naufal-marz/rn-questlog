@@ -211,7 +211,7 @@ void main() {
     expect(find_('Lama B').plannedDate, addDays(monday, 5));
     expect(find_('Rapat').plannedDate, isNull);
     expect(find_('Rapat').plannedWeek, monday);
-    expect(find.text('0 dari 2 beres'), findsOneWidget);
+    expect(find.text('0 / 2'), findsOneWidget);
   });
 
   testWidgets('fokus minggu: nol sampai lima', (tester) async {
@@ -226,11 +226,11 @@ void main() {
     for (var i = 1; i <= 6; i++) {
       await tap(tester, find.text('F$i'));
     }
-    expect(find.text('5 dari 5 dipilih'), findsOneWidget);
+    expect(find.text('Pilih sampai 5 fokus. 5 sudah dipilih.'), findsOneWidget);
     await tap(tester, find.text('Lanjut'));
     expect({for (final t in focus()) t.title}, {'F1', 'F2', 'F3', 'F4', 'F5'});
     await tap(tester, find.text('Simpan rencana'));
-    expect(find.text('0 dari 5 beres'), findsOneWidget);
+    expect(find.text('0 / 5'), findsOneWidget);
 
     // Boleh dilepas semua.
     await tap(tester, find.text('Rencanakan Minggu'));

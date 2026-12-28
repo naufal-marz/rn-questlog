@@ -114,7 +114,16 @@ String _iconName(String key, AppLocalizations l10n) => switch (key) {
 
 /// Ikon questline di segi delapan biru muda, di kartu tugas dan questline.
 class QuestBadge extends StatelessWidget {
-  const QuestBadge(this.icon, {super.key, this.name, this.size = 28});
+  const QuestBadge(
+    this.icon, {
+    super.key,
+    this.name,
+    this.size = 28,
+    this.solid = false,
+  });
+
+  /// Berisi penuh, untuk kartu yang terpilih.
+  final bool solid;
 
   final String? icon;
 
@@ -127,11 +136,17 @@ class QuestBadge extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = context.relic;
     final badge = CustomPaint(
-      painter: _OctagonPainter(c.glow, c.accentSoft),
+      painter: solid
+          ? _OctagonPainter(c.accent, c.gold)
+          : _OctagonPainter(c.glow, c.accentSoft),
       child: SizedBox.square(
         dimension: size,
         child: Center(
-          child: QuestIcon(icon, size: size * 0.62, color: c.accent),
+          child: QuestIcon(
+            icon,
+            size: size * 0.62,
+            color: solid ? c.panel : c.accent,
+          ),
         ),
       ),
     );

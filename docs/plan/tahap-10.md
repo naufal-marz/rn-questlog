@@ -119,9 +119,27 @@ Pilihan yang belum diatur desain:
 1. Rencanakan Minggu langkah 2: panel Questline, Tenggat minggu ini, lalu Tugas lain.
 2. Panel Fokus Minggu Ini yang lebih terlihat.
 3. Hari yang sudah lewat diringkas menjadi tanda dan jumlah.
-4. Tanggal yang sudah lewat bisa ditekan untuk melihat tugas hari itu. Di HP sudah bisa, di web dibuat. **Belum ada gambarnya**, jadi di rincian langkah ini akan diusulkan bentuknya.
+4. Tanggal yang sudah lewat bisa ditekan untuk melihat tugas hari itu. Di HP sudah bisa, di web dibuat. Gambarnya: `mockup-hi-fi/tahap-10/w08-4` sampai `w08-9` (versi gelap di folder `gelap/`), rinciannya di [desain-tahap-10.md](../rancangan-aplikasi/desain-tahap-10.md) bagian "Membuka hari yang sudah lewat (web)".
 
 Nomor 3 dan 4 harus satu paket. Tanpa nomor 4, nama tugas di hari yang lewat tidak bisa dilihat lagi di web.
+
+**Hasil uji (28 Desember 2026): selesai, menunggu Ryal mencoba dan commit.**
+
+- Keempat poin sudah dibuat. Database tidak diubah dan tidak ada paket baru.
+- 340 tes aplikasi lulus (6 di antaranya tes baru). Pemeriksaan kode dan format bersih.
+- Di Chrome (Akun B): Weekly, hari yang sudah lewat (buka, pindah hari, Esc, lebar 1000 dan 1024), Rencanakan Minggu langkah 1 sampai 3, terang dan gelap, Indonesia dan Inggris.
+- Di emulator Medium Phone (Akun A): Weekly, Rencanakan Minggu, menyimpan saat mode pesawat lalu tersinkron, gelap berbahasa Indonesia, dan huruf besar. Data uji sudah dihapus.
+- "Simpan rencana" ditekan sampai selesai di Chrome dan emulator: tugas yang dicentang masuk ke harinya atau Belum dijadwalkan, yang dihilangkan centangnya kembali tanpa hari, dan tugas Ryal sendiri tidak berubah.
+- Seret dengan mouse di Chrome: dari kartu hari lewat ke hari ini berhasil, ke hari yang sudah lewat ditolak. Karena 28 Desember hari Senin, jam di browser uji dimajukan dua hari supaya minggu ini punya hari yang sudah lewat.
+- Belum diuji: HP asli, staging, dan pembaca layar (TalkBack).
+- Masalah lama (sudah ada sebelum 10.4): di HP, angka tanggal di daftar hari tersembunyi mulai ukuran huruf 1,3 (Senin dan Rabu lebih dulu). Ukuran 1,15 masih aman. Belum diubah.
+- Tangkapan layarnya ada di `build/tangkapan-10-4` (tidak ikut Git).
+
+Pilihan dan perbedaan dari gambar:
+
+- Keterangan "dari minggu lalu" hanya muncul untuk tugas yang baru dibawa di langkah 1. Data aplikasi tidak menyimpan asal tugas, jadi setelah itu yang tampil "belum dijadwalkan".
+- Tanggal di kartu hari bahasa Inggris tertulis "due Dec 21" (gambar: "due 21 Dec").
+- Area sentuh kotak centang di Fokus Minggu 40 x 32, sedikit di bawah ukuran nyaman 48, supaya jarak barisnya sama dengan gambar.
 
 ### 10.5 Perbaikan kecil, kartu bonus, dan home web
 
@@ -133,6 +151,7 @@ Nomor 3 dan 4 harus satu paket. Tanpa nomor 4, nama tugas di hari yang lewat tid
 6. Kartu bonus Daily Quest (+30 XP). Usulan: kalau sekaligus naik level, cukup popup Naik Level yang tampil.
 7. Halaman home web saat belum masuk akun.
 8. Web: alamat yang tidak dikenal diarahkan ke Hari Ini, menggantikan halaman "Page Not Found". Disetujui Ryal, 28 Desember 2026.
+9. Weekly, web dan HP: minggu yang sudah lewat dan tidak punya fokus tetap menampilkan panel Fokus dengan tulisan "Tidak ada fokus minggu itu". Sekarang panelnya disembunyikan. Disetujui Ryal, 28 Desember 2026.
 
 ### 10.6 Rilis dan uji staging pertama
 

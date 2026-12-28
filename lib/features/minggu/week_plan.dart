@@ -141,6 +141,62 @@ List<Task> focusChoices(List<Task> tasks, DateTime monday) {
   );
 }
 
+/// Tugas biasa yang tenggatnya paling lambat hari Minggu di minggu [monday],
+/// termasuk yang sudah terlambat. Yang tenggatnya paling lama di atas.
+List<Task> dueInWeek(List<Task> tasks, DateTime monday) {
+  final sunday = addDays(monday, 6);
+  return stableSorted(
+    tasks.where(
+      (task) =>
+          task.questlineId == null &&
+          task.isOpen &&
+          (task.dueDate?.isAfter(sunday) == false),
+    ),
+    (a, b) => a.dueDate!.compareTo(b.dueDate!),
+  );
+}
+
+/// Sisa pilihan fokus. Tugas questline dipilih lewat questline-nya, kecuali
+/// yang sudah tersimpan sebagai fokus sendiri.
+List<Task> otherChoices(List<Task> tasks, DateTime monday) {
+  final due = {for (final task in dueInWeek(tasks, monday)) task.id};
+  return [
+    for (final task in focusChoices(tasks, monday))
+      if (!due.contains(task.id) &&
+          (task.questlineId == null || task.focusWeek == monday))
+        task,
+  ];
+}
+
+/// Yang disebar ke hari di langkah ketiga. Tugas questline hanya ikut kalau
+/// sudah masuk minggu itu atau menjadi fokus.
+List<Task> spreadTasks(List<Task> tasks, DateTime monday) => [
+  for (final task in focusChoices(tasks, monday))
+    if (task.isOpen &&
+        (task.questlineId == null ||
+            task.isInWeek(monday) ||
+            task.focusWeek == monday))
+      task,
+];
+
+/// Centang di bawah questline yang dipilih: yang masuk ke minggu itu, dan yang
+/// dikembalikan. [ticks] hanya berisi yang diubah pengguna.
+({List<String> take, List<String> drop}) tickChanges(
+  Iterable<Task> tasks,
+  Map<String, bool> ticks,
+  DateTime monday,
+) {
+  final take = <String>[];
+  final drop = <String>[];
+  for (final task in tasks) {
+    final inWeek = task.isInWeek(monday);
+    final wanted = ticks[task.id] ?? inWeek;
+    if (wanted == inWeek) continue;
+    (wanted ? take : drop).add(task.id);
+  }
+  return (take: take, drop: drop);
+}
+
 /// Hari review pertama akun yang dibuat pada [signedUp], yaitu hari Minggu di
 /// minggu pendaftarannya. Yang mendaftar di hari Minggu mulai minggu depannya,
 /// karena belum ada yang bisa ditinjau. `null` kalau tanggalnya tidak diketahui.

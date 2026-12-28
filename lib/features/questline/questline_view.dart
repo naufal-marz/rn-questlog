@@ -86,6 +86,14 @@ class QuestlineView {
     return nearest;
   }
 
+  /// Yang bisa dicentang di Rencanakan Minggu: tugas terbuka di milestone
+  /// yang sedang berjalan, atau semuanya kalau bentuknya daftar.
+  List<Task> get pickable => [
+    for (final task
+        in questline.isStaged ? current?.tasks ?? const <Task>[] : tasks)
+      if (task.isOpen) task,
+  ];
+
   /// Yang dikirim ke minggu [monday]: belum punya hari, dari milestone yang
   /// sedang berjalan.
   List<Task> toSend(DateTime monday) => [

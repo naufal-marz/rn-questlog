@@ -12,7 +12,26 @@ class ChoiceCard extends StatelessWidget {
     required this.info,
     required this.number,
     required this.onTap,
+    this.icon,
+    this.urgent = false,
+    this.fill,
+    this.gap = 8,
+    this.minHeight = 0,
   });
+
+  final double minHeight;
+
+  /// Di kiri namanya, misalnya ikon questline.
+  final Widget? icon;
+
+  /// Keterangannya merah: ada yang terlambat.
+  final bool urgent;
+
+  /// Latar saat terpilih, kalau bukan yang biasa.
+  final Color? fill;
+
+  /// Jarak ke kartu di bawahnya.
+  final double gap;
 
   final String title;
   final bool isDone;
@@ -33,11 +52,11 @@ class ChoiceCard extends StatelessWidget {
     final shape = cutCorners(
       10,
       color: picked ? c.accent : c.goldPale,
-      width: picked ? 1.6 : 1.1,
+      width: picked ? 1.7 : 1.1,
     );
 
     return Padding(
-      padding: const EdgeInsets.only(bottom: 8),
+      padding: EdgeInsets.only(bottom: gap),
       child: Semantics(
         container: true,
         button: true,
@@ -50,15 +69,20 @@ class ChoiceCard extends StatelessWidget {
               ? Duration.zero
               : const Duration(milliseconds: 180),
           child: Material(
-            color: picked ? Color.lerp(c.panel, c.glow, 0.5) : c.panel,
+            color: picked ? fill ?? Color.lerp(c.panel, c.glow, 0.5) : c.panel,
             shape: shape,
             clipBehavior: Clip.antiAlias,
             child: InkWell(
               onTap: onTap,
-              child: Padding(
+              child: Container(
+                constraints: BoxConstraints(minHeight: minHeight),
                 padding: const EdgeInsets.fromLTRB(14, 6, 8, 6),
                 child: Row(
                   children: [
+                    if (icon case final icon?) ...[
+                      icon,
+                      const SizedBox(width: 10),
+                    ],
                     Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -80,7 +104,7 @@ class ChoiceCard extends StatelessWidget {
                           Text(
                             info,
                             style: TextStyle(
-                              color: c.textSecondary,
+                              color: urgent ? c.danger : c.textSecondary,
                               fontSize: 13,
                               height: 1.25,
                             ),

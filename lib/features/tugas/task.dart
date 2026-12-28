@@ -11,6 +11,7 @@ class Task {
     required this.id,
     required this.title,
     this.completedAt,
+    this.missedAt,
     this.notes,
     this.plannedDate,
     this.plannedWeek,
@@ -26,6 +27,7 @@ class Task {
     this.sectionId,
     this.position = 0,
     this.questlineName,
+    this.questlineIcon,
     this.inStages = false,
     this.subtasksDone = 0,
     this.subtasksTotal = 0,
@@ -36,6 +38,7 @@ class Task {
     : id = row['id']! as String,
       title = row['title'] as String? ?? '',
       completedAt = row['completed_at'] as String?,
+      missedAt = row['missed_at'] as String?,
       notes = row['notes'] as String?,
       plannedDate = parseIsoDate(row['planned_date']),
       plannedWeek = parseIsoDate(row['planned_week']),
@@ -52,6 +55,7 @@ class Task {
       sectionId = row['section_id'] as String?,
       position = row['position'] as int? ?? 0,
       questlineName = row['questline_name'] as String?,
+      questlineIcon = row['questline_icon'] as String?,
       inStages = row['questline_shape'] == 'staged',
       subtasksDone = row['subtasks_done'] as int? ?? 0,
       subtasksTotal = row['subtasks_total'] as int? ?? 0,
@@ -60,6 +64,9 @@ class Task {
   final String id;
   final String title;
   final String? completedAt;
+
+  /// Waktu tugas dibiarkan terlewat.
+  final String? missedAt;
   final String? notes;
 
   /// Hari dikerjakan. Berbeda dari tenggat, [dueDate].
@@ -93,6 +100,7 @@ class Task {
   /// Hanya terisi kalau tugasnya dibaca sebagai daftar, seperti hitungan
   /// sub-tugas di bawah.
   final String? questlineName;
+  final String? questlineIcon;
 
   /// Bagian dari questline bertahap.
   final bool inStages;
@@ -105,6 +113,18 @@ class Task {
   final int? earnedXp;
 
   bool get isDone => completedAt != null;
+
+  /// Tugas yang sudah selesai tidak dianggap terlewat, walaupun perangkat lain
+  /// sempat menandainya.
+  bool get isMissed => missedAt != null && !isDone;
+
+  /// Aturan bersama: masih menunggu dikerjakan. Yang selesai dan yang
+  /// terlewat tidak diminta lagi.
+  bool get isOpen => !isDone && !isMissed;
+
+  /// Pilihan Terlewat hanya ada mulai sehari setelah tenggatnya.
+  bool canBeMissed(DateTime today) =>
+      isOpen && (dueDate?.isBefore(today) ?? false);
 
   /// Masih menunggu di questline bertahap, belum dikirim ke minggu mana pun.
   /// Tugas seperti ini tidak ikut memenuhi Belum dijadwalkan.

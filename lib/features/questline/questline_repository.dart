@@ -52,7 +52,8 @@ class QuestlineRepository {
         final now = _now();
         await tx.execute(
           'INSERT INTO questlines (id, user_id, name, goal, shape, '
-          'category_id, due_date, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
+          'category_id, due_date, created_at, icon) '
+          'VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)',
           [
             id,
             _userId,
@@ -62,6 +63,7 @@ class QuestlineRepository {
             draft.categoryId,
             _date(draft.dueDate),
             now,
+            draft.icon,
           ],
         );
         var position = 0;
@@ -95,17 +97,34 @@ class QuestlineRepository {
         return id;
       });
 
+  /// Kalau kategorinya diganti, tugas yang tanpa kategori atau masih memakai
+  /// kategori lama ikut berganti. Yang sudah diganti sendiri dibiarkan.
   Future<void> edit(
     String id, {
     required String name,
     required String goal,
     required String? categoryId,
     required DateTime? dueDate,
-  }) => _db.execute(
-    'UPDATE questlines SET name = ?, goal = ?, category_id = ?, due_date = ? '
-    'WHERE id = ?',
-    [name.trim(), _text(goal), categoryId, _date(dueDate), id],
-  );
+    required String? icon,
+  }) => _db.writeTransaction((tx) async {
+    final old = await tx.getOptional(
+      'SELECT category_id FROM questlines WHERE id = ?',
+      [id],
+    );
+    if (old == null) return;
+    await tx.execute(
+      'UPDATE questlines SET name = ?, goal = ?, category_id = ?, '
+      'due_date = ?, icon = ? WHERE id = ?',
+      [name.trim(), _text(goal), categoryId, _date(dueDate), icon, id],
+    );
+    final before = old['category_id'];
+    if (before == categoryId) return;
+    await tx.execute(
+      'UPDATE tasks SET category_id = ? WHERE questline_id = ? '
+      'AND (category_id IS NULL OR category_id = ?) AND category_id IS NOT ?',
+      [categoryId, id, before, categoryId],
+    );
+  });
 
   Future<void> setDone(String id, {required bool done}) => _db.execute(
     'UPDATE questlines SET completed_at = ? WHERE id = ?',

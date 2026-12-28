@@ -1,9 +1,12 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/device/wide_layout.dart';
 import '../../core/l10n/app_localizations.dart';
+import '../../core/navigation/page_transitions.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/theme/relic_colors.dart';
 import '../../core/widgets/relic_button.dart';
@@ -150,6 +153,15 @@ class _HabitDetailScreenState extends ConsumerState<HabitDetailScreen> {
   HabitHistory? _last;
   var _closed = false;
 
+  /// Alamat yang tidak ada: ditunggu sebentar, lalu ditutup.
+  Timer? _unknown;
+
+  @override
+  void dispose() {
+    _unknown?.cancel();
+    super.dispose();
+  }
+
   void _close() {
     if (_closed || !mounted) return;
     _closed = true;
@@ -195,6 +207,12 @@ class _HabitDetailScreenState extends ConsumerState<HabitDetailScreen> {
     }
     // Isi terakhirnya tetap tampil selama halamannya pergi setelah dihapus.
     final history = _last = found ?? _last;
+    if (history == null && habits is AsyncData) {
+      _unknown ??= Timer(unknownPageWait, _close);
+    } else {
+      _unknown?.cancel();
+      _unknown = null;
+    }
     final categories = ref.watch(categoriesProvider).value ?? const [];
 
     return RelicPage(

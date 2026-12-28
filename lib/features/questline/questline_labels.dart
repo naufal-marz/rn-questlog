@@ -20,10 +20,19 @@ extension QuestlineViewLabel on QuestlineView {
 
   /// Hitungan yang cocok dengan [focusTitle].
   String focusCount(AppLocalizations l10n) {
+    final (done, total) = _focusNumbers;
+    return l10n.questTasks(done, total);
+  }
+
+  /// Angka di [focusCount] sebagai pecahan, untuk garis kemajuannya.
+  double get focusProgress {
+    final (done, total) = _focusNumbers;
+    return total == 0 ? 0 : done / total;
+  }
+
+  (int, int) get _focusNumbers {
     final now = questline.isStaged ? current : null;
-    return now?.section == null
-        ? l10n.questTasks(done, total)
-        : l10n.questTasks(now!.done, now.tasks.length);
+    return now?.section == null ? (done, total) : (now!.done, now.tasks.length);
   }
 }
 

@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:rn_questlog/app.dart';
+import 'package:rn_questlog/core/widgets/relic_badge.dart';
 import 'package:rn_questlog/core/widgets/relic_button.dart';
 import 'package:rn_questlog/features/minggu/review_repository.dart';
 import 'package:rn_questlog/features/tugas/highlighted_task.dart';
@@ -77,7 +78,10 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
-          authRepositoryProvider.overrideWithValue(FakeAuth(isSignedIn: true)),
+          authRepositoryProvider.overrideWithValue(
+            // Sudah lama daftar, supaya hasilnya sama di hari apa pun.
+            FakeAuth(isSignedIn: true)..signedUpAt = DateTime(2020),
+          ),
           syncServiceProvider.overrideWith((ref) => FakeSync()),
           taskRepositoryProvider.overrideWith((ref) => tasks),
           reviewRepositoryProvider.overrideWith((ref) => reviews),
@@ -275,7 +279,6 @@ void main() {
     final report = tasks.seed('Laporan', day: wednesday);
     await open(tester);
     await show(tester, '/rencana-minggu/${toIsoDate(monday)}');
-    await tap(tester, find.text('Lanjut'));
     await tap(tester, find.text('Laporan'));
     await tap(tester, find.text('Lanjut'));
     await drag(tester, 'Laporan', find.text('${addDays(monday, 4).day}'));
@@ -288,10 +291,13 @@ void main() {
   testWidgets('milestone berdampingan', (tester) async {
     await open(tester);
     await show(tester, '/questline/${tasks.questlines.keys.single}');
+    // Nomor di kepala kolom, sejajar di kedua milestone.
     expect(
-      tester.getTopLeft(find.text('Bab 1')).dy,
-      tester.getTopLeft(find.text('Bab 2')).dy,
+      tester.getTopLeft(find.byType(RelicBadge).at(0)).dy,
+      tester.getTopLeft(find.byType(RelicBadge).at(1)).dy,
     );
+    expect(find.text('Tambah milestone'), findsNothing);
+    await tap(tester, find.byTooltip('Menu questline'));
     expect(find.text('Tambah milestone'), findsOneWidget);
   });
 
@@ -359,7 +365,9 @@ void main() {
         '/questline/${tasks.questlines.keys.first}',
       ]) {
         await show(tester, path);
-        expect(tester.takeException(), isNull, reason: '$path $text');
+        final error = tester.takeException();
+        if (error is FlutterError) debugPrint(error.toStringDeep());
+        expect(error, isNull, reason: '$path $text');
       }
       await tester.pumpWidget(const SizedBox());
     }

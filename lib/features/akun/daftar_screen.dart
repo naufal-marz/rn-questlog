@@ -3,9 +3,14 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/device/wide_layout.dart';
 import '../../core/l10n/app_localizations.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/theme/relic_colors.dart';
+import '../../core/widgets/relic_header.dart';
+import '../../core/widgets/relic_panel.dart';
+import '../../core/widgets/relic_progress_line.dart';
+import '../karakter/level_emblem.dart';
 import 'account_rules.dart';
 import 'auth_repository.dart';
 import 'widgets/account_field.dart';
@@ -97,7 +102,9 @@ class _DaftarScreenState extends ConsumerState<DaftarScreen> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final c = context.relic;
-    final name = _text(_Field.name).trim();
+    final wide = wideLayout(context);
+    final typed = _text(_Field.name).trim();
+    final name = typed.isEmpty ? l10n.characterPlaceholder : typed;
 
     String? errorOf(_Field field, String message) =>
         _checked.contains(field) && !_isValid(field) ? message : null;
@@ -108,28 +115,51 @@ class _DaftarScreenState extends ConsumerState<DaftarScreen> {
       AuthFailure.weakPassword,
     };
 
+    final gap = SizedBox(height: wide ? 10 : 12);
+
     return AccountPage(
+      panelHeight: 672,
+      side: (width) => _SideCharacter(name: name, width: width),
+      header: RelicHeader(
+        title: l10n.signUpTitle,
+        titleSize: 22,
+        leading: RelicRoundButton(
+          icon: Icons.chevron_left,
+          tooltip: MaterialLocalizations.of(context).backButtonTooltip,
+          onPressed: _toSignIn,
+        ),
+      ),
+      card: _CharacterCard(name: name),
       children: [
-        Align(
-          alignment: Alignment.centerLeft,
-          child: IconButton(
-            tooltip: MaterialLocalizations.of(context).backButtonTooltip,
-            icon: const Icon(Icons.arrow_back),
-            onPressed: _toSignIn,
+        if (wide) ...[
+          const SizedBox(height: 35.5),
+          Semantics(
+            header: true,
+            child: Text(
+              l10n.signUpTitle,
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                fontFamily: titleFont,
+                fontSize: 25,
+                height: 1.25,
+                fontWeight: FontWeight.w700,
+                color: c.goldTitle,
+              ),
+            ),
           ),
-        ),
-        Text(
-          l10n.signUpTitle,
-          style: TextStyle(
-            fontFamily: titleFont,
-            fontSize: 26,
-            fontWeight: FontWeight.w700,
-            color: c.goldTitle,
+          const SizedBox(height: 1),
+          Text(
+            l10n.signUpSubtitle,
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              color: c.textSecondary,
+              fontSize: 15.5,
+              height: 1.25,
+            ),
           ),
-        ),
-        const SizedBox(height: 16),
-        _CharacterCard(name: name.isEmpty ? l10n.characterPlaceholder : name),
-        const SizedBox(height: 20),
+          const SizedBox(height: 18.5),
+        ] else
+          const SizedBox(height: 14),
         AccountField(
           label: l10n.characterNameLabel,
           icon: Icons.person_outline,
@@ -138,6 +168,7 @@ class _DaftarScreenState extends ConsumerState<DaftarScreen> {
           onLeave: () => _leave(_Field.name),
           error: errorOf(_Field.name, l10n.errorRequired),
         ),
+        gap,
         AccountField(
           label: l10n.emailLabel,
           icon: Icons.mail_outline,
@@ -151,6 +182,7 @@ class _DaftarScreenState extends ConsumerState<DaftarScreen> {
             _ => errorOf(_Field.email, l10n.errorInvalidEmail),
           },
         ),
+        gap,
         AccountField(
           label: l10n.passwordLabel,
           icon: Icons.lock_outline,
@@ -163,6 +195,7 @@ class _DaftarScreenState extends ConsumerState<DaftarScreen> {
               ? l10n.errorPasswordRule
               : errorOf(_Field.password, l10n.errorPasswordRule),
         ),
+        gap,
         AccountField(
           label: l10n.confirmPasswordLabel,
           icon: Icons.lock_outline,
@@ -175,14 +208,15 @@ class _DaftarScreenState extends ConsumerState<DaftarScreen> {
           onSubmitted: _submit,
           error: errorOf(_Field.confirm, l10n.errorPasswordMismatch),
         ),
-        InfoBox(text: l10n.passwordWarning),
-        const SizedBox(height: 16),
+        SizedBox(height: wide ? 20 : 24),
+        NoteBox(kind: NoteKind.warning, text: l10n.passwordWarning),
+        SizedBox(height: wide ? 17.5 : 22.5),
         if (_failure != null && !fieldFailures.contains(_failure)) ...[
           FailureBox(failure: _failure!, onRetry: _busy ? null : _submit),
           const SizedBox(height: 16),
         ],
         SubmitButton(label: l10n.signUp, busy: _busy, onPressed: _submit),
-        const SizedBox(height: 16),
+        SizedBox(height: wide ? 14 : 8),
         SwitchPageLink(
           question: l10n.haveAccount,
           label: l10n.signIn,
@@ -193,7 +227,59 @@ class _DaftarScreenState extends ConsumerState<DaftarScreen> {
   }
 }
 
-/// Pratinjau karakter. Namanya ikut berubah saat pengguna mengetik.
+/// Karakter level 1 di panel kiri komputer. Namanya ikut saat diketik.
+class _SideCharacter extends StatelessWidget {
+  const _SideCharacter({required this.name, required this.width});
+
+  final String name;
+  final double width;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.relic;
+    return SizedBox(
+      width: width,
+      // Sedikit di atas tengah, seperti di mockup.
+      child: Padding(
+        padding: const EdgeInsets.only(bottom: 56),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            // Garis XP kosong, hanya titik awalnya yang terlihat.
+            const LevelEmblem(level: 1, fraction: 0.0001, size: 236),
+            const SizedBox(height: 21),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 24),
+              child: Text(
+                name,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  fontFamily: titleFont,
+                  color: c.headerTitle,
+                  fontSize: 34,
+                  height: 1.25,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+            ),
+            Text(
+              'Level 1 · Novice',
+              style: TextStyle(
+                color: c.headerSubtitle,
+                fontSize: 16.5,
+                height: 1.25,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Kartu karakter di HP.
 class _CharacterCard extends StatelessWidget {
   const _CharacterCard({required this.name});
 
@@ -202,43 +288,58 @@ class _CharacterCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.relic;
-    return Container(
-      padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(
-        color: c.panel,
-        borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: c.goldPale),
-      ),
-      child: Row(
-        children: [
-          CircleAvatar(
-            radius: 28,
-            backgroundColor: c.glow,
-            child: Icon(Icons.person_outline, color: c.accent, size: 30),
-          ),
-          const SizedBox(width: 14),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  name,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    color: c.text,
-                    fontSize: 18,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-                Text(
-                  'Level 1 · Novice',
-                  style: TextStyle(color: c.textSecondary, fontSize: 13),
-                ),
-              ],
+    return RelicPanel(
+      padding: const EdgeInsets.fromLTRB(11.5, 7, 16, 7),
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(minHeight: 78),
+        child: Row(
+          children: [
+            const LevelEmblem(
+              level: 1,
+              fraction: 0.0001,
+              size: 77,
+              showWord: false,
             ),
-          ),
-        ],
+            const SizedBox(width: 15.5),
+            Expanded(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  const SizedBox(height: 10),
+                  Text(
+                    name,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      fontFamily: titleFont,
+                      color: c.goldTitle,
+                      fontSize: 21,
+                      height: 1.2,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                  Text(
+                    'Level 1 · Novice',
+                    style: TextStyle(
+                      color: c.textSecondary,
+                      fontSize: 14,
+                      height: 1.25,
+                    ),
+                  ),
+                  const SizedBox(height: 6),
+                  // Hiasan saja: karakternya belum punya XP.
+                  ExcludeSemantics(
+                    child: Transform.translate(
+                      offset: const Offset(-6.5, 0),
+                      child: const RelicProgressLine(value: 0.001),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

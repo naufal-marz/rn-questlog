@@ -13,10 +13,14 @@ import 'package:rn_questlog/core/widgets/relic_header.dart';
 import 'package:rn_questlog/core/widgets/swipe_to_delete.dart';
 import 'package:rn_questlog/features/akun/auth_repository.dart';
 import 'package:rn_questlog/features/kategori/category_repository.dart';
+import 'package:rn_questlog/features/minggu/review_repository.dart';
+import 'package:rn_questlog/features/questline/questline_repository.dart';
 import 'package:rn_questlog/features/tugas/focus_panel.dart';
 import 'package:rn_questlog/features/tugas/task_repository.dart';
 
 import 'fake_auth.dart';
+import 'fake_questlines.dart';
+import 'fake_reviews.dart';
 import 'fake_sync.dart';
 import 'fake_tasks.dart';
 
@@ -33,6 +37,11 @@ void main() {
     WidgetTester tester, {
     Size size = const Size(390, 844),
   }) async {
+    // Sudah direview, supaya ajakan hari Minggu dan Senin tidak ikut tampil.
+    final monday = mondayOf(today());
+    final reviews = FakeReviews()
+      ..reviewed[monday] = today()
+      ..reviewed[addDays(monday, -7)] = today();
     tester.view.physicalSize = size;
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
@@ -44,6 +53,10 @@ void main() {
           authRepositoryProvider.overrideWithValue(FakeAuth(isSignedIn: true)),
           syncServiceProvider.overrideWith((ref) => FakeSync()),
           taskRepositoryProvider.overrideWith((ref) => tasks),
+          reviewRepositoryProvider.overrideWith((ref) => reviews),
+          questlineRepositoryProvider.overrideWith(
+            (ref) => FakeQuestlines(tasks),
+          ),
           categoriesProvider.overrideWith((ref) => Stream.value(const [])),
           devicePreferencesProvider.overrideWithValue(preferences),
         ],

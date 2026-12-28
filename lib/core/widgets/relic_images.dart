@@ -2,6 +2,8 @@ import 'dart:async';
 
 import 'package:flutter/widgets.dart';
 
+import '../device/phone_design.dart';
+
 const _names = [
   'motif-pusaran.png',
   'header-terang.webp',
@@ -12,6 +14,15 @@ const _names = [
   'logo-gelap.webp',
   'logo-header.webp',
   'lambang-header.webp',
+  'logo-masuk-terang.webp',
+  'logo-masuk-gelap.webp',
+];
+
+/// Hanya untuk layar Masuk dan Daftar versi komputer.
+const _webNames = [
+  'akun-samping-terang.webp',
+  'akun-samping-gelap.webp',
+  'logo-masuk-biru.webp',
 ];
 
 /// Menyiapkan gambar latar, header, dan logo sebelum layar pertama tampil.
@@ -19,7 +30,8 @@ const _names = [
 ///
 /// Paling lama satu detik. Gambar yang belum siap menyusul seperti biasa.
 Future<void> loadRelicImages() => Future.wait([
-  for (final name in _names) _load(AssetImage('assets/images/$name')),
+  for (final name in [..._names, if (!phoneDesign) ..._webNames])
+    _load(AssetImage('assets/images/$name')),
 ]).timeout(const Duration(seconds: 1), onTimeout: () => const []);
 
 Future<void> _load(ImageProvider image) {

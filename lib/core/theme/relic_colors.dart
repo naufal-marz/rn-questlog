@@ -37,6 +37,12 @@ class RelicColors extends ThemeExtension<RelicColors> {
     required this.softNumber,
     required this.softGold,
     required this.softRing,
+    required this.missedText,
+    required this.missedMark,
+    required this.missedLine,
+    required this.focusFill,
+    required this.dueDot,
+    required this.dueGlow,
     required this.darkness,
   });
 
@@ -83,6 +89,18 @@ class RelicColors extends ThemeExtension<RelicColors> {
   final Color softGold;
   final Color softRing;
 
+  /// Tugas Terlewat: tulisannya, ikon dan keterangan redupnya, dan bingkainya.
+  final Color missedText;
+  final Color missedMark;
+  final Color missedLine;
+
+  /// Latar pucat panel Fokus Minggu dan kartu yang terpilih.
+  final Color focusFill;
+
+  /// Titik kuning di judul "Tenggat minggu ini".
+  final Color dueDot;
+  final Color dueGlow;
+
   /// 0 di tema terang, 1 di tema gelap. Dipakai untuk mencampur gambar header.
   final double darkness;
 
@@ -117,6 +135,12 @@ class RelicColors extends ThemeExtension<RelicColors> {
     softNumber: Color(0xFF74797C),
     softGold: Color(0xFFA48C56),
     softRing: Color(0xFFCDBB90),
+    missedText: Color(0xFF9A3A33),
+    missedMark: Color(0xFFBC827B),
+    missedLine: Color(0xFFCF9F98),
+    focusFill: Color(0xFFEDF5FA),
+    dueDot: Color(0xFFE0A02F),
+    dueGlow: Color(0xFFFBE7BF),
     darkness: 0,
   );
 
@@ -151,6 +175,12 @@ class RelicColors extends ThemeExtension<RelicColors> {
     softNumber: Color(0xFFB4B8B2),
     softGold: Color(0xFFC9B587),
     softRing: Color(0xFF8C7C56),
+    missedText: Color(0xFFDC7263),
+    missedMark: Color(0xFFB8746B),
+    missedLine: Color(0xFF8E564E),
+    focusFill: Color(0xFF2F4A43),
+    dueDot: Color(0xFFE9B94F),
+    dueGlow: Color(0xFF57482A),
     darkness: 1,
   );
 
@@ -192,6 +222,12 @@ class RelicColors extends ThemeExtension<RelicColors> {
       softNumber: mix(softNumber, other.softNumber),
       softGold: mix(softGold, other.softGold),
       softRing: mix(softRing, other.softRing),
+      missedText: mix(missedText, other.missedText),
+      missedMark: mix(missedMark, other.missedMark),
+      missedLine: mix(missedLine, other.missedLine),
+      focusFill: mix(focusFill, other.focusFill),
+      dueDot: mix(dueDot, other.dueDot),
+      dueGlow: mix(dueGlow, other.dueGlow),
       darkness: darkness + (other.darkness - darkness) * t,
     );
   }

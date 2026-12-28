@@ -32,6 +32,7 @@ class FakeTasks implements TaskRepository {
         ...row,
         'questline_name': questlines[row['questline_id']]?['name'],
         'questline_shape': questlines[row['questline_id']]?['shape'],
+        'questline_icon': questlines[row['questline_id']]?['icon'],
         'subtasks_total': stepsOf(row['id']! as String).length,
         'subtasks_done': stepsOf(row['id']! as String)
             .where((step) => step.isDone)
@@ -126,6 +127,9 @@ class FakeTasks implements TaskRepository {
   Future<void> rename(String id, String title) => _set(id, 'title', title);
 
   @override
+  final void Function()? onQuest = null;
+
+  @override
   Future<void> setDone(String id, {required bool done}) =>
       _set(id, 'completed_at', done ? DateTime.now().toIso8601String() : null);
 
@@ -160,9 +164,13 @@ class FakeTasks implements TaskRepository {
     DateTime week, {
     List<String> toWeek = const [],
     List<String> toLater = const [],
+    List<String> missed = const [],
     List<String> remove = const [],
   }) async {
     write(() {
+      for (final id in missed) {
+        tasks[id]!['missed_at'] = DateTime.now().toIso8601String();
+      }
       for (final id in toWeek) {
         _plan(id, null, week);
       }
@@ -178,23 +186,43 @@ class FakeTasks implements TaskRepository {
     DateTime week,
     List<String> ids, {
     List<String> questlines = const [],
+    List<String> take = const [],
+    List<String> drop = const [],
   }) async => write(() {
     final date = week.toIso8601String();
     for (final MapEntry(key: id, value: row) in tasks.entries) {
-      if (row['focus_week'] == date) row['focus_week'] = null;
+      if (row['focus_week'] == date && row['missed_at'] == null) {
+        row['focus_week'] = null;
+      }
       if (!ids.contains(id)) continue;
       row['focus_week'] = date;
+      final day = DateTime.tryParse(row['planned_date'] as String? ?? '');
+      if (day != null && row['completed_at'] == null && mondayOf(day) != week) {
+        _plan(id, null, week);
+      }
       if (row['planned_date'] == null) row['planned_week'] = date;
     }
     for (final MapEntry(key: id, value: row) in this.questlines.entries) {
       if (row['focus_week'] == date) row['focus_week'] = null;
       if (questlines.contains(id)) row['focus_week'] = date;
     }
+    for (final id in take) {
+      _plan(id, null, week);
+    }
+    for (final id in drop) {
+      _plan(id, null, null);
+    }
   });
 
   @override
-  Future<void> setDueDate(String id, DateTime? day) =>
-      _set(id, 'due_date', day?.toIso8601String());
+  Future<void> setDueDate(String id, DateTime? day) async => write(() {
+    tasks[id]!['due_date'] = day?.toIso8601String();
+    if (day == null || !day.isBefore(today())) tasks[id]!['missed_at'] = null;
+  });
+
+  @override
+  Future<void> setMissed(String id, {required bool missed}) =>
+      _set(id, 'missed_at', missed ? DateTime.now().toIso8601String() : null);
 
   @override
   Future<void> setPriority(String id, Priority? priority) =>

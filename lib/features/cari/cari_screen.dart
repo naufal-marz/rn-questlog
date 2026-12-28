@@ -251,7 +251,9 @@ class _Results extends ConsumerWidget {
     }
 
     final results = search.results(tasks);
-    if (results.open.isEmpty && results.done.isEmpty) {
+    if (results.open.isEmpty &&
+        results.missed.isEmpty &&
+        results.done.isEmpty) {
       return SliverToBoxAdapter(
         child: Padding(
           padding: const EdgeInsets.symmetric(vertical: 14),
@@ -264,6 +266,7 @@ class _Results extends ConsumerWidget {
       slivers: [
         for (final (title, found) in [
           (l10n.statusOpen, results.open),
+          (l10n.missed, results.missed),
           (l10n.statusDone, results.done),
         ])
           if (found.isNotEmpty) ...[

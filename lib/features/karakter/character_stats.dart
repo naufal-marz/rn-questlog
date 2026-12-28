@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/l10n/app_localizations.dart';
 import '../../core/theme/app_theme.dart';
@@ -6,12 +7,12 @@ import '../../core/theme/relic_colors.dart';
 import '../../core/widgets/relic_shapes.dart';
 import '../kategori/category.dart';
 import '../kategori/class_badge.dart';
-import 'level_emblem.dart';
+import 'xp_motion.dart';
 import 'xp_repository.dart';
 
 /// Bingkai level dengan empat angka di sekelilingnya, lalu XP-nya. Digambar di
 /// bidang [_size], lalu dibesarkan atau dikecilkan menurut ruangnya.
-class CharacterStats extends StatelessWidget {
+class CharacterStats extends ConsumerWidget {
   const CharacterStats(this.game, {super.key});
 
   final GameState game;
@@ -29,7 +30,7 @@ class CharacterStats extends StatelessWidget {
   ];
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final c = context.relic;
     final level = game.level;
@@ -75,23 +76,28 @@ class CharacterStats extends StatelessWidget {
                     width: _emblem,
                     height: _emblem,
                   ),
-                  child: LevelEmblem(
-                    level: level.level,
-                    fraction: level.fraction,
-                    questClass: game.profile.questClass,
-                    size: _emblem,
-                  ),
+                  child: LiveLevelEmblem(game, size: _emblem),
                 ),
                 for (final (i, fact) in facts.indexed)
                   Positioned(
                     left: _places[i].dx - 44,
                     top: _places[i].dy - 28,
                     width: 88,
-                    child: _Fact(
-                      icon: fact.icon,
-                      value: '${fact.value}',
-                      label: fact.label,
-                    ),
+                    // Yang terakhir, XP menuju level berikutnya, ikut bergerak.
+                    child: i < facts.length - 1
+                        ? _Fact(
+                            icon: fact.icon,
+                            value: '${fact.value}',
+                            label: fact.label,
+                          )
+                        : LiveXp(
+                            game,
+                            builder: (level, current, needed) => _Fact(
+                              icon: fact.icon,
+                              value: '${needed - current}',
+                              label: l10n.xpToLevel(level + 1),
+                            ),
+                          ),
                   ),
                 Positioned(
                   left: 90,
@@ -99,12 +105,15 @@ class CharacterStats extends StatelessWidget {
                   bottom: 0,
                   child: FittedBox(
                     fit: BoxFit.scaleDown,
-                    child: Text(
-                      l10n.xpOfNext(level.current, level.needed),
-                      style: TextStyle(
-                        color: c.text,
-                        fontSize: 16,
-                        fontWeight: FontWeight.w700,
+                    child: LiveXp(
+                      game,
+                      builder: (_, current, needed) => Text(
+                        l10n.xpOfNext(current, needed),
+                        style: TextStyle(
+                          color: c.text,
+                          fontSize: 16,
+                          fontWeight: FontWeight.w700,
+                        ),
                       ),
                     ),
                   ),

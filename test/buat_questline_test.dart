@@ -261,6 +261,9 @@ void main() {
     await tap(tester, find.text('Pindah ke atas'));
     expect(questlines.all.single.sections.first.name, 'Sidang');
 
+    // Menambah milestone lewat menu titik tiga.
+    expect(find.text('Tambah milestone'), findsNothing);
+    await tap(tester, find.byTooltip('Menu questline'));
     await tap(tester, find.text('Tambah milestone'));
     await tester.enterText(find.byType(TextField).last, 'Revisi');
     await tester.testTextInput.receiveAction(TextInputAction.done);
@@ -278,11 +281,11 @@ void main() {
     await tap(tester, find.text('Skripsi: Bab 1'));
     await tap(tester, footer('Lanjut'));
     expect(tasks.questlines[id]!['focus_week'], isNotNull);
-    // Langkah dari milestone yang sedang berjalan ikut ditawarkan.
-    expect(find.text('Judul'), findsOneWidget);
+    // Tugas questline yang tidak dicentang tidak ikut disebar ke hari.
+    expect(find.text('Judul'), findsNothing);
     await tap(tester, footer('Simpan rencana'));
     expect(find.text('0 dari 2 tugas'), findsOneWidget);
-    // Yang tidak disebar tetap menunggu di questline-nya.
+    // Yang tidak dicentang tetap menunggu di questline-nya.
     expect(find.text('Judul'), findsNothing);
   });
 

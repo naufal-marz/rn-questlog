@@ -19,6 +19,9 @@ class DeletedTask {
 /// Paling banyak tugas yang bisa menjadi fokus dalam satu hari.
 const maxFocus = 3;
 
+/// Fokus minggu, gabungan tugas dan questline. Boleh kosong.
+const maxWeekFocus = 5;
+
 /// Tugas baru yang ditambahkan sekaligus, misalnya dari Papan Quest.
 typedef NewTask = ({
   String title,
@@ -30,7 +33,10 @@ typedef NewTask = ({
 /// Membaca dan mengubah tugas di database perangkat. Tidak pernah menunggu
 /// internet; pengiriman ke server diurus PowerSync.
 class TaskRepository {
-  TaskRepository(this._db, this._userId);
+  TaskRepository(this._db, this._userId, {this.onQuest});
+
+  /// Dipanggil saat sebuah centang memenuhi Daily Quest.
+  final void Function()? onQuest;
 
   final PowerSyncDatabase _db;
   final String _userId;
@@ -39,6 +45,7 @@ class TaskRepository {
       .watch(
         'SELECT t.*, s.done AS subtasks_done, s.total AS subtasks_total, '
         'q.name AS questline_name, q.shape AS questline_shape, '
+        'q.icon AS questline_icon, '
         'x.amount AS earned_xp '
         'FROM tasks t LEFT JOIN questlines q ON q.id = t.questline_id '
         'LEFT JOIN ('
@@ -132,28 +139,55 @@ class TaskRepository {
       _set(id, 'title', title.trim());
 
   /// XP-nya ikut dicatat, atau ditarik lagi saat centangnya dibatalkan.
-  Future<void> setDone(String id, {required bool done}) =>
-      _db.writeTransaction((tx) async {
-        final row = await tx.getOptional(
-          'SELECT completed_at FROM tasks WHERE id = ?',
-          [id],
-        );
-        if (row == null || (row['completed_at'] != null) == done) return;
-        await tx.execute('UPDATE tasks SET completed_at = ? WHERE id = ?', [
-          done ? _now() : null,
-          id,
-        ]);
-        final ledger = XpLedger(tx, _userId);
-        await (done ? ledger.rewardTask(id) : ledger.takeBackTask(id));
-      });
+  Future<void> setDone(String id, {required bool done}) async {
+    var quest = false;
+    await _db.writeTransaction((tx) async {
+      final row = await tx.getOptional(
+        'SELECT completed_at FROM tasks WHERE id = ?',
+        [id],
+      );
+      if (row == null || (row['completed_at'] != null) == done) return;
+      await tx.execute('UPDATE tasks SET completed_at = ? WHERE id = ?', [
+        done ? _now() : null,
+        id,
+      ]);
+      final ledger = XpLedger(tx, _userId);
+      if (done) {
+        quest = await ledger.rewardTask(id);
+      } else {
+        await ledger.takeBackTask(id);
+      }
+    });
+    // Sesudah transaksinya berhasil disimpan.
+    if (quest) onQuest?.call();
+  }
 
   Future<void> setNotes(String id, String notes) {
     final text = notes.trim();
     return _set(id, 'notes', text.isEmpty ? null : text);
   }
 
+  /// Tenggat yang diganti ke hari ini atau sesudahnya, atau dihapus,
+  /// membatalkan Terlewat.
   Future<void> setDueDate(String id, DateTime? day) =>
-      _set(id, 'due_date', _date(day));
+      _db.writeTransaction((tx) async {
+        final open = day == null || !day.isBefore(today());
+        await tx.execute(
+          'UPDATE tasks SET due_date = ?'
+          '${open ? ', missed_at = NULL' : ''} WHERE id = ?',
+          [_date(day), id],
+        );
+      });
+
+  /// Menandai tugas dibiarkan terlewat, atau membukanya lagi. Yang sudah
+  /// selesai tidak bisa ditandai.
+  Future<void> setMissed(String id, {required bool missed}) => missed
+      ? _db.execute(
+          'UPDATE tasks SET missed_at = ? WHERE id = ? '
+          'AND completed_at IS NULL AND missed_at IS NULL',
+          [_now(), id],
+        )
+      : _set(id, 'missed_at', null);
 
   Future<void> setPriority(String id, Priority? priority) =>
       _set(id, 'priority', priority?.name);
@@ -224,13 +258,22 @@ class TaskRepository {
       });
 
   /// Memutuskan nasib tugas yang belum selesai. [toWeek] masuk ke minggu
-  /// [week] tanpa hari, [toLater] ke Belum dijadwalkan, dan [remove] dihapus.
+  /// [week] tanpa hari, [toLater] ke Belum dijadwalkan, [missed] dibiarkan
+  /// terlewat, dan [remove] dihapus.
   Future<List<DeletedTask>> settle(
     DateTime week, {
     List<String> toWeek = const [],
     List<String> toLater = const [],
+    List<String> missed = const [],
     List<String> remove = const [],
   }) => _db.writeTransaction((tx) async {
+    for (final id in missed) {
+      await tx.execute(
+        'UPDATE tasks SET missed_at = ? WHERE id = ? '
+        'AND completed_at IS NULL AND missed_at IS NULL',
+        [_now(), id],
+      );
+    }
     for (final id in toWeek) {
       await _plan(tx, id, week: week);
     }
@@ -247,16 +290,23 @@ class TaskRepository {
     DateTime week,
     List<String> ids, {
     List<String> questlines = const [],
+    List<String> take = const [],
+    List<String> drop = const [],
   }) {
-    if (ids.length + questlines.length > maxFocus) {
-      throw ArgumentError.value(ids, 'ids', 'paling banyak $maxFocus');
+    if (ids.length + questlines.length > maxWeekFocus) {
+      throw ArgumentError.value(ids, 'ids', 'paling banyak $maxWeekFocus');
     }
     final date = _date(week);
     return _db.writeTransaction((tx) async {
       for (final (table, ids) in [('tasks', ids), ('questlines', questlines)]) {
+        // Fokus yang terlewat tidak ikut ditawarkan di perencanaan, tetapi
+        // tetap tercatat di Fokus Minggu.
+        final keep = table == 'tasks'
+            ? ' AND (missed_at IS NULL OR completed_at IS NOT NULL)'
+            : '';
         await tx.execute(
           'UPDATE $table SET focus_week = NULL WHERE focus_week = ? '
-          'AND id NOT IN (${List.filled(ids.length, '?').join(', ')})',
+          'AND id NOT IN (${List.filled(ids.length, '?').join(', ')})$keep',
           [date, ...ids],
         );
         for (final id in ids) {
@@ -268,12 +318,28 @@ class TaskRepository {
         }
       }
       for (final id in ids) {
+        // Fokus minggu ini yang harinya di minggu lain dibawa ke minggu ini.
+        final row = await tx.getOptional(
+          'SELECT planned_date FROM tasks '
+          'WHERE id = ? AND completed_at IS NULL',
+          [id],
+        );
+        final day = parseIsoDate(row?['planned_date']);
+        if (day != null && mondayOf(day) != week) {
+          await _plan(tx, id, week: week);
+        }
         await tx.execute(
           'UPDATE tasks SET planned_week = ? WHERE id = ? '
           'AND planned_date IS NULL AND planned_week IS NOT ? '
           'AND completed_at IS NULL',
           [date, id, date],
         );
+      }
+      for (final id in take) {
+        await _plan(tx, id, week: week);
+      }
+      for (final id in drop) {
+        await _plan(tx, id);
       }
     });
   }
@@ -424,7 +490,11 @@ class TaskRepository {
 final taskRepositoryProvider = FutureProvider<TaskRepository>((ref) async {
   final userId = ref.watch(sessionProvider)?.userId;
   final service = await ref.watch(syncServiceProvider.future);
-  return TaskRepository(service.db, userId!);
+  return TaskRepository(
+    service.db,
+    userId!,
+    onQuest: () => ref.read(questEarnedProvider.notifier).mark(),
+  );
 }, retry: (_, _) => null);
 
 final tasksProvider = StreamProvider.autoDispose<List<Task>>((ref) async* {

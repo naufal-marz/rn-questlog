@@ -29,6 +29,7 @@ class Questline {
     this.dueDate,
     this.focusWeek,
     this.completedAt,
+    this.icon,
     this.sections = const [],
   });
 
@@ -40,7 +41,8 @@ class Questline {
       categoryId = row['category_id'] as String?,
       dueDate = parseIsoDate(row['due_date']),
       focusWeek = parseIsoDate(row['focus_week']),
-      completedAt = row['completed_at'] as String?;
+      completedAt = row['completed_at'] as String?,
+      icon = row['icon'] as String?;
 
   final String id;
   final String name;
@@ -52,6 +54,9 @@ class Questline {
   /// Senin di minggu saat questline ini menjadi fokus minggu.
   final DateTime? focusWeek;
   final String? completedAt;
+
+  /// Nama ikon pilihan pengguna. Kosong berarti ikon bawaan.
+  final String? icon;
   final List<QuestlineSection> sections;
 
   bool get isDone => completedAt != null;
@@ -63,6 +68,9 @@ class QuestlineDraft {
   String name = '';
   String goal = '';
   String? categoryId;
+
+  /// Kosong berarti ikon bawaan.
+  String? icon;
   QuestShape shape = QuestShape.staged;
   DateTime? dueDate;
   List<DraftSection> sections = [];

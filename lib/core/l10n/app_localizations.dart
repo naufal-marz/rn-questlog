@@ -188,6 +188,12 @@ abstract class AppLocalizations {
   /// **'Create your character'**
   String get signUpTitle;
 
+  /// No description provided for @signUpSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Fill in the details below to start your adventure.'**
+  String get signUpSubtitle;
+
   /// No description provided for @characterPlaceholder.
   ///
   /// In en, this message translates to:
@@ -361,6 +367,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Can\'t reach the server. Your data is still saved on this device.'**
   String get refreshOffline;
+
+  /// No description provided for @signOutTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out of your account?'**
+  String get signOutTitle;
+
+  /// No description provided for @signOutBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You need the internet to sign in again.'**
+  String get signOutBody;
 
   /// No description provided for @signOutDiscard.
   ///
@@ -704,12 +722,6 @@ abstract class AppLocalizations {
   /// **'Your focus shows at the top of Today.'**
   String get focusSubtitle;
 
-  /// No description provided for @focusPicked.
-  ///
-  /// In en, this message translates to:
-  /// **'{count} of {max} picked'**
-  String focusPicked(int count, int max);
-
   /// No description provided for @todayTasksTitle.
   ///
   /// In en, this message translates to:
@@ -884,17 +896,17 @@ abstract class AppLocalizations {
   /// **'{done} of {total} done'**
   String focusDone(int done, int total);
 
-  /// No description provided for @notPlannedTitle.
+  /// No description provided for @noWeekFocusTitle.
   ///
   /// In en, this message translates to:
-  /// **'Not planned yet'**
-  String get notPlannedTitle;
+  /// **'No focus yet'**
+  String get noWeekFocusTitle;
 
-  /// No description provided for @notPlannedBody.
+  /// No description provided for @noWeekFocusBody.
   ///
   /// In en, this message translates to:
-  /// **'Pick 1 to 3 focus tasks first.'**
-  String get notPlannedBody;
+  /// **'You can pick up to 5.'**
+  String get noWeekFocusBody;
 
   /// No description provided for @planWeek.
   ///
@@ -937,6 +949,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No tasks yet'**
   String get noTasksYet;
+
+  /// No description provided for @addFirstTaskBelow.
+  ///
+  /// In en, this message translates to:
+  /// **'Add its first task below.'**
+  String get addFirstTaskBelow;
 
   /// No description provided for @noTasksThatDay.
   ///
@@ -1057,12 +1075,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'What must get done?'**
   String get weekFocusQuestion;
-
-  /// No description provided for @weekFocusSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Pick the 1 to 3 tasks that matter most.'**
-  String get weekFocusSubtitle;
 
   /// No description provided for @tasksTitle.
   ///
@@ -1376,6 +1388,54 @@ abstract class AppLocalizations {
   /// **'Next month'**
   String get followingMonth;
 
+  /// No description provided for @pickDayTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a day'**
+  String get pickDayTitle;
+
+  /// No description provided for @pickDueTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a due date'**
+  String get pickDueTitle;
+
+  /// No description provided for @useThisDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Use this date'**
+  String get useThisDate;
+
+  /// No description provided for @thisFriday.
+  ///
+  /// In en, this message translates to:
+  /// **'This Friday'**
+  String get thisFriday;
+
+  /// No description provided for @daysAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 day ago} other{{count} days ago}}'**
+  String daysAgo(int count);
+
+  /// No description provided for @noFocusThatWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'No focus that week'**
+  String get noFocusThatWeek;
+
+  /// No description provided for @questCardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily Quest complete!'**
+  String get questCardTitle;
+
+  /// No description provided for @questCardStreak.
+  ///
+  /// In en, this message translates to:
+  /// **'Your flame is now {count, plural, =1{1 day} other{{count} days}}.'**
+  String questCardStreak(int count);
+
   /// No description provided for @milestoneQuestion.
   ///
   /// In en, this message translates to:
@@ -1501,24 +1561,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Write the next task'**
   String get addNextTask;
-
-  /// No description provided for @otherMilestones.
-  ///
-  /// In en, this message translates to:
-  /// **'Other milestones'**
-  String get otherMilestones;
-
-  /// No description provided for @otherGroups.
-  ///
-  /// In en, this message translates to:
-  /// **'Other groups'**
-  String get otherGroups;
-
-  /// No description provided for @fillLater.
-  ///
-  /// In en, this message translates to:
-  /// **'Can be filled later'**
-  String get fillLater;
 
   /// No description provided for @removeItem.
   ///
@@ -1724,12 +1766,6 @@ abstract class AppLocalizations {
   /// **'No questline'**
   String get noQuestline;
 
-  /// No description provided for @weekFocusSubtitleQuest.
-  ///
-  /// In en, this message translates to:
-  /// **'Pick 1 to 3. Tasks and questlines both work.'**
-  String get weekFocusSubtitleQuest;
-
   /// No description provided for @questlineChoose.
   ///
   /// In en, this message translates to:
@@ -1907,8 +1943,8 @@ abstract class AppLocalizations {
   /// No description provided for @lastWeekClear.
   ///
   /// In en, this message translates to:
-  /// **'Clear them first, so they don\'t pile up.'**
-  String get lastWeekClear;
+  /// **'{count, plural, =1{Clear it first, so it doesn\'t pile up.} other{Clear them first, so they don\'t pile up.}}'**
+  String lastWeekClear(int count);
 
   /// No description provided for @lastWeekLook.
   ///
@@ -2945,7 +2981,7 @@ abstract class AppLocalizations {
   /// No description provided for @markMissed.
   ///
   /// In en, this message translates to:
-  /// **'Missed'**
+  /// **'Mark as missed'**
   String get markMissed;
 
   /// No description provided for @markSlipped.
@@ -3571,6 +3607,564 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Could not open a browser. The address is {address}'**
   String openFailed(String address);
+
+  /// No description provided for @missed.
+  ///
+  /// In en, this message translates to:
+  /// **'Missed'**
+  String get missed;
+
+  /// No description provided for @missedQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Can\'t hand it in anymore?'**
+  String get missedQuestion;
+
+  /// No description provided for @markedMissed.
+  ///
+  /// In en, this message translates to:
+  /// **'Marked as missed'**
+  String get markedMissed;
+
+  /// No description provided for @missedSince.
+  ///
+  /// In en, this message translates to:
+  /// **'missed, {date}'**
+  String missedSince(String date);
+
+  /// No description provided for @countMissed.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} missed'**
+  String countMissed(int count);
+
+  /// No description provided for @missedNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Missed: stays on record, won\'t ask again.'**
+  String get missedNote;
+
+  /// No description provided for @nothingWaitingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No tasks left waiting'**
+  String get nothingWaitingTitle;
+
+  /// No description provided for @iconLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Icon'**
+  String get iconLabel;
+
+  /// No description provided for @iconTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Questline icon'**
+  String get iconTitle;
+
+  /// No description provided for @iconInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Shows on every task from this questline.'**
+  String get iconInfo;
+
+  /// No description provided for @iconExample.
+  ///
+  /// In en, this message translates to:
+  /// **'Revise chapter 1'**
+  String get iconExample;
+
+  /// No description provided for @iconExampleInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Example on a task card'**
+  String get iconExampleInfo;
+
+  /// No description provided for @useIcon.
+  ///
+  /// In en, this message translates to:
+  /// **'Use this icon'**
+  String get useIcon;
+
+  /// No description provided for @iconMap.
+  ///
+  /// In en, this message translates to:
+  /// **'Map'**
+  String get iconMap;
+
+  /// No description provided for @iconBook.
+  ///
+  /// In en, this message translates to:
+  /// **'Open book'**
+  String get iconBook;
+
+  /// No description provided for @iconSchool.
+  ///
+  /// In en, this message translates to:
+  /// **'Graduation cap'**
+  String get iconSchool;
+
+  /// No description provided for @iconWork.
+  ///
+  /// In en, this message translates to:
+  /// **'Briefcase'**
+  String get iconWork;
+
+  /// No description provided for @iconRocket.
+  ///
+  /// In en, this message translates to:
+  /// **'Rocket'**
+  String get iconRocket;
+
+  /// No description provided for @iconFlag.
+  ///
+  /// In en, this message translates to:
+  /// **'Flag'**
+  String get iconFlag;
+
+  /// No description provided for @iconStar.
+  ///
+  /// In en, this message translates to:
+  /// **'Star'**
+  String get iconStar;
+
+  /// No description provided for @iconHeart.
+  ///
+  /// In en, this message translates to:
+  /// **'Heart'**
+  String get iconHeart;
+
+  /// No description provided for @iconHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Home'**
+  String get iconHome;
+
+  /// No description provided for @iconCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Code'**
+  String get iconCode;
+
+  /// No description provided for @iconBrush.
+  ///
+  /// In en, this message translates to:
+  /// **'Brush'**
+  String get iconBrush;
+
+  /// No description provided for @iconMusic.
+  ///
+  /// In en, this message translates to:
+  /// **'Music note'**
+  String get iconMusic;
+
+  /// No description provided for @iconCamera.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera'**
+  String get iconCamera;
+
+  /// No description provided for @iconSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Paper plane'**
+  String get iconSend;
+
+  /// No description provided for @iconDumbbell.
+  ///
+  /// In en, this message translates to:
+  /// **'Dumbbell'**
+  String get iconDumbbell;
+
+  /// No description provided for @iconCompass.
+  ///
+  /// In en, this message translates to:
+  /// **'Compass'**
+  String get iconCompass;
+
+  /// No description provided for @iconTrophy.
+  ///
+  /// In en, this message translates to:
+  /// **'Trophy'**
+  String get iconTrophy;
+
+  /// No description provided for @iconLeaf.
+  ///
+  /// In en, this message translates to:
+  /// **'Leaf'**
+  String get iconLeaf;
+
+  /// No description provided for @questlineBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Questline {name}'**
+  String questlineBadge(String name);
+
+  /// No description provided for @fillingNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Filling in'**
+  String get fillingNow;
+
+  /// No description provided for @notFilled.
+  ///
+  /// In en, this message translates to:
+  /// **'Not filled yet'**
+  String get notFilled;
+
+  /// No description provided for @dueSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Due soon'**
+  String get dueSoon;
+
+  /// No description provided for @dueSoonShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Due soon'**
+  String get dueSoonShort;
+
+  /// No description provided for @nextUpShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get nextUpShort;
+
+  /// No description provided for @daysLate.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 day late} other{{count} days late}}'**
+  String daysLate(int count);
+
+  /// No description provided for @countNotDone.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} not done'**
+  String countNotDone(int count);
+
+  /// No description provided for @fillWhenNear.
+  ///
+  /// In en, this message translates to:
+  /// **'Fill in once the part before is nearly done.'**
+  String get fillWhenNear;
+
+  /// No description provided for @percentDoneLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'done'**
+  String get percentDoneLabel;
+
+  /// No description provided for @dueThisWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Due this week'**
+  String get dueThisWeek;
+
+  /// No description provided for @lateSince.
+  ///
+  /// In en, this message translates to:
+  /// **'overdue, {date}'**
+  String lateSince(String date);
+
+  /// No description provided for @pickWhich.
+  ///
+  /// In en, this message translates to:
+  /// **'Which ones do you want to do this week?'**
+  String get pickWhich;
+
+  /// No description provided for @pickWhichShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Which ones will you do?'**
+  String get pickWhichShort;
+
+  /// No description provided for @lateCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} overdue'**
+  String lateCount(int count);
+
+  /// No description provided for @dueWeekCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} due this week'**
+  String dueWeekCount(int count);
+
+  /// No description provided for @pickUpTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick up to {max} focuses. {count} picked.'**
+  String pickUpTo(int max, int count);
+
+  /// No description provided for @fromLastWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'from last week'**
+  String get fromLastWeek;
+
+  /// No description provided for @focusPicked.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} of {max} picked'**
+  String focusPicked(int count, int max);
+
+  /// No description provided for @homeLogo.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to the home page'**
+  String get homeLogo;
+
+  /// No description provided for @homeFeatures.
+  ///
+  /// In en, this message translates to:
+  /// **'Features'**
+  String get homeFeatures;
+
+  /// No description provided for @homeAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'About'**
+  String get homeAbout;
+
+  /// No description provided for @homeHeroTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn your task list\ninto an adventure'**
+  String get homeHeroTitle;
+
+  /// No description provided for @homeHeroSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan your week, finish your quests,\nand watch your character grow every day.'**
+  String get homeHeroSubtitle;
+
+  /// No description provided for @homeStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start for free'**
+  String get homeStart;
+
+  /// No description provided for @homeOneAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'One account for Android and web'**
+  String get homeOneAccount;
+
+  /// No description provided for @homeAppPicture.
+  ///
+  /// In en, this message translates to:
+  /// **'The Today page on the web'**
+  String get homeAppPicture;
+
+  /// No description provided for @homeSectionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'From planning to levelling up'**
+  String get homeSectionTitle;
+
+  /// No description provided for @homeSectionSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Five ways RN Quest Log helps you get your work done.'**
+  String get homeSectionSubtitle;
+
+  /// No description provided for @intro1Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish what matters'**
+  String get intro1Title;
+
+  /// No description provided for @intro1Text.
+  ///
+  /// In en, this message translates to:
+  /// **'Write down your tasks, pick today’s focus,\nthen clear them one by one.'**
+  String get intro1Text;
+
+  /// No description provided for @intro2Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan your week'**
+  String get intro2Title;
+
+  /// No description provided for @intro2Text.
+  ///
+  /// In en, this message translates to:
+  /// **'Not sure where to start?\nWe help you make the plan.'**
+  String get intro2Text;
+
+  /// No description provided for @intro3Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Break down big work'**
+  String get intro3Title;
+
+  /// No description provided for @intro3Text.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn a big project into small steps\nyou can finish today.'**
+  String get intro3Text;
+
+  /// No description provided for @intro4Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Level up'**
+  String get intro4Title;
+
+  /// No description provided for @intro4Text.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish tasks and keep your habits,\nand your character grows with you.'**
+  String get intro4Text;
+
+  /// No description provided for @intro5Title.
+  ///
+  /// In en, this message translates to:
+  /// **'One account, anywhere'**
+  String get intro5Title;
+
+  /// No description provided for @intro5Text.
+  ///
+  /// In en, this message translates to:
+  /// **'Your data syncs between Android and web.\nEach account has its own data.'**
+  String get intro5Text;
+
+  /// No description provided for @introFocusTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Today’s focus'**
+  String get introFocusTitle;
+
+  /// No description provided for @introFocusLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'1 task to go'**
+  String get introFocusLeft;
+
+  /// No description provided for @introTaskReport.
+  ///
+  /// In en, this message translates to:
+  /// **'Send the report'**
+  String get introTaskReport;
+
+  /// No description provided for @introTaskBill.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay the internet bill'**
+  String get introTaskBill;
+
+  /// No description provided for @introTaskBackground.
+  ///
+  /// In en, this message translates to:
+  /// **'Write the background'**
+  String get introTaskBackground;
+
+  /// No description provided for @introTaskGroceries.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly groceries'**
+  String get introTaskGroceries;
+
+  /// No description provided for @introTaskPapers.
+  ///
+  /// In en, this message translates to:
+  /// **'Find 5 papers'**
+  String get introTaskPapers;
+
+  /// No description provided for @introThisWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'This week'**
+  String get introThisWeek;
+
+  /// No description provided for @introThesis.
+  ///
+  /// In en, this message translates to:
+  /// **'Thesis'**
+  String get introThesis;
+
+  /// No description provided for @introBigWork.
+  ///
+  /// In en, this message translates to:
+  /// **'Big project'**
+  String get introBigWork;
+
+  /// No description provided for @introFlameDays.
+  ///
+  /// In en, this message translates to:
+  /// **'day streak'**
+  String get introFlameDays;
+
+  /// No description provided for @introTraining.
+  ///
+  /// In en, this message translates to:
+  /// **'Training'**
+  String get introTraining;
+
+  /// No description provided for @introRecordDays.
+  ///
+  /// In en, this message translates to:
+  /// **'best streak'**
+  String get introRecordDays;
+
+  /// No description provided for @introSeparate.
+  ///
+  /// In en, this message translates to:
+  /// **'Separate data per account'**
+  String get introSeparate;
+
+  /// No description provided for @homeReadyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready to start your adventure?'**
+  String get homeReadyTitle;
+
+  /// No description provided for @homeReadySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Create your character, then finish your first quest today.'**
+  String get homeReadySubtitle;
+
+  /// No description provided for @homeHaveAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Already have an account?'**
+  String get homeHaveAccount;
+
+  /// No description provided for @homeBuiltWith.
+  ///
+  /// In en, this message translates to:
+  /// **'Built with Flutter'**
+  String get homeBuiltWith;
+
+  /// No description provided for @homeSource.
+  ///
+  /// In en, this message translates to:
+  /// **'Source code on GitHub'**
+  String get homeSource;
+
+  /// No description provided for @introChapter.
+  ///
+  /// In en, this message translates to:
+  /// **'Part {number}'**
+  String introChapter(int number);
+
+  /// No description provided for @introTaskCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} tasks'**
+  String introTaskCount(int count);
+
+  /// No description provided for @introOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Only {name}'**
+  String introOnly(String name);
+
+  /// No description provided for @homeMadeBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Made by {name}'**
+  String homeMadeBy(String name);
 }
 
 class _AppLocalizationsDelegate

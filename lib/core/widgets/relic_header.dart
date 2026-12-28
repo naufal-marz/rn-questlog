@@ -1,7 +1,9 @@
 import 'dart:math' as math;
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
+import '../device/phone_design.dart';
 import '../l10n/app_localizations.dart';
 import '../navigation/page_transitions.dart';
 import '../theme/app_theme.dart';
@@ -42,7 +44,7 @@ class RelicHeader extends StatelessWidget {
   /// Judul panduan langkah lebih kecil, karena di kanannya ada tombol Lewati.
   final double titleSize;
 
-  /// Menggantikan judulnya, misalnya kotak pencarian. Tidak bisa mengecil.
+  /// Menggantikan judulnya, misalnya kotak pencarian. Ukurannya tetap.
   final Widget? middle;
 
   /// Jarak turun selama menyinkronkan.
@@ -83,39 +85,42 @@ class RelicHeader extends StatelessWidget {
               height: 60,
               child: _ButtonShrink(
                 shrink: small,
-                child: NavigationToolbar(
-                  leading: _centered(leading),
-                  trailing: _centered(trailing),
-                  middleSpacing: 8,
-                  middle: switch (middle) {
-                    final middle? => middle,
-                    _ when small == 0 => MovingPart(child: _title(c)),
-                    _ => const SizedBox.expand(),
-                  },
+                child: CustomMultiChildLayout(
+                  delegate: _HeaderRow(small, middle != null),
+                  children: [
+                    if (leading case final leading?)
+                      LayoutId(id: _Slot.leading, child: leading),
+                    if (trailing case final trailing?)
+                      LayoutId(id: _Slot.trailing, child: trailing),
+                    LayoutId(
+                      id: _Slot.middle,
+                      child: middle ?? MovingPart(child: _title(c)),
+                    ),
+                  ],
                 ),
               ),
             ),
-            if (small > 0)
-              // Dari tengah ke kiri, tepat di sebelah tombol daftar.
-              Positioned(
-                top: top + pull - 7 * small,
-                left: 20 + 42 * small,
-                right: 20 + 42 * small,
-                height: 60,
-                child: Align(
-                  alignment: Alignment(-small, 0),
-                  child: MovingPart(child: _title(c)),
-                ),
-              ),
           ],
         ),
       ),
     );
   }
 
-  Widget _title(RelicColors c) => FittedBox(
-    fit: BoxFit.scaleDown,
-    child: Column(
+  /// Judul yang panjang mengecil sedikit, lalu dipotong dengan titik-titik.
+  Widget _title(RelicColors c) => LayoutBuilder(
+    builder: (context, box) => FittedBox(
+      fit: BoxFit.scaleDown,
+      child: ConstrainedBox(
+        constraints: BoxConstraints(maxWidth: box.maxWidth / 0.7),
+        child: _titleLines(c),
+      ),
+    ),
+  );
+
+  Widget _titleLines(RelicColors c) {
+    // Judul besar mengecil sampai 20. Judul yang sudah kecil tetap.
+    final smallSize = math.min(titleSize, 20.0);
+    return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
         if (subtitle case final subtitle?)
@@ -143,21 +148,150 @@ class RelicHeader extends StatelessWidget {
           header: true,
           child: Text(
             title,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
             style: TextStyle(
               fontFamily: titleFont,
               color: c.headerTitle,
-              fontSize: titleSize - 8 * shrink,
+              fontSize: titleSize + (smallSize - titleSize) * shrink,
               height: 1.25,
               fontWeight: FontWeight.w700,
             ),
           ),
         ),
       ],
-    ),
-  );
+    );
+  }
+}
 
-  Widget? _centered(Widget? child) =>
-      child == null ? null : Center(widthFactor: 1, child: child);
+enum _Slot { leading, middle, trailing }
+
+/// Tombol di tepi kiri dan kanan, judul di antaranya. Saat headernya pendek,
+/// judulnya bergeser dari tengah ke kiri, tepat di sebelah tombol kiri.
+class _HeaderRow extends MultiChildLayoutDelegate {
+  _HeaderRow(this.shrink, this.box);
+
+  final double shrink;
+
+  /// Isinya kotak, misalnya pencarian, yang memakai seluruh sisa lebarnya.
+  final bool box;
+
+  static const _gap = 8.0;
+
+  @override
+  void performLayout(Size size) {
+    Size side(_Slot slot, {required bool right}) {
+      if (!hasChild(slot)) return Size.zero;
+      final child = layoutChild(slot, BoxConstraints.loose(size));
+      positionChild(
+        slot,
+        Offset(
+          right ? size.width - child.width : 0,
+          (size.height - child.height) / 2,
+        ),
+      );
+      return child;
+    }
+
+    final left = side(_Slot.leading, right: false).width;
+    final right = side(_Slot.trailing, right: true).width;
+    // Gambar tombolnya mengecil, area sentuhnya tidak. Jadi judul yang pendek
+    // boleh sedikit masuk ke area sentuh itu.
+    final start = left == 0 ? 0.0 : left + _gap - 14 * shrink;
+    final end = size.width - (right == 0 ? 0 : right + _gap);
+    if (box) {
+      final from = left == 0 ? 0.0 : left + _gap;
+      final child = layoutChild(
+        _Slot.middle,
+        BoxConstraints(
+          minWidth: math.max(0, end - from),
+          maxWidth: math.max(0, end - from),
+          maxHeight: size.height,
+        ),
+      );
+      positionChild(
+        _Slot.middle,
+        Offset(from, (size.height - child.height) / 2),
+      );
+      return;
+    }
+    final child = layoutChild(
+      _Slot.middle,
+      BoxConstraints(
+        maxWidth: math.max(0, end - start),
+        maxHeight: size.height,
+      ),
+    );
+    final centered = math.max(
+      start,
+      math.min((size.width - child.width) / 2, end - child.width),
+    );
+    positionChild(
+      _Slot.middle,
+      Offset(
+        centered + (start - centered) * shrink,
+        (size.height - child.height) / 2,
+      ),
+    );
+  }
+
+  @override
+  bool shouldRelayout(_HeaderRow old) => old.shrink != shrink || old.box != box;
+}
+
+/// Seberapa kecil header menurut jarak gulir: penuh setelah 90 dp.
+double headerShrink(double offset) =>
+    Curves.easeInOut.transform((offset / 90).clamp(0.0, 1.0));
+
+/// Untuk halaman yang isinya digulir sendiri di bawah header: memberi tahu
+/// [builder] seberapa kecil headernya. [page] berubah saat isinya berganti,
+/// supaya headernya besar lagi.
+class ShrinkOnScroll extends StatefulWidget {
+  const ShrinkOnScroll({super.key, this.page, required this.builder});
+
+  final Object? page;
+  final Widget Function(BuildContext context, ValueListenable<double> shrink)
+  builder;
+
+  @override
+  State<ShrinkOnScroll> createState() => _ShrinkOnScrollState();
+}
+
+class _ShrinkOnScrollState extends State<ShrinkOnScroll> {
+  final _shrink = ValueNotifier<double>(0);
+
+  @override
+  void didUpdateWidget(ShrinkOnScroll old) {
+    super.didUpdateWidget(old);
+    if (old.page != widget.page) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _shrink.value = 0;
+      });
+    }
+  }
+
+  @override
+  void dispose() {
+    _shrink.dispose();
+    super.dispose();
+  }
+
+  bool _track(ScrollMetrics metrics, int depth) {
+    if (depth == 0 && metrics.axis == Axis.vertical) {
+      _shrink.value = phoneDesign ? headerShrink(metrics.pixels) : 0;
+    }
+    return false;
+  }
+
+  @override
+  Widget build(BuildContext context) =>
+      NotificationListener<ScrollMetricsNotification>(
+        onNotification: (n) => _track(n.metrics, n.depth),
+        child: NotificationListener<ScrollUpdateNotification>(
+          onNotification: (n) => _track(n.metrics, n.depth),
+          child: widget.builder(context, _shrink),
+        ),
+      );
 }
 
 /// Cat air, motif, dan dua garis emas di latar header. Mengisi ruang yang ada.

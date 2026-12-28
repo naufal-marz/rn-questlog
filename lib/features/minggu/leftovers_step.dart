@@ -9,6 +9,7 @@ import '../../core/widgets/relic_panel.dart';
 import '../../core/widgets/task_and_choices.dart';
 import '../kategori/category_repository.dart';
 import '../tugas/delete_task.dart';
+import '../tugas/missed_switch.dart';
 import '../tugas/task.dart';
 import '../tugas/task_labels.dart';
 import '../tugas/task_repository.dart';
@@ -27,7 +28,14 @@ class LeftoversPanel extends ConsumerWidget {
     required this.bringLabel,
     required this.fates,
     required this.onChanged,
+    this.missed = const {},
+    this.onMissed,
   });
+
+  /// Yang sakelar Terlewatnya menyala. Sakelarnya hanya ada kalau [onMissed]
+  /// diisi, jadi tidak ada di Rencanakan Minggu.
+  final Set<String> missed;
+  final void Function(Task task, bool missed)? onMissed;
 
   final List<Task> tasks;
   final DateTime today;
@@ -49,10 +57,16 @@ class LeftoversPanel extends ConsumerWidget {
           .firstOrNull
           ?.label(l10n),
       if (task.dueDate case final due?)
-        l10n.dueDay(relativeDay(due, today, l10n)),
-      if (task.moves > 0) l10n.movedTimes(task.moves),
+        missed.contains(task.id)
+            ? l10n.missedSince(relativeDay(due, today, l10n))
+            : l10n.dueDay(relativeDay(due, today, l10n)),
+      if (task.moves > 0 && !missed.contains(task.id))
+        l10n.movedTimes(task.moves),
       if (task.dueDate == null && task.moves == 0) l10n.noDueDateInline,
     ].join(' · ').capitalized;
+
+    final canMiss =
+        onMissed != null && tasks.any((task) => task.canBeMissed(today));
 
     return Column(
       children: [
@@ -66,26 +80,45 @@ class LeftoversPanel extends ConsumerWidget {
                 if (i > 0) Divider(height: 1, color: c.divider),
                 const SizedBox(height: 14),
                 TaskAndChoices(
-                  about: Column(
+                  about: Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(
-                        task.title,
-                        style: TextStyle(
-                          color: c.text,
-                          fontSize: 15.5,
-                          height: 1.25,
-                          fontWeight: FontWeight.w700,
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              task.title,
+                              style: TextStyle(
+                                color: missed.contains(task.id)
+                                    ? c.textSecondary
+                                    : c.text,
+                                fontSize: 15.5,
+                                height: 1.25,
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
+                            Text(
+                              info(task),
+                              style: TextStyle(
+                                color: missed.contains(task.id)
+                                    ? c.missedMark
+                                    : c.textSecondary,
+                                fontSize: 13,
+                                height: 1.25,
+                              ),
+                            ),
+                          ],
                         ),
                       ),
-                      Text(
-                        info(task),
-                        style: TextStyle(
-                          color: c.textSecondary,
-                          fontSize: 13,
-                          height: 1.25,
+                      if (onMissed != null && task.canBeMissed(today)) ...[
+                        const SizedBox(width: 10),
+                        MissedSwitch(
+                          value: missed.contains(task.id),
+                          task: task.title,
+                          onChanged: (value) => onMissed!(task, value),
                         ),
-                      ),
+                      ],
                     ],
                   ),
                   choices: Wrap(
@@ -96,12 +129,21 @@ class LeftoversPanel extends ConsumerWidget {
                         (Fate.later, l10n.keepForLater),
                         (Fate.delete, l10n.deleteChoice),
                       ])
-                        RelicChip(
-                          label: label,
-                          selected: fates[task.id] == fate,
-                          onTap: () => onChanged(
-                            task,
-                            fates[task.id] == fate ? null : fate,
+                        Opacity(
+                          opacity:
+                              fate != Fate.delete && missed.contains(task.id)
+                              ? 0.4
+                              : 1,
+                          child: RelicChip(
+                            label: label,
+                            selected: fates[task.id] == fate,
+                            onTap:
+                                fate != Fate.delete && missed.contains(task.id)
+                                ? null
+                                : () => onChanged(
+                                    task,
+                                    fates[task.id] == fate ? null : fate,
+                                  ),
                           ),
                         ),
                     ],
@@ -118,6 +160,12 @@ class LeftoversPanel extends ConsumerWidget {
           textAlign: TextAlign.center,
           style: TextStyle(color: c.textSecondary, fontSize: 13.5),
         ),
+        if (canMiss)
+          Text(
+            l10n.missedNote,
+            textAlign: TextAlign.center,
+            style: TextStyle(color: c.textSecondary, fontSize: 13.5),
+          ),
       ],
     );
   }
@@ -129,8 +177,9 @@ Future<void> applyFates(
   WidgetRef ref, {
   required DateTime toWeek,
   required Map<String, Fate> fates,
+  Set<String> missed = const {},
 }) async {
-  if (fates.isEmpty) return;
+  if (fates.isEmpty && missed.isEmpty) return;
   final l10n = AppLocalizations.of(context);
   final messenger = ScaffoldMessenger.of(context);
   List<String> of(Fate fate) => [
@@ -143,6 +192,10 @@ Future<void> applyFates(
     toWeek,
     toWeek: of(Fate.bring),
     toLater: of(Fate.later),
+    missed: [
+      for (final id in missed)
+        if (fates[id] != Fate.delete) id,
+    ],
     remove: of(Fate.delete),
   );
   if (deleted.isEmpty || !messenger.mounted) return;

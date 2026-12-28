@@ -20,12 +20,15 @@ class TodayPlan {
 
     // Dua perangkat yang sama-sama offline bisa memilih fokus berbeda, jadi
     // setelah sinkron jumlahnya mungkin lebih dari batas.
+    // Yang terlewat tidak tampil di Hari Ini, termasuk di tempat fokusnya.
+    final shown = tasks.where((task) => !task.isMissed);
+
     final focus = stableSorted(
-      tasks.where(isFocus),
+      shown.where(isFocus),
       (a, b) => (a.focusOrder ?? 9).compareTo(b.focusOrder ?? 9),
     ).take(maxFocus).toList();
     final focusIds = {for (final task in focus) task.id};
-    final rest = tasks.where((task) => !focusIds.contains(task.id));
+    final rest = shown.where((task) => !focusIds.contains(task.id));
     final open = rest.where((task) => !task.isDone).toList();
 
     return TodayPlan._(
@@ -92,7 +95,7 @@ extension Lateness on Task {
   /// Sejak hari apa tugas ini terlambat: tenggatnya, atau hari dikerjakannya
   /// kalau itu yang sudah lewat. `null` kalau tidak terlambat pada [day].
   DateTime? lateSince(DateTime day) {
-    if (isDone) return null;
+    if (!isOpen) return null;
     for (final date in [dueDate, plannedDate]) {
       if (date != null && date.isBefore(day)) return date;
     }

@@ -13,6 +13,7 @@ class RelicButton extends StatelessWidget {
     this.primary = true,
     this.danger = false,
     this.oneLine = false,
+    this.large = false,
     this.icon,
   });
 
@@ -27,6 +28,9 @@ class RelicButton extends StatelessWidget {
 
   /// Tulisannya selalu satu baris, dan mengecil kalau tidak muat.
   final bool oneLine;
+
+  /// Lebih tinggi dan tulisannya lebih besar, untuk halaman home.
+  final bool large;
   final IconData? icon;
 
   @override
@@ -40,7 +44,11 @@ class RelicButton extends StatelessWidget {
     final text = Text(
       label,
       textAlign: TextAlign.center,
-      style: TextStyle(color: color, fontSize: 16, fontWeight: FontWeight.w700),
+      style: TextStyle(
+        color: color,
+        fontSize: large ? 19 : 16,
+        fontWeight: FontWeight.w700,
+      ),
     );
 
     return Opacity(
@@ -58,7 +66,7 @@ class RelicButton extends StatelessWidget {
             color: primary ? c.button : c.panel,
             shape: cutCorners(12, color: c.gold, width: 1.6),
             child: Container(
-              constraints: const BoxConstraints(minHeight: 48),
+              constraints: BoxConstraints(minHeight: large ? 52 : 48),
               padding: EdgeInsets.symmetric(
                 horizontal: oneLine ? 12 : 20,
                 vertical: 8,

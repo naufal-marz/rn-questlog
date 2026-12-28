@@ -2347,4 +2347,149 @@ class AppLocalizationsEn extends AppLocalizations {
   String focusPicked(int count, int max) {
     return '$count of $max picked';
   }
+
+  @override
+  String get homeLogo => 'Back to the home page';
+
+  @override
+  String get homeFeatures => 'Features';
+
+  @override
+  String get homeAbout => 'About';
+
+  @override
+  String get homeHeroTitle => 'Turn your task list\ninto an adventure';
+
+  @override
+  String get homeHeroSubtitle =>
+      'Plan your week, finish your quests,\nand watch your character grow every day.';
+
+  @override
+  String get homeStart => 'Start for free';
+
+  @override
+  String get homeOneAccount => 'One account for Android and web';
+
+  @override
+  String get homeAppPicture => 'The Today page on the web';
+
+  @override
+  String get homeSectionTitle => 'From planning to levelling up';
+
+  @override
+  String get homeSectionSubtitle =>
+      'Five ways RN Quest Log helps you get your work done.';
+
+  @override
+  String get intro1Title => 'Finish what matters';
+
+  @override
+  String get intro1Text =>
+      'Write down your tasks, pick today’s focus,\nthen clear them one by one.';
+
+  @override
+  String get intro2Title => 'Plan your week';
+
+  @override
+  String get intro2Text =>
+      'Not sure where to start?\nWe help you make the plan.';
+
+  @override
+  String get intro3Title => 'Break down big work';
+
+  @override
+  String get intro3Text =>
+      'Turn a big project into small steps\nyou can finish today.';
+
+  @override
+  String get intro4Title => 'Level up';
+
+  @override
+  String get intro4Text =>
+      'Finish tasks and keep your habits,\nand your character grows with you.';
+
+  @override
+  String get intro5Title => 'One account, anywhere';
+
+  @override
+  String get intro5Text =>
+      'Your data syncs between Android and web.\nEach account has its own data.';
+
+  @override
+  String get introFocusTitle => 'Today’s focus';
+
+  @override
+  String get introFocusLeft => '1 task to go';
+
+  @override
+  String get introTaskReport => 'Send the report';
+
+  @override
+  String get introTaskBill => 'Pay the internet bill';
+
+  @override
+  String get introTaskBackground => 'Write the background';
+
+  @override
+  String get introTaskGroceries => 'Monthly groceries';
+
+  @override
+  String get introTaskPapers => 'Find 5 papers';
+
+  @override
+  String get introThisWeek => 'This week';
+
+  @override
+  String get introThesis => 'Thesis';
+
+  @override
+  String get introBigWork => 'Big project';
+
+  @override
+  String get introFlameDays => 'day streak';
+
+  @override
+  String get introTraining => 'Training';
+
+  @override
+  String get introRecordDays => 'best streak';
+
+  @override
+  String get introSeparate => 'Separate data per account';
+
+  @override
+  String get homeReadyTitle => 'Ready to start your adventure?';
+
+  @override
+  String get homeReadySubtitle =>
+      'Create your character, then finish your first quest today.';
+
+  @override
+  String get homeHaveAccount => 'Already have an account?';
+
+  @override
+  String get homeBuiltWith => 'Built with Flutter';
+
+  @override
+  String get homeSource => 'Source code on GitHub';
+
+  @override
+  String introChapter(int number) {
+    return 'Part $number';
+  }
+
+  @override
+  String introTaskCount(int count) {
+    return '$count tasks';
+  }
+
+  @override
+  String introOnly(String name) {
+    return 'Only $name';
+  }
+
+  @override
+  String homeMadeBy(String name) {
+    return 'Made by $name';
+  }
 }

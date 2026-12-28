@@ -194,7 +194,15 @@ void main() {
       await tester.tap(find.text('Keluar').last);
       await tester.pumpAndSettle();
       expect(sync.cleared, isTrue, reason: '$size');
-      expect(find.text('Selamat datang kembali'), findsOneWidget);
+      // Sesudah keluar: di web ke halaman home, di HP ke Masuk.
+      expect(
+        find.text(
+          size == _web
+              ? 'Siap memulai petualanganmu?'
+              : 'Selamat datang kembali',
+        ),
+        findsOneWidget,
+      );
     }
   });
 

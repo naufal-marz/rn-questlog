@@ -1,9 +1,12 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/device/wide_layout.dart';
 import '../../core/l10n/app_localizations.dart';
+import '../../core/navigation/page_transitions.dart';
 import '../../core/sync/change_timer.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/theme/relic_colors.dart';
@@ -50,6 +53,15 @@ class _DetailQuestlineScreenState extends ConsumerState<DetailQuestlineScreen> {
   QuestlineView? _last;
   var _closed = false;
 
+  /// Alamat yang tidak ada: ditunggu sebentar, lalu ditutup.
+  Timer? _unknown;
+
+  @override
+  void dispose() {
+    _unknown?.cancel();
+    super.dispose();
+  }
+
   void _close() {
     if (_closed || !mounted) return;
     _closed = true;
@@ -70,6 +82,12 @@ class _DetailQuestlineScreenState extends ConsumerState<DetailQuestlineScreen> {
       WidgetsBinding.instance.addPostFrameCallback((_) => _close());
     }
     final view = _last = found?.firstOrNull ?? _last;
+    if (view == null && found != null) {
+      _unknown ??= Timer(unknownPageWait, _close);
+    } else {
+      _unknown?.cancel();
+      _unknown = null;
+    }
 
     final questline = view?.questline;
     return RelicPage(

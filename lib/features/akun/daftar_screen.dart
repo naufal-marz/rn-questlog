@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/device/phone_design.dart';
 import '../../core/l10n/app_localizations.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/theme/relic_colors.dart';
@@ -10,6 +11,7 @@ import 'account_rules.dart';
 import 'auth_repository.dart';
 import 'widgets/account_field.dart';
 import 'widgets/account_page.dart';
+import 'widgets/home_logo.dart';
 
 enum _Field { name, email, password, confirm }
 
@@ -110,6 +112,7 @@ class _DaftarScreenState extends ConsumerState<DaftarScreen> {
 
     return AccountPage(
       children: [
+        if (!phoneDesign) const HomeLogo(),
         Align(
           alignment: Alignment.centerLeft,
           child: IconButton(

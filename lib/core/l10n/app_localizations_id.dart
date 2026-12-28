@@ -2173,4 +2173,149 @@ class AppLocalizationsId extends AppLocalizations {
   String focusPicked(int count, int max) {
     return '$count dari $max dipilih';
   }
+
+  @override
+  String get homeLogo => 'Ke halaman home';
+
+  @override
+  String get homeFeatures => 'Fitur';
+
+  @override
+  String get homeAbout => 'Tentang';
+
+  @override
+  String get homeHeroTitle => 'Ubah daftar tugasmu\nmenjadi petualangan';
+
+  @override
+  String get homeHeroSubtitle =>
+      'Rencanakan minggumu, selesaikan quest,\ndan lihat karaktermu tumbuh setiap hari.';
+
+  @override
+  String get homeStart => 'Mulai gratis';
+
+  @override
+  String get homeOneAccount => 'Satu akun untuk Android dan web';
+
+  @override
+  String get homeAppPicture => 'Tampilan halaman Hari Ini di web';
+
+  @override
+  String get homeSectionTitle => 'Dari rencana sampai naik level';
+
+  @override
+  String get homeSectionSubtitle =>
+      'Lima cara RN Quest Log membantumu menyelesaikan pekerjaan.';
+
+  @override
+  String get intro1Title => 'Selesaikan yang penting';
+
+  @override
+  String get intro1Text =>
+      'Catat tugasmu, pilih fokus hari ini,\nlalu bereskan satu per satu.';
+
+  @override
+  String get intro2Title => 'Rencanakan minggumu';
+
+  @override
+  String get intro2Text =>
+      'Bingung mulai dari mana?\nKami bantu susun rencananya.';
+
+  @override
+  String get intro3Title => 'Pecah pekerjaan besar';
+
+  @override
+  String get intro3Text =>
+      'Ubah project besar jadi langkah kecil\nyang bisa selesai hari ini.';
+
+  @override
+  String get intro4Title => 'Naik level';
+
+  @override
+  String get intro4Text =>
+      'Selesaikan tugas dan jaga kebiasaan,\nkaraktermu ikut berkembang.';
+
+  @override
+  String get intro5Title => 'Satu akun, di mana saja';
+
+  @override
+  String get intro5Text =>
+      'Data tersinkron di Android dan web.\nTiap akun punya datanya sendiri.';
+
+  @override
+  String get introFocusTitle => 'Fokus hari ini';
+
+  @override
+  String get introFocusLeft => 'Tinggal 1 tugas lagi';
+
+  @override
+  String get introTaskReport => 'Kirim laporan';
+
+  @override
+  String get introTaskBill => 'Bayar tagihan internet';
+
+  @override
+  String get introTaskBackground => 'Tulis latar belakang';
+
+  @override
+  String get introTaskGroceries => 'Belanja bulanan';
+
+  @override
+  String get introTaskPapers => 'Cari 5 jurnal';
+
+  @override
+  String get introThisWeek => 'Minggu ini';
+
+  @override
+  String get introThesis => 'Skripsi';
+
+  @override
+  String get introBigWork => 'Pekerjaan besar';
+
+  @override
+  String get introFlameDays => 'hari Api';
+
+  @override
+  String get introTraining => 'Latihan';
+
+  @override
+  String get introRecordDays => 'rekor hari';
+
+  @override
+  String get introSeparate => 'Data tiap akun terpisah';
+
+  @override
+  String get homeReadyTitle => 'Siap memulai petualanganmu?';
+
+  @override
+  String get homeReadySubtitle =>
+      'Buat karaktermu, lalu selesaikan quest pertamamu hari ini.';
+
+  @override
+  String get homeHaveAccount => 'Sudah punya akun?';
+
+  @override
+  String get homeBuiltWith => 'Dibuat dengan Flutter';
+
+  @override
+  String get homeSource => 'Kode sumber di GitHub';
+
+  @override
+  String introChapter(int number) {
+    return 'Bab $number';
+  }
+
+  @override
+  String introTaskCount(int count) {
+    return '$count tugas';
+  }
+
+  @override
+  String introOnly(String name) {
+    return 'Hanya $name';
+  }
+
+  @override
+  String homeMadeBy(String name) {
+    return 'Dibuat oleh $name';
+  }
 }

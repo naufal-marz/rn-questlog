@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/device/phone_design.dart';
 import '../../core/l10n/app_localizations.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/theme/relic_colors.dart';
@@ -10,6 +11,7 @@ import 'account_rules.dart';
 import 'auth_repository.dart';
 import 'widgets/account_field.dart';
 import 'widgets/account_page.dart';
+import 'widgets/home_logo.dart';
 
 /// Layar 01 Masuk.
 class MasukScreen extends ConsumerStatefulWidget {
@@ -84,11 +86,14 @@ class _MasukScreenState extends ConsumerState<MasukScreen> {
 
     return AccountPage(
       children: [
-        Text(
-          'RN Quest Log',
-          textAlign: TextAlign.center,
-          style: TextStyle(color: c.textSecondary, letterSpacing: 1),
-        ),
+        if (phoneDesign)
+          Text(
+            'RN Quest Log',
+            textAlign: TextAlign.center,
+            style: TextStyle(color: c.textSecondary, letterSpacing: 1),
+          )
+        else
+          const HomeLogo(),
         const SizedBox(height: 16),
         Text(
           l10n.signInTitle,
@@ -140,7 +145,9 @@ class _MasukScreenState extends ConsumerState<MasukScreen> {
         SwitchPageLink(
           question: l10n.noAccountYet,
           label: l10n.signUp,
-          onPressed: () => context.push('/daftar'),
+          // Di web alamatnya ikut berganti, supaya Kembali di browser jalan.
+          onPressed: () =>
+              phoneDesign ? context.push('/daftar') : context.go('/daftar'),
         ),
       ],
     );

@@ -3,6 +3,10 @@ import 'package:go_router/go_router.dart';
 
 const _duration = Duration(milliseconds: 300);
 
+/// Lama menunggu isi sebuah alamat sebelum dianggap tidak ada, supaya data
+/// yang baru tersinkron sempat terbaca.
+const unknownPageWait = Duration(seconds: 4);
+
 /// Jarak geser dalam dp, sama dengan animasi perkenalan.
 const _distance = 36.0;
 

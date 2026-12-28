@@ -416,6 +416,8 @@ Halaman pertama yang terlihat saat alamat web dibuka dan belum ada akun yang mas
 - Fitur menggulir halaman ke nomor 3, dan Tentang ke nomor 4. Keduanya tidak membuka halaman baru.
 - Jarak antar bagian dibuat rapat: gambar dan teks berselang-seling, sehingga di layar laptop selalu terlihat dua bagian sekaligus.
 - Logo di layar Masuk dan Daftar bisa ditekan untuk kembali ke halaman home.
+- Alamat web yang tidak dikenal membuka home kalau belum masuk, atau Hari Ini kalau sudah masuk. Tidak ada halaman "Page Not Found".
+- Di layar selebar HP isinya satu kolom: nomor, judul, teks, lalu gambar. Garis tengahnya tidak ditampilkan.
 
 ## Alamat versi web
 

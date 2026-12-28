@@ -188,6 +188,37 @@ Keputusan Ryal (28 Desember 2026):
 - U8: di web selebar HP, halaman home satu kolom.
 - U9: halaman home mengikuti bahasa dan tema perangkat.
 
+**Hasil uji (28 Desember 2026): selesai, menunggu Ryal mencoba dan commit.**
+
+Yang dibuat:
+
+- Halaman home di web untuk yang belum masuk akun: header (Fitur, Tentang, Masuk, Daftar), judul, tombol Mulai gratis, gambar aplikasi, lima bagian perkenalan dengan garis bernomor, dan penutup dengan tautan kode sumber.
+- Lima gambar perkenalan digambar langsung oleh aplikasi (bukan file gambar), supaya bisa dipakai lagi untuk perkenalan Android di 10.8.
+- Animasi: tiap bagian bergerak sekali saat separuhnya terlihat, dan garis tengah memanjang mengikuti gulir. Kalau animasi perangkat dimatikan, semuanya langsung tampil.
+- Gambar Hari Ini berisi data karangan (karakter "Arka"), empat versi (Indonesia dan Inggris, terang dan gelap), total sekitar 316 KB. Satu kunjungan hanya memuat satu gambar, sekitar 80 KB. Akun contoh untuk memotretnya sudah dihapus.
+- Alamat web: setelah keluar akun kembali ke home, logo di Masuk dan Daftar membuka home, dan alamat yang tidak dikenal tidak lagi menampilkan "Page Not Found".
+- Android tidak berubah: yang belum masuk tetap mulai dari Masuk.
+- Database tidak diubah dan tidak ada paket baru.
+
+Hasil uji:
+
+- 385 tes aplikasi lulus (24 di antaranya tes baru untuk home dan alamat web). Pemeriksaan kode dan format bersih. Satu tes lama tentang data offline sempat gagal sekali karena soal waktu, lalu lulus saat diulang.
+- Di Chrome: lebar 390, 768, 1024, 1280, dan 1920, terang dan gelap, Indonesia dan Inggris. Tombol Fitur, Tentang, Daftar, Masuk, logo, dan kode sumber. Tombol Kembali dan Maju browser. Alamat ngawur dan alamat dalam, saat belum dan sudah masuk. Masuk dan keluar dengan Akun B.
+- Di emulator Medium Phone: aplikasi versi baru dipasang di atas yang lama, Akun A tetap masuk, dan Hari Ini tampil seperti biasa.
+- Tangkapan layarnya ada di `build/tangkapan-10-5b` (tidak ikut Git).
+
+Belum diuji: HP asli, Safari dan Firefox, pembaca layar, animasi dimatikan di browser sungguhan (hanya tes otomatis), Android tanpa akun di emulator (hanya tes otomatis), staging, dan lama memuat halaman.
+
+Perbedaan dari gambar mockup:
+
+- Gambar aplikasi di home tidak membuka panel Detail Tugas, supaya karakter, level, dan habit terlihat.
+- Di layar sempit (di bawah 900) atau huruf besar, isinya satu kolom tanpa garis tengah.
+
+Hal yang perlu diketahui:
+
+- Panah kembali di layar Daftar membuka Masuk, juga kalau datangnya dari home. Tombol Kembali browser tetap ke home.
+- Alamat questline atau habit yang tidak ada baru ditutup sekitar 4 detik setelah halaman dibuka, untuk memberi waktu data masuk.
+
 ### 10.6 Rilis dan uji staging pertama
 
 1. Ryal merilis hasil 10.1 sampai 10.5 ke staging, sekaligus dengan revisi tahap 9.

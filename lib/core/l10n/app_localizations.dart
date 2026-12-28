@@ -3901,6 +3901,264 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count} of {max} picked'**
   String focusPicked(int count, int max);
+
+  /// No description provided for @homeLogo.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to the home page'**
+  String get homeLogo;
+
+  /// No description provided for @homeFeatures.
+  ///
+  /// In en, this message translates to:
+  /// **'Features'**
+  String get homeFeatures;
+
+  /// No description provided for @homeAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'About'**
+  String get homeAbout;
+
+  /// No description provided for @homeHeroTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn your task list\ninto an adventure'**
+  String get homeHeroTitle;
+
+  /// No description provided for @homeHeroSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan your week, finish your quests,\nand watch your character grow every day.'**
+  String get homeHeroSubtitle;
+
+  /// No description provided for @homeStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start for free'**
+  String get homeStart;
+
+  /// No description provided for @homeOneAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'One account for Android and web'**
+  String get homeOneAccount;
+
+  /// No description provided for @homeAppPicture.
+  ///
+  /// In en, this message translates to:
+  /// **'The Today page on the web'**
+  String get homeAppPicture;
+
+  /// No description provided for @homeSectionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'From planning to levelling up'**
+  String get homeSectionTitle;
+
+  /// No description provided for @homeSectionSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Five ways RN Quest Log helps you get your work done.'**
+  String get homeSectionSubtitle;
+
+  /// No description provided for @intro1Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish what matters'**
+  String get intro1Title;
+
+  /// No description provided for @intro1Text.
+  ///
+  /// In en, this message translates to:
+  /// **'Write down your tasks, pick today’s focus,\nthen clear them one by one.'**
+  String get intro1Text;
+
+  /// No description provided for @intro2Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan your week'**
+  String get intro2Title;
+
+  /// No description provided for @intro2Text.
+  ///
+  /// In en, this message translates to:
+  /// **'Not sure where to start?\nWe help you make the plan.'**
+  String get intro2Text;
+
+  /// No description provided for @intro3Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Break down big work'**
+  String get intro3Title;
+
+  /// No description provided for @intro3Text.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn a big project into small steps\nyou can finish today.'**
+  String get intro3Text;
+
+  /// No description provided for @intro4Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Level up'**
+  String get intro4Title;
+
+  /// No description provided for @intro4Text.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish tasks and keep your habits,\nand your character grows with you.'**
+  String get intro4Text;
+
+  /// No description provided for @intro5Title.
+  ///
+  /// In en, this message translates to:
+  /// **'One account, anywhere'**
+  String get intro5Title;
+
+  /// No description provided for @intro5Text.
+  ///
+  /// In en, this message translates to:
+  /// **'Your data syncs between Android and web.\nEach account has its own data.'**
+  String get intro5Text;
+
+  /// No description provided for @introFocusTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Today’s focus'**
+  String get introFocusTitle;
+
+  /// No description provided for @introFocusLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'1 task to go'**
+  String get introFocusLeft;
+
+  /// No description provided for @introTaskReport.
+  ///
+  /// In en, this message translates to:
+  /// **'Send the report'**
+  String get introTaskReport;
+
+  /// No description provided for @introTaskBill.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay the internet bill'**
+  String get introTaskBill;
+
+  /// No description provided for @introTaskBackground.
+  ///
+  /// In en, this message translates to:
+  /// **'Write the background'**
+  String get introTaskBackground;
+
+  /// No description provided for @introTaskGroceries.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly groceries'**
+  String get introTaskGroceries;
+
+  /// No description provided for @introTaskPapers.
+  ///
+  /// In en, this message translates to:
+  /// **'Find 5 papers'**
+  String get introTaskPapers;
+
+  /// No description provided for @introThisWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'This week'**
+  String get introThisWeek;
+
+  /// No description provided for @introThesis.
+  ///
+  /// In en, this message translates to:
+  /// **'Thesis'**
+  String get introThesis;
+
+  /// No description provided for @introBigWork.
+  ///
+  /// In en, this message translates to:
+  /// **'Big project'**
+  String get introBigWork;
+
+  /// No description provided for @introFlameDays.
+  ///
+  /// In en, this message translates to:
+  /// **'day streak'**
+  String get introFlameDays;
+
+  /// No description provided for @introTraining.
+  ///
+  /// In en, this message translates to:
+  /// **'Training'**
+  String get introTraining;
+
+  /// No description provided for @introRecordDays.
+  ///
+  /// In en, this message translates to:
+  /// **'best streak'**
+  String get introRecordDays;
+
+  /// No description provided for @introSeparate.
+  ///
+  /// In en, this message translates to:
+  /// **'Separate data per account'**
+  String get introSeparate;
+
+  /// No description provided for @homeReadyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready to start your adventure?'**
+  String get homeReadyTitle;
+
+  /// No description provided for @homeReadySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Create your character, then finish your first quest today.'**
+  String get homeReadySubtitle;
+
+  /// No description provided for @homeHaveAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Already have an account?'**
+  String get homeHaveAccount;
+
+  /// No description provided for @homeBuiltWith.
+  ///
+  /// In en, this message translates to:
+  /// **'Built with Flutter'**
+  String get homeBuiltWith;
+
+  /// No description provided for @homeSource.
+  ///
+  /// In en, this message translates to:
+  /// **'Source code on GitHub'**
+  String get homeSource;
+
+  /// No description provided for @introChapter.
+  ///
+  /// In en, this message translates to:
+  /// **'Part {number}'**
+  String introChapter(int number);
+
+  /// No description provided for @introTaskCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} tasks'**
+  String introTaskCount(int count);
+
+  /// No description provided for @introOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Only {name}'**
+  String introOnly(String name);
+
+  /// No description provided for @homeMadeBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Made by {name}'**
+  String homeMadeBy(String name);
 }
 
 class _AppLocalizationsDelegate

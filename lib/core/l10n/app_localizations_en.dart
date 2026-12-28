@@ -465,6 +465,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get noTasksYet => 'No tasks yet';
 
   @override
+  String get addFirstTaskBelow => 'Add its first task below.';
+
+  @override
   String get noTasksThatDay => 'No tasks';
 
   @override
@@ -739,6 +742,46 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get followingMonth => 'Next month';
+
+  @override
+  String get pickDayTitle => 'Pick a day';
+
+  @override
+  String get pickDueTitle => 'Pick a due date';
+
+  @override
+  String get useThisDate => 'Use this date';
+
+  @override
+  String get thisFriday => 'This Friday';
+
+  @override
+  String daysAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days ago',
+      one: '1 day ago',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get noFocusThatWeek => 'No focus that week';
+
+  @override
+  String get questCardTitle => 'Daily Quest complete!';
+
+  @override
+  String questCardStreak(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days',
+      one: '1 day',
+    );
+    return 'Your flame is now $_temp0.';
+  }
 
   @override
   String get milestoneQuestion => 'What are the big parts?';
@@ -1106,7 +1149,15 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get lastWeekClear => 'Clear them first, so they don\'t pile up.';
+  String lastWeekClear(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Clear them first, so they don\'t pile up.',
+      one: 'Clear it first, so it doesn\'t pile up.',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get lastWeekLook =>

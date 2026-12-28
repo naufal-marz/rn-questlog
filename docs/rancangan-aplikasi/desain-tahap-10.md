@@ -31,6 +31,14 @@ Semua gambarnya ada di [mockup-hi-fi/tahap-10](../../mockup-hi-fi/tahap-10), ver
 - Tugas questline yang terlambat atau bertenggat minggu ini cukup dihitung di kartu questline-nya.
 - Setelah itu ada **Tugas lain**.
 
+## Pemilih tanggal
+
+- HP: lembar dari bawah. Web: kotak di tengah layar.
+- Pilihan cepat: Besok, Jumat ini (web, hilang mulai hari Jumat), Minggu depan (Senin depan), dan "Tanpa ..." kalau tanggalnya boleh kosong.
+- Memilih pilihan cepat hanya menyorot tanggalnya. "Tanpa ..." langsung berlaku.
+- Hari yang sudah lewat pudar dan tidak bisa dipilih. Tanggal lama yang sudah tersimpan tetap tampil.
+- Batal, tombol kembali, Esc, atau ketuk di luar tidak mengubah apa pun.
+
 ## Weekly
 
 - **Fokus Minggu Ini:** isi biru pucat, bingkai emas ganda, dan judul di dalam panel. Lebih terlihat daripada sebelumnya, tetapi tidak sekuat Fokus di Hari Ini.

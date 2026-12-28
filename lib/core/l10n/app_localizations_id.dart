@@ -458,6 +458,9 @@ class AppLocalizationsId extends AppLocalizations {
   String get noTasksYet => 'Belum ada tugas';
 
   @override
+  String get addFirstTaskBelow => 'Tulis tugas pertamanya di bawah.';
+
+  @override
   String get noTasksThatDay => 'Tidak ada tugas';
 
   @override
@@ -709,6 +712,34 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get followingMonth => 'Bulan berikutnya';
+
+  @override
+  String get pickDayTitle => 'Pilih hari';
+
+  @override
+  String get pickDueTitle => 'Pilih tenggat';
+
+  @override
+  String get useThisDate => 'Pakai tanggal ini';
+
+  @override
+  String get thisFriday => 'Jumat ini';
+
+  @override
+  String daysAgo(int count) {
+    return '$count hari lalu';
+  }
+
+  @override
+  String get noFocusThatWeek => 'Tidak ada fokus minggu itu';
+
+  @override
+  String get questCardTitle => 'Daily Quest selesai!';
+
+  @override
+  String questCardStreak(int count) {
+    return 'Api semangatmu jadi $count hari.';
+  }
 
   @override
   String get milestoneQuestion => 'Apa saja bagian besarnya?';
@@ -1013,7 +1044,9 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String get lastWeekClear => 'Bereskan dulu, supaya tidak menumpuk.';
+  String lastWeekClear(int count) {
+    return 'Bereskan dulu, supaya tidak menumpuk.';
+  }
 
   @override
   String get lastWeekLook =>

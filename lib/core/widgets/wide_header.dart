@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
+import '../l10n/app_localizations.dart';
 import '../navigation/page_transitions.dart';
 import '../theme/app_theme.dart';
 import '../theme/relic_colors.dart';
@@ -17,6 +19,7 @@ class WideHeader extends StatelessWidget {
     this.actions = const [],
     this.menuWidth,
     this.smallLogo = false,
+    this.onHome,
   });
 
   final String title;
@@ -33,13 +36,25 @@ class WideHeader extends StatelessWidget {
   /// Hanya lambangnya, saat menu samping diperkecil.
   final bool smallLogo;
 
+  /// Yang terjadi saat logonya ditekan. Kosong berarti membuka Hari Ini.
+  final VoidCallback? onHome;
+
   @override
   Widget build(BuildContext context) {
     final top = MediaQuery.paddingOf(context).top;
-    final logo = Image.asset(
-      'assets/images/${smallLogo ? 'lambang' : 'logo'}-header.webp',
-      width: smallLogo ? 42 : 196,
-      semanticLabel: 'RN Quest Log',
+    final logo = Tooltip(
+      message: AppLocalizations.of(context).tabToday,
+      child: Semantics(
+        button: true,
+        child: InkWell(
+          onTap: onHome ?? () => context.go('/hari-ini'),
+          child: Image.asset(
+            'assets/images/${smallLogo ? 'lambang' : 'logo'}-header.webp',
+            width: smallLogo ? 42 : 196,
+            semanticLabel: 'RN Quest Log',
+          ),
+        ),
+      ),
     );
     final buttons = Row(
       mainAxisSize: MainAxisSize.min,
@@ -53,85 +68,88 @@ class WideHeader extends StatelessWidget {
 
     return SizedBox(
       height: RelicHeader.heightOf(context),
-      child: MediaQuery.withClampedTextScaling(
-        maxScaleFactor: 1.3,
-        child: Stack(
-          fit: StackFit.expand,
-          children: [
-            const RelicWash(),
-            Positioned(
-              top: top,
-              left: 0,
-              right: 0,
-              height: 62,
-              child: switch (menuWidth) {
-                final width? => Row(
-                  children: [
-                    SizedBox(
-                      width: width,
-                      child: Padding(
-                        padding: EdgeInsets.only(left: smallLogo ? 0 : 6),
-                        child: Center(child: logo),
+      child: Material(
+        type: MaterialType.transparency,
+        child: MediaQuery.withClampedTextScaling(
+          maxScaleFactor: 1.3,
+          child: Stack(
+            fit: StackFit.expand,
+            children: [
+              const RelicWash(),
+              Positioned(
+                top: top,
+                left: 0,
+                right: 0,
+                height: 62,
+                child: switch (menuWidth) {
+                  final width? => Row(
+                    children: [
+                      SizedBox(
+                        width: width,
+                        child: Padding(
+                          padding: EdgeInsets.only(left: smallLogo ? 0 : 6),
+                          child: Center(child: logo),
+                        ),
                       ),
-                    ),
-                    const SizedBox(width: 28),
-                    Expanded(
-                      child: MovingPart(
-                        child: LayoutBuilder(
-                          builder: (context, box) => Row(
-                            children: [
-                              if (leading case final leading?) ...[
-                                leading,
-                                const SizedBox(width: 12),
-                              ],
-                              Expanded(
-                                child: Row(
-                                  children: [
-                                    if (beside case final beside?) ...[
-                                      ConstrainedBox(
-                                        constraints: BoxConstraints(
-                                          maxWidth: box.maxWidth * 0.22,
+                      const SizedBox(width: 28),
+                      Expanded(
+                        child: MovingPart(
+                          child: LayoutBuilder(
+                            builder: (context, box) => Row(
+                              children: [
+                                if (leading case final leading?) ...[
+                                  leading,
+                                  const SizedBox(width: 12),
+                                ],
+                                Expanded(
+                                  child: Row(
+                                    children: [
+                                      if (beside case final beside?) ...[
+                                        ConstrainedBox(
+                                          constraints: BoxConstraints(
+                                            maxWidth: box.maxWidth * 0.22,
+                                          ),
+                                          child: _title(context, center: false),
                                         ),
-                                        child: _title(context, center: false),
-                                      ),
-                                      const SizedBox(width: 24),
-                                      Flexible(child: beside),
-                                    ] else
-                                      Flexible(
-                                        child: _title(context, center: false),
-                                      ),
-                                  ],
+                                        const SizedBox(width: 24),
+                                        Flexible(child: beside),
+                                      ] else
+                                        Flexible(
+                                          child: _title(context, center: false),
+                                        ),
+                                    ],
+                                  ),
                                 ),
-                              ),
-                              const SizedBox(width: 12),
-                              ConstrainedBox(
-                                constraints: BoxConstraints(
-                                  maxWidth: box.maxWidth * 0.55,
+                                const SizedBox(width: 12),
+                                ConstrainedBox(
+                                  constraints: BoxConstraints(
+                                    maxWidth: box.maxWidth * 0.55,
+                                  ),
+                                  child: FittedBox(
+                                    fit: BoxFit.scaleDown,
+                                    child: buttons,
+                                  ),
                                 ),
-                                child: FittedBox(
-                                  fit: BoxFit.scaleDown,
-                                  child: buttons,
-                                ),
-                              ),
-                            ],
+                              ],
+                            ),
                           ),
                         ),
                       ),
-                    ),
-                    const SizedBox(width: 24),
-                  ],
-                ),
-                null => Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 24),
-                  child: NavigationToolbar(
-                    leading: Center(widthFactor: 1, child: logo),
-                    middle: MovingPart(child: _title(context, center: true)),
-                    trailing: Center(widthFactor: 1, child: buttons),
+                      const SizedBox(width: 24),
+                    ],
                   ),
-                ),
-              },
-            ),
-          ],
+                  null => Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 24),
+                    child: NavigationToolbar(
+                      leading: Center(widthFactor: 1, child: logo),
+                      middle: MovingPart(child: _title(context, center: true)),
+                      trailing: Center(widthFactor: 1, child: buttons),
+                    ),
+                  ),
+                },
+              ),
+            ],
+          ),
         ),
       ),
     );

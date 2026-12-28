@@ -11,6 +11,7 @@ import '../../core/navigation/router.dart';
 import '../../core/sync/sync_service.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/theme/relic_colors.dart';
+import '../../core/time/dates.dart';
 import '../../core/widgets/relic_button.dart';
 import '../../core/widgets/relic_panel.dart';
 import '../../core/widgets/relic_shapes.dart';
@@ -20,6 +21,7 @@ import '../kategori/category.dart';
 import '../kategori/class_badge.dart';
 import 'class_picker.dart';
 import 'level_emblem.dart';
+import 'quest_card.dart';
 import 'xp_motion.dart';
 import 'xp_repository.dart';
 
@@ -43,11 +45,18 @@ class _LevelUpWatcherState extends ConsumerState<LevelUpWatcher> {
   Timer? _timer;
   var _showing = false;
 
+  /// Daily Quest baru saja terpenuhi, dan kartunya belum ditampilkan.
+  var _quest = false;
+
   @override
   void initState() {
     super.initState();
     ref
       ..listenManual(gameStateProvider, (_, _) => _schedule())
+      ..listenManual(questEarnedProvider, (_, _) {
+        _quest = true;
+        _schedule();
+      })
       // Mencatat posisi garis XP sejak aplikasinya dibuka.
       ..listenManual(shownXpProvider, (_, _) {})
       ..listenManual(syncStateProvider, (old, next) {
@@ -84,21 +93,36 @@ class _LevelUpWatcherState extends ConsumerState<LevelUpWatcher> {
     final key = 'level_seen_$user';
     final level = game.level.level;
     final seen = int.tryParse(preferences.read(key).firstOrNull ?? '');
-    // Pertama kali di perangkat ini: cukup dicatat, tanpa ucapan untuk level
-    // yang sudah lama dicapai.
-    if (seen == null) return preferences.write(key, ['$level']);
-    if (level <= seen || _showing) return;
-
     final navigator = ref
         .read(routerProvider)
         .routerDelegate
         .navigatorKey
-        .currentContext;
-    if (navigator == null) return;
+        .currentState;
+
+    // Pertama kali di perangkat ini: cukup dicatat, tanpa ucapan untuk level
+    // yang sudah lama dicapai.
+    if (seen == null) preferences.write(key, ['$level']);
+    final up = seen != null && level > seen && !_showing;
+
+    if (_quest) {
+      _quest = false;
+      // Sekali sehari, walau centangnya dibatalkan lalu diulang. Kalau
+      // sekaligus naik level, cukup popupnya.
+      final cardKey = 'quest_card_$user';
+      final day = toIsoDate(today());
+      if (preferences.read(cardKey).firstOrNull != day && navigator != null) {
+        preferences.write(cardKey, [day]);
+        if (!up) showQuestCard(navigator.overlay!, streak: game.streak);
+      }
+    }
+
+    if (!up || navigator == null) return;
     preferences.write(key, ['$level']);
     _showing = true;
-    final choose = await showLevelUp(navigator, from: seen, game: game);
-    if (choose && navigator.mounted) await showClassPicker(navigator);
+    final choose = await showLevelUp(navigator.context, from: seen, game: game);
+    if (choose && navigator.mounted) {
+      await showClassPicker(navigator.context);
+    }
     _showing = false;
     // Bisa saja naik lagi selama popupnya terbuka.
     if (mounted) _schedule();

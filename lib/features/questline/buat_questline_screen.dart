@@ -9,6 +9,7 @@ import '../../core/sync/change_timer.dart';
 import '../../core/theme/relic_colors.dart';
 import '../../core/time/current_day.dart';
 import '../../core/time/dates.dart';
+import '../../core/widgets/relic_date_picker.dart';
 import '../../core/widgets/inline_text_field.dart';
 import '../../core/widgets/relic_badge.dart';
 import '../../core/widgets/relic_button.dart';
@@ -130,7 +131,8 @@ class _BuatQuestlineScreenState extends ConsumerState<BuatQuestlineScreen> {
     if (mounted) setState(() => _step--);
   }
 
-  Future<void> _cancel() async {
+  /// [home] dari logo di komputer: sesudahnya ke Hari Ini.
+  Future<void> _cancel({bool home = false}) async {
     final l10n = AppLocalizations.of(context);
     _draft
       ..name = _name.text
@@ -145,6 +147,7 @@ class _BuatQuestlineScreenState extends ConsumerState<BuatQuestlineScreen> {
       );
       if (!yes || !mounted) return;
     }
+    if (home) return context.go('/hari-ini');
     context.canPop() ? context.pop() : context.go('/weekly');
   }
 
@@ -174,6 +177,7 @@ class _BuatQuestlineScreenState extends ConsumerState<BuatQuestlineScreen> {
         onBack: _back,
         onSkip: _cancel,
         skipLabel: l10n.cancel,
+        onHome: () => _cancel(home: true),
         footer: ListenableBuilder(
           listenable: Listenable.merge([_name, _newSection]),
           builder: (_, _) => RelicFooter(
@@ -746,14 +750,13 @@ class _DraftTaskRow extends StatelessWidget {
       );
       if (choice == null) return;
       task.difficulty = choice.value;
-    } else if (task.dueDate == null) {
-      task.dueDate = await pickRelicDate(context);
     } else {
-      final choice = await showRelicDateOptions(
+      final choice = await showRelicDatePicker(
         context,
-        title: l10n.fieldDueDate,
+        title: l10n.pickDueTitle,
+        initial: task.dueDate,
         noneLabel: l10n.noDueDate,
-        selected: task.dueDate,
+        subject: task.title,
       );
       if (choice == null) return;
       task.dueDate = choice.value;

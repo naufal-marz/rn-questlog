@@ -59,8 +59,9 @@ class NewWeekPage extends ConsumerWidget {
         : switch ((done, left)) {
             (0, 0) => l10n.lastWeekLook,
             (_, 0) => '${l10n.lastWeekDone(done)} ${l10n.lastWeekLook}',
-            (0, _) => '${l10n.lastWeekLeft(left)} ${l10n.lastWeekClear}',
-            _ => '${l10n.lastWeekDoneLeft(done, left)} ${l10n.lastWeekClear}',
+            (0, _) => '${l10n.lastWeekLeft(left)} ${l10n.lastWeekClear(left)}',
+            _ =>
+              '${l10n.lastWeekDoneLeft(done, left)} ${l10n.lastWeekClear(left)}',
           };
 
     final panel = RelicPanel(
@@ -145,31 +146,33 @@ class NewWeekPage extends ConsumerWidget {
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: SystemUiOverlayStyle.light,
       child: Scaffold(
-        body: Stack(
-          children: [
-            const Positioned.fill(child: RelicBackground()),
-            Positioned.fill(
-              child: LayoutBuilder(
-                builder: (_, box) => SingleChildScrollView(
-                  primary: false,
-                  child: ConstrainedBox(
-                    // Di tengah layar, dan bisa digulir kalau tidak muat.
-                    constraints: BoxConstraints(minHeight: box.maxHeight),
-                    child: SafeArea(
-                      top: false,
-                      child: Padding(
-                        padding: EdgeInsets.fromLTRB(
-                          16,
-                          RelicHeader.heightOf(context) + 14,
-                          16,
-                          20,
-                        ),
-                        child: Center(
-                          child: ConstrainedBox(
-                            constraints: BoxConstraints(
-                              maxWidth: wide ? 680 : 480,
+        body: ShrinkOnScroll(
+          builder: (context, shrink) => Stack(
+            children: [
+              const Positioned.fill(child: RelicBackground()),
+              Positioned.fill(
+                child: LayoutBuilder(
+                  builder: (_, box) => SingleChildScrollView(
+                    primary: false,
+                    child: ConstrainedBox(
+                      // Di tengah layar, dan bisa digulir kalau tidak muat.
+                      constraints: BoxConstraints(minHeight: box.maxHeight),
+                      child: SafeArea(
+                        top: false,
+                        child: Padding(
+                          padding: EdgeInsets.fromLTRB(
+                            16,
+                            RelicHeader.heightOf(context) + 14,
+                            16,
+                            20,
+                          ),
+                          child: Center(
+                            child: ConstrainedBox(
+                              constraints: BoxConstraints(
+                                maxWidth: wide ? 680 : 480,
+                              ),
+                              child: panel,
                             ),
-                            child: panel,
                           ),
                         ),
                       ),
@@ -177,23 +180,27 @@ class NewWeekPage extends ConsumerWidget {
                   ),
                 ),
               ),
-            ),
-            Positioned(
-              top: 0,
-              left: 0,
-              right: 0,
-              child: wide
-                  ? WideHeader(title: l10n.planToday)
-                  : RelicHeader(
-                      title: l10n.planToday,
-                      titleSize: 21,
-                      subtitle: DateFormat(
-                        'EEEE, d MMMM',
-                        l10n.localeName,
-                      ).format(today),
-                    ),
-            ),
-          ],
+              Positioned(
+                top: 0,
+                left: 0,
+                right: 0,
+                child: wide
+                    ? WideHeader(title: l10n.planToday)
+                    : ValueListenableBuilder(
+                        valueListenable: shrink,
+                        builder: (_, value, _) => RelicHeader(
+                          title: l10n.planToday,
+                          titleSize: 21,
+                          shrink: value,
+                          subtitle: DateFormat(
+                            'EEEE, d MMMM',
+                            l10n.localeName,
+                          ).format(today),
+                        ),
+                      ),
+              ),
+            ],
+          ),
         ),
       ),
     );

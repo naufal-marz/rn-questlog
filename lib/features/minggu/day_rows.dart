@@ -270,9 +270,14 @@ class _DayRow extends StatelessWidget {
                 MediaQuery.withClampedTextScaling(
                   maxScaleFactor: 1.5,
                   child: SizedBox(
-                    width: MediaQuery.textScalerOf(context)
-                        .clamp(maxScaleFactor: 1.5)
-                        .scale(60),
+                    // Dihitung dari ukuran hurufnya. Android memperbesar angka
+                    // besar lebih sedikit, jadi scale(60) tidak cukup lebar.
+                    width:
+                        MediaQuery.textScalerOf(context)
+                            .clamp(maxScaleFactor: 1.5)
+                            .scale(14) *
+                        60 /
+                        14,
                     child: Text.rich(
                       TextSpan(
                         children: [

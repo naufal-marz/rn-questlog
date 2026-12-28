@@ -213,6 +213,7 @@
   "reviewLastWeek": "Review minggu lalu",
   "reviewWeek": "Review Minggu",
   "noTasksYet": "Belum ada tugas",
+  "addFirstTaskBelow": "Tulis tugas pertamanya di bawah.",
   "noTasksThatDay": "Tidak ada tugas",
   "countDone": "{count} selesai",
   "@countDone": {
@@ -415,6 +416,21 @@
   },
   "previousMonth": "Bulan sebelumnya",
   "followingMonth": "Bulan berikutnya",
+  "pickDayTitle": "Pilih hari",
+  "pickDueTitle": "Pilih tenggat",
+  "useThisDate": "Pakai tanggal ini",
+  "thisFriday": "Jumat ini",
+  "daysAgo": "{count} hari lalu",
+  "@daysAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "noFocusThatWeek": "Tidak ada fokus minggu itu",
+  "questCardTitle": "Daily Quest selesai!",
+  "questCardStreak": "Api semangatmu jadi {count} hari.",
   "milestoneQuestion": "Apa saja bagian besarnya?",
   "milestoneSubtitle": "Tulis 2 sampai 5 milestone, urut dari yang pertama.",
   "milestone": "Milestone",

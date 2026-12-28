@@ -127,6 +127,9 @@ class FakeTasks implements TaskRepository {
   Future<void> rename(String id, String title) => _set(id, 'title', title);
 
   @override
+  final void Function()? onQuest = null;
+
+  @override
   Future<void> setDone(String id, {required bool done}) =>
       _set(id, 'completed_at', done ? DateTime.now().toIso8601String() : null);
 

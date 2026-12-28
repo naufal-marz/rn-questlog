@@ -92,7 +92,17 @@ class WeekFocusPanel extends ConsumerWidget {
                 ),
             ],
           ),
-          if (total == 0)
+          // Minggu yang sudah lewat tidak diajak merencanakan.
+          if (total == 0 && plan.monday.isBefore(thisWeek))
+            Padding(
+              padding: const EdgeInsets.fromLTRB(0, 10, 0, 6),
+              child: Text(
+                l10n.noFocusThatWeek,
+                textAlign: TextAlign.center,
+                style: TextStyle(color: c.textSecondary, fontSize: 15),
+              ),
+            )
+          else if (total == 0)
             Padding(
               padding: const EdgeInsets.only(top: 4),
               child: DashedBox(

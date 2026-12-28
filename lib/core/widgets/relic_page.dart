@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../device/phone_design.dart';
 import '../device/wide_layout.dart';
 import '../l10n/app_localizations.dart';
 import '../navigation/page_transitions.dart';
@@ -50,7 +51,6 @@ class RelicPage extends ConsumerStatefulWidget {
     this.trailing,
     this.footer,
     this.floating,
-    this.shrinks = false,
     this.showStatus = true,
     this.headerBox,
     this.tab,
@@ -79,9 +79,6 @@ class RelicPage extends ConsumerStatefulWidget {
   /// Mengambang di bawah, tepat di atas tombol tambah. Isinya mendapat ruang
   /// kosong tambahan supaya yang terakhir tidak tertutup.
   final Widget? floating;
-
-  /// Headernya mengecil mengikuti 90 dp pertama saat isinya digulir.
-  final bool shrinks;
 
   /// Baris statusnya muncul saat offline. Dimatikan kalau isi halamannya
   /// sudah menjelaskannya.
@@ -113,8 +110,9 @@ class _RelicPageState extends ConsumerState<RelicPage> {
   }
 
   double get _shrink {
-    if (!widget.shrinks || !_scroll.hasClients) return 0;
-    return Curves.easeInOut.transform((_scroll.offset / 90).clamp(0.0, 1.0));
+    // Di HP, headernya mengecil mengikuti 90 dp pertama saat digulir.
+    if (!phoneDesign || !_scroll.hasClients) return 0;
+    return headerShrink(_scroll.offset);
   }
 
   Future<void> _refresh() async {
@@ -232,6 +230,7 @@ class _RelicPageState extends ConsumerState<RelicPage> {
                                 state: sync,
                                 refreshing: _refreshing,
                                 onRefresh: kIsWeb ? _refresh : null,
+                                hideSaved: true,
                               ),
                             ),
                           const SliverPadding(padding: EdgeInsets.only(top: 8)),

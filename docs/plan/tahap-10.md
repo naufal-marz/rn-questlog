@@ -143,15 +143,50 @@ Pilihan dan perbedaan dari gambar:
 
 ### 10.5 Perbaikan kecil, kartu bonus, dan home web
 
+Langkah ini dipecah dua dan disetujui Ryal, 28 Desember 2026. Bagian B baru dikerjakan setelah Ryal mencoba dan commit Bagian A.
+
+#### Bagian A: perbaikan dan kartu bonus
+
 1. Pilihan "Minggu ini" di Detail Tugas.
 2. Tulisan Fokus kosong di web dibuat di tengah.
 3. Halaman pembuka hari Senin versi bahasa Inggris: bentuk tunggal kalau tugasnya hanya satu.
-4. Pemilih tanggal dengan gaya aplikasi.
+4. Pemilih tanggal dengan gaya aplikasi, dipakai di semua tempat.
 5. Header mengecil di semua halaman HP yang bisa digulir.
-6. Kartu bonus Daily Quest (+30 XP). Usulan: kalau sekaligus naik level, cukup popup Naik Level yang tampil.
-7. Halaman home web saat belum masuk akun.
-8. Web: alamat yang tidak dikenal diarahkan ke Hari Ini, menggantikan halaman "Page Not Found". Disetujui Ryal, 28 Desember 2026.
-9. Weekly, web dan HP: minggu yang sudah lewat dan tidak punya fokus tetap menampilkan panel Fokus dengan tulisan "Tidak ada fokus minggu itu". Sekarang panelnya disembunyikan. Disetujui Ryal, 28 Desember 2026.
+6. Kartu bonus Daily Quest (+30 XP). Kalau sekaligus naik level, cukup popup Naik Level yang tampil (U1).
+7. Weekly, web dan HP: minggu yang sudah lewat dan tidak punya fokus tetap menampilkan panel Fokus dengan tulisan "Tidak ada fokus minggu itu".
+8. Di HP, angka tanggal di daftar hari Weekly tetap terlihat saat huruf diperbesar (U2).
+9. Detail Questline web: judul milestone yang kosong menulis "Belum ada tugas" (U3).
+10. Web: logo di kiri atas membuka Hari Ini (U4).
+11. Web selebar HP: "Semua tersimpan" disembunyikan. Tulisan offline dan "sedang menyinkronkan" tetap tampil (U5).
+12. Saat naik level, angka XP bergerak bersama garisnya (U6).
+
+**Hasil uji (28 Desember 2026): selesai, menunggu Ryal mencoba dan commit.**
+
+- Kedua belas poin sudah dibuat. Database tidak diubah dan tidak ada paket baru.
+- 361 tes aplikasi lulus (21 di antaranya tes baru). Pemeriksaan kode dan format bersih.
+- Di Chrome (Akun B): kartu bonus setelah tugas ketiga benar-benar dicentang, popup Naik Level, pemilih tanggal disimpan sampai ke server, "Minggu ini", fokus kosong di tengah, minggu lalu tanpa fokus, logo (termasuk pertanyaan buang draf di Buat Questline), milestone kosong, dan web selebar HP. Terang dan gelap, bahasa Inggris.
+- Di emulator Medium Phone (Akun A): kartu bonus saat offline lalu tersinkron, angka XP di Karakter, huruf ukuran 2,0, header mengecil (Detail Questline, Cari, Rencanakan Minggu), pemilih tanggal disimpan, tombol kembali menutup pemilih, gelap berbahasa Indonesia.
+- Tugas uji sudah dihapus. XP dan data kedua akun sama persis seperti sebelum uji.
+- Belum diuji: HP asli, staging, TalkBack (pembaca layar), animasi dimatikan, halaman pembuka hari Senin secara manual (hanya tes otomatis), gerak angka XP secara manual (hanya tes otomatis), dan pemilih tanggal di HP kecil atau posisi melintang (hanya tes otomatis).
+- Tangkapan layarnya ada di `build/tangkapan-10-5a` (tidak ikut Git).
+
+Pilihan dan perbedaan dari gambar:
+
+- Baris Tenggat di Detail Tugas sekarang langsung membuka kalender, tanpa tombol pilihan "Hari ini". Di kalender, hari ini sudah tersorot, jadi cukup tekan "Pakai tanggal ini".
+- Di halaman yang punya kotak pencarian di header, kotaknya tidak ikut mengecil, hanya headernya yang memendek.
+- Kolom milestone web yang sedang berjalan dan masih kosong menampilkan lampu biru di tengah dengan tulisan "Tulis tugas pertamanya di bawah.". "Belum ada tugas" cukup di judul kolomnya.
+- Kartu bonus muncul sekali sehari di tiap perangkat, hanya dari centang di perangkat itu.
+
+#### Bagian B: home web
+
+1. Halaman home web saat belum masuk akun.
+2. Web: alamat yang tidak dikenal diarahkan ke Hari Ini, menggantikan halaman "Page Not Found".
+
+Keputusan Ryal (28 Desember 2026):
+
+- U7: gambar di halaman home memakai gambar aplikasi yang sekarang.
+- U8: di web selebar HP, halaman home satu kolom.
+- U9: halaman home mengikuti bahasa dan tema perangkat.
 
 ### 10.6 Rilis dan uji staging pertama
 
@@ -229,7 +264,7 @@ Jadwalnya masih muat, tetapi cadangannya hanya 6 Januari. Yang paling menentukan
 
 ## Dua hal kecil dari tahap 9 yang belum dijawab
 
-Kalau dikerjakan, masuk langkah 10.5.
+Sudah diputuskan Ryal pada 28 Desember 2026 dan dikerjakan di 10.5 Bagian A (U5 dan U6).
 
 1. Di web selebar HP, tulisan "Semua tersimpan" disembunyikan kecuali saat offline?
 2. Saat naik level, angka XP langsung berubah sementara garisnya masih bergerak (kurang dari 1 detik). Mau dirapikan?

@@ -27,7 +27,7 @@ class CharacterView extends ConsumerWidget {
     final game = ref.watch(gameStateProvider);
     // Tempatnya tetap ada selama datanya belum terbaca.
     if (game == null) return const SizedBox.shrink();
-    final GameState(:level, :profile) = game;
+    final profile = game.profile;
     final done = math.min(game.doneToday, dailyQuestGoal);
 
     return FittedBox(
@@ -71,12 +71,15 @@ class CharacterView extends ConsumerWidget {
               ],
             ),
             const SizedBox(height: 4),
-            Text(
-              l10n.xpOfNext(level.current, level.needed),
-              style: TextStyle(
-                color: c.text,
-                fontSize: 15,
-                fontWeight: FontWeight.w700,
+            LiveXp(
+              game,
+              builder: (_, current, needed) => Text(
+                l10n.xpOfNext(current, needed),
+                style: TextStyle(
+                  color: c.text,
+                  fontSize: 15,
+                  fontWeight: FontWeight.w700,
+                ),
               ),
             ),
           ],

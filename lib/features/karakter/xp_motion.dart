@@ -64,6 +64,27 @@ class LiveLevelEmblem extends ConsumerWidget {
   }
 }
 
+/// Angka XP yang bergerak bersama garisnya, termasuk saat masuk level baru.
+class LiveXp extends ConsumerWidget {
+  const LiveXp(this.game, {super.key, required this.builder});
+
+  final GameState game;
+
+  /// Level yang sedang digambar, XP yang terkumpul di level itu, dan yang
+  /// dibutuhkannya.
+  final Widget Function(int level, int current, int needed) builder;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) => XpMotion(
+    level: game.level,
+    from: ref.watch(shownXpProvider).position,
+    builder: (level, fraction) {
+      final needed = xpToNext(level);
+      return builder(level, (fraction * needed).round(), needed);
+    },
+  );
+}
+
 /// Menggerakkan garis XP dengan halus ke posisi barunya.
 class XpMotion extends StatelessWidget {
   const XpMotion({

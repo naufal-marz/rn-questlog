@@ -5,6 +5,7 @@ import '../../core/l10n/app_localizations.dart';
 import '../../core/theme/relic_colors.dart';
 import '../../core/time/current_day.dart';
 import '../../core/time/dates.dart';
+import '../../core/widgets/relic_date_picker.dart';
 import '../../core/widgets/relic_button.dart';
 import '../../core/widgets/relic_options.dart';
 import '../../core/widgets/relic_panel.dart';
@@ -79,7 +80,14 @@ class YesterdayStep extends ConsumerWidget {
         onChanged(task, const Verdict.move(null));
       case _Move.pick:
         if (!context.mounted) return;
-        final day = await pickRelicDate(context, initial: addDays(today, 1));
+        final picked = await showRelicDatePicker(
+          context,
+          title: l10n.pickDayTitle,
+          initial: addDays(today, 1),
+          asked: true,
+          subject: task.title,
+        );
+        final day = picked?.value;
         if (day != null) onChanged(task, Verdict.move(day));
     }
   }

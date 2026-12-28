@@ -33,7 +33,10 @@ typedef NewTask = ({
 /// Membaca dan mengubah tugas di database perangkat. Tidak pernah menunggu
 /// internet; pengiriman ke server diurus PowerSync.
 class TaskRepository {
-  TaskRepository(this._db, this._userId);
+  TaskRepository(this._db, this._userId, {this.onQuest});
+
+  /// Dipanggil saat sebuah centang memenuhi Daily Quest.
+  final void Function()? onQuest;
 
   final PowerSyncDatabase _db;
   final String _userId;
@@ -136,20 +139,28 @@ class TaskRepository {
       _set(id, 'title', title.trim());
 
   /// XP-nya ikut dicatat, atau ditarik lagi saat centangnya dibatalkan.
-  Future<void> setDone(String id, {required bool done}) =>
-      _db.writeTransaction((tx) async {
-        final row = await tx.getOptional(
-          'SELECT completed_at FROM tasks WHERE id = ?',
-          [id],
-        );
-        if (row == null || (row['completed_at'] != null) == done) return;
-        await tx.execute('UPDATE tasks SET completed_at = ? WHERE id = ?', [
-          done ? _now() : null,
-          id,
-        ]);
-        final ledger = XpLedger(tx, _userId);
-        await (done ? ledger.rewardTask(id) : ledger.takeBackTask(id));
-      });
+  Future<void> setDone(String id, {required bool done}) async {
+    var quest = false;
+    await _db.writeTransaction((tx) async {
+      final row = await tx.getOptional(
+        'SELECT completed_at FROM tasks WHERE id = ?',
+        [id],
+      );
+      if (row == null || (row['completed_at'] != null) == done) return;
+      await tx.execute('UPDATE tasks SET completed_at = ? WHERE id = ?', [
+        done ? _now() : null,
+        id,
+      ]);
+      final ledger = XpLedger(tx, _userId);
+      if (done) {
+        quest = await ledger.rewardTask(id);
+      } else {
+        await ledger.takeBackTask(id);
+      }
+    });
+    // Sesudah transaksinya berhasil disimpan.
+    if (quest) onQuest?.call();
+  }
 
   Future<void> setNotes(String id, String notes) {
     final text = notes.trim();
@@ -479,7 +490,11 @@ class TaskRepository {
 final taskRepositoryProvider = FutureProvider<TaskRepository>((ref) async {
   final userId = ref.watch(sessionProvider)?.userId;
   final service = await ref.watch(syncServiceProvider.future);
-  return TaskRepository(service.db, userId!);
+  return TaskRepository(
+    service.db,
+    userId!,
+    onQuest: () => ref.read(questEarnedProvider.notifier).mark(),
+  );
 }, retry: (_, _) => null);
 
 final tasksProvider = StreamProvider.autoDispose<List<Task>>((ref) async* {

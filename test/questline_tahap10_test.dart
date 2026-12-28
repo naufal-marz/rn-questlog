@@ -235,6 +235,26 @@ void main() {
     expect(button.left - step.left, greaterThan(500));
   });
 
+  testWidgets('milestone kosong di komputer: lampu juga di yang sedang '
+      'berjalan', (tester) async {
+    await questlines.create(
+      QuestlineDraft()
+        ..name = 'Skripsi'
+        ..shape = QuestShape.staged
+        ..sections = [DraftSection('Bab 1'), DraftSection('Sidang')],
+    );
+    await openQuestlines(tester, wide: true);
+    await tap(tester, find.text('Skripsi'));
+    expect(find.text('Belum ada tugas'), findsNWidgets(2));
+    final now = find.text('Tulis tugas pertamanya di bawah.');
+    final later = find.text('Isi setelah bagian sebelumnya hampir selesai.');
+    expect(now, findsOneWidget);
+    expect(later, findsOneWidget);
+    // Sama-sama berlampu, jadi teksnya sama tinggi.
+    expect(tester.getTopLeft(now).dy, closeTo(tester.getTopLeft(later).dy, 9));
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('daftar di komputer: tambah kelompok lewat menu, hitungannya di '
       'bawah garis', (tester) async {
     await seed(shape: QuestShape.list);

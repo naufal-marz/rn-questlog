@@ -83,11 +83,21 @@ class CharacterStats extends ConsumerWidget {
                     left: _places[i].dx - 44,
                     top: _places[i].dy - 28,
                     width: 88,
-                    child: _Fact(
-                      icon: fact.icon,
-                      value: '${fact.value}',
-                      label: fact.label,
-                    ),
+                    // Yang terakhir, XP menuju level berikutnya, ikut bergerak.
+                    child: i < facts.length - 1
+                        ? _Fact(
+                            icon: fact.icon,
+                            value: '${fact.value}',
+                            label: fact.label,
+                          )
+                        : LiveXp(
+                            game,
+                            builder: (level, current, needed) => _Fact(
+                              icon: fact.icon,
+                              value: '${needed - current}',
+                              label: l10n.xpToLevel(level + 1),
+                            ),
+                          ),
                   ),
                 Positioned(
                   left: 90,
@@ -95,12 +105,15 @@ class CharacterStats extends ConsumerWidget {
                   bottom: 0,
                   child: FittedBox(
                     fit: BoxFit.scaleDown,
-                    child: Text(
-                      l10n.xpOfNext(level.current, level.needed),
-                      style: TextStyle(
-                        color: c.text,
-                        fontSize: 16,
-                        fontWeight: FontWeight.w700,
+                    child: LiveXp(
+                      game,
+                      builder: (_, current, needed) => Text(
+                        l10n.xpOfNext(current, needed),
+                        style: TextStyle(
+                          color: c.text,
+                          fontSize: 16,
+                          fontWeight: FontWeight.w700,
+                        ),
                       ),
                     ),
                   ),

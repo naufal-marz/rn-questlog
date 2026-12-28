@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/l10n/app_localizations.dart';
 import '../../core/theme/relic_colors.dart';
 import '../../core/time/dates.dart';
+import '../../core/widgets/relic_date_picker.dart';
 import '../../core/widgets/relic_button.dart';
 import '../../core/widgets/relic_options.dart';
 import '../../core/widgets/relic_sheet.dart';
@@ -49,11 +50,12 @@ class _EditSheetState extends ConsumerState<_EditSheet> {
 
   Future<void> _pickDueDate() async {
     final l10n = AppLocalizations.of(context);
-    final choice = await showRelicDateOptions(
+    final choice = await showRelicDatePicker(
       context,
-      title: l10n.fieldDueDate,
+      title: l10n.pickDueTitle,
+      initial: _dueDate,
       noneLabel: l10n.noDueDate,
-      selected: _dueDate,
+      subject: widget.questline.name,
     );
     if (choice != null && mounted) setState(() => _dueDate = choice.value);
   }

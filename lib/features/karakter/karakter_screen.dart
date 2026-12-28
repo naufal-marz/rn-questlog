@@ -60,7 +60,6 @@ class KarakterScreen extends ConsumerWidget {
 
     return RelicPage(
       tab: 3,
-      shrinks: phoneDesign,
       wide: const WidePage(maxWidth: 1240),
       title: wide || name.isEmpty ? l10n.tabCharacter : name,
       subtitle: wide

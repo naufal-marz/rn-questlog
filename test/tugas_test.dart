@@ -115,6 +115,23 @@ void main() {
       expect(await events(), [('task', 10), ('task', 10)]);
     });
 
+    test('kabar bonus hanya dari centang di perangkat ini', () async {
+      var earned = 0;
+      final local = TaskRepository(db, account, onQuest: () => earned++);
+      final ids = [
+        for (final t in ['a', 'b', 'c', 'd']) await add(t),
+      ];
+      await local.setDone(ids[0], done: true);
+      await local.setDone(ids[1], done: true);
+      expect(earned, 0);
+      await local.setDone(ids[2], done: true);
+      expect(earned, 1);
+      // Tugas keempat dan centang yang sama tidak mengabarkan lagi.
+      await local.setDone(ids[3], done: true);
+      await local.setDone(ids[2], done: true);
+      expect(earned, 1);
+    });
+
     test('bonus class, dan batas harian', () async {
       await db.execute("INSERT INTO profiles (id, class) VALUES ('p', 'monk')");
       await db.execute(

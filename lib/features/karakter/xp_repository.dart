@@ -53,14 +53,15 @@ class XpLedger {
     );
   }
 
-  /// Memberi XP untuk tugas yang baru dicentang hari ini.
-  Future<void> rewardTask(String taskId) async {
+  /// Memberi XP untuk tugas yang baru dicentang hari ini. `true` kalau bonus
+  /// Daily Quest baru saja tercatat.
+  Future<bool> rewardTask(String taskId) async {
     final task = await _tx.getOptional(
       'SELECT t.difficulty, c.class FROM tasks t '
       'LEFT JOIN categories c ON c.id = t.category_id WHERE t.id = ?',
       [taskId],
     );
-    if (task == null) return;
+    if (task == null) return false;
     final profile = await _tx.getOptional('SELECT class FROM profiles');
     final classes = QuestClass.values.asNameMap();
     final day = today();
@@ -76,6 +77,7 @@ class XpLedger {
     for (final event in rewards) {
       await add(event);
     }
+    return rewards.any((event) => event.source == XpSource.dailyQuest);
   }
 
   /// Menarik XP tugas yang centangnya dibatalkan.
@@ -208,6 +210,17 @@ class XpRepository {
         }
       });
 }
+
+/// Naik setiap kali centang di perangkat ini memenuhi Daily Quest. Bonus yang
+/// datang lewat sinkronisasi tidak menaikkannya.
+class QuestEarned extends Notifier<int> {
+  @override
+  int build() => 0;
+
+  void mark() => state++;
+}
+
+final questEarnedProvider = NotifierProvider<QuestEarned, int>(QuestEarned.new);
 
 final xpRepositoryProvider = FutureProvider<XpRepository>((ref) async {
   final userId = ref.watch(sessionProvider)?.userId;

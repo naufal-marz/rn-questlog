@@ -170,9 +170,11 @@ class _Section extends ConsumerWidget {
                   ),
                 ),
               ),
-              if (tasks.isNotEmpty)
+              if (tasks.isNotEmpty || staged)
                 Text(
-                  l10n.countOf(section.done, tasks.length),
+                  tasks.isEmpty
+                      ? l10n.noTasksYet
+                      : l10n.countOf(section.done, tasks.length),
                   style: TextStyle(color: c.textSecondary, fontSize: 13),
                 ),
             ],
@@ -208,13 +210,16 @@ class _Section extends ConsumerWidget {
       // Milestone yang masih kosong: isinya di tengah ruang yang tersisa.
       if (staged && tasks.isEmpty)
         Expanded(
-          // Layar pendek: keterangannya digulir, tidak meluap.
-          child: Center(
-            child: SingleChildScrollView(child: _Empty(later: later)),
-          ),
+          // "Belum ada tugas" sudah tertulis di judulnya. Layar pendek:
+          // keterangannya digulir, tidak meluap.
+          child: later || now
+              ? Center(
+                  child: SingleChildScrollView(child: _Empty(later: later)),
+                )
+              : const SizedBox.shrink(),
         )
       else ...[
-        if (tasks.isEmpty) const _Empty(later: false),
+        if (tasks.isEmpty) const _GroupEmpty(),
         if (staged) const Spacer(),
       ],
       if (target != null) ...[
@@ -273,8 +278,22 @@ class _Section extends ConsumerWidget {
   }
 }
 
-/// Keterangan kolom yang belum punya tugas. Lampu untuk yang boleh diisi
-/// belakangan.
+/// Kelompok yang belum punya tugas.
+class _GroupEmpty extends StatelessWidget {
+  const _GroupEmpty();
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 18),
+    child: Text(
+      AppLocalizations.of(context).noTasksYet,
+      textAlign: TextAlign.center,
+      style: TextStyle(color: context.relic.textSecondary, fontSize: 14),
+    ),
+  );
+}
+
+/// Milestone yang belum punya tugas: lampu dan keterangannya.
 class _Empty extends StatelessWidget {
   const _Empty({required this.later});
 
@@ -289,17 +308,15 @@ class _Empty extends StatelessWidget {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          if (later) ...[
-            CustomPaint(
-              painter: _Bulb(c),
-              child: const SizedBox.square(dimension: 60),
-            ),
-            const SizedBox(height: 8),
-          ],
+          CustomPaint(
+            painter: _Bulb(c),
+            child: const SizedBox.square(dimension: 60),
+          ),
+          const SizedBox(height: 8),
           ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 176),
             child: Text(
-              later ? l10n.fillWhenNear : l10n.noTasksYet,
+              later ? l10n.fillWhenNear : l10n.addFirstTaskBelow,
               textAlign: TextAlign.center,
               style: TextStyle(color: c.textSecondary, fontSize: 14),
             ),

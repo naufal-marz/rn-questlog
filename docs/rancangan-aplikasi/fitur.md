@@ -102,6 +102,11 @@ Disetujui Ryal, 24 Desember 2026. Idenya seperti tutorial di video game: petunju
 - Hanya satu petunjuk yang tampil dalam satu waktu.
 - Petunjuk yang sudah dilihat dicatat di kolom `seen_hints` pada tabel `profiles`, supaya tidak berulang di perangkat lain. Rinciannya ada di [database.md](database.md).
 
+## Hari dikerjakan "Minggu ini" dan kartu bonus (tahap 10.5)
+
+- Di Detail Tugas, hari dikerjakan bisa diisi "Minggu ini": tugasnya masuk minggu ini tanpa hari tertentu, dan tampil di Belum dijadwalkan.
+- Kartu bonus Daily Quest tampil sekali sehari, hanya saat bonusnya benar-benar didapat dari centang di perangkat itu. Kalau sekaligus naik level, cukup popup Naik Level.
+
 ## Notifikasi pengingat
 
 Disetujui Ryal, 27 Desember 2026, untuk rilis 1.0.0. Hanya di Android.

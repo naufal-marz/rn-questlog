@@ -944,6 +944,12 @@ abstract class AppLocalizations {
   /// **'No tasks yet'**
   String get noTasksYet;
 
+  /// No description provided for @addFirstTaskBelow.
+  ///
+  /// In en, this message translates to:
+  /// **'Add its first task below.'**
+  String get addFirstTaskBelow;
+
   /// No description provided for @noTasksThatDay.
   ///
   /// In en, this message translates to:
@@ -1375,6 +1381,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Next month'**
   String get followingMonth;
+
+  /// No description provided for @pickDayTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a day'**
+  String get pickDayTitle;
+
+  /// No description provided for @pickDueTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a due date'**
+  String get pickDueTitle;
+
+  /// No description provided for @useThisDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Use this date'**
+  String get useThisDate;
+
+  /// No description provided for @thisFriday.
+  ///
+  /// In en, this message translates to:
+  /// **'This Friday'**
+  String get thisFriday;
+
+  /// No description provided for @daysAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 day ago} other{{count} days ago}}'**
+  String daysAgo(int count);
+
+  /// No description provided for @noFocusThatWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'No focus that week'**
+  String get noFocusThatWeek;
+
+  /// No description provided for @questCardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily Quest complete!'**
+  String get questCardTitle;
+
+  /// No description provided for @questCardStreak.
+  ///
+  /// In en, this message translates to:
+  /// **'Your flame is now {count, plural, =1{1 day} other{{count} days}}.'**
+  String questCardStreak(int count);
 
   /// No description provided for @milestoneQuestion.
   ///
@@ -1883,8 +1937,8 @@ abstract class AppLocalizations {
   /// No description provided for @lastWeekClear.
   ///
   /// In en, this message translates to:
-  /// **'Clear them first, so they don\'t pile up.'**
-  String get lastWeekClear;
+  /// **'{count, plural, =1{Clear it first, so it doesn\'t pile up.} other{Clear them first, so they don\'t pile up.}}'**
+  String lastWeekClear(int count);
 
   /// No description provided for @lastWeekLook.
   ///

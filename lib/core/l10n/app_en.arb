@@ -203,6 +203,7 @@
   "reviewLastWeek": "Review last week",
   "reviewWeek": "Weekly Review",
   "noTasksYet": "No tasks yet",
+  "addFirstTaskBelow": "Add its first task below.",
   "noTasksThatDay": "No tasks",
   "countDone": "{count} done",
   "countOpen": "{count} not done",
@@ -415,6 +416,28 @@
   },
   "previousMonth": "Previous month",
   "followingMonth": "Next month",
+  "pickDayTitle": "Pick a day",
+  "pickDueTitle": "Pick a due date",
+  "useThisDate": "Use this date",
+  "thisFriday": "This Friday",
+  "daysAgo": "{count, plural, =1{1 day ago} other{{count} days ago}}",
+  "@daysAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "noFocusThatWeek": "No focus that week",
+  "questCardTitle": "Daily Quest complete!",
+  "questCardStreak": "Your flame is now {count, plural, =1{1 day} other{{count} days}}.",
+  "@questCardStreak": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "milestoneQuestion": "What are the big parts?",
   "milestoneSubtitle": "Write 2 to 5 milestones, starting with the first.",
   "milestone": "Milestone",
@@ -614,7 +637,14 @@
   "lastWeekDone": "You finished {count, plural, =1{1 task} other{{count} tasks}} last week.",
   "lastWeekLeft": "{count, plural, =1{1 task is} other{{count} tasks are}} still open from last week.",
   "lastWeekDoneLeft": "You finished {done, plural, =1{1 task} other{{done} tasks}} last week, and {left, plural, =1{1 is} other{{left} are}} still open.",
-  "lastWeekClear": "Clear them first, so they don't pile up.",
+  "lastWeekClear": "{count, plural, =1{Clear it first, so it doesn't pile up.} other{Clear them first, so they don't pile up.}}",
+  "@lastWeekClear": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "lastWeekLook": "Look back at last week before you start this one.",
   "newWeekFocus": "Pick this week's focus first, so you know what to do each day.",
   "startReview": "Start review",

@@ -17,6 +17,7 @@ class RelicMonth extends StatefulWidget {
     required this.cell,
     this.last,
     this.cellHeight = 46,
+    this.framed = false,
   });
 
   /// Bulan yang tampil pertama kali.
@@ -27,6 +28,10 @@ class RelicMonth extends StatefulWidget {
   final DateTime? last;
   final double cellHeight;
   final Widget Function(DateTime day) cell;
+
+  /// Tombol bulannya berbingkai segi delapan, dan ada garis di bawah nama
+  /// harinya. Dipakai pemilih tanggal.
+  final bool framed;
 
   @override
   State<RelicMonth> createState() => _RelicMonthState();
@@ -49,6 +54,16 @@ class _RelicMonthState extends State<RelicMonth> {
     final lastDay = DateTime(_month.year, _month.month + 1, 0);
     final weeks = (_month.weekday - 1 + lastDay.day + 6) ~/ 7;
     final last = widget.last;
+    final framed = widget.framed;
+    final arrow = framed
+        ? IconButton.styleFrom(
+            padding: EdgeInsets.zero,
+            fixedSize: const Size.square(34),
+            minimumSize: const Size.square(34),
+            tapTargetSize: MaterialTapTargetSize.padded,
+            shape: cutCorners(10, color: c.gold, width: 1.4),
+          )
+        : null;
 
     return MediaQuery.withClampedTextScaling(
       maxScaleFactor: 1.3,
@@ -59,6 +74,7 @@ class _RelicMonthState extends State<RelicMonth> {
             children: [
               IconButton(
                 tooltip: l10n.previousMonth,
+                style: arrow,
                 color: c.accent,
                 onPressed: _month.isAfter(_monthOf(widget.first))
                     ? () => _move(-1)
@@ -72,13 +88,14 @@ class _RelicMonthState extends State<RelicMonth> {
                   style: TextStyle(
                     fontFamily: titleFont,
                     color: c.goldTitle,
-                    fontSize: 18,
+                    fontSize: framed ? 20 : 18,
                     fontWeight: FontWeight.w700,
                   ),
                 ),
               ),
               IconButton(
                 tooltip: l10n.followingMonth,
+                style: arrow,
                 color: c.accent,
                 onPressed: last == null || _month.isBefore(_monthOf(last))
                     ? () => _move(1)
@@ -101,7 +118,10 @@ class _RelicMonthState extends State<RelicMonth> {
               ],
             ),
           ),
-          const SizedBox(height: 4),
+          if (framed)
+            Divider(height: 12, color: c.divider)
+          else
+            const SizedBox(height: 4),
           for (var week = 0; week < weeks; week++)
             Row(
               children: [

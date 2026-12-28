@@ -156,3 +156,4 @@
 - 28 Desember 2026: Ryal sudah mencoba dan commit 10.5 Bagian A.
 - 28 Desember 2026: langkah 10.5 Bagian B (halaman home web) selesai dibuat dan diuji: home dengan lima bagian bergerak, alamat web dirapikan, tanpa "Page Not Found". 385 tes lulus, dicoba di Chrome dan emulator. Lihat ../plan/tahap-10.md. Menunggu Ryal mencoba dan commit.
 - 29 Desember 2026: langkah 10.5 Bagian C (tampilan Masuk dan Daftar) selesai dibuat dan diuji: web lebar, HP, terang dan gelap sesuai mockup. 408 tes lulus, dicoba di Chrome dan emulator. Lihat ../plan/tahap-10.md. Menunggu Ryal mencoba dan commit.
+- 29 Desember 2026: langkah 10.6 Bagian A (persiapan rilis staging) selesai: tes yang goyah dibetulkan, 408 tes aplikasi dan 25 tes database lulus, build rilis web dan APK berhasil, dan daftar uji ada di ../pengujian/uji-staging-tahap-10.md. Menunggu Ryal commit, lalu rilis.

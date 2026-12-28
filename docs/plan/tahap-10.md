@@ -256,6 +256,37 @@ Perbedaan dari mockup:
 
 Database staging diperbarui lebih dulu daripada aplikasinya. Alur rilis staging sudah berurutan begitu.
 
+Disetujui Ryal pada 29 Desember 2026, dibagi tiga bagian:
+
+| Bagian | Isinya | Siapa |
+| --- | --- | --- |
+| A. Persiapan | Membetulkan tes yang goyah, cek lengkap, mencoba build rilis, dan menulis daftar uji | Claude |
+| B. Rilis | Commit, pull request ke `development`, tombol Siapkan rilis staging, lalu pull request ke `staging` | Ryal, dipandu |
+| C. Uji | Mencoba [uji-staging-tahap-10.md](../pengujian/uji-staging-tahap-10.md) di HP asli dan web | Ryal |
+
+#### Hasil Bagian A (29 Desember 2026): selesai, menunggu Ryal commit
+
+**Tes goyah.** Tes goyah adalah tes yang kadang lulus dan kadang gagal padahal kodenya sama. Penyebabnya ada di tesnya, bukan di aplikasi. Kode aplikasi tidak diubah.
+
+| Tes (di `test/tugas_test.dart`) | Penyebab | Perbaikan |
+| --- | --- | --- |
+| perubahan langsung terlihat tanpa jaringan (yang gagal sekali di 10.5) | Menunggu 0,1 detik lalu menganggap data sudah terbaca. Di komputer sibuk, dua perubahan tergabung jadi satu kabar | Menunggu kabarnya benar-benar datang sebelum membuat perubahan berikutnya |
+| daftar tugas membawa hitungan sub-tugasnya | Sama | Sama |
+| fokus (mengikuti urutan pilihan) | Menganggap urutan daftar sama dengan urutan dibuat. Dua tugas bisa tercatat pada waktu yang persis sama, lalu urutannya acak | Memakai ID tugas yang baru dibuat |
+| dua tes kabar offline | Batas waktunya hanya 0,2 sampai 0,3 detik | Batasnya jadi 2 detik |
+
+Bukti: sebelum dibetulkan, tes fokus gagal 2 dari 10 kali jalan biasa. Dengan komputer lambat yang ditiru, tes pertama, fokus, dan dua tes offline gagal. Sesudah dibetulkan, seluruh tes basis data diulang saat komputer sibuk (1.520 kali jalan) dan semuanya lulus.
+
+**Cek lengkap**, sama seperti di GitHub: format dan analyze bersih, 408 tes aplikasi lulus, 25 tes database lulus (data lokal tidak berubah), dan `pubspec.lock` sesuai.
+
+**Build rilis** (versi yang dipasang pengguna) dengan pengaturan staging: web berhasil, APK berhasil (68 MB). Di laptop APK-nya ditandatangani dengan kunci uji, jadi tidak dipasang ke emulator. APK staging yang asli dibuat GitHub.
+
+**Dicoba di Chrome** dengan build rilis dan server lokal: home, Masuk, Daftar, masuk dengan Akun B, Hari Ini, Weekly, Questline (daftarnya masih kosong, jadi Detail Questline tidak dibuka), Karakter, dan keluar. Tidak ada error di console (catatan error browser).
+
+**Yang diubah rilis ini di server staging:** satu berkas perubahan database (`20261228000000_tahap_10.sql`), hanya menambah kolom dan pilihan petunjuk. Data lama tidak diubah. Aturan sinkronisasi tidak berubah.
+
+Belum diuji: HP asli, server staging, dan hasil cek di komputer GitHub.
+
 ### 10.7 Notifikasi pengingat (hanya Android)
 
 1. Tiga pengingat: 07.00, 20.00, dan Minggu 18.00, sesuai teks yang sudah disetujui.

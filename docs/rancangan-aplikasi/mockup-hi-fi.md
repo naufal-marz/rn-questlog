@@ -71,4 +71,3 @@ Kondisi berikut hanya dijelaskan dengan tulisan. Saat dikerjakan, pakai bentuk p
 - **Halaman pembuka hari Senin saat minggu ini sudah punya fokus tetapi minggu lalu belum di-review,** dan baris hasil akhir "Minggu lalu: 14 tugas selesai".
 - **Pesan singkat di bawah layar:** saat offline. Bentuknya mengikuti pesan "Tugas dihapus" di `04-6-2`.
 - **Web:** versi gelap semua layar, kecuali yang ada di `tahap-10`.
-- **Weekly:** tugas yang tampil saat tanggal yang sudah lewat ditekan (fitur lanjutan).

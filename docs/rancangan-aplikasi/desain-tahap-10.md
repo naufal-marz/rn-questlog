@@ -12,7 +12,7 @@ Semua gambarnya ada di [mockup-hi-fi/tahap-10](../../mockup-hi-fi/tahap-10), ver
 | Buat Questline langkah 4 | Nama kelompok tetap di tempatnya, yang sedang diisi disorot | [Gambar](../../mockup-hi-fi/tahap-10/12-4b-tugas-per-kelompok.png) | [Gambar](../../mockup-hi-fi/tahap-10/w12-4b-web-tugas-per-kelompok.png) |
 | Pemilih tanggal | Kalender dengan gaya aplikasi sendiri | [Gambar](../../mockup-hi-fi/tahap-10/21-3-pemilih-tanggal.png) | [Gambar](../../mockup-hi-fi/tahap-10/w12-5-web-pemilih-tanggal.png) |
 | Rencanakan Minggu langkah 2 | Questline dipisah dari tugas lain | [Atas](../../mockup-hi-fi/tahap-10/09-2-pilih-fokus-atas.png), [bawah](../../mockup-hi-fi/tahap-10/09-2-pilih-fokus-bawah.png) | [Gambar](../../mockup-hi-fi/tahap-10/w09-2-web-pilih-fokus.png) |
-| Weekly dan Fokus Minggu Ini | Panel fokus lebih terlihat, hari yang lewat diringkas | [Gambar](../../mockup-hi-fi/tahap-10/08-weekly.png) | [Gambar](../../mockup-hi-fi/tahap-10/w08-web-weekly.png) |
+| Weekly dan Fokus Minggu Ini | Panel fokus lebih terlihat, hari yang lewat diringkas dan bisa dibuka | [Gambar](../../mockup-hi-fi/tahap-10/08-weekly.png) | [Gambar](../../mockup-hi-fi/tahap-10/w08-web-weekly.png), [hari lewat dibuka](../../mockup-hi-fi/tahap-10/w08-5-web-hari-lewat-terbuka.png) |
 | Detail Questline | Garis perjalanan menuju hasil akhir | [Bertahap](../../mockup-hi-fi/tahap-10/13-detail-bertahap.png), [Daftar](../../mockup-hi-fi/tahap-10/13-2-detail-daftar.png) | [Bertahap](../../mockup-hi-fi/tahap-10/w13-web-detail-bertahap.png), [Daftar](../../mockup-hi-fi/tahap-10/w13-2-web-detail-daftar.png) |
 | Tugas Terlewat (Missed) | Tampilannya di semua layar | Lihat di bawah | Lihat di bawah |
 | Petunjuk pertama kali | Dua petunjuk baru: tarik dan lepas, serta tugas Terlewat | Lihat di bawah | Lihat di bawah |
@@ -36,7 +36,21 @@ Semua gambarnya ada di [mockup-hi-fi/tahap-10](../../mockup-hi-fi/tahap-10), ver
 - **Fokus Minggu Ini:** isi biru pucat, bingkai emas ganda, dan judul di dalam panel. Lebih terlihat daripada sebelumnya, tetapi tidak sekuat Fokus di Hari Ini.
 - **Hari yang sudah lewat di web:** hanya tanda dan jumlahnya, misalnya centang "2 done" dan tanda terlewat "1 missed". Nama tugasnya tidak ditampilkan.
 - **Hari yang sudah lewat di HP:** kalimat singkat dan angka di kanan, sama seperti hari lain. Tidak ada ikon terlewat di baris itu.
-- **Fitur lanjutan, belum digambar:** menekan tanggal yang sudah lewat menampilkan tugas di hari itu.
+- **Tugas yang belum selesai di hari lewat (web):** tanda segi delapan kosong dan jumlahnya, misalnya "1 not done".
+
+### Membuka hari yang sudah lewat (web)
+
+Disetujui Ryal 28 Desember 2026, menggantikan usulan jendela kecil. Di HP, membuka hari sudah bisa sejak sebelumnya.
+
+- Klik hari yang sudah lewat, lalu kolomnya melebar menjadi kartu dan ringkasannya berganti menjadi daftar tugas hari itu.
+- Hanya satu kartu yang terbuka. Membuka hari lain menutup yang sebelumnya. Klik lagi atau tekan X untuk menutup.
+- **Urutan tugas:** yang selesai selalu paling atas, lalu yang belum selesai, lalu yang terlewat.
+- Kartunya memakai satu garis emas tipis, supaya kartu hari ini tetap paling menonjol. Saat kursor di atas hari yang tertutup, latarnya biru sangat pucat.
+- **Gerakannya** 0,3 detik, pelan di awal dan akhir (easeInOut). Ringkasan memudar lebih dulu, lalu daftar tugas muncul. Tanggalnya bergeser dari tengah ke kiri.
+- **Perbandingan lebar kolom:** hari lewat yang tertutup 0,7, hari lewat yang terbuka 1,65, hari ini 1,7 (menjadi 1,6 saat ada kartu terbuka), hari lain 1.
+- **Jendela sempit** (lebar kalender di bawah sekitar 840, misalnya jendela 1000 dengan menu samping penuh): ikon questline di kolom hari lain disembunyikan selama kartu terbuka, dan judul yang panjang turun ke baris berikutnya.
+
+Gambar: animasi `mockup-hi-fi/tahap-10/w08-9-web-hari-lewat-animasi.gif` (hanya ada di PC, karena berkas GIF tidak ikut Git), [tertutup](../../mockup-hi-fi/tahap-10/w08-4-web-hari-lewat-tertutup.png), [terbuka, ada yang terlewat](../../mockup-hi-fi/tahap-10/w08-5-web-hari-lewat-terbuka.png), [terbuka, ada yang belum selesai](../../mockup-hi-fi/tahap-10/w08-6-web-hari-lewat-belum-selesai.png), [laptop kecil](../../mockup-hi-fi/tahap-10/w08-7-web-hari-lewat-laptop-kecil.png). Versi gelapnya di folder `gelap/`.
 
 ## Detail Questline
 

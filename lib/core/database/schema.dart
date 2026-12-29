@@ -10,6 +10,7 @@ const appSchema = Schema([
     Column.text('character_name'),
     Column.text('class'),
     Column.text('seen_hints'),
+    Column.text('map_friend_at'),
     ..._timestamps,
   ]),
   Table('categories', [

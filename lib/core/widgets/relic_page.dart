@@ -5,6 +5,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../features/easter_egg/egg_anchor.dart';
+import '../../features/easter_egg/egg_layers.dart';
 import '../device/phone_design.dart';
 import '../device/wide_layout.dart';
 import '../l10n/app_localizations.dart';
@@ -55,6 +57,8 @@ class RelicPage extends ConsumerStatefulWidget {
     this.headerBox,
     this.tab,
     this.wide = const WidePage(),
+    this.eggs = false,
+    this.note,
   });
 
   final String title;
@@ -72,6 +76,12 @@ class RelicPage extends ConsumerStatefulWidget {
 
   /// Susunan di tampilan komputer.
   final WidePage wide;
+
+  /// Halaman tab: easter egg bisa muncul di sini.
+  final bool eggs;
+
+  /// Baris tambahan di bawah judul header HP, misalnya gelar.
+  final Widget? note;
 
   /// Tetap di bawah layar, misalnya tombol simpan.
   final Widget? footer;
@@ -143,6 +153,8 @@ class _RelicPageState extends ConsumerState<RelicPage> {
       );
   }
 
+  int? get _eggTab => widget.eggs ? widget.tab : null;
+
   /// Ruang di bawah isi untuk [RelicPage.floating].
   double _floatingSpace(BuildContext context) => widget.floating == null
       ? 0
@@ -164,7 +176,13 @@ class _RelicPageState extends ConsumerState<RelicPage> {
                   : const Duration(milliseconds: 250),
               switchInCurve: Curves.easeInOut,
               switchOutCurve: Curves.easeInOut,
-              child: widget.floating,
+              child: switch (widget.floating) {
+                final floating? when widget.eggs => EggAnchor(
+                  EggSpot.floating,
+                  child: floating,
+                ),
+                final floating => floating,
+              },
             ),
           ),
         ),
@@ -190,55 +208,77 @@ class _RelicPageState extends ConsumerState<RelicPage> {
         body: Stack(
           children: [
             const Positioned.fill(child: RelicBackground()),
-            PullToSync(
-              onSync: _refresh,
-              offline: offline,
-              headerBuilder: (pull, syncing) => ListenableBuilder(
-                listenable: _scroll,
-                builder: (_, _) => RelicHeader(
-                  title: widget.title,
-                  subtitle: widget.subtitle,
-                  leading: widget.leading,
-                  trailing: widget.trailing,
-                  pull: pull,
-                  syncing: syncing,
-                  shrink: _shrink,
-                  middle: widget.headerBox,
+            if (_eggTab case final tab?)
+              Positioned.fill(child: BalloonLayer(tab)),
+            BalloonCatcher(
+              _eggTab,
+              child: PullToSync(
+                onSync: _refresh,
+                offline: offline,
+                headerBuilder: (pull, syncing) => ListenableBuilder(
+                  listenable: _scroll,
+                  builder: (_, _) => RelicHeader(
+                    title: widget.title,
+                    subtitle: widget.subtitle,
+                    leading: widget.leading,
+                    trailing: widget.trailing,
+                    pull: pull,
+                    syncing: syncing,
+                    shrink: _shrink,
+                    middle: widget.headerBox,
+                    eggTab: _eggTab,
+                    note: widget.note,
+                  ),
                 ),
-              ),
-              bodyBuilder: (physics) => MovingPart(
-                child: CustomScrollView(
-                  controller: _scroll,
-                  physics: physics,
-                  slivers: [
-                    SliverPadding(
-                      padding: EdgeInsets.fromLTRB(
-                        side > 16 ? side : 16,
-                        RelicHeader.heightOf(context) + 8,
-                        side > 16 ? side : 16,
-                        // Supaya isi terakhir tidak tertutup tombol tambah.
-                        48 + _floatingSpace(context),
-                      ),
-                      sliver: SliverMainAxisGroup(
-                        slivers: [
-                          // Di web statusnya selalu tampil, karena di sebelahnya
-                          // ada tombol muat ulang pengganti gerakan tarik.
-                          if (kIsWeb ||
-                              (offline && !_reconnecting && widget.showStatus))
-                            SliverToBoxAdapter(
-                              child: SyncStatusLine(
-                                state: sync,
-                                refreshing: _refreshing,
-                                onRefresh: kIsWeb ? _refresh : null,
-                                hideSaved: true,
+                bodyBuilder: (physics) => MovingPart(
+                  child: CustomScrollView(
+                    controller: _scroll,
+                    physics: physics,
+                    slivers: [
+                      SliverPadding(
+                        padding: EdgeInsets.fromLTRB(
+                          side > 16 ? side : 16,
+                          RelicHeader.heightOf(context) +
+                              (widget.note == null
+                                  ? 0
+                                  : RelicHeader.noteExtent) +
+                              8,
+                          side > 16 ? side : 16,
+                          // Supaya isi terakhir tidak tertutup tombol tambah.
+                          48 + _floatingSpace(context),
+                        ),
+                        sliver: SliverMainAxisGroup(
+                          slivers: [
+                            // Di web statusnya selalu tampil, karena di sebelahnya
+                            // ada tombol muat ulang pengganti gerakan tarik.
+                            if (kIsWeb ||
+                                (offline &&
+                                    !_reconnecting &&
+                                    widget.showStatus))
+                              SliverToBoxAdapter(
+                                child: SyncStatusLine(
+                                  state: sync,
+                                  refreshing: _refreshing,
+                                  onRefresh: kIsWeb ? _refresh : null,
+                                  hideSaved: true,
+                                ),
                               ),
+                            const SliverPadding(
+                              padding: EdgeInsets.only(top: 8),
                             ),
-                          const SliverPadding(padding: EdgeInsets.only(top: 8)),
-                          ...widget.slivers,
-                        ],
+                            ...widget.slivers,
+                            if (widget.eggs)
+                              const SliverToBoxAdapter(
+                                child: EggAnchor(
+                                  EggSpot.end,
+                                  child: SizedBox(width: double.infinity),
+                                ),
+                              ),
+                          ],
+                        ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
               ),
             ),
@@ -264,6 +304,8 @@ class _RelicPageState extends ConsumerState<RelicPage> {
         body: Stack(
           children: [
             const Positioned.fill(child: RelicBackground()),
+            if (_eggTab case final tab?)
+              Positioned.fill(child: BalloonLayer(tab)),
             // Isinya menyempit selama ada panel di kanan.
             Positioned.fill(
               child: ValueListenableBuilder(
@@ -277,38 +319,41 @@ class _RelicPageState extends ConsumerState<RelicPage> {
                   ),
                   child: child,
                 ),
-                child: Stack(
-                  children: [
-                    Positioned.fill(
-                      child: MovingPart(
-                        child: LayoutBuilder(
-                          builder: (_, box) {
-                            final side = math.max(
-                              26.0,
-                              (box.maxWidth - wide.maxWidth) / 2,
-                            );
-                            return CustomScrollView(
-                              controller: _scroll,
-                              slivers: [
-                                SliverPadding(
-                                  padding: EdgeInsets.fromLTRB(
-                                    side,
-                                    top + 14,
-                                    side,
-                                    36 + _floatingSpace(context),
+                child: BalloonCatcher(
+                  _eggTab,
+                  child: Stack(
+                    children: [
+                      Positioned.fill(
+                        child: MovingPart(
+                          child: LayoutBuilder(
+                            builder: (_, box) {
+                              final side = math.max(
+                                26.0,
+                                (box.maxWidth - wide.maxWidth) / 2,
+                              );
+                              return CustomScrollView(
+                                controller: _scroll,
+                                slivers: [
+                                  SliverPadding(
+                                    padding: EdgeInsets.fromLTRB(
+                                      side,
+                                      top + 14,
+                                      side,
+                                      36 + _floatingSpace(context),
+                                    ),
+                                    sliver: SliverMainAxisGroup(
+                                      slivers: widget.slivers,
+                                    ),
                                   ),
-                                  sliver: SliverMainAxisGroup(
-                                    slivers: widget.slivers,
-                                  ),
-                                ),
-                              ],
-                            );
-                          },
+                                ],
+                              );
+                            },
+                          ),
                         ),
                       ),
-                    ),
-                    _floating(context, bottom: 8),
-                  ],
+                      _floating(context, bottom: 8),
+                    ],
+                  ),
                 ),
               ),
             ),
@@ -350,6 +395,7 @@ class _RelicPageState extends ConsumerState<RelicPage> {
                 actions: wide.actions,
                 menuWidth: menu,
                 smallLogo: small,
+                eggTab: _eggTab,
               ),
             ),
           ],

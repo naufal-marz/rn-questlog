@@ -1196,5 +1196,12 @@
   "reviewReminderTitle": "Time for your weekly review",
   "reviewReminderBody1": "How far did you get this week?",
   "reviewReminderBody2": "Which quest are you proudest of this week?",
-  "reviewReminderBody3": "Curious how many quests you conquered?"
+  "reviewReminderBody3": "Curious how many quests you conquered?",
+  "eggBalloonTitle": "The Lost Map Balloon",
+  "eggBalloonStory": "A mapmaker dressed in green lost this balloon. As thanks, they give you a title.",
+  "eggTitleBadge": "Title: {name}",
+  "eggTitleName": "Friend of Maps",
+  "eggTapClose": "Tap anywhere to close",
+  "eggClickClose": "Click anywhere to close",
+  "@eggTitleBadge": {"placeholders": {"name": {"type": "String"}}}
 }

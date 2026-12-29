@@ -329,7 +329,8 @@ Semua gambar dan aturan di bawah disetujui Ryal, 29 Desember 2026. Dikerjakan di
 **Gerakan balon:**
 - Masuk dari pojok kanan atas dan terbang sekitar 6 detik **di belakang** tombol, teks, dan kartu.
 - Berhenti di bagian header yang kosong, terlihat utuh, dan menunggu diketuk. Kartu cerita terbuka setelah diketuk. Ketuk di mana saja untuk menutupnya.
-- Kalau dibiarkan, balon pergi sendiri.
+- Kalau dibiarkan, balon menunggu 10 detik, lalu pergi sendiri.
+- Di HP, bar status bisa menutupi titik pada gambar. Karena itu balon berhenti di ruang kosong header di bawah bar status. Kalau header penuh (misalnya huruf sangat besar), balon berhenti sedikit di bawah header.
 
 Titik berhentinya, dihitung dari kiri atas area layar pada gambar:
 

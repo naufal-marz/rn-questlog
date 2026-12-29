@@ -1,6 +1,6 @@
 # Gelar "Sahabat Peta"
 
-Status: **masuk v1.0.0, di langkah 10.9.** Diputuskan Ryal, 29 Desember 2026. Desain dan aturannya sudah disetujui Ryal pada hari yang sama. Pengodean 10.9 belum disetujui, dan belum ada kode yang dibuat.
+Status: **masuk v1.0.0, di langkah 10.9.** Diputuskan Ryal, 29 Desember 2026. Desain dan aturannya sudah disetujui Ryal pada hari yang sama. Pengodean disetujui Ryal pukul 03.48 WIB, selesai dibuat dan diuji di lokal pada hari itu juga. Belum di-commit, dan belum dirilis ke staging.
 
 ## Tujuan
 
@@ -16,7 +16,7 @@ Orang yang menemukan easter egg Balon Peta Tersesat mendapat kenang-kenangan yan
 
 ## Database
 
-- Satu kolom baru di tabel profil (`profiles`), usulan namanya `map_friend_at`. Isinya waktu gelar didapat (`timestamptz`, tanggal dan jam), boleh kosong. Kosong berarti belum punya gelar.
+- Satu kolom baru di tabel profil (`profiles`) bernama `map_friend_at`. Isinya waktu gelar didapat (`timestamptz`, tanggal dan jam), boleh kosong. Kosong berarti belum punya gelar.
 - Dibuat lewat migration (berkas perubahan database) baru yang hanya menambah. Data lama tidak diubah.
 - Aturan akses yang ada (hanya boleh mengubah profil sendiri) dan aturan sinkronisasi (`SELECT * FROM profiles`) sudah mencakupnya.
 - Kolomnya juga harus ditambahkan ke database di perangkat (`lib/core/database/schema.dart`).

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../features/easter_egg/egg_anchor.dart';
 import '../device/wide_layout.dart';
 import '../l10n/app_localizations.dart';
 import '../sync/sync_service.dart';
@@ -60,31 +61,34 @@ class AppShell extends ConsumerWidget {
             ),
       bottomNavigationBar: wide
           ? null
-          : DecoratedBox(
-              decoration: BoxDecoration(
-                color: c.panel,
-                border: Border(top: BorderSide(color: c.gold, width: 1.2)),
-              ),
-              child: Container(
-                margin: const EdgeInsets.only(top: 4),
+          : EggAnchor(
+              EggSpot.menuTop,
+              child: DecoratedBox(
                 decoration: BoxDecoration(
-                  border: Border(
-                    top: BorderSide(color: c.goldPale, width: 0.8),
-                  ),
+                  color: c.panel,
+                  border: Border(top: BorderSide(color: c.gold, width: 1.2)),
                 ),
-                child: SafeArea(
-                  top: false,
-                  // Tinggi mengikuti isi, supaya huruf besar tidak terpotong.
-                  child: ConstrainedBox(
-                    constraints: const BoxConstraints(minHeight: 64),
-                    child: Row(
-                      children: [
-                        item(0),
-                        item(1),
-                        const SizedBox(width: 72), // tempat tombol tambah
-                        item(2),
-                        item(3),
-                      ],
+                child: Container(
+                  margin: const EdgeInsets.only(top: 4),
+                  decoration: BoxDecoration(
+                    border: Border(
+                      top: BorderSide(color: c.goldPale, width: 0.8),
+                    ),
+                  ),
+                  child: SafeArea(
+                    top: false,
+                    // Tinggi mengikuti isi, supaya huruf besar tidak terpotong.
+                    child: ConstrainedBox(
+                      constraints: const BoxConstraints(minHeight: 64),
+                      child: Row(
+                        children: [
+                          item(0),
+                          item(1),
+                          const SizedBox(width: 72), // tempat tombol tambah
+                          item(2),
+                          item(3),
+                        ],
+                      ),
                     ),
                   ),
                 ),

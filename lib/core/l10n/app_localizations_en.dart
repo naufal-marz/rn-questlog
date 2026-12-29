@@ -2602,4 +2602,25 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get reviewReminderBody3 => 'Curious how many quests you conquered?';
+
+  @override
+  String get eggBalloonTitle => 'The Lost Map Balloon';
+
+  @override
+  String get eggBalloonStory =>
+      'A mapmaker dressed in green lost this balloon. As thanks, they give you a title.';
+
+  @override
+  String eggTitleBadge(String name) {
+    return 'Title: $name';
+  }
+
+  @override
+  String get eggTitleName => 'Friend of Maps';
+
+  @override
+  String get eggTapClose => 'Tap anywhere to close';
+
+  @override
+  String get eggClickClose => 'Click anywhere to close';
 }

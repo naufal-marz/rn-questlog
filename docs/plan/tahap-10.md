@@ -326,7 +326,7 @@ Belum diuji: HP asli (penghemat baterai, restart, dan menunggu semalaman), serve
 
 ### 10.9 Easter egg Tingle
 
-Isinya, diputuskan Ryal pada 29 Desember 2026 (desainnya sudah disetujui, pengodeannya belum):
+Isinya, diputuskan Ryal pada 29 Desember 2026 (desain disetujui 29 Desember pukul 03.43 WIB, pengodean disetujui pukul 03.48 WIB):
 
 1. Balon Peta Tersesat.
 2. Siluet hijau.
@@ -334,6 +334,21 @@ Isinya, diputuskan Ryal pada 29 Desember 2026 (desainnya sudah disetujui, pengod
 4. Kedua easter egg muncul di HP dan web. Gambarnya di `mockup-hi-fi/easter-egg/`, dan aturannya di [tema-ui.md](../rancangan-aplikasi/tema-ui.md), bagian Easter egg.
 
 Kalau 10.9 dilepas karena waktunya mepet, gelarnya ikut dilepas.
+
+**Hasil uji (29 Desember 2026): selesai, menunggu Ryal mencoba dan commit.**
+
+- Database lokal: kolom `map_friend_at` di `profiles` (migration `20261229000000_sahabat_peta.sql`). 30 dari 30 tes database lulus.
+- 476 tes aplikasi lulus. Pemeriksaan kode dan format bersih. Web dan APK release berhasil dibuild.
+- Emulator (Akun A): balon di Hari Ini, daftar Questline, Habit, dan Karakter. Kartu dan gelar. Siluet di Hari Ini, Weekly, dan Habit. Tema gelap. Balon diketuk saat offline lalu tersinkron saat online.
+- Chrome tanpa jendela (Akun B dan A): balon di kelima tab, lebar 1280, 1920, dan sempit, terang dan gelap. Kartu, gelar, dan siluet. Gelar yang didapat di emulator tampil di web.
+- Belum diuji: HP asli dan staging. Daftarnya di [uji-easter-egg.md](../pengujian/uji-easter-egg.md).
+
+Yang berbeda dari gambar:
+
+- Di HP asli, titik henti pada gambar (y 34) jatuh di balik bar status. Balon berhenti di ruang kosong header, di sebelah judul.
+- Kalau header penuh (misalnya huruf sangat besar), balon berhenti sedikit di bawah header.
+- Balon yang dibiarkan menunggu 10 detik, lalu melayang pergi. Lamanya sebelumnya belum ditentukan.
+- Siluet di HP dilewati kalau isi halaman sampai ke menu bawah. Di tab Karakter hampir selalu begitu.
 
 ### 10.10 Uji penuh dan rilis staging
 

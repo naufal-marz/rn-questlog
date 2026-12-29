@@ -1179,5 +1179,12 @@
   "reviewReminderTitle": "Saatnya Review Minggu",
   "reviewReminderBody1": "Sejauh apa kamu melangkah minggu ini?",
   "reviewReminderBody2": "Quest mana yang paling membanggakan minggu ini?",
-  "reviewReminderBody3": "Penasaran berapa quest yang kamu taklukkan?"
+  "reviewReminderBody3": "Penasaran berapa quest yang kamu taklukkan?",
+  "eggBalloonTitle": "Balon Peta Tersesat",
+  "eggBalloonStory": "Seorang pembuat peta berbaju hijau kehilangan balonnya. Ia berterima kasih dan memberimu sebuah gelar.",
+  "eggTitleBadge": "Gelar: {name}",
+  "eggTitleName": "Sahabat Peta",
+  "eggTapClose": "Ketuk di mana saja untuk menutup",
+  "eggClickClose": "Klik di mana saja untuk menutup",
+  "@eggTitleBadge": {"placeholders": {"name": {"type": "String"}}}
 }

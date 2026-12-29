@@ -7,6 +7,7 @@ import 'core/navigation/router.dart';
 import 'core/theme/app_theme.dart';
 import 'core/theme/theme_choice.dart';
 import 'core/widgets/relic_sheet.dart';
+import 'features/easter_egg/egg_host.dart';
 import 'features/karakter/level_up.dart';
 import 'features/pengingat/reminder_host.dart';
 
@@ -40,7 +41,9 @@ class QuestLogApp extends ConsumerWidget {
             ? SystemUiOverlayStyle.light
             : SystemUiOverlayStyle.dark,
         child: ReminderHost(
-          child: LevelUpWatcher(child: SidePanelDismisser(child: child!)),
+          child: LevelUpWatcher(
+            child: EggHost(child: SidePanelDismisser(child: child!)),
+          ),
         ),
       ),
       routerConfig: ref.watch(routerProvider),

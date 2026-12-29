@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../features/akun/auth_repository.dart';
+import '../../features/easter_egg/egg_anchor.dart';
 import '../../features/karakter/xp_repository.dart';
 import '../../features/kategori/class_badge.dart';
 import '../device/wide_layout.dart';
@@ -98,11 +99,21 @@ class SideMenu extends ConsumerWidget {
                         ],
                       ),
                     ),
-                    _Account(
-                      small: small,
-                      refreshing: refreshing,
-                      onRefresh: onRefresh,
-                    ),
+                    if (small)
+                      _Account(
+                        small: small,
+                        refreshing: refreshing,
+                        onRefresh: onRefresh,
+                      )
+                    else
+                      EggAnchor(
+                        EggSpot.account,
+                        child: _Account(
+                          small: small,
+                          refreshing: refreshing,
+                          onRefresh: onRefresh,
+                        ),
+                      ),
                   ],
                 ),
               ),

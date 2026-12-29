@@ -81,6 +81,7 @@ class HariIniScreen extends ConsumerWidget {
     );
 
     return RelicPage(
+      eggs: true,
       tab: 0,
       wide: WidePage(
         maxWidth: 860,

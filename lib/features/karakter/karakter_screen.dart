@@ -20,6 +20,8 @@ import '../../core/widgets/relic_panel.dart';
 import '../../core/widgets/relic_shapes.dart';
 import '../../game/level.dart';
 import '../akun/auth_repository.dart';
+import '../easter_egg/egg_state.dart';
+import '../easter_egg/egg_title.dart';
 import '../kategori/category.dart';
 import '../kategori/category_repository.dart';
 import '../kategori/class_badge.dart';
@@ -60,8 +62,12 @@ class KarakterScreen extends ConsumerWidget {
         ? profile!.name
         : ref.watch(authRepositoryProvider).characterName ?? '';
     final wide = wideLayout(context);
+    // Tanpa gelar tidak ada apa-apa, juga tidak ada ruang kosong.
+    final titled = ref.watch(mapFriendProvider).value ?? false;
 
     return RelicPage(
+      eggs: true,
+      note: titled && !wide ? const EggTitle(onHeader: true) : null,
       tab: 3,
       wide: const WidePage(maxWidth: 1240),
       title: wide || name.isEmpty ? l10n.tabCharacter : name,
@@ -82,7 +88,7 @@ class KarakterScreen extends ConsumerWidget {
               );
               final split = box.crossAxisExtent >= 700;
               final settings = _SettingsBox(page: page);
-              final character = _BigCharacter(game);
+              final character = _BigCharacter(game, titled: titled);
               return SliverToBoxAdapter(
                 child: split
                     ? SizedBox(
@@ -159,9 +165,10 @@ class KarakterScreen extends ConsumerWidget {
 
 /// Karakter besar tanpa bingkai, dan Daily Quest di bawahnya.
 class _BigCharacter extends StatelessWidget {
-  const _BigCharacter(this.game);
+  const _BigCharacter(this.game, {required this.titled});
 
   final GameState? game;
+  final bool titled;
 
   @override
   Widget build(BuildContext context) {
@@ -182,6 +189,7 @@ class _BigCharacter extends StatelessWidget {
                     width: 360,
                     child: CharacterTitle(game.profile, scale: 1.5),
                   ),
+                  if (titled) ...const [SizedBox(height: 12), EggTitle()],
                   const SizedBox(height: 26),
                   SizedBox(width: 530, child: CharacterStats(game)),
                 ],

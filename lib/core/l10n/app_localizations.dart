@@ -4357,6 +4357,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Curious how many quests you conquered?'**
   String get reviewReminderBody3;
+
+  /// No description provided for @eggBalloonTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The Lost Map Balloon'**
+  String get eggBalloonTitle;
+
+  /// No description provided for @eggBalloonStory.
+  ///
+  /// In en, this message translates to:
+  /// **'A mapmaker dressed in green lost this balloon. As thanks, they give you a title.'**
+  String get eggBalloonStory;
+
+  /// No description provided for @eggTitleBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Title: {name}'**
+  String eggTitleBadge(String name);
+
+  /// No description provided for @eggTitleName.
+  ///
+  /// In en, this message translates to:
+  /// **'Friend of Maps'**
+  String get eggTitleName;
+
+  /// No description provided for @eggTapClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap anywhere to close'**
+  String get eggTapClose;
+
+  /// No description provided for @eggClickClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Click anywhere to close'**
+  String get eggClickClose;
 }
 
 class _AppLocalizationsDelegate

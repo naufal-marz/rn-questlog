@@ -2429,4 +2429,25 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get reviewReminderBody3 =>
       'Penasaran berapa quest yang kamu taklukkan?';
+
+  @override
+  String get eggBalloonTitle => 'Balon Peta Tersesat';
+
+  @override
+  String get eggBalloonStory =>
+      'Seorang pembuat peta berbaju hijau kehilangan balonnya. Ia berterima kasih dan memberimu sebuah gelar.';
+
+  @override
+  String eggTitleBadge(String name) {
+    return 'Gelar: $name';
+  }
+
+  @override
+  String get eggTitleName => 'Sahabat Peta';
+
+  @override
+  String get eggTapClose => 'Ketuk di mana saja untuk menutup';
+
+  @override
+  String get eggClickClose => 'Klik di mana saja untuk menutup';
 }

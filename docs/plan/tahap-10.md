@@ -337,7 +337,26 @@ Belum diuji: HP asli (penghemat baterai, restart, dan menunggu semalaman), serve
 - Waktu buka dari nol di emulator (versi rilis): sebelum sekitar 3,6 detik, sesudah sekitar 3,4 detik sampai gambar pertama. Gambar pertama sekarang adalah splash, jadi isi aplikasi baru terlihat kira-kira 1 detik sesudahnya.
 - Belum diuji: HP asli, staging, TalkBack (pembaca layar), Android di bawah versi 12, dan animasi dimatikan di HP (hanya tes otomatis).
 
-**Bagian B: disetujui, tetapi dijeda** sejak 29 Desember pukul 11.22 sampai Ryal minta dilanjutkan. Belum ada kodenya.
+**Bagian B selesai 31 Desember 2026** (belum dirilis). Sempat dijeda, lalu dilanjutkan Ryal pada 31 Desember pukul 00.47.
+
+- Tujuh petunjuk pertama kali: Daily Quest, geser untuk menghapus (HP), Questline, Habit, Class, tarik dan lepas, dan tugas Terlewat.
+- Tiap petunjuk muncul sekali per akun. Catatannya disimpan di `profiles.seen_hints`, jadi ikut tersinkron antara HP dan web.
+- Hanya satu petunjuk dalam satu waktu. Petunjuk menunggu kalau ada panel bawah, dialog, naik level, kartu bonus, easter egg, splash, perkenalan, Izin Pengingat, atau Selamat Datang.
+- Ditutup dengan "Mengerti", ketuk bagian gelap, tombol Kembali, atau Esc. Semuanya dihitung sudah dilihat.
+- Pengaturan di Karakter punya baris "Petunjuk / Ulangi" untuk memunculkan semuanya lagi.
+- Hasil: 524 tes aplikasi lulus (16 di antaranya tes petunjuk yang baru), pemeriksaan kode dan format bersih, web dan APK rilis berhasil dibuild. Dicoba di emulator dan Chrome.
+- Tidak ada perubahan database dan tidak ada paket baru.
+
+Yang berbeda dari mockup:
+
+- Bagian yang disorot adalah tampilan asli aplikasi, jadi isinya mengikuti data akunmu, bukan data contoh di gambar.
+- Ikon buku untuk Scholar memakai ikon yang sudah ada di aplikasi.
+- Di web, petunjuk tugas Terlewat muncul di bawah baris tugas kalau barisnya selebar halaman (di gambar ada di samping kanan).
+- Di Android, baris Notifikasi juga berada di antara Tampilan dan Akun, di dekat baris Petunjuk.
+
+Batasan: kalau dua perangkat sama-sama offline lalu menutup petunjuk yang berbeda, catatan salah satunya bisa tertimpa. Akibatnya paling-paling satu petunjuk muncul sekali lagi.
+
+Belum diuji: HP asli, staging, dan TalkBack (pembaca layar).
 
 **Keputusan Ryal (29 Desember, 03.49):** rilis staging berikutnya dilakukan setelah 10.8, sekalian uji total 10.10.
 

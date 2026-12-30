@@ -13,6 +13,7 @@ import '../../core/widgets/relic_sheet.dart';
 import '../akun/auth_repository.dart';
 import '../awal/splash.dart';
 import '../minggu/viewed_week.dart';
+import '../petunjuk/hint_host.dart';
 import 'egg_anchor.dart';
 import 'egg_card.dart';
 import 'egg_painters.dart';
@@ -86,6 +87,8 @@ class _EggHostState extends ConsumerState<EggHost>
       return true; // Hanya melihat, tidak menutup apa pun.
     });
     if (top == null || top is PopupRoute || splashShowing.value) return null;
+    // Petunjuk didahulukan.
+    if (hintPending.value) return null;
     if (!(ref.read(syncStateProvider).value?.loaded ?? false)) return null;
     return _tabs[matches.last.matchedLocation];
   }

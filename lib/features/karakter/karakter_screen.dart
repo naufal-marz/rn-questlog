@@ -35,6 +35,7 @@ import 'settings_parts.dart';
 import '../pengingat/reminder_service.dart';
 import '../pengingat/reminder_settings_sheet.dart';
 import '../pengingat/reminder_state.dart';
+import '../petunjuk/hint.dart';
 import 'theme_picker.dart';
 import 'web_address.dart';
 import 'xp_repository.dart';
@@ -212,6 +213,16 @@ class _SettingsList extends ConsumerWidget {
   /// Barisnya lebih tinggi, dan keterangannya di bawah namanya.
   final bool wide;
 
+  /// Semua petunjuk akan muncul lagi, masing-masing di tempatnya.
+  Future<void> _replayHints(BuildContext context, WidgetRef ref) async {
+    final messenger = ScaffoldMessenger.of(context);
+    final text = AppLocalizations.of(context).hintsReplayed;
+    await (await ref.read(hintRepositoryProvider.future)).replay();
+    messenger
+      ..hideCurrentSnackBar()
+      ..showSnackBar(SnackBar(content: Text(text)));
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
@@ -300,6 +311,18 @@ class _SettingsList extends ConsumerWidget {
               below: wide,
               end: Icons.chevron_right,
               onTap: () => showReminderSettings(context),
+            ),
+          ],
+          // Di antara Tampilan dan Akun, setelah Notifikasi di Android.
+          if (page == SettingsPage.appearance) ...[
+            divider,
+            SettingsRow(
+              badge: const RelicBadge.icon(Icons.lightbulb_outline),
+              title: l10n.hintsRow,
+              value: l10n.hintsReplay,
+              below: wide,
+              end: Icons.chevron_right,
+              onTap: () => _replayHints(context, ref),
             ),
           ],
         ],

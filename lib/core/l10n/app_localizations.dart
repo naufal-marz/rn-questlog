@@ -4441,6 +4441,180 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No ideas yet? Pick an easy quest.'**
   String get welcomeBoardText;
+
+  /// No description provided for @hintGotIt.
+  ///
+  /// In en, this message translates to:
+  /// **'Got it'**
+  String get hintGotIt;
+
+  /// No description provided for @hintDailyText.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish 3 tasks today for a 30 XP bonus and to keep your streak going.'**
+  String get hintDailyText;
+
+  /// No description provided for @hintDailyProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of 3 tasks'**
+  String hintDailyProgress(int done);
+
+  /// No description provided for @hintSwipeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Swipe to delete'**
+  String get hintSwipeTitle;
+
+  /// No description provided for @hintSwipeText.
+  ///
+  /// In en, this message translates to:
+  /// **'Swipe a task to the left to delete it.'**
+  String get hintSwipeText;
+
+  /// No description provided for @hintSwipeBefore.
+  ///
+  /// In en, this message translates to:
+  /// **'Swiped by mistake? Tap '**
+  String get hintSwipeBefore;
+
+  /// No description provided for @hintSwipeAfter.
+  ///
+  /// In en, this message translates to:
+  /// **' below.'**
+  String get hintSwipeAfter;
+
+  /// No description provided for @hintQuestlineText.
+  ///
+  /// In en, this message translates to:
+  /// **'A set of tasks for one goal.\nThere are two shapes to choose from:'**
+  String get hintQuestlineText;
+
+  /// No description provided for @hintStagedInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'For steps in order'**
+  String get hintStagedInfo;
+
+  /// No description provided for @hintListInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'For free groups'**
+  String get hintListInfo;
+
+  /// No description provided for @hintHabitTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Three kinds of habit'**
+  String get hintHabitTitle;
+
+  /// No description provided for @hintHabitText.
+  ///
+  /// In en, this message translates to:
+  /// **'The kind decides which button you press.'**
+  String get hintHabitText;
+
+  /// No description provided for @hintHabitTraining.
+  ///
+  /// In en, this message translates to:
+  /// **'Press + when you do it'**
+  String get hintHabitTraining;
+
+  /// No description provided for @hintHabitVow.
+  ///
+  /// In en, this message translates to:
+  /// **'+ if you kept it, − if you didn’t'**
+  String get hintHabitVow;
+
+  /// No description provided for @hintHabitTemptation.
+  ///
+  /// In en, this message translates to:
+  /// **'Press − when you slip'**
+  String get hintHabitTemptation;
+
+  /// No description provided for @hintClassText.
+  ///
+  /// In en, this message translates to:
+  /// **'A 20% XP bonus for tasks in the matching category. You can change it any time.'**
+  String get hintClassText;
+
+  /// No description provided for @hintClassTask.
+  ///
+  /// In en, this message translates to:
+  /// **'{category} task, hard'**
+  String hintClassTask(String category);
+
+  /// No description provided for @hintMoveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Move a task'**
+  String get hintMoveTitle;
+
+  /// No description provided for @hintMovePhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Press and hold a task, then drag it to another day. Drop it on Unscheduled to leave its day open.'**
+  String get hintMovePhone;
+
+  /// No description provided for @hintMoveWide.
+  ///
+  /// In en, this message translates to:
+  /// **'Drag a task to another day. Drop it on Unscheduled to leave its day open.'**
+  String get hintMoveWide;
+
+  /// No description provided for @hintMissedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Missed tasks'**
+  String get hintMissedTitle;
+
+  /// No description provided for @hintMissedText.
+  ///
+  /// In en, this message translates to:
+  /// **'Can’t hand it in anymore? Turn on Missed. It stays on record, but stops asking.'**
+  String get hintMissedText;
+
+  /// No description provided for @hintMissedExample.
+  ///
+  /// In en, this message translates to:
+  /// **'Lab report'**
+  String get hintMissedExample;
+
+  /// No description provided for @hintMissedDue.
+  ///
+  /// In en, this message translates to:
+  /// **'due yesterday'**
+  String get hintMissedDue;
+
+  /// No description provided for @hintMissedDone.
+  ///
+  /// In en, this message translates to:
+  /// **'missed'**
+  String get hintMissedDone;
+
+  /// No description provided for @hintMissedFooter.
+  ///
+  /// In en, this message translates to:
+  /// **'Changed your mind? Just turn it off.'**
+  String get hintMissedFooter;
+
+  /// No description provided for @hintsRow.
+  ///
+  /// In en, this message translates to:
+  /// **'Hints'**
+  String get hintsRow;
+
+  /// No description provided for @hintsReplay.
+  ///
+  /// In en, this message translates to:
+  /// **'Show again'**
+  String get hintsReplay;
+
+  /// No description provided for @hintsReplayed.
+  ///
+  /// In en, this message translates to:
+  /// **'The hints will show again.'**
+  String get hintsReplayed;
 }
 
 class _AppLocalizationsDelegate

@@ -4,6 +4,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../features/easter_egg/egg_anchor.dart';
+import '../../features/petunjuk/hint.dart';
+import '../../features/petunjuk/hint_anchor.dart';
 import '../device/wide_layout.dart';
 import '../l10n/app_localizations.dart';
 import '../sync/sync_service.dart';
@@ -55,9 +57,15 @@ class AppShell extends ConsumerWidget {
       floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
       floatingActionButton: wide
           ? null
-          : _AddButton(
-              tooltip: shell.currentIndex == 2 ? l10n.addHabit : l10n.addButton,
-              onPressed: () => openAdd(context, ref, tab: shell.currentIndex),
+          : HintAnchor(
+              Hint.habit,
+              enabled: shell.currentIndex == 2,
+              child: _AddButton(
+                tooltip: shell.currentIndex == 2
+                    ? l10n.addHabit
+                    : l10n.addButton,
+                onPressed: () => openAdd(context, ref, tab: shell.currentIndex),
+              ),
             ),
       bottomNavigationBar: wide
           ? null

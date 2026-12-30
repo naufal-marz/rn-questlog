@@ -2652,4 +2652,101 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get welcomeBoardText => 'No ideas yet? Pick an easy quest.';
+
+  @override
+  String get hintGotIt => 'Got it';
+
+  @override
+  String get hintDailyText =>
+      'Finish 3 tasks today for a 30 XP bonus and to keep your streak going.';
+
+  @override
+  String hintDailyProgress(int done) {
+    return '$done of 3 tasks';
+  }
+
+  @override
+  String get hintSwipeTitle => 'Swipe to delete';
+
+  @override
+  String get hintSwipeText => 'Swipe a task to the left to delete it.';
+
+  @override
+  String get hintSwipeBefore => 'Swiped by mistake? Tap ';
+
+  @override
+  String get hintSwipeAfter => ' below.';
+
+  @override
+  String get hintQuestlineText =>
+      'A set of tasks for one goal.\nThere are two shapes to choose from:';
+
+  @override
+  String get hintStagedInfo => 'For steps in order';
+
+  @override
+  String get hintListInfo => 'For free groups';
+
+  @override
+  String get hintHabitTitle => 'Three kinds of habit';
+
+  @override
+  String get hintHabitText => 'The kind decides which button you press.';
+
+  @override
+  String get hintHabitTraining => 'Press + when you do it';
+
+  @override
+  String get hintHabitVow => '+ if you kept it, − if you didn’t';
+
+  @override
+  String get hintHabitTemptation => 'Press − when you slip';
+
+  @override
+  String get hintClassText =>
+      'A 20% XP bonus for tasks in the matching category. You can change it any time.';
+
+  @override
+  String hintClassTask(String category) {
+    return '$category task, hard';
+  }
+
+  @override
+  String get hintMoveTitle => 'Move a task';
+
+  @override
+  String get hintMovePhone =>
+      'Press and hold a task, then drag it to another day. Drop it on Unscheduled to leave its day open.';
+
+  @override
+  String get hintMoveWide =>
+      'Drag a task to another day. Drop it on Unscheduled to leave its day open.';
+
+  @override
+  String get hintMissedTitle => 'Missed tasks';
+
+  @override
+  String get hintMissedText =>
+      'Can’t hand it in anymore? Turn on Missed. It stays on record, but stops asking.';
+
+  @override
+  String get hintMissedExample => 'Lab report';
+
+  @override
+  String get hintMissedDue => 'due yesterday';
+
+  @override
+  String get hintMissedDone => 'missed';
+
+  @override
+  String get hintMissedFooter => 'Changed your mind? Just turn it off.';
+
+  @override
+  String get hintsRow => 'Hints';
+
+  @override
+  String get hintsReplay => 'Show again';
+
+  @override
+  String get hintsReplayed => 'The hints will show again.';
 }

@@ -1,6 +1,6 @@
-# Uji perkenalan, Selamat Datang, dan splash (tahap 10.8 Bagian A)
+# Uji perkenalan, Selamat Datang, splash, dan petunjuk (tahap 10.8)
 
-Petunjuk pertama kali (Bagian B) belum dibuat, jadi belum ada di daftar ini.
+Daftar pertama untuk Bagian A, daftar kedua untuk petunjuk pertama kali (Bagian B).
 
 Cara melihat tanpa keluar akun (hanya versi debug):
 
@@ -21,3 +21,20 @@ Tambahkan `--dart-define=WEB_URL=https://rn-questlog.web.app` kalau ingin alamat
 | 8 | Di Selamat Datang: coba tiga pilihannya | Rencanakan hari ini, Papan Quest, atau Hari Ini | |
 | 9 | Ketuk notifikasi pengingat saat aplikasi tertutup | Sesudah splash, halaman tujuannya terbuka | |
 | 10 | Web: buka alamat `/#/habit` langsung | Sesudah splash, langsung di Habit | |
+
+## Petunjuk pertama kali (Bagian B)
+
+Agar semua petunjuk muncul lagi: buka Karakter, lalu Pengaturan, lalu tekan "Petunjuk / Ulangi".
+
+| No | Yang dicoba | Yang diharapkan | Hasil |
+| --- | --- | --- | --- |
+| 11 | Selesaikan satu tugas di Hari Ini | Petunjuk Daily Quest | |
+| 12 | Sesudah nomor 11, buka Hari Ini yang ada tugasnya (HP) | Petunjuk geser untuk menghapus | |
+| 13 | Buka Weekly, lalu subtab Questline | Petunjuk Questline | |
+| 14 | Buka tab Habit | Petunjuk tiga jenis habit | |
+| 15 | Buka Karakter, lalu Pilih Class | Petunjuk Class | |
+| 16 | HP: di Weekly, buka hari yang punya tugas belum selesai. Web: buka Weekly subtab Minggu | Petunjuk memindahkan tugas | |
+| 17 | Lihat tugas yang sudah lewat harinya (Rencanakan Hari Ini langkah 1, Review Minggu langkah 2, atau Detail Tugas) | Petunjuk tugas Terlewat | |
+| 18 | Tutup petunjuk dengan "Mengerti", ketuk bagian gelap, atau tombol Kembali / Esc | Tertutup, dan tidak muncul lagi | |
+| 19 | Sesudah dilihat di HP, buka halaman yang sama di web dengan akun yang sama | Petunjuk itu tidak muncul lagi | |
+| 20 | Coba tema gelap, bahasa Indonesia, dan huruf besar | Teks terbaca dan tombol "Mengerti" terlihat | |

@@ -10,6 +10,7 @@ import 'core/widgets/relic_sheet.dart';
 import 'features/easter_egg/egg_host.dart';
 import 'features/karakter/level_up.dart';
 import 'features/pengingat/reminder_host.dart';
+import 'features/petunjuk/hint_host.dart';
 
 class QuestLogApp extends ConsumerWidget {
   const QuestLogApp({super.key});
@@ -42,7 +43,9 @@ class QuestLogApp extends ConsumerWidget {
             : SystemUiOverlayStyle.dark,
         child: ReminderHost(
           child: LevelUpWatcher(
-            child: EggHost(child: SidePanelDismisser(child: child!)),
+            child: HintHost(
+              child: EggHost(child: SidePanelDismisser(child: child!)),
+            ),
           ),
         ),
       ),

@@ -10,6 +10,8 @@ import '../../core/widgets/relic_shapes.dart';
 import '../../game/daily_quest.dart';
 import '../kategori/category.dart';
 import '../kategori/class_badge.dart';
+import '../petunjuk/hint.dart';
+import '../petunjuk/hint_anchor.dart';
 import 'xp_motion.dart';
 import 'xp_repository.dart';
 
@@ -33,56 +35,60 @@ class CharacterView extends ConsumerWidget {
     return FittedBox(
       fit: BoxFit.scaleDown,
       alignment: Alignment.topCenter,
-      child: SizedBox(
-        width: _width,
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            CharacterTitle(profile),
-            const SizedBox(height: 8),
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Expanded(
-                  child: _Fact(
-                    icon: Icon(
-                      Icons.local_fire_department_outlined,
-                      size: 18,
-                      color: game.streak > 0 ? c.danger : c.textSecondary,
+      child: HintAnchor(
+        Hint.dailyQuest,
+        enabled: game.doneToday > 0,
+        child: SizedBox(
+          width: _width,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              CharacterTitle(profile),
+              const SizedBox(height: 8),
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Expanded(
+                    child: _Fact(
+                      icon: Icon(
+                        Icons.local_fire_department_outlined,
+                        size: 18,
+                        color: game.streak > 0 ? c.danger : c.textSecondary,
+                      ),
+                      value: '${game.streak}',
+                      label: l10n.streakDays,
+                      lineOnRight: true,
                     ),
-                    value: '${game.streak}',
-                    label: l10n.streakDays,
-                    lineOnRight: true,
                   ),
-                ),
-                LiveLevelEmblem(game, size: 146),
-                Expanded(
-                  child: _Fact(
-                    icon: ClassSymbol(
-                      QuestClass.warrior,
-                      size: 18,
-                      color: c.goldTitle,
+                  LiveLevelEmblem(game, size: 146),
+                  Expanded(
+                    child: _Fact(
+                      icon: ClassSymbol(
+                        QuestClass.warrior,
+                        size: 18,
+                        color: c.goldTitle,
+                      ),
+                      value: '$done/$dailyQuestGoal',
+                      label: l10n.dailyQuest,
+                      lineOnRight: false,
                     ),
-                    value: '$done/$dailyQuestGoal',
-                    label: l10n.dailyQuest,
-                    lineOnRight: false,
                   ),
-                ),
-              ],
-            ),
-            const SizedBox(height: 4),
-            LiveXp(
-              game,
-              builder: (_, current, needed) => Text(
-                l10n.xpOfNext(current, needed),
-                style: TextStyle(
-                  color: c.text,
-                  fontSize: 15,
-                  fontWeight: FontWeight.w700,
+                ],
+              ),
+              const SizedBox(height: 4),
+              LiveXp(
+                game,
+                builder: (_, current, needed) => Text(
+                  l10n.xpOfNext(current, needed),
+                  style: TextStyle(
+                    color: c.text,
+                    fontSize: 15,
+                    fontWeight: FontWeight.w700,
+                  ),
                 ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );

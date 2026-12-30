@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -14,6 +16,8 @@ import '../../core/widgets/strike_text.dart';
 import '../../core/widgets/swipe_to_delete.dart';
 import '../karakter/xp_repository.dart';
 import '../kategori/category_repository.dart';
+import '../petunjuk/hint.dart';
+import '../petunjuk/hint_anchor.dart';
 import '../questline/questline_icons.dart';
 import 'delete_task.dart';
 import 'highlighted_task.dart';
@@ -43,6 +47,7 @@ class TaskRow extends ConsumerStatefulWidget {
     super.key,
     this.look = TaskLook.normal,
     this.leaving = false,
+    this.swipeHint = false,
   });
 
   final Task task;
@@ -50,6 +55,9 @@ class TaskRow extends ConsumerStatefulWidget {
 
   /// Sedang melipat pergi dari daftarnya.
   final bool leaving;
+
+  /// Boleh disorot petunjuk geser untuk hapus.
+  final bool swipeHint;
 
   @override
   ConsumerState<TaskRow> createState() => _TaskRowState();
@@ -221,13 +229,24 @@ class _TaskRowState extends ConsumerState<TaskRow>
       ],
     );
     if (phoneDesign) {
-      return SwipeToDelete(
+      final swipe = SwipeToDelete(
         label: l10n.deleteTask,
-        onDelete: _delete,
+        onDelete: () {
+          // Sudah pernah menggeser, jadi petunjuknya tidak perlu lagi.
+          unawaited(
+            markHint(ref.read(hintRepositoryProvider.future), Hint.swipeDelete),
+          );
+          return _delete();
+        },
         background: muted ? c.mutedPanel : c.panel,
         leaving: widget.leaving,
         inset: focus ? 4 : 1.5,
         child: body,
+      );
+      return HintAnchor(
+        Hint.swipeDelete,
+        enabled: widget.swipeHint && !widget.leaving,
+        child: swipe,
       );
     }
     return MouseRegion(

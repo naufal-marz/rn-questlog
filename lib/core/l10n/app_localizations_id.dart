@@ -2479,4 +2479,101 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get welcomeBoardText => 'Belum ada ide? Pilih quest ringan.';
+
+  @override
+  String get hintGotIt => 'Mengerti';
+
+  @override
+  String get hintDailyText =>
+      'Selesaikan 3 tugas hari ini untuk bonus 30 XP dan menjaga Api semangat.';
+
+  @override
+  String hintDailyProgress(int done) {
+    return '$done dari 3 tugas';
+  }
+
+  @override
+  String get hintSwipeTitle => 'Geser untuk hapus';
+
+  @override
+  String get hintSwipeText => 'Geser tugas ke kiri untuk menghapusnya.';
+
+  @override
+  String get hintSwipeBefore => 'Salah geser? Ketuk ';
+
+  @override
+  String get hintSwipeAfter => ' yang muncul di bawah.';
+
+  @override
+  String get hintQuestlineText =>
+      'Kumpulan tugas untuk satu tujuan.\nAda dua bentuk yang bisa dipilih:';
+
+  @override
+  String get hintStagedInfo => 'Untuk tahap berurutan';
+
+  @override
+  String get hintListInfo => 'Untuk kelompok bebas';
+
+  @override
+  String get hintHabitTitle => 'Tiga jenis habit';
+
+  @override
+  String get hintHabitText => 'Jenisnya menentukan tombol yang kamu tekan.';
+
+  @override
+  String get hintHabitTraining => 'Tekan + saat kamu melakukannya';
+
+  @override
+  String get hintHabitVow => '+ kalau ditepati, − kalau tidak';
+
+  @override
+  String get hintHabitTemptation => 'Tekan − saat kamu tergoda';
+
+  @override
+  String get hintClassText =>
+      'Class memberi bonus XP 20% untuk tugas yang kategorinya sesuai. Boleh diganti kapan saja.';
+
+  @override
+  String hintClassTask(String category) {
+    return 'Tugas $category, sulit';
+  }
+
+  @override
+  String get hintMoveTitle => 'Pindahkan tugas';
+
+  @override
+  String get hintMovePhone =>
+      'Tekan dan tahan tugas, lalu seret ke hari lain. Lepas di Belum dijadwalkan kalau harinya belum pasti.';
+
+  @override
+  String get hintMoveWide =>
+      'Seret tugas ke hari lain. Lepas di Belum dijadwalkan kalau harinya belum pasti.';
+
+  @override
+  String get hintMissedTitle => 'Tugas Terlewat';
+
+  @override
+  String get hintMissedText =>
+      'Sudah tidak bisa dikumpulkan? Nyalakan Terlewat. Tugasnya tetap tercatat, tetapi tidak ditanyakan lagi.';
+
+  @override
+  String get hintMissedExample => 'Laporan lab';
+
+  @override
+  String get hintMissedDue => 'tenggat kemarin';
+
+  @override
+  String get hintMissedDone => 'terlewat';
+
+  @override
+  String get hintMissedFooter => 'Berubah pikiran? Matikan saja.';
+
+  @override
+  String get hintsRow => 'Petunjuk';
+
+  @override
+  String get hintsReplay => 'Ulangi';
+
+  @override
+  String get hintsReplayed => 'Petunjuk akan muncul lagi.';
 }

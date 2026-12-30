@@ -72,7 +72,6 @@ Disetujui Ryal, 27 Desember 2026. Hanya di Android, muncul sekali setelah Perken
 - **Nyalakan pengingat:** membuka kotak izin bawaan Android.
 - **Nanti saja:** lanjut tanpa pengingat. Bisa dinyalakan kapan saja di Pengaturan, menu Notifikasi (17-4).
 - Halaman ini perlu karena Android membatasi berapa kali izin boleh diminta. Pengguna jadi tahu gunanya dulu sebelum menjawab.
-- Selama Perkenalan (10.8) belum dibuat: muncul sebelum Masuk untuk pemasangan baru, dan satu kali sesudah aplikasi dibuka untuk yang sudah masuk.
 
 ### 1. Masuk
 - Email kampus, password, tombol Masuk.

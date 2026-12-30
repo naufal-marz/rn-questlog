@@ -18,7 +18,13 @@ import 'reminder_state.dart';
 
 /// Layar 25 Izin Pengingat, sekali saja per HP.
 class ReminderIntroScreen extends ConsumerStatefulWidget {
-  const ReminderIntroScreen({super.key});
+  const ReminderIntroScreen({super.key, this.next, this.preview = false});
+
+  /// Halaman sesudahnya, kalau dibuka oleh perkenalan.
+  final String? next;
+
+  /// Dibuka lewat saklar uji: tidak ada catatan yang diubah.
+  final bool preview;
 
   @override
   ConsumerState<ReminderIntroScreen> createState() =>
@@ -31,7 +37,10 @@ class _ReminderIntroScreenState extends ConsumerState<ReminderIntroScreen> {
   /// Ke halaman tempat ia dibuka. Sebelum Masuk, routernya yang membawa ke
   /// Masuk.
   void _leave() {
-    finishReminderIntro(ref.read(devicePreferencesProvider));
+    if (!widget.preview) {
+      finishReminderIntro(ref.read(devicePreferencesProvider));
+    }
+    if (widget.next case final next?) return context.go(next);
     context.canPop() ? context.pop() : context.go('/hari-ini');
   }
 
@@ -42,7 +51,9 @@ class _ReminderIntroScreenState extends ConsumerState<ReminderIntroScreen> {
         await ref.read(reminderServiceProvider)?.requestPermission() ?? false;
     if (!mounted) return;
     // Ditolak: pengingatnya tetap mati, tanpa mengomel.
-    if (granted) ref.read(reminderSettingsProvider.notifier).enableAll();
+    if (granted && !widget.preview) {
+      ref.read(reminderSettingsProvider.notifier).enableAll();
+    }
     _leave();
   }
 

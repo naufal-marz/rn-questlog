@@ -5,6 +5,9 @@ import 'package:go_router/go_router.dart';
 import '../../features/akun/auth_repository.dart';
 import '../../features/akun/daftar_screen.dart';
 import '../../features/akun/masuk_screen.dart';
+import '../../features/awal/first_open.dart';
+import '../../features/awal/intro_screen.dart';
+import '../../features/awal/welcome_screen.dart';
 import '../../features/cari/cari_screen.dart';
 import '../../features/habit/habit_detail.dart';
 import '../../features/habit/habit_screen.dart';
@@ -22,7 +25,6 @@ import '../../features/papan/paket_persiapan_screen.dart';
 import '../../features/papan/papan_quest_screen.dart';
 import '../../features/pengingat/reminder_intro_screen.dart';
 import '../../features/pengingat/reminder_service.dart';
-import '../../features/pengingat/reminder_state.dart';
 import '../../features/questline/buat_questline_screen.dart';
 import '../../features/questline/detail_questline_screen.dart';
 import '../../features/tugas/hari_ini_screen.dart';
@@ -66,17 +68,35 @@ final routerProvider = Provider<GoRouter>((ref) {
       final onAccountPage = _accountPages.contains(location);
       // Halaman home hanya ada di web.
       final home = !phoneDesign && location == '/';
-      // Di HP yang baru dipasang, Izin Pengingat tampil sebelum Masuk. Tahap
-      // 10.8 menaruhnya sesudah Perkenalan Aplikasi.
-      final askReminders =
-          ref.read(reminderServiceProvider) != null &&
-          !reminderIntroDone(ref.read(devicePreferencesProvider));
+      final preferences = ref.read(devicePreferencesProvider);
+      final introOn = ref.read(introEnabledProvider);
+      // Perkenalan hanya untuk HP yang baru dipasang dan belum masuk. Saklar
+      // uji menampilkannya lagi tanpa mengubah catatan apa pun.
+      final preview =
+          ref.read(awalSwitchProvider) == 'perkenalan' &&
+          !ref.read(previewIntroDoneProvider);
+      final needsIntro =
+          preview || (introOn && !auth.isSignedIn && !introSeen(preferences));
+      if (location == '/perkenalan') {
+        return needsIntro ? null : (auth.isSignedIn ? '/hari-ini' : '/masuk');
+      }
+      // Izin Pengingat dibuka oleh perkenalan, sesudah halaman terakhirnya.
+      if (location == '/pengingat' &&
+          state.uri.queryParameters.containsKey('lanjut') &&
+          ref.read(reminderServiceProvider) != null) {
+        return null;
+      }
+      if (needsIntro) return '/perkenalan';
       if (!auth.isSignedIn) {
-        if (location == '/pengingat') return askReminders ? null : '/masuk';
-        if (location == '/masuk' && askReminders) return '/pengingat';
         if (onAccountPage || home) return null;
         return phoneDesign ? '/masuk' : '/';
       }
+      // Yang sudah masuk tidak perlu diperkenalkan lagi sesudah keluar.
+      if (introOn) markIntroSeen(preferences);
+      if (ref.read(welcomePendingProvider)) {
+        return location == '/selamat-datang' ? null : '/selamat-datang';
+      }
+      if (location == '/selamat-datang') return '/hari-ini';
       // Web tidak punya halamannya.
       if (location == '/pengingat' &&
           ref.read(reminderServiceProvider) == null) {
@@ -123,8 +143,33 @@ final routerProvider = Provider<GoRouter>((ref) {
         pageBuilder: (context, state) => motionPage(
           context,
           state,
-          const ReminderIntroScreen(),
+          ReminderIntroScreen(
+            next: switch (state.uri.queryParameters['lanjut']) {
+              'daftar' => '/daftar',
+              'masuk' => '/masuk',
+              _ => null,
+            },
+            preview: state.uri.queryParameters.containsKey('pratinjau'),
+          ),
           entrance: PageEntrance.right,
+        ),
+      ),
+      GoRoute(
+        path: '/perkenalan',
+        pageBuilder: (context, state) => motionPage(
+          context,
+          state,
+          const IntroScreen(),
+          entrance: PageEntrance.bottom,
+        ),
+      ),
+      GoRoute(
+        path: '/selamat-datang',
+        pageBuilder: (context, state) => motionPage(
+          context,
+          state,
+          const WelcomeScreen(),
+          entrance: PageEntrance.bottom,
         ),
       ),
       GoRoute(

@@ -11,6 +11,7 @@ import '../../core/sync/sync_service.dart';
 import '../../core/theme/relic_colors.dart';
 import '../../core/widgets/relic_sheet.dart';
 import '../akun/auth_repository.dart';
+import '../awal/splash.dart';
 import '../minggu/viewed_week.dart';
 import 'egg_anchor.dart';
 import 'egg_card.dart';
@@ -84,7 +85,7 @@ class _EggHostState extends ConsumerState<EggHost>
       top = route;
       return true; // Hanya melihat, tidak menutup apa pun.
     });
-    if (top == null || top is PopupRoute) return null;
+    if (top == null || top is PopupRoute || splashShowing.value) return null;
     if (!(ref.read(syncStateProvider).value?.loaded ?? false)) return null;
     return _tabs[matches.last.matchedLocation];
   }

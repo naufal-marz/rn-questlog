@@ -83,7 +83,9 @@ class WideHeader extends StatelessWidget {
             children: [
               const RelicWash(),
               if (eggTab case final tab?) ...[
-                BalloonLayer(tab),
+                // Dipotong di tepi header: di bawahnya balon digambar di belakang
+                // isi halaman.
+                ClipRect(child: BalloonLayer(tab)),
                 BalloonTarget(tab),
               ],
               Positioned(

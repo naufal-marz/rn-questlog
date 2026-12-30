@@ -4393,6 +4393,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Click anywhere to close'**
   String get eggClickClose;
+
+  /// No description provided for @introPage.
+  ///
+  /// In en, this message translates to:
+  /// **'Page {page} of {count}'**
+  String introPage(int page, int count);
+
+  /// No description provided for @welcomeHello.
+  ///
+  /// In en, this message translates to:
+  /// **'Hello, {name}!'**
+  String welcomeHello(String name);
+
+  /// No description provided for @welcomeHelloPlain.
+  ///
+  /// In en, this message translates to:
+  /// **'Hello!'**
+  String get welcomeHelloPlain;
+
+  /// No description provided for @welcomeStory.
+  ///
+  /// In en, this message translates to:
+  /// **'You start as a Novice.\nFinish tasks to level up.'**
+  String get welcomeStory;
+
+  /// No description provided for @welcomeWhere.
+  ///
+  /// In en, this message translates to:
+  /// **'Where to start?'**
+  String get welcomeWhere;
+
+  /// No description provided for @welcomePlanTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan today'**
+  String get welcomePlanTitle;
+
+  /// No description provided for @welcomePlanText.
+  ///
+  /// In en, this message translates to:
+  /// **'Write your tasks, then pick your focus.'**
+  String get welcomePlanText;
+
+  /// No description provided for @welcomeBoardText.
+  ///
+  /// In en, this message translates to:
+  /// **'No ideas yet? Pick an easy quest.'**
+  String get welcomeBoardText;
 }
 
 class _AppLocalizationsDelegate

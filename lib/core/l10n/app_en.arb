@@ -1203,5 +1203,15 @@
   "eggTitleName": "Friend of Maps",
   "eggTapClose": "Tap anywhere to close",
   "eggClickClose": "Click anywhere to close",
-  "@eggTitleBadge": {"placeholders": {"name": {"type": "String"}}}
+  "@eggTitleBadge": {"placeholders": {"name": {"type": "String"}}},
+  "introPage": "Page {page} of {count}",
+  "welcomeHello": "Hello, {name}!",
+  "welcomeHelloPlain": "Hello!",
+  "welcomeStory": "You start as a Novice.\nFinish tasks to level up.",
+  "welcomeWhere": "Where to start?",
+  "welcomePlanTitle": "Plan today",
+  "welcomePlanText": "Write your tasks, then pick your focus.",
+  "welcomeBoardText": "No ideas yet? Pick an easy quest.",
+  "@introPage": {"placeholders": {"page": {"type": "int"}, "count": {"type": "int"}}},
+  "@welcomeHello": {"placeholders": {"name": {"type": "String"}}}
 }

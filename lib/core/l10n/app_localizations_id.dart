@@ -2450,4 +2450,33 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get eggClickClose => 'Klik di mana saja untuk menutup';
+
+  @override
+  String introPage(int page, int count) {
+    return 'Halaman $page dari $count';
+  }
+
+  @override
+  String welcomeHello(String name) {
+    return 'Halo, $name!';
+  }
+
+  @override
+  String get welcomeHelloPlain => 'Halo!';
+
+  @override
+  String get welcomeStory =>
+      'Kamu mulai sebagai Novice.\nSelesaikan tugas untuk naik level.';
+
+  @override
+  String get welcomeWhere => 'Mau mulai dari mana?';
+
+  @override
+  String get welcomePlanTitle => 'Rencanakan hari ini';
+
+  @override
+  String get welcomePlanText => 'Tulis tugasmu, lalu pilih fokusnya.';
+
+  @override
+  String get welcomeBoardText => 'Belum ada ide? Pilih quest ringan.';
 }

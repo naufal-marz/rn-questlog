@@ -1186,5 +1186,15 @@
   "eggTitleName": "Sahabat Peta",
   "eggTapClose": "Ketuk di mana saja untuk menutup",
   "eggClickClose": "Klik di mana saja untuk menutup",
-  "@eggTitleBadge": {"placeholders": {"name": {"type": "String"}}}
+  "@eggTitleBadge": {"placeholders": {"name": {"type": "String"}}},
+  "introPage": "Halaman {page} dari {count}",
+  "welcomeHello": "Halo, {name}!",
+  "welcomeHelloPlain": "Halo!",
+  "welcomeStory": "Kamu mulai sebagai Novice.\nSelesaikan tugas untuk naik level.",
+  "welcomeWhere": "Mau mulai dari mana?",
+  "welcomePlanTitle": "Rencanakan hari ini",
+  "welcomePlanText": "Tulis tugasmu, lalu pilih fokusnya.",
+  "welcomeBoardText": "Belum ada ide? Pilih quest ringan.",
+  "@introPage": {"placeholders": {"page": {"type": "int"}, "count": {"type": "int"}}},
+  "@welcomeHello": {"placeholders": {"name": {"type": "String"}}}
 }

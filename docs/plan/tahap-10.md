@@ -324,6 +324,23 @@ Belum diuji: HP asli (penghemat baterai, restart, dan menunggu semalaman), serve
 3. Splash screen saat aplikasi dibuka.
 4. Tujuh petunjuk pertama kali, dan baris Petunjuk di Pengaturan untuk mengulangnya.
 
+**Disetujui Ryal 29 Desember 2026 pukul 10.41.** Dibagi dua: Bagian A (nomor 1 sampai 3) dan Bagian B (nomor 4).
+
+**Bagian A selesai 29 Desember 2026** (belum dirilis):
+
+- Splash screen di Android dan web, terang dan gelap, sekitar 1 detik.
+- Perkenalan lima halaman di Android untuk pemasangan baru, lalu Izin Pengingat, lalu Daftar atau Masuk. Aturan sementara Izin Pengingat untuk yang belum punya akun sudah dihapus.
+- Selamat Datang di HP dan web, sekali sesudah mendaftar.
+- Sakelar uji khusus debug: `--dart-define=AWAL=perkenalan` atau `AWAL=selamat`. Di versi rilis diabaikan.
+- Perbaikan dari 10.9: balon easter egg di header sekarang dipotong di tepi header, jadi tidak lagi menimpa isi halaman.
+- Hasil: 508 tes aplikasi lulus, pemeriksaan kode dan format bersih, web dan APK rilis berhasil dibuild. Dicoba di emulator dan Chrome, terang dan gelap.
+- Waktu buka dari nol di emulator (versi rilis): sebelum sekitar 3,6 detik, sesudah sekitar 3,4 detik sampai gambar pertama. Gambar pertama sekarang adalah splash, jadi isi aplikasi baru terlihat kira-kira 1 detik sesudahnya.
+- Belum diuji: HP asli, staging, TalkBack (pembaca layar), Android di bawah versi 12, dan animasi dimatikan di HP (hanya tes otomatis).
+
+**Bagian B: disetujui, tetapi dijeda** sejak 29 Desember pukul 11.22 sampai Ryal minta dilanjutkan. Belum ada kodenya.
+
+**Keputusan Ryal (29 Desember, 03.49):** rilis staging berikutnya dilakukan setelah 10.8, sekalian uji total 10.10.
+
 ### 10.9 Easter egg Tingle
 
 Isinya, diputuskan Ryal pada 29 Desember 2026 (desain disetujui 29 Desember pukul 03.43 WIB, pengodean disetujui pukul 03.48 WIB):

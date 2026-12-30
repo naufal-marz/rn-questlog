@@ -10,6 +10,8 @@ import 'package:rn_questlog/core/sync/sync_service.dart';
 import 'package:rn_questlog/core/time/current_day.dart';
 import 'package:rn_questlog/core/time/dates.dart';
 import 'package:rn_questlog/features/akun/auth_repository.dart';
+import 'package:rn_questlog/features/awal/first_open.dart';
+import 'package:rn_questlog/features/awal/intro_screen.dart';
 import 'package:rn_questlog/features/karakter/xp_repository.dart';
 import 'package:rn_questlog/features/minggu/review_repository.dart';
 import 'package:rn_questlog/features/pengingat/reminder_host.dart';
@@ -240,6 +242,7 @@ void main() {
       WidgetTester tester, {
       bool asked = true,
       bool service = true,
+      bool newPhone = false,
       double text = 1,
       String locale = 'id',
       Brightness brightness = Brightness.light,
@@ -272,12 +275,19 @@ void main() {
             currentDayProvider.overrideWith(() => _FixedDay(day)),
             reminderClockProvider.overrideWithValue(() => at(6)),
             if (service) reminderServiceProvider.overrideWithValue(reminders),
+            if (newPhone) introEnabledProvider.overrideWithValue(true),
           ],
           child: const QuestLogApp(),
         ),
       );
       await tester.pumpAndSettle();
       router = GoRouter.of(tester.element(find.byType(Scaffold).last));
+      await wait(tester);
+    }
+
+    Future<void> skipIntro(WidgetTester tester) async {
+      expect(find.byType(IntroScreen), findsOneWidget);
+      await tester.tap(find.text('Lewati'));
       await wait(tester);
     }
 
@@ -357,10 +367,13 @@ void main() {
       expect(location(), '/buat-questline');
     });
 
-    testWidgets('HP baru: Izin Pengingat dulu, lalu Masuk', (tester) async {
+    testWidgets('HP baru: perkenalan, Izin Pengingat, lalu Masuk', (
+      tester,
+    ) async {
       auth = FakeAuth();
       reminders.granted = false;
-      await open(tester, asked: false);
+      await open(tester, asked: false, newPhone: true);
+      await skipIntro(tester);
       expect(find.byType(ReminderIntroScreen), findsOneWidget);
       expect(find.text('Mau kami ingatkan?'), findsOneWidget);
       expect(find.text('Tiap hari 07.00'), findsOneWidget);
@@ -391,7 +404,8 @@ void main() {
     testWidgets('izin ditolak: pengingatnya tetap mati', (tester) async {
       auth = FakeAuth();
       reminders = FakeReminders(grantOnRequest: false);
-      await open(tester, asked: false);
+      await open(tester, asked: false, newPhone: true);
+      await skipIntro(tester);
       await tester.ensureVisible(find.text('Nyalakan pengingat'));
       await tester.tap(find.text('Nyalakan pengingat'));
       await wait(tester);

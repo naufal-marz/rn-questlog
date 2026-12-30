@@ -2623,4 +2623,33 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get eggClickClose => 'Click anywhere to close';
+
+  @override
+  String introPage(int page, int count) {
+    return 'Page $page of $count';
+  }
+
+  @override
+  String welcomeHello(String name) {
+    return 'Hello, $name!';
+  }
+
+  @override
+  String get welcomeHelloPlain => 'Hello!';
+
+  @override
+  String get welcomeStory =>
+      'You start as a Novice.\nFinish tasks to level up.';
+
+  @override
+  String get welcomeWhere => 'Where to start?';
+
+  @override
+  String get welcomePlanTitle => 'Plan today';
+
+  @override
+  String get welcomePlanText => 'Write your tasks, then pick your focus.';
+
+  @override
+  String get welcomeBoardText => 'No ideas yet? Pick an easy quest.';
 }

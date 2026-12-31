@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -12,6 +14,8 @@ import '../../core/time/dates.dart';
 import '../../core/widgets/relic_checkbox.dart';
 import '../../core/widgets/relic_shapes.dart';
 import '../../core/widgets/strike_text.dart';
+import '../petunjuk/hint.dart';
+import '../petunjuk/hint_anchor.dart';
 import '../tugas/quick_add_sheet.dart';
 import '../questline/questline_icons.dart';
 import '../tugas/task.dart';
@@ -199,7 +203,26 @@ class _WeekBoardState extends ConsumerState<WeekBoard> {
     final narrow = open != null && width < 840;
     final still = MediaQuery.disableAnimationsOf(context);
 
-    return IntrinsicHeight(
+    // Petunjuk tarik dan lepas menyorot hari yang berisi tugas dan hari di
+    // sebelahnya.
+    bool movable(DayPlan day) => day.all.any((task) => task.isOpen);
+    var from = plan.days.indexWhere(
+      (day) => !day.day.isBefore(today) && movable(day),
+    );
+    if (from < 0) from = plan.days.indexWhere(movable);
+    final source = from < 0 ? null : plan.days[from];
+    final first = math.max(0, math.min(from, plan.days.length - 2));
+    double widthOf(int start, int end) =>
+        plan.days.sublist(start, end).fold(0, (sum, d) => sum + flexOf(d.day)) /
+        total;
+    // Batas kolom tujuan di dalam bagian yang disorot, 0 sampai 1.
+    var target = (0.5, 1.0);
+    if (from >= 0 && plan.days.length > 1) {
+      final split = widthOf(first, first + 1) / widthOf(first, first + 2);
+      target = from == first ? (split, 1.0) : (0.0, split);
+    }
+
+    final board = IntrinsicHeight(
       child: Stack(
         children: [
           Positioned.fill(
@@ -253,6 +276,20 @@ class _WeekBoardState extends ConsumerState<WeekBoard> {
           ),
         ],
       ),
+    );
+    return HintAnchor(
+      Hint.dragDrop,
+      enabled: source != null,
+      subject: source?.all.lastWhere((task) => task.isOpen).title,
+      detail: 'kolom:${target.$1},${target.$2}',
+      // Cukup bagian atas dua hari itu: judul hari dan beberapa tugas.
+      focus: (size) => Rect.fromLTWH(
+        widthOf(0, first) * size.width,
+        0,
+        widthOf(first, first + 2) * size.width,
+        math.min(size.height, 214),
+      ),
+      child: board,
     );
   }
 }

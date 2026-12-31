@@ -1,8 +1,12 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/l10n/app_localizations.dart';
 import '../../core/theme/relic_colors.dart';
 import '../../core/widgets/relic_shapes.dart';
+import '../petunjuk/hint.dart';
 import '../questline/questline_icons.dart';
 import '../tugas/task.dart';
 
@@ -17,6 +21,16 @@ class DraggableTask extends StatelessWidget {
   Widget build(BuildContext context) => Draggable<Task>(
     data: task,
     maxSimultaneousDrags: task.isOpen ? 1 : 0,
+    // Sudah pernah menarik, jadi petunjuknya tidak perlu lagi.
+    onDragStarted: () => unawaited(
+      markHint(
+        ProviderScope.containerOf(
+          context,
+          listen: false,
+        ).read(hintRepositoryProvider.future),
+        Hint.dragDrop,
+      ),
+    ),
     dragAnchorStrategy: pointerDragAnchorStrategy,
     feedback: DraggedTask(task.title, colors: context.relic),
     childWhenDragging: Opacity(opacity: 0.35, child: child),

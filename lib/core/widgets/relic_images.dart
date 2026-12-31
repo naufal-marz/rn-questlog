@@ -12,6 +12,8 @@ const _names = [
   'header-lebar-gelap.webp',
   'logo-terang.webp',
   'logo-gelap.webp',
+  'logo-polos-terang.png',
+  'logo-polos-gelap.png',
   'logo-header.webp',
   'lambang-header.webp',
   'logo-masuk-terang.webp',

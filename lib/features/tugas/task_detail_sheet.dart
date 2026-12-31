@@ -19,6 +19,8 @@ import '../../core/widgets/relic_progress_line.dart';
 import '../../core/widgets/relic_shapes.dart';
 import '../../core/widgets/relic_sheet.dart';
 import '../kategori/category_repository.dart';
+import '../petunjuk/hint.dart';
+import '../petunjuk/hint_anchor.dart';
 import '../questline/quest_home.dart';
 import '../questline/questline_repository.dart';
 import 'delete_task.dart';
@@ -353,10 +355,18 @@ class _TaskDetailState extends ConsumerState<_TaskDetail> {
             onTap: () => _editNotes(task),
           ),
           if (task.isMissed || task.canBeMissed(ref.watch(currentDayProvider)))
-            _MissedBox(
-              missed: task.isMissed,
-              onPressed: () =>
-                  _change(ref, (r) => r.setMissed(_id, missed: !task.isMissed)),
+            HintAnchor(
+              Hint.missed,
+              enabled: !task.isMissed,
+              // Penanda untuk panah petunjuk: di sini tombolnya, bukan saklar.
+              detail: 'tombol',
+              child: _MissedBox(
+                missed: task.isMissed,
+                onPressed: () => _change(
+                  ref,
+                  (r) => r.setMissed(_id, missed: !task.isMissed),
+                ),
+              ),
             ),
         ],
       ),

@@ -47,6 +47,7 @@ class MingguScreen extends ConsumerWidget {
     final opensOn = ref.watch(reviewStateProvider).opensOn;
 
     return RelicPage(
+      eggs: true,
       tab: 1,
       wide: WidePage(
         maxWidth: 1180,

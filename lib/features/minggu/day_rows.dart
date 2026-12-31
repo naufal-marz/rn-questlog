@@ -13,6 +13,8 @@ import '../../core/widgets/dashed_box.dart';
 import '../../core/widgets/fold.dart';
 import '../../core/widgets/relic_panel.dart';
 import '../../core/widgets/relic_shapes.dart';
+import '../petunjuk/hint.dart';
+import '../petunjuk/hint_anchor.dart';
 import '../tugas/task.dart';
 import '../tugas/task_repository.dart';
 import '../tugas/task_row.dart';
@@ -52,6 +54,8 @@ class _DayRowsState extends ConsumerState<DayRows> {
 
   void _start() {
     unawaited(HapticFeedback.vibrate());
+    // Sudah pernah menarik, jadi petunjuknya tidak perlu lagi.
+    unawaited(markHint(ref.read(hintRepositoryProvider.future), Hint.dragDrop));
     final scrollable = Scrollable.maybeOf(context);
     if (scrollable != null) {
       _scroller = EdgeDraggingAutoScroller(scrollable, velocityScalar: 20);
@@ -95,6 +99,22 @@ class _DayRowsState extends ConsumerState<DayRows> {
     child: child,
   );
 
+  /// Hari yang dibuka dan berisi tugas belum selesai bisa disorot petunjuk
+  /// tarik dan lepas. Gambarnya memakai hari sesudahnya sebagai tujuan.
+  Widget _hinted(List<DayPlan> days, int i, Widget child) {
+    final plan = days[i];
+    final task = plan.all.where((task) => task.isOpen).lastOrNull;
+    final next = days[i + 1 < days.length ? i + 1 : i - 1].day;
+    final locale = AppLocalizations.of(context).localeName;
+    return HintAnchor(
+      Hint.dragDrop,
+      enabled: _open.contains(plan.day) && task != null,
+      subject: task?.title,
+      detail: '${DateFormat('E', locale).format(next)}    ${next.day}',
+      child: child,
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final c = context.relic;
@@ -125,14 +145,18 @@ class _DayRowsState extends ConsumerState<DayRows> {
                       task.isOpen &&
                       task.plannedDate != plan.day,
                   onDrop: (task) => _move(task, plan.day),
-                  builder: (context, over) => _DayRow(
-                    plan,
-                    today: today,
-                    over: over,
-                    open: _open.contains(plan.day),
-                    draggable: _draggable,
-                    onToggle: () => setState(
-                      () => _open.remove(plan.day) || _open.add(plan.day),
+                  builder: (context, over) => _hinted(
+                    days,
+                    i,
+                    _DayRow(
+                      plan,
+                      today: today,
+                      over: over,
+                      open: _open.contains(plan.day),
+                      draggable: _draggable,
+                      onToggle: () => setState(
+                        () => _open.remove(plan.day) || _open.add(plan.day),
+                      ),
                     ),
                   ),
                 ),

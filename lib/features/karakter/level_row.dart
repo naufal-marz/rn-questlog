@@ -10,6 +10,8 @@ import '../../core/theme/relic_colors.dart';
 import '../../core/widgets/relic_shapes.dart';
 import '../../game/daily_quest.dart';
 import '../../game/level.dart';
+import '../petunjuk/hint.dart';
+import '../petunjuk/hint_anchor.dart';
 import 'xp_motion.dart';
 import 'xp_repository.dart';
 
@@ -113,7 +115,11 @@ class LevelRow extends ConsumerWidget {
         duration: MediaQuery.disableAnimationsOf(context)
             ? Duration.zero
             : const Duration(milliseconds: 200),
-        child: row,
+        child: HintAnchor(
+          Hint.dailyQuest,
+          enabled: (game?.doneToday ?? 0) > 0,
+          child: row,
+        ),
       ),
     );
     if (!phoneDesign) return body;

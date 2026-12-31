@@ -14,6 +14,8 @@ import '../../game/habit_history.dart';
 import '../habit/habit.dart';
 import '../habit/habit_repository.dart';
 import '../habit/habit_today.dart';
+import '../akun/auth_repository.dart';
+import '../pengingat/reminder_state.dart';
 import '../minggu/review_repository.dart';
 import '../questline/questline_repository.dart';
 import '../questline/questline_view.dart';
@@ -259,7 +261,12 @@ class _RencanaHariScreenState extends ConsumerState<RencanaHariScreen> {
         });
       case _:
         final plan = TodayPlan.of(tasks, _today);
-        _save((r) => r.setFocus(_today, _pickedFocus(plan)), _close);
+        _save((r) => r.setFocus(_today, _pickedFocus(plan)), () {
+          if (ref.read(authRepositoryProvider).userId case final userId?) {
+            ref.read(planMadeProvider.notifier).mark(userId, _today);
+          }
+          _close();
+        });
     }
   }
 

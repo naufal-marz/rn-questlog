@@ -8,6 +8,8 @@ import '../../core/widgets/relic_button.dart';
 import '../../core/widgets/relic_panel.dart';
 import '../../core/widgets/task_and_choices.dart';
 import '../kategori/category_repository.dart';
+import '../petunjuk/hint.dart';
+import '../petunjuk/hint_anchor.dart';
 import '../tugas/delete_task.dart';
 import '../tugas/missed_switch.dart';
 import '../tugas/task.dart';
@@ -79,74 +81,79 @@ class LeftoversPanel extends ConsumerWidget {
               for (final (i, task) in tasks.indexed) ...[
                 if (i > 0) Divider(height: 1, color: c.divider),
                 const SizedBox(height: 14),
-                TaskAndChoices(
-                  about: Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              task.title,
-                              style: TextStyle(
-                                color: missed.contains(task.id)
-                                    ? c.textSecondary
-                                    : c.text,
-                                fontSize: 15.5,
-                                height: 1.25,
-                                fontWeight: FontWeight.w700,
+                HintAnchor(
+                  Hint.missed,
+                  enabled: onMissed != null && task.canBeMissed(today),
+                  child: TaskAndChoices(
+                    about: Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                task.title,
+                                style: TextStyle(
+                                  color: missed.contains(task.id)
+                                      ? c.textSecondary
+                                      : c.text,
+                                  fontSize: 15.5,
+                                  height: 1.25,
+                                  fontWeight: FontWeight.w700,
+                                ),
                               ),
-                            ),
-                            Text(
-                              info(task),
-                              style: TextStyle(
-                                color: missed.contains(task.id)
-                                    ? c.missedMark
-                                    : c.textSecondary,
-                                fontSize: 13,
-                                height: 1.25,
+                              Text(
+                                info(task),
+                                style: TextStyle(
+                                  color: missed.contains(task.id)
+                                      ? c.missedMark
+                                      : c.textSecondary,
+                                  fontSize: 13,
+                                  height: 1.25,
+                                ),
                               ),
-                            ),
-                          ],
-                        ),
-                      ),
-                      if (onMissed != null && task.canBeMissed(today)) ...[
-                        const SizedBox(width: 10),
-                        MissedSwitch(
-                          value: missed.contains(task.id),
-                          task: task.title,
-                          onChanged: (value) => onMissed!(task, value),
-                        ),
-                      ],
-                    ],
-                  ),
-                  choices: Wrap(
-                    spacing: 8,
-                    children: [
-                      for (final (fate, label) in [
-                        (Fate.bring, bringLabel),
-                        (Fate.later, l10n.keepForLater),
-                        (Fate.delete, l10n.deleteChoice),
-                      ])
-                        Opacity(
-                          opacity:
-                              fate != Fate.delete && missed.contains(task.id)
-                              ? 0.4
-                              : 1,
-                          child: RelicChip(
-                            label: label,
-                            selected: fates[task.id] == fate,
-                            onTap:
-                                fate != Fate.delete && missed.contains(task.id)
-                                ? null
-                                : () => onChanged(
-                                    task,
-                                    fates[task.id] == fate ? null : fate,
-                                  ),
+                            ],
                           ),
                         ),
-                    ],
+                        if (onMissed != null && task.canBeMissed(today)) ...[
+                          const SizedBox(width: 10),
+                          MissedSwitch(
+                            value: missed.contains(task.id),
+                            task: task.title,
+                            onChanged: (value) => onMissed!(task, value),
+                          ),
+                        ],
+                      ],
+                    ),
+                    choices: Wrap(
+                      spacing: 8,
+                      children: [
+                        for (final (fate, label) in [
+                          (Fate.bring, bringLabel),
+                          (Fate.later, l10n.keepForLater),
+                          (Fate.delete, l10n.deleteChoice),
+                        ])
+                          Opacity(
+                            opacity:
+                                fate != Fate.delete && missed.contains(task.id)
+                                ? 0.4
+                                : 1,
+                            child: RelicChip(
+                              label: label,
+                              selected: fates[task.id] == fate,
+                              onTap:
+                                  fate != Fate.delete &&
+                                      missed.contains(task.id)
+                                  ? null
+                                  : () => onChanged(
+                                      task,
+                                      fates[task.id] == fate ? null : fate,
+                                    ),
+                            ),
+                          ),
+                      ],
+                    ),
                   ),
                 ),
                 const SizedBox(height: 6),

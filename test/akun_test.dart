@@ -148,6 +148,11 @@ void main() {
     await tester.pumpAndSettle();
     expect(auth.calls, 1);
     expect(auth.characterName, 'Arka');
+    // Sesudah mendaftar, Selamat Datang dulu.
+    expect(find.text('Halo, Arka!'), findsOneWidget);
+    await tester.ensureVisible(find.text('Nanti saja'));
+    await tester.tap(find.text('Nanti saja'));
+    await tester.pumpAndSettle();
     expect(find.widgetWithText(RelicHeader, 'Hari Ini'), findsOneWidget);
   });
 

@@ -28,7 +28,11 @@ class AccountPage extends StatefulWidget {
     required this.children,
     required this.panelHeight,
     this.card,
+    this.panelWidth = 480,
   });
+
+  /// Lebar panel di komputer.
+  final double panelWidth;
 
   /// Isi panel kiri di komputer. Diberi lebar panel yang terlihat.
   final Widget Function(double width) side;
@@ -107,7 +111,9 @@ class _AccountPageState extends State<AccountPage> {
                     child: Padding(
                       padding: const EdgeInsets.all(16),
                       child: ConstrainedBox(
-                        constraints: const BoxConstraints(maxWidth: 480),
+                        constraints: BoxConstraints(
+                          maxWidth: widget.panelWidth,
+                        ),
                         child: RelicPanel(
                           padding: const EdgeInsets.symmetric(horizontal: 37),
                           child: ConstrainedBox(

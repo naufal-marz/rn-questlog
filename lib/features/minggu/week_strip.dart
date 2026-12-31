@@ -8,6 +8,8 @@ import '../../core/theme/relic_colors.dart';
 import '../../core/time/current_day.dart';
 import '../../core/time/dates.dart';
 import '../../core/widgets/relic_shapes.dart';
+import '../petunjuk/hint.dart';
+import '../petunjuk/hint_anchor.dart';
 import 'viewed_week.dart';
 
 /// Tujuh hari dalam satu minggu. Digeser ke kiri atau kanan untuk pindah
@@ -226,6 +228,16 @@ class _TodayPainter extends CustomPainter {
 class WeeklyTabs extends ConsumerWidget {
   const WeeklyTabs({super.key});
 
+  /// Bagian Questline disorot petunjuknya saat pertama kali dipilih.
+  Widget _anchored(WeeklyTab tab, WeeklyTab current, Widget child) =>
+      tab != WeeklyTab.questline
+      ? child
+      : HintAnchor(
+          Hint.questline,
+          enabled: current == WeeklyTab.questline,
+          child: child,
+        );
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final c = context.relic;
@@ -257,33 +269,37 @@ class WeeklyTabs extends ConsumerWidget {
                     onTap: () => ref.read(weeklyTabProvider.notifier).show(tab),
                     child: Padding(
                       padding: const EdgeInsets.symmetric(vertical: 4),
-                      child: AnimatedContainer(
-                        duration: time,
-                        curve: Curves.easeInOut,
-                        constraints: const BoxConstraints(minHeight: 36),
-                        alignment: Alignment.center,
-                        decoration: ShapeDecoration(
-                          color: tab == current
-                              ? c.button
-                              : c.button.withValues(alpha: 0),
-                          shape: cutCorners(
-                            8,
+                      child: _anchored(
+                        tab,
+                        current,
+                        AnimatedContainer(
+                          duration: time,
+                          curve: Curves.easeInOut,
+                          constraints: const BoxConstraints(minHeight: 36),
+                          alignment: Alignment.center,
+                          decoration: ShapeDecoration(
                             color: tab == current
-                                ? c.gold
-                                : c.gold.withValues(alpha: 0),
-                            width: 1.2,
+                                ? c.button
+                                : c.button.withValues(alpha: 0),
+                            shape: cutCorners(
+                              8,
+                              color: tab == current
+                                  ? c.gold
+                                  : c.gold.withValues(alpha: 0),
+                              width: 1.2,
+                            ),
                           ),
-                        ),
-                        child: Text(
-                          label,
-                          style: TextStyle(
-                            color: tab == current
-                                ? c.onButton
-                                : c.textSecondary,
-                            fontSize: 15,
-                            fontWeight: tab == current
-                                ? FontWeight.w700
-                                : FontWeight.w500,
+                          child: Text(
+                            label,
+                            style: TextStyle(
+                              color: tab == current
+                                  ? c.onButton
+                                  : c.textSecondary,
+                              fontSize: 15,
+                              fontWeight: tab == current
+                                  ? FontWeight.w700
+                                  : FontWeight.w500,
+                            ),
                           ),
                         ),
                       ),

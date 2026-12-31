@@ -260,6 +260,7 @@ Tiga tipe habit, dibedakan dari tombolnya:
 
 ### 17. Karakter
 - Nama dan class di header. Di bawahnya, bingkai level dengan lambang class dan garis XP. Ilustrasi karakter belum dibuat.
+- Gelar "Sahabat Peta" di dekat nama, hanya untuk akun yang pernah mengetuk Balon Peta Tersesat (langkah 10.9). Gambar: [HP](../../mockup-hi-fi/easter-egg/gelar-sahabat-peta.png), [web](../../mockup-hi-fi/easter-egg/w-gelar-sahabat-peta.png).
 - Empat angka di sekelilingnya: Api semangat, rekornya, jumlah tugas selesai, dan XP menuju level berikutnya.
 - Daily Quest hari ini.
 - Bagian Pengaturan, berisi semua menu di bawah ini.
@@ -340,7 +341,7 @@ Dua petunjuk terakhir beserta waktu munculnya disetujui Ryal, 28 Desember 2026. 
 Aturannya ada di [fitur.md](fitur.md), bagian Petunjuk pertama kali.
 
 ### Notifikasi pengingat
-Disetujui Ryal, 27 Desember 2026. Hanya di Android. Kodenya dibuat di tahap 10, setelah rencananya disetujui.
+Disetujui Ryal, 27 Desember 2026. Hanya di Android. Dibuat di langkah 10.7 (29 Desember 2026); cara kerjanya ada di [tahap-10.md](../plan/tahap-10.md).
 
 | Pengingat | Jam awal | Tidak muncul kalau | Saat diketuk |
 | --- | --- | --- | --- |
@@ -372,10 +373,12 @@ Gambarnya: [semua teks](../../mockup-hi-fi/notifikasi/teks-notifikasi.png), [pen
 
 ### Easter egg
 Kejutan kecil yang jarang muncul dan tidak memberi XP. Dikerjakan paling akhir.
-- **Siluet hijau:** mengintip dari balik menu bawah, lalu bersembunyi lagi.
-- **Balon Peta Tersesat:** balon melayang di header Hari Ini (4). Kartu "Sahabat Peta" **hanya terbuka jika balonnya diketuk**. Jika dibiarkan, balon pergi sendiri.
+- **Siluet hijau:** mengintip dari balik menu bawah (di web: dari balik kartu akun di menu samping), lalu bersembunyi lagi.
+- **Balon Peta Tersesat:** balon terbang dari pojok kanan atas, di belakang kartu dan tombol, lalu berhenti di header. Kartu "Sahabat Peta" **hanya terbuka jika balonnya diketuk**. Jika dibiarkan, balon pergi sendiri.
 
 Aturan lengkapnya ada di [tema-ui.md](tema-ui.md), bagian Easter egg.
+
+Keduanya muncul di HP dan web, dan bisa muncul di kelima tab (4, 8, 11, 14, 17). Orang yang mengetuk balon mendapat gelar "Sahabat Peta", yang tertulis di dekat nama di Karakter (17) dan menetap di akun ([rinciannya](../plan/gelar-sahabat-peta.md)). Dikerjakan di langkah 10.9.
 
 ---
 

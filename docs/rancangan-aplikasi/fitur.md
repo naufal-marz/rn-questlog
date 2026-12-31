@@ -133,7 +133,7 @@ Ditetapkan Ryal, 24 Desember 2026. Rinciannya ada di [tema-ui.md](tema-ui.md).
 - Aplikasi memakai tema Relik Kuno, dengan versi terang (biru) dan gelap (hijau giok).
 - Perpindahan tema harus halus, tidak boleh langsung patah.
 - Tema diganti lewat menu Tampilan di layar Karakter: Ikuti perangkat (pilihan awal), Terang, atau Gelap. Pilihannya disimpan per perangkat.
-- Ada dua easter egg, yaitu siluet hijau dan Balon Peta Tersesat. Dikerjakan paling akhir dan tidak memberi XP.
+- Ada dua easter egg, yaitu siluet hijau dan Balon Peta Tersesat. Keduanya muncul di HP dan web, dan tidak memberi XP. Orang yang mengetuk balon mendapat gelar "Sahabat Peta" (diputuskan 29 Desember 2026, dikerjakan di langkah 10.9).
 
 ## Alur utama (disukai Ryal)
 

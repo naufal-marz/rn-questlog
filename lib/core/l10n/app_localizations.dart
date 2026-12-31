@@ -4165,6 +4165,456 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Made by {name}'**
   String homeMadeBy(String name);
+
+  /// No description provided for @reminderPageTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders'**
+  String get reminderPageTitle;
+
+  /// No description provided for @reminderAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'Want a reminder?'**
+  String get reminderAsk;
+
+  /// No description provided for @reminderWhy1.
+  ///
+  /// In en, this message translates to:
+  /// **'So your plan and Daily Quest'**
+  String get reminderWhy1;
+
+  /// No description provided for @reminderWhy2.
+  ///
+  /// In en, this message translates to:
+  /// **'don\'t slip by.'**
+  String get reminderWhy2;
+
+  /// No description provided for @reminderPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Morning plan'**
+  String get reminderPlan;
+
+  /// No description provided for @reminderDailyAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Every day {time}'**
+  String reminderDailyAt(String time);
+
+  /// No description provided for @reminderSundayAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Sundays {time}'**
+  String reminderSundayAt(String time);
+
+  /// No description provided for @reminderQuiet.
+  ///
+  /// In en, this message translates to:
+  /// **'Once it\'s done, we won\'t bother you.'**
+  String get reminderQuiet;
+
+  /// No description provided for @reminderChangeLater.
+  ///
+  /// In en, this message translates to:
+  /// **'You can change the times in Settings.'**
+  String get reminderChangeLater;
+
+  /// No description provided for @reminderEnable.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on reminders'**
+  String get reminderEnable;
+
+  /// No description provided for @reminderNotNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get reminderNotNow;
+
+  /// No description provided for @notifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get notifications;
+
+  /// No description provided for @notificationsOnCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} on'**
+  String notificationsOnCount(int count);
+
+  /// No description provided for @notificationsOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Off'**
+  String get notificationsOff;
+
+  /// No description provided for @reminderDaily.
+  ///
+  /// In en, this message translates to:
+  /// **'Every day'**
+  String get reminderDaily;
+
+  /// No description provided for @reminderIfNotDone.
+  ///
+  /// In en, this message translates to:
+  /// **'If not finished'**
+  String get reminderIfNotDone;
+
+  /// No description provided for @reminderEverySunday.
+  ///
+  /// In en, this message translates to:
+  /// **'Every Sunday'**
+  String get reminderEverySunday;
+
+  /// No description provided for @notificationsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a time to change it.'**
+  String get notificationsHint;
+
+  /// No description provided for @notificationsLocal.
+  ///
+  /// In en, this message translates to:
+  /// **'Applies to this phone only.'**
+  String get notificationsLocal;
+
+  /// No description provided for @notificationsBlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications are off for this app.'**
+  String get notificationsBlocked;
+
+  /// No description provided for @openPhoneSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Open phone settings'**
+  String get openPhoneSettings;
+
+  /// No description provided for @changeTimeOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Change the time for {name}'**
+  String changeTimeOf(String name);
+
+  /// No description provided for @planReminderTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan your day'**
+  String get planReminderTitle;
+
+  /// No description provided for @planReminderBody1.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip the last-minute deadline panic.'**
+  String get planReminderBody1;
+
+  /// No description provided for @planReminderBody2.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish early and enjoy a free evening.'**
+  String get planReminderBody2;
+
+  /// No description provided for @planReminderBody3.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip the \"where do I even start?\" today.'**
+  String get planReminderBody3;
+
+  /// No description provided for @questReminderTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily Quest not finished yet'**
+  String get questReminderTitle;
+
+  /// No description provided for @questReminderBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish it before the day ends for a +30 XP bonus.'**
+  String get questReminderBody;
+
+  /// No description provided for @reviewReminderTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Time for your weekly review'**
+  String get reviewReminderTitle;
+
+  /// No description provided for @reviewReminderBody1.
+  ///
+  /// In en, this message translates to:
+  /// **'How far did you get this week?'**
+  String get reviewReminderBody1;
+
+  /// No description provided for @reviewReminderBody2.
+  ///
+  /// In en, this message translates to:
+  /// **'Which quest are you proudest of this week?'**
+  String get reviewReminderBody2;
+
+  /// No description provided for @reviewReminderBody3.
+  ///
+  /// In en, this message translates to:
+  /// **'Curious how many quests you conquered?'**
+  String get reviewReminderBody3;
+
+  /// No description provided for @eggBalloonTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The Lost Map Balloon'**
+  String get eggBalloonTitle;
+
+  /// No description provided for @eggBalloonStory.
+  ///
+  /// In en, this message translates to:
+  /// **'A mapmaker dressed in green lost this balloon. As thanks, they give you a title.'**
+  String get eggBalloonStory;
+
+  /// No description provided for @eggTitleBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Title: {name}'**
+  String eggTitleBadge(String name);
+
+  /// No description provided for @eggTitleName.
+  ///
+  /// In en, this message translates to:
+  /// **'Friend of Maps'**
+  String get eggTitleName;
+
+  /// No description provided for @eggTapClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap anywhere to close'**
+  String get eggTapClose;
+
+  /// No description provided for @eggClickClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Click anywhere to close'**
+  String get eggClickClose;
+
+  /// No description provided for @introPage.
+  ///
+  /// In en, this message translates to:
+  /// **'Page {page} of {count}'**
+  String introPage(int page, int count);
+
+  /// No description provided for @welcomeHello.
+  ///
+  /// In en, this message translates to:
+  /// **'Hello, {name}!'**
+  String welcomeHello(String name);
+
+  /// No description provided for @welcomeHelloPlain.
+  ///
+  /// In en, this message translates to:
+  /// **'Hello!'**
+  String get welcomeHelloPlain;
+
+  /// No description provided for @welcomeStory.
+  ///
+  /// In en, this message translates to:
+  /// **'You start as a Novice.\nFinish tasks to level up.'**
+  String get welcomeStory;
+
+  /// No description provided for @welcomeWhere.
+  ///
+  /// In en, this message translates to:
+  /// **'Where to start?'**
+  String get welcomeWhere;
+
+  /// No description provided for @welcomePlanTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan today'**
+  String get welcomePlanTitle;
+
+  /// No description provided for @welcomePlanText.
+  ///
+  /// In en, this message translates to:
+  /// **'Write your tasks, then pick your focus.'**
+  String get welcomePlanText;
+
+  /// No description provided for @welcomeBoardText.
+  ///
+  /// In en, this message translates to:
+  /// **'No ideas yet? Pick an easy quest.'**
+  String get welcomeBoardText;
+
+  /// No description provided for @hintGotIt.
+  ///
+  /// In en, this message translates to:
+  /// **'Got it'**
+  String get hintGotIt;
+
+  /// No description provided for @hintDailyText.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish 3 tasks today for a 30 XP bonus and to keep your streak going.'**
+  String get hintDailyText;
+
+  /// No description provided for @hintDailyProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of 3 tasks'**
+  String hintDailyProgress(int done);
+
+  /// No description provided for @hintSwipeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Swipe to delete'**
+  String get hintSwipeTitle;
+
+  /// No description provided for @hintSwipeText.
+  ///
+  /// In en, this message translates to:
+  /// **'Swipe a task to the left to delete it.'**
+  String get hintSwipeText;
+
+  /// No description provided for @hintSwipeBefore.
+  ///
+  /// In en, this message translates to:
+  /// **'Swiped by mistake? Tap '**
+  String get hintSwipeBefore;
+
+  /// No description provided for @hintSwipeAfter.
+  ///
+  /// In en, this message translates to:
+  /// **' below.'**
+  String get hintSwipeAfter;
+
+  /// No description provided for @hintQuestlineText.
+  ///
+  /// In en, this message translates to:
+  /// **'A set of tasks for one goal.\nThere are two shapes to choose from:'**
+  String get hintQuestlineText;
+
+  /// No description provided for @hintStagedInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'For steps in order'**
+  String get hintStagedInfo;
+
+  /// No description provided for @hintListInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'For free groups'**
+  String get hintListInfo;
+
+  /// No description provided for @hintHabitTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Three kinds of habit'**
+  String get hintHabitTitle;
+
+  /// No description provided for @hintHabitText.
+  ///
+  /// In en, this message translates to:
+  /// **'The kind decides which button you press.'**
+  String get hintHabitText;
+
+  /// No description provided for @hintHabitTraining.
+  ///
+  /// In en, this message translates to:
+  /// **'Press + when you do it'**
+  String get hintHabitTraining;
+
+  /// No description provided for @hintHabitVow.
+  ///
+  /// In en, this message translates to:
+  /// **'+ if you kept it, − if you didn’t'**
+  String get hintHabitVow;
+
+  /// No description provided for @hintHabitTemptation.
+  ///
+  /// In en, this message translates to:
+  /// **'Press − when you slip'**
+  String get hintHabitTemptation;
+
+  /// No description provided for @hintClassText.
+  ///
+  /// In en, this message translates to:
+  /// **'A 20% XP bonus for tasks in the matching category. You can change it any time.'**
+  String get hintClassText;
+
+  /// No description provided for @hintClassTask.
+  ///
+  /// In en, this message translates to:
+  /// **'{category} task, hard'**
+  String hintClassTask(String category);
+
+  /// No description provided for @hintMoveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Move a task'**
+  String get hintMoveTitle;
+
+  /// No description provided for @hintMovePhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Press and hold a task, then drag it to another day. Drop it on Unscheduled to leave its day open.'**
+  String get hintMovePhone;
+
+  /// No description provided for @hintMoveWide.
+  ///
+  /// In en, this message translates to:
+  /// **'Drag a task to another day. Drop it on Unscheduled to leave its day open.'**
+  String get hintMoveWide;
+
+  /// No description provided for @hintMissedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Missed tasks'**
+  String get hintMissedTitle;
+
+  /// No description provided for @hintMissedText.
+  ///
+  /// In en, this message translates to:
+  /// **'Can’t hand it in anymore? Turn on Missed. It stays on record, but stops asking.'**
+  String get hintMissedText;
+
+  /// No description provided for @hintMissedExample.
+  ///
+  /// In en, this message translates to:
+  /// **'Lab report'**
+  String get hintMissedExample;
+
+  /// No description provided for @hintMissedDue.
+  ///
+  /// In en, this message translates to:
+  /// **'due yesterday'**
+  String get hintMissedDue;
+
+  /// No description provided for @hintMissedDone.
+  ///
+  /// In en, this message translates to:
+  /// **'missed'**
+  String get hintMissedDone;
+
+  /// No description provided for @hintMissedFooter.
+  ///
+  /// In en, this message translates to:
+  /// **'Changed your mind? Just turn it off.'**
+  String get hintMissedFooter;
+
+  /// No description provided for @hintsRow.
+  ///
+  /// In en, this message translates to:
+  /// **'Hints'**
+  String get hintsRow;
+
+  /// No description provided for @hintsReplay.
+  ///
+  /// In en, this message translates to:
+  /// **'Show again'**
+  String get hintsReplay;
+
+  /// No description provided for @hintsReplayed.
+  ///
+  /// In en, this message translates to:
+  /// **'The hints will show again.'**
+  String get hintsReplayed;
 }
 
 class _AppLocalizationsDelegate

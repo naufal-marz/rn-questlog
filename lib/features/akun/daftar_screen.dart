@@ -12,6 +12,7 @@ import '../../core/widgets/relic_panel.dart';
 import '../../core/widgets/relic_progress_line.dart';
 import '../karakter/level_emblem.dart';
 import 'account_rules.dart';
+import '../awal/first_open.dart';
 import 'auth_repository.dart';
 import 'widgets/account_field.dart';
 import 'widgets/account_page.dart';
@@ -78,6 +79,9 @@ class _DaftarScreenState extends ConsumerState<DaftarScreen> {
 
     setState(() => _busy = true);
     var signedIn = false;
+    // Dicatat sebelum mendaftar, karena routernya berpindah begitu akunnya
+    // masuk.
+    final welcome = ref.read(welcomePendingProvider.notifier)..set(true);
     try {
       await ref
           .read(authRepositoryProvider)
@@ -91,6 +95,7 @@ class _DaftarScreenState extends ConsumerState<DaftarScreen> {
     } on AuthFailureException catch (error) {
       if (mounted) setState(() => _failure = error.reason);
     } finally {
+      if (!signedIn) welcome.set(false);
       // Kalau berhasil, tombolnya tetap memuat sampai halamannya berganti.
       if (mounted && !signedIn) setState(() => _busy = false);
     }

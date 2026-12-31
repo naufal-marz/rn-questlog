@@ -2496,4 +2496,257 @@ class AppLocalizationsEn extends AppLocalizations {
   String homeMadeBy(String name) {
     return 'Made by $name';
   }
+
+  @override
+  String get reminderPageTitle => 'Reminders';
+
+  @override
+  String get reminderAsk => 'Want a reminder?';
+
+  @override
+  String get reminderWhy1 => 'So your plan and Daily Quest';
+
+  @override
+  String get reminderWhy2 => 'don\'t slip by.';
+
+  @override
+  String get reminderPlan => 'Morning plan';
+
+  @override
+  String reminderDailyAt(String time) {
+    return 'Every day $time';
+  }
+
+  @override
+  String reminderSundayAt(String time) {
+    return 'Sundays $time';
+  }
+
+  @override
+  String get reminderQuiet => 'Once it\'s done, we won\'t bother you.';
+
+  @override
+  String get reminderChangeLater => 'You can change the times in Settings.';
+
+  @override
+  String get reminderEnable => 'Turn on reminders';
+
+  @override
+  String get reminderNotNow => 'Not now';
+
+  @override
+  String get notifications => 'Notifications';
+
+  @override
+  String notificationsOnCount(int count) {
+    return '$count on';
+  }
+
+  @override
+  String get notificationsOff => 'Off';
+
+  @override
+  String get reminderDaily => 'Every day';
+
+  @override
+  String get reminderIfNotDone => 'If not finished';
+
+  @override
+  String get reminderEverySunday => 'Every Sunday';
+
+  @override
+  String get notificationsHint => 'Tap a time to change it.';
+
+  @override
+  String get notificationsLocal => 'Applies to this phone only.';
+
+  @override
+  String get notificationsBlocked => 'Notifications are off for this app.';
+
+  @override
+  String get openPhoneSettings => 'Open phone settings';
+
+  @override
+  String changeTimeOf(String name) {
+    return 'Change the time for $name';
+  }
+
+  @override
+  String get planReminderTitle => 'Plan your day';
+
+  @override
+  String get planReminderBody1 => 'Skip the last-minute deadline panic.';
+
+  @override
+  String get planReminderBody2 => 'Finish early and enjoy a free evening.';
+
+  @override
+  String get planReminderBody3 => 'Skip the \"where do I even start?\" today.';
+
+  @override
+  String get questReminderTitle => 'Daily Quest not finished yet';
+
+  @override
+  String get questReminderBody =>
+      'Finish it before the day ends for a +30 XP bonus.';
+
+  @override
+  String get reviewReminderTitle => 'Time for your weekly review';
+
+  @override
+  String get reviewReminderBody1 => 'How far did you get this week?';
+
+  @override
+  String get reviewReminderBody2 =>
+      'Which quest are you proudest of this week?';
+
+  @override
+  String get reviewReminderBody3 => 'Curious how many quests you conquered?';
+
+  @override
+  String get eggBalloonTitle => 'The Lost Map Balloon';
+
+  @override
+  String get eggBalloonStory =>
+      'A mapmaker dressed in green lost this balloon. As thanks, they give you a title.';
+
+  @override
+  String eggTitleBadge(String name) {
+    return 'Title: $name';
+  }
+
+  @override
+  String get eggTitleName => 'Friend of Maps';
+
+  @override
+  String get eggTapClose => 'Tap anywhere to close';
+
+  @override
+  String get eggClickClose => 'Click anywhere to close';
+
+  @override
+  String introPage(int page, int count) {
+    return 'Page $page of $count';
+  }
+
+  @override
+  String welcomeHello(String name) {
+    return 'Hello, $name!';
+  }
+
+  @override
+  String get welcomeHelloPlain => 'Hello!';
+
+  @override
+  String get welcomeStory =>
+      'You start as a Novice.\nFinish tasks to level up.';
+
+  @override
+  String get welcomeWhere => 'Where to start?';
+
+  @override
+  String get welcomePlanTitle => 'Plan today';
+
+  @override
+  String get welcomePlanText => 'Write your tasks, then pick your focus.';
+
+  @override
+  String get welcomeBoardText => 'No ideas yet? Pick an easy quest.';
+
+  @override
+  String get hintGotIt => 'Got it';
+
+  @override
+  String get hintDailyText =>
+      'Finish 3 tasks today for a 30 XP bonus and to keep your streak going.';
+
+  @override
+  String hintDailyProgress(int done) {
+    return '$done of 3 tasks';
+  }
+
+  @override
+  String get hintSwipeTitle => 'Swipe to delete';
+
+  @override
+  String get hintSwipeText => 'Swipe a task to the left to delete it.';
+
+  @override
+  String get hintSwipeBefore => 'Swiped by mistake? Tap ';
+
+  @override
+  String get hintSwipeAfter => ' below.';
+
+  @override
+  String get hintQuestlineText =>
+      'A set of tasks for one goal.\nThere are two shapes to choose from:';
+
+  @override
+  String get hintStagedInfo => 'For steps in order';
+
+  @override
+  String get hintListInfo => 'For free groups';
+
+  @override
+  String get hintHabitTitle => 'Three kinds of habit';
+
+  @override
+  String get hintHabitText => 'The kind decides which button you press.';
+
+  @override
+  String get hintHabitTraining => 'Press + when you do it';
+
+  @override
+  String get hintHabitVow => '+ if you kept it, − if you didn’t';
+
+  @override
+  String get hintHabitTemptation => 'Press − when you slip';
+
+  @override
+  String get hintClassText =>
+      'A 20% XP bonus for tasks in the matching category. You can change it any time.';
+
+  @override
+  String hintClassTask(String category) {
+    return '$category task, hard';
+  }
+
+  @override
+  String get hintMoveTitle => 'Move a task';
+
+  @override
+  String get hintMovePhone =>
+      'Press and hold a task, then drag it to another day. Drop it on Unscheduled to leave its day open.';
+
+  @override
+  String get hintMoveWide =>
+      'Drag a task to another day. Drop it on Unscheduled to leave its day open.';
+
+  @override
+  String get hintMissedTitle => 'Missed tasks';
+
+  @override
+  String get hintMissedText =>
+      'Can’t hand it in anymore? Turn on Missed. It stays on record, but stops asking.';
+
+  @override
+  String get hintMissedExample => 'Lab report';
+
+  @override
+  String get hintMissedDue => 'due yesterday';
+
+  @override
+  String get hintMissedDone => 'missed';
+
+  @override
+  String get hintMissedFooter => 'Changed your mind? Just turn it off.';
+
+  @override
+  String get hintsRow => 'Hints';
+
+  @override
+  String get hintsReplay => 'Show again';
+
+  @override
+  String get hintsReplayed => 'The hints will show again.';
 }

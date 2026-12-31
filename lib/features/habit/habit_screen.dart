@@ -42,6 +42,7 @@ class HabitScreen extends ConsumerWidget {
         habits != null && ((loaded?.loaded ?? false) || habits.isNotEmpty);
 
     return RelicPage(
+      eggs: true,
       tab: 2,
       title: l10n.tabHabit,
       subtitle: DateFormat('EEEE, d MMMM', l10n.localeName).format(today),

@@ -2,10 +2,13 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/device/device_preferences.dart';
 import '../../core/sync/sync_service.dart';
 import '../../core/time/dates.dart';
 import '../akun/auth_repository.dart';
 import '../habit/habit_repository.dart';
+import '../pengingat/reminder_service.dart';
+import '../pengingat/reminder_state.dart';
 import 'daily_log_repository.dart';
 
 /// Membuka Rencanakan Hari Ini sekali sehari, saat aplikasinya dibuka atau
@@ -63,6 +66,14 @@ class _DailyPlanOpenerState extends ConsumerState<DailyPlanOpener> {
       // Halamannya belum terpasang penuh saat aplikasi baru dibuka.
       await WidgetsBinding.instance.endOfFrame;
       if (!_onTop) return;
+      // Yang sudah masuk sebelum ada pengingat ditawari sekali, lalu panduan
+      // hariannya menyusul.
+      if (ref.read(reminderServiceProvider) != null &&
+          !reminderIntroDone(ref.read(devicePreferencesProvider))) {
+        if (!mounted) return;
+        await context.push<void>('/pengingat');
+        if (!_onTop) return;
+      }
       final signedUp = ref.read(authRepositoryProvider).signedUpAt;
       final repository = await ref.read(dailyLogRepositoryProvider.future);
       if (!_onTop) return;

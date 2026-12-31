@@ -26,6 +26,7 @@ Semua tabel juga punya kolom ini, jadi tidak ditulis ulang di bawah:
 | `character_name` | Nama karakter | Ya |
 | `class` | `novice`, `scholar`, `warrior`, `monk`, atau `druid`. Awalnya `novice` | Ya |
 | `seen_hints` | Petunjuk pertama kali yang sudah dilihat: `questline`, `habit`, `daily_quest`, `class`, `swipe_delete`, dan untuk tahap 10 `drag_drop` serta `missed`. Dikosongkan saat pengguna memilih Petunjuk di Pengaturan, sehingga semuanya muncul lagi | Tidak |
+| `map_friend_at` | Waktu gelar "Sahabat Peta" didapat (tanggal dan jam). Kosong berarti belum punya. Server menyimpan waktu yang paling awal, dan isian yang sudah ada tidak bisa dikosongkan lewat aplikasi | Tidak |
 
 Email dan password disimpan Supabase di tempat terpisah, bukan di tabel ini.
 

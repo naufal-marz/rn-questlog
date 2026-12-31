@@ -20,6 +20,8 @@ import '../../core/widgets/relic_panel.dart';
 import '../../core/widgets/relic_shapes.dart';
 import '../../game/level.dart';
 import '../akun/auth_repository.dart';
+import '../easter_egg/egg_state.dart';
+import '../easter_egg/egg_title.dart';
 import '../kategori/category.dart';
 import '../kategori/category_repository.dart';
 import '../kategori/class_badge.dart';
@@ -30,6 +32,10 @@ import 'character_view.dart';
 import 'class_picker.dart';
 import 'daily_quest_panel.dart';
 import 'settings_parts.dart';
+import '../pengingat/reminder_service.dart';
+import '../pengingat/reminder_settings_sheet.dart';
+import '../pengingat/reminder_state.dart';
+import '../petunjuk/hint.dart';
 import 'theme_picker.dart';
 import 'web_address.dart';
 import 'xp_repository.dart';
@@ -57,8 +63,12 @@ class KarakterScreen extends ConsumerWidget {
         ? profile!.name
         : ref.watch(authRepositoryProvider).characterName ?? '';
     final wide = wideLayout(context);
+    // Tanpa gelar tidak ada apa-apa, juga tidak ada ruang kosong.
+    final titled = ref.watch(mapFriendProvider).value ?? false;
 
     return RelicPage(
+      eggs: true,
+      note: titled && !wide ? const EggTitle(onHeader: true) : null,
       tab: 3,
       wide: const WidePage(maxWidth: 1240),
       title: wide || name.isEmpty ? l10n.tabCharacter : name,
@@ -79,7 +89,7 @@ class KarakterScreen extends ConsumerWidget {
               );
               final split = box.crossAxisExtent >= 700;
               final settings = _SettingsBox(page: page);
-              final character = _BigCharacter(game);
+              final character = _BigCharacter(game, titled: titled);
               return SliverToBoxAdapter(
                 child: split
                     ? SizedBox(
@@ -156,9 +166,10 @@ class KarakterScreen extends ConsumerWidget {
 
 /// Karakter besar tanpa bingkai, dan Daily Quest di bawahnya.
 class _BigCharacter extends StatelessWidget {
-  const _BigCharacter(this.game);
+  const _BigCharacter(this.game, {required this.titled});
 
   final GameState? game;
+  final bool titled;
 
   @override
   Widget build(BuildContext context) {
@@ -179,6 +190,7 @@ class _BigCharacter extends StatelessWidget {
                     width: 360,
                     child: CharacterTitle(game.profile, scale: 1.5),
                   ),
+                  if (titled) ...const [SizedBox(height: 12), EggTitle()],
                   const SizedBox(height: 26),
                   SizedBox(width: 530, child: CharacterStats(game)),
                 ],
@@ -200,6 +212,16 @@ class _SettingsList extends ConsumerWidget {
 
   /// Barisnya lebih tinggi, dan keterangannya di bawah namanya.
   final bool wide;
+
+  /// Semua petunjuk akan muncul lagi, masing-masing di tempatnya.
+  Future<void> _replayHints(BuildContext context, WidgetRef ref) async {
+    final messenger = ScaffoldMessenger.of(context);
+    final text = AppLocalizations.of(context).hintsReplayed;
+    await (await ref.read(hintRepositoryProvider.future)).replay();
+    messenger
+      ..hideCurrentSnackBar()
+      ..showSnackBar(SnackBar(content: Text(text)));
+  }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -260,12 +282,49 @@ class _SettingsList extends ConsumerWidget {
       );
     }
 
+    // Pengingat hanya ada di Android.
+    final reminders = ref.watch(reminderServiceProvider) == null
+        ? null
+        : ref
+              .watch(reminderSettingsProvider)
+              .values
+              .where((time) => time.on)
+              .length;
+    final divider = Divider(
+      height: wide ? 41 : 1,
+      indent: 46,
+      color: c.divider,
+    );
     return Column(
       children: [
         for (final (i, page) in SettingsPage.values.indexed) ...[
-          if (i > 0)
-            Divider(height: wide ? 41 : 1, indent: 46, color: c.divider),
+          if (i > 0) divider,
           row(page),
+          if (page == SettingsPage.appearance && reminders != null) ...[
+            divider,
+            SettingsRow(
+              badge: const RelicBadge.icon(Icons.notifications_none),
+              title: l10n.notifications,
+              value: reminders == 0
+                  ? l10n.notificationsOff
+                  : l10n.notificationsOnCount(reminders),
+              below: wide,
+              end: Icons.chevron_right,
+              onTap: () => showReminderSettings(context),
+            ),
+          ],
+          // Di antara Tampilan dan Akun, setelah Notifikasi di Android.
+          if (page == SettingsPage.appearance) ...[
+            divider,
+            SettingsRow(
+              badge: const RelicBadge.icon(Icons.lightbulb_outline),
+              title: l10n.hintsRow,
+              value: l10n.hintsReplay,
+              below: wide,
+              end: Icons.chevron_right,
+              onTap: () => _replayHints(context, ref),
+            ),
+          ],
         ],
       ],
     );

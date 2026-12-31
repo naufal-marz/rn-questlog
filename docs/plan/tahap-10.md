@@ -289,12 +289,33 @@ Belum diuji: HP asli, server staging, dan hasil cek di komputer GitHub.
 
 ### 10.7 Notifikasi pengingat (hanya Android)
 
-1. Tiga pengingat: 07.00, 20.00, dan Minggu 18.00, sesuai teks yang sudah disetujui.
-2. Halaman Izin Pengingat (25) dan pengaturan Notifikasi (17-4).
+Disetujui Ryal, 29 Desember 2026. **Selesai dibuat dan diuji di emulator, belum diuji di HP asli.**
 
-Perlu dua paket Flutter tambahan (paket adalah kode siap pakai), misalnya `flutter_local_notifications` dan `timezone`. Keduanya gratis dan bukan layanan baru.
+Yang dibuat:
 
-Risikonya: sebagian HP, termasuk Samsung, bisa menunda pengingat beberapa menit untuk menghemat baterai. Ini hanya bisa diuji di HP asli.
+1. Tiga pengingat: rencana pagi (07.00), Daily Quest (20.00), dan Review Minggu (Minggu 18.00), dengan teks yang sudah disetujui, bahasa Indonesia dan Inggris.
+2. Halaman Izin Pengingat (25) dan pengaturan Notifikasi (17-4) di Karakter.
+3. Jadwal dibuat untuk 14 hari ke depan, dan disusun ulang setiap ada perubahan: tugas selesai, fokus dipilih, review dikerjakan, pengaturan atau bahasa diganti, dan aplikasi dibuka lagi.
+4. Pengingat hanya ada selama masuk akun. Keluar akun membatalkan semuanya. Pengaturannya disimpan di HP, tidak ikut ke akun.
+
+Paket tambahan (paket adalah kode siap pakai, semuanya gratis): `flutter_local_notifications` 22, `timezone`, dan `flutter_timezone`. Versi 22 dipilih karena versi 23 meminta perangkat bangun Android yang lebih baru dari yang dipakai proyek.
+
+Cara aplikasi memahami "sudah dikerjakan":
+
+- **Rencana sudah dibuat** kalau hari itu sudah ada tugas fokus, atau Rencanakan Hari Ini sudah diselesaikan di HP itu.
+- **Daily Quest selesai** kalau 3 tugas sudah selesai hari itu.
+- **Review tidak diingatkan** untuk akun yang terlalu baru untuk punya Review.
+
+Ketukan pada notifikasi tidak memindahkan halaman kalau sedang ada lembar atau kotak dialog terbuka, atau sedang membuat questline, supaya isian tidak hilang.
+
+**Wajib ditinjau sebelum terbit di Play Store:** aplikasi memakai izin `USE_EXACT_ALARM` supaya pengingat tepat waktu. Play Store hanya mengizinkannya untuk jenis aplikasi tertentu (alarm dan kalender). Untuk APK yang dibagikan langsung, tidak ada masalah.
+
+Sudah diuji:
+
+- 437 tes lulus (29 di antaranya tes pengingat), web dan APK rilis berhasil dibuild.
+- Di emulator: izin (diizinkan dan ditolak), ketiga notifikasi muncul tepat waktu, ketukan saat aplikasi tertutup dan di latar belakang, yang sudah selesai tidak diingatkan, dan jadwal tetap ada setelah emulator dinyalakan ulang. Review Minggu diuji dengan memajukan jam emulator sebentar, lalu dikembalikan.
+
+Belum diuji: HP asli (penghemat baterai, restart, dan menunggu semalaman), server staging, dan hasil cek di komputer GitHub. Daftarnya ada di [uji-notifikasi.md](../pengujian/uji-notifikasi.md).
 
 ### 10.8 Perkenalan dan petunjuk
 
@@ -303,9 +324,67 @@ Risikonya: sebagian HP, termasuk Samsung, bisa menunda pengingat beberapa menit 
 3. Splash screen saat aplikasi dibuka.
 4. Tujuh petunjuk pertama kali, dan baris Petunjuk di Pengaturan untuk mengulangnya.
 
+**Disetujui Ryal 29 Desember 2026 pukul 10.41.** Dibagi dua: Bagian A (nomor 1 sampai 3) dan Bagian B (nomor 4).
+
+**Bagian A selesai 29 Desember 2026** (belum dirilis):
+
+- Splash screen di Android dan web, terang dan gelap, sekitar 1 detik.
+- Perkenalan lima halaman di Android untuk pemasangan baru, lalu Izin Pengingat, lalu Daftar atau Masuk. Aturan sementara Izin Pengingat untuk yang belum punya akun sudah dihapus.
+- Selamat Datang di HP dan web, sekali sesudah mendaftar.
+- Sakelar uji khusus debug: `--dart-define=AWAL=perkenalan` atau `AWAL=selamat`. Di versi rilis diabaikan.
+- Perbaikan dari 10.9: balon easter egg di header sekarang dipotong di tepi header, jadi tidak lagi menimpa isi halaman.
+- Hasil: 508 tes aplikasi lulus, pemeriksaan kode dan format bersih, web dan APK rilis berhasil dibuild. Dicoba di emulator dan Chrome, terang dan gelap.
+- Waktu buka dari nol di emulator (versi rilis): sebelum sekitar 3,6 detik, sesudah sekitar 3,4 detik sampai gambar pertama. Gambar pertama sekarang adalah splash, jadi isi aplikasi baru terlihat kira-kira 1 detik sesudahnya.
+- Belum diuji: HP asli, staging, TalkBack (pembaca layar), Android di bawah versi 12, dan animasi dimatikan di HP (hanya tes otomatis).
+
+**Bagian B selesai 31 Desember 2026** (belum dirilis). Sempat dijeda, lalu dilanjutkan Ryal pada 31 Desember pukul 00.47.
+
+- Tujuh petunjuk pertama kali: Daily Quest, geser untuk menghapus (HP), Questline, Habit, Class, tarik dan lepas, dan tugas Terlewat.
+- Tiap petunjuk muncul sekali per akun. Catatannya disimpan di `profiles.seen_hints`, jadi ikut tersinkron antara HP dan web.
+- Hanya satu petunjuk dalam satu waktu. Petunjuk menunggu kalau ada panel bawah, dialog, naik level, kartu bonus, easter egg, splash, perkenalan, Izin Pengingat, atau Selamat Datang.
+- Ditutup dengan "Mengerti", ketuk bagian gelap, tombol Kembali, atau Esc. Semuanya dihitung sudah dilihat.
+- Pengaturan di Karakter punya baris "Petunjuk / Ulangi" untuk memunculkan semuanya lagi.
+- Hasil: 524 tes aplikasi lulus (16 di antaranya tes petunjuk yang baru), pemeriksaan kode dan format bersih, web dan APK rilis berhasil dibuild. Dicoba di emulator dan Chrome.
+- Tidak ada perubahan database dan tidak ada paket baru.
+
+Yang berbeda dari mockup:
+
+- Bagian yang disorot adalah tampilan asli aplikasi, jadi isinya mengikuti data akunmu, bukan data contoh di gambar.
+- Ikon buku untuk Scholar memakai ikon yang sudah ada di aplikasi.
+- Di web, petunjuk tugas Terlewat muncul di bawah baris tugas kalau barisnya selebar halaman (di gambar ada di samping kanan).
+- Di Android, baris Notifikasi juga berada di antara Tampilan dan Akun, di dekat baris Petunjuk.
+
+Batasan: kalau dua perangkat sama-sama offline lalu menutup petunjuk yang berbeda, catatan salah satunya bisa tertimpa. Akibatnya paling-paling satu petunjuk muncul sekali lagi.
+
+Belum diuji: HP asli, staging, dan TalkBack (pembaca layar).
+
+**Keputusan Ryal (29 Desember, 03.49):** rilis staging berikutnya dilakukan setelah 10.8, sekalian uji total 10.10.
+
 ### 10.9 Easter egg Tingle
 
-Siluet hijau dan Balon Peta Tersesat.
+Isinya, diputuskan Ryal pada 29 Desember 2026 (desain disetujui 29 Desember pukul 03.43 WIB, pengodean disetujui pukul 03.48 WIB):
+
+1. Balon Peta Tersesat.
+2. Siluet hijau.
+3. Gelar "Sahabat Peta" yang menetap di akun ([rinciannya](gelar-sahabat-peta.md)). Tempatnya di layar Karakter, di dekat nama.
+4. Kedua easter egg muncul di HP dan web. Gambarnya di `mockup-hi-fi/easter-egg/`, dan aturannya di [tema-ui.md](../rancangan-aplikasi/tema-ui.md), bagian Easter egg.
+
+Kalau 10.9 dilepas karena waktunya mepet, gelarnya ikut dilepas.
+
+**Hasil uji (29 Desember 2026): selesai, menunggu Ryal mencoba dan commit.**
+
+- Database lokal: kolom `map_friend_at` di `profiles` (migration `20261229000000_sahabat_peta.sql`). 30 dari 30 tes database lulus.
+- 476 tes aplikasi lulus. Pemeriksaan kode dan format bersih. Web dan APK release berhasil dibuild.
+- Emulator (Akun A): balon di Hari Ini, daftar Questline, Habit, dan Karakter. Kartu dan gelar. Siluet di Hari Ini, Weekly, dan Habit. Tema gelap. Balon diketuk saat offline lalu tersinkron saat online.
+- Chrome tanpa jendela (Akun B dan A): balon di kelima tab, lebar 1280, 1920, dan sempit, terang dan gelap. Kartu, gelar, dan siluet. Gelar yang didapat di emulator tampil di web.
+- Belum diuji: HP asli dan staging. Daftarnya di [uji-easter-egg.md](../pengujian/uji-easter-egg.md).
+
+Yang berbeda dari gambar:
+
+- Di HP asli, titik henti pada gambar (y 34) jatuh di balik bar status. Balon berhenti di ruang kosong header, di sebelah judul.
+- Kalau header penuh (misalnya huruf sangat besar), balon berhenti sedikit di bawah header.
+- Balon yang dibiarkan menunggu 10 detik, lalu melayang pergi. Lamanya sebelumnya belum ditentukan.
+- Siluet di HP dilewati kalau isi halaman sampai ke menu bawah. Di tab Karakter hampir selalu begitu.
 
 ### 10.10 Uji penuh dan rilis staging
 
@@ -318,7 +397,7 @@ Dilepas berurutan dari atas:
 
 | Urutan | Yang dilepas | Akibatnya |
 | --- | --- | --- |
-| 1 | Easter egg Tingle | Tidak ada fungsi yang hilang |
+| 1 | Easter egg Tingle | Gelar "Sahabat Peta" ikut tidak ada. Fungsi lain tidak hilang |
 | 2 | Halaman home web | Web langsung membuka layar Masuk, seperti sekarang |
 | 3 | Animasi perkenalan dan header mengecil di halaman lain | Tampilan diam, fungsi sama |
 | 4 | Detail Questline dan daftar questline versi baru | Tetap memakai tampilan sekarang |

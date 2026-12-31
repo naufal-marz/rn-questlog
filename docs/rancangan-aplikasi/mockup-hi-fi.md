@@ -18,7 +18,7 @@ Status: semua layar HP sudah digambar pada 24 Desember 2026, dan disetujui Ryal 
 | `alur` | Flowchart halaman Review dan Rencana, [hari Minggu](../../mockup-hi-fi/alur/alur-hari-minggu.png) dan [hari Senin](../../mockup-hi-fi/alur/alur-hari-senin.png) | - |
 | `loading` | Loading layar penuh (HP dan web), area isi, dalam tombol, dan gagal memuat. Aturannya di [tema-ui.md](tema-ui.md) | - |
 | `notifikasi` | [Semua teks notifikasi pengingat](../../mockup-hi-fi/notifikasi/teks-notifikasi.png), Indonesia dan Inggris. Aturannya di [daftar-layar.md](daftar-layar.md#notifikasi-pengingat) | - |
-| `easter-egg` | Siluet dan Balon Peta Tersesat, gambar diam dan animasi (GIF). Aturannya di [tema-ui.md](tema-ui.md) | - |
+| `easter-egg` | Siluet, Balon Peta Tersesat, kartunya, dan gelar "Sahabat Peta", untuk HP dan web (nama berawalan `w-`), terang dan gelap. Disetujui Ryal, 29 Desember 2026. Animasinya berkas GIF, hanya ada di PC dan tidak ikut Git. Aturannya di [tema-ui.md](tema-ui.md) | - |
 | `logo`, `ikon-aplikasi`, `splash-screen`, `sampul` | Logo dan turunannya. Aturannya di [logo.md](logo.md) | - |
 
 - **Kalau gambar di `tahap-10` berbeda dengan gambar lama untuk layar yang sama, yang berlaku adalah `tahap-10`.** Gambar lama dibiarkan karena aplikasi yang sekarang masih mengikutinya.
@@ -28,7 +28,7 @@ Status: semua layar HP sudah digambar pada 24 Desember 2026, dan disetujui Ryal 
 - Hari Ini versi web pindah dari `section-f` ke `section-b`: `w04-1` tanpa panel, dan `w22` dengan panel Detail Tugas.
 - Weekly versi web pindah dari `section-f` ke `section-c`, termasuk satu contoh menu samping yang diperkecil.
 - Detail Questline versi web (`w13`, `w13-2`) pindah dari `section-f` ke `section-d`.
-- Gambar di `easter-egg` dan `loading` masih memperlihatkan Hari Ini dengan bingkai level yang lama. Yang berlaku adalah gambar di `section-b`.
+- Gambar siluet versi HP di `easter-egg` dan gambar di `loading` masih memperlihatkan Hari Ini dengan bingkai level yang lama. Yang berlaku adalah gambar di `section-b`.
 - Hari Ini, Tambah Cepat, dan Detail Tugas versi web sudah mengikuti desain baru HP dan disetujui Ryal, 25 Desember 2026. Gambar di halaman home web (`w00`) dan `loading` masih memakai yang lama.
 - Hari Ini versi web berubah menjadi tiga bagian (Ryal, 25 Desember 2026). Semua gambar `w04`, `w21`, `w22`, dan `w23` sudah digambar ulang dengan susunan ini, 26 Desember 2026.
 - Habit versi web juga menjadi tiga bagian (Ryal, 25 Desember 2026). Gambar `w14`, `w14-2`, `w15`, dan `w16` sudah diganti dengan susunan baru, dengan nama file yang sama.

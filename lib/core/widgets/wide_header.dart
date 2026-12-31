@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../features/easter_egg/egg_anchor.dart';
+import '../../features/easter_egg/egg_layers.dart';
 import '../l10n/app_localizations.dart';
 import '../navigation/page_transitions.dart';
 import '../theme/app_theme.dart';
@@ -20,6 +22,7 @@ class WideHeader extends StatelessWidget {
     this.menuWidth,
     this.smallLogo = false,
     this.onHome,
+    this.eggTab,
   });
 
   final String title;
@@ -38,6 +41,9 @@ class WideHeader extends StatelessWidget {
 
   /// Yang terjadi saat logonya ditekan. Kosong berarti membuka Hari Ini.
   final VoidCallback? onHome;
+
+  /// Tab yang bisa didatangi easter egg balon.
+  final int? eggTab;
 
   @override
   Widget build(BuildContext context) {
@@ -76,6 +82,12 @@ class WideHeader extends StatelessWidget {
             fit: StackFit.expand,
             children: [
               const RelicWash(),
+              if (eggTab case final tab?) ...[
+                // Dipotong di tepi header: di bawahnya balon digambar di belakang
+                // isi halaman.
+                ClipRect(child: BalloonLayer(tab)),
+                BalloonTarget(tab),
+              ],
               Positioned(
                 top: top,
                 left: 0,
@@ -112,7 +124,12 @@ class WideHeader extends StatelessWidget {
                                           child: _title(context, center: false),
                                         ),
                                         const SizedBox(width: 24),
-                                        Flexible(child: beside),
+                                        Flexible(
+                                          child: EggAnchor(
+                                            EggSpot.obstacle,
+                                            child: beside,
+                                          ),
+                                        ),
                                       ] else
                                         Flexible(
                                           child: _title(context, center: false),
@@ -127,7 +144,10 @@ class WideHeader extends StatelessWidget {
                                   ),
                                   child: FittedBox(
                                     fit: BoxFit.scaleDown,
-                                    child: buttons,
+                                    child: EggAnchor(
+                                      EggSpot.obstacle,
+                                      child: buttons,
+                                    ),
                                   ),
                                 ),
                               ],
@@ -160,37 +180,40 @@ class WideHeader extends StatelessWidget {
     return FittedBox(
       fit: BoxFit.scaleDown,
       alignment: center ? Alignment.center : Alignment.centerLeft,
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: center
-            ? CrossAxisAlignment.center
-            : CrossAxisAlignment.start,
-        children: [
-          if (subtitle case final subtitle?)
-            Text(
-              subtitle.toUpperCase(),
-              style: TextStyle(
-                color: c.headerSubtitle,
-                fontSize: 11.5,
-                height: 1.2,
-                fontWeight: FontWeight.w700,
-                letterSpacing: 2.2,
+      child: EggAnchor(
+        EggSpot.obstacle,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: center
+              ? CrossAxisAlignment.center
+              : CrossAxisAlignment.start,
+          children: [
+            if (subtitle case final subtitle?)
+              Text(
+                subtitle.toUpperCase(),
+                style: TextStyle(
+                  color: c.headerSubtitle,
+                  fontSize: 11.5,
+                  height: 1.2,
+                  fontWeight: FontWeight.w700,
+                  letterSpacing: 2.2,
+                ),
+              ),
+            Semantics(
+              header: true,
+              child: Text(
+                title,
+                style: TextStyle(
+                  fontFamily: titleFont,
+                  color: c.headerTitle,
+                  fontSize: 27,
+                  height: 1.2,
+                  fontWeight: FontWeight.w700,
+                ),
               ),
             ),
-          Semantics(
-            header: true,
-            child: Text(
-              title,
-              style: TextStyle(
-                fontFamily: titleFont,
-                color: c.headerTitle,
-                fontSize: 27,
-                height: 1.2,
-                fontWeight: FontWeight.w700,
-              ),
-            ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

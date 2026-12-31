@@ -21,7 +21,19 @@ class LoadingScreen extends StatelessWidget {
     this.done = false,
     this.showLogo = true,
     this.start = 0,
+    this.art,
+    this.line = true,
+    this.label,
   });
+
+  /// Pengganti gambar logo, dipakai layar pembuka. Ukurannya sama.
+  final Widget Function(double width)? art;
+
+  /// `false` menyembunyikan garis cahayanya.
+  final bool line;
+
+  /// Bacaan untuk pembaca layar. Tanpa ini, "Memuat".
+  final String? label;
 
   /// Bagian data yang sudah diunduh, 0 sampai 1. Kosong kalau belum diketahui.
   final double? progress;
@@ -39,7 +51,7 @@ class LoadingScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = context.relic;
     return Semantics(
-      label: AppLocalizations.of(context).loading,
+      label: label ?? AppLocalizations.of(context).loading,
       child: LayoutBuilder(
         builder: (context, box) {
           final Size(width: w, height: h) = box.biggest;
@@ -50,10 +62,10 @@ class LoadingScreen extends StatelessWidget {
           );
           final logoHeight = logo * 763 / 1056;
           final center = h * 0.475;
-          final line = wide ? 180.0 : 132.0;
+          final lineWidth = wide ? 180.0 : 132.0;
           final washTop = wide ? -18.0 : -38.0;
 
-          Widget art(String theme) =>
+          Widget themed(String theme) =>
               Image.asset('assets/images/logo-$theme.webp', width: logo);
 
           return Stack(
@@ -92,31 +104,34 @@ class LoadingScreen extends StatelessWidget {
                             Positioned(
                               left: (w - logo) / 2,
                               top: center - logoHeight / 2,
-                              child: Stack(
-                                children: [
-                                  if (c.darkness < 1) art('terang'),
-                                  if (c.darkness > 0)
-                                    Opacity(
-                                      opacity: c.darkness,
-                                      child: art('gelap'),
-                                    ),
-                                ],
-                              ),
+                              child:
+                                  art?.call(logo) ??
+                                  Stack(
+                                    children: [
+                                      if (c.darkness < 1) themed('terang'),
+                                      if (c.darkness > 0)
+                                        Opacity(
+                                          opacity: c.darkness,
+                                          child: themed('gelap'),
+                                        ),
+                                    ],
+                                  ),
                             ),
-                            Positioned(
-                              left: (w - line) / 2,
-                              width: line,
-                              top:
-                                  center +
-                                  logoHeight / 2 +
-                                  (wide ? 48 : 56) -
-                                  7,
-                              child: _CreepingLine(
-                                progress: progress,
-                                done: done,
-                                start: start,
+                            if (line)
+                              Positioned(
+                                left: (w - lineWidth) / 2,
+                                width: lineWidth,
+                                top:
+                                    center +
+                                    logoHeight / 2 +
+                                    (wide ? 48 : 56) -
+                                    7,
+                                child: _CreepingLine(
+                                  progress: progress,
+                                  done: done,
+                                  start: start,
+                                ),
                               ),
-                            ),
                           ],
                         ),
                 ),

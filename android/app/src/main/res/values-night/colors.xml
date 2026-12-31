@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Warna latar aplikasi, dipakai layar pembuka. -->
+    <color name="latar">#2A312F</color>
+</resources>

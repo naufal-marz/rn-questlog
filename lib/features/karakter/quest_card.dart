@@ -9,6 +9,9 @@ import '../../core/theme/relic_colors.dart';
 import '../../core/widgets/relic_shapes.dart';
 import '../../game/xp.dart';
 
+/// Berapa kartu bonus yang sedang di layar. Petunjuk menunggu sampai hilang.
+var questCardsShown = 0;
+
 /// Kartu bonus Daily Quest di bagian bawah layar. Muncul, diam 3 detik, lalu
 /// hilang sendiri. Ketukan menembusnya, dan tidak ada yang bergeser.
 void showQuestCard(OverlayState overlay, {required int streak}) {
@@ -41,6 +44,12 @@ class _QuestCardState extends State<_QuestCard>
   var _started = false;
 
   @override
+  void initState() {
+    super.initState();
+    questCardsShown++;
+  }
+
+  @override
   void didChangeDependencies() {
     super.didChangeDependencies();
     if (_started) return;
@@ -59,6 +68,7 @@ class _QuestCardState extends State<_QuestCard>
 
   @override
   void dispose() {
+    questCardsShown--;
     _timer?.cancel();
     _shown.dispose();
     super.dispose();

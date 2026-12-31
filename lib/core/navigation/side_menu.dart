@@ -3,8 +3,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../features/akun/auth_repository.dart';
+import '../../features/easter_egg/egg_anchor.dart';
 import '../../features/karakter/xp_repository.dart';
 import '../../features/kategori/class_badge.dart';
+import '../../features/petunjuk/hint.dart';
+import '../../features/petunjuk/hint_anchor.dart';
 import '../device/wide_layout.dart';
 import '../l10n/app_localizations.dart';
 import '../sync/sync_service.dart';
@@ -67,17 +70,21 @@ class SideMenu extends ConsumerWidget {
                       padding: EdgeInsets.symmetric(
                         horizontal: small ? 12 : 14,
                       ),
-                      child: small
-                          ? RelicSquareButton(
-                              icon: Icons.add,
-                              tooltip: addLabel,
-                              onPressed: add,
-                            )
-                          : RelicButton(
-                              label: addLabel,
-                              icon: Icons.add,
-                              onPressed: add,
-                            ),
+                      child: HintAnchor(
+                        Hint.habit,
+                        enabled: tab == 2,
+                        child: small
+                            ? RelicSquareButton(
+                                icon: Icons.add,
+                                tooltip: addLabel,
+                                onPressed: add,
+                              )
+                            : RelicButton(
+                                label: addLabel,
+                                icon: Icons.add,
+                                onPressed: add,
+                              ),
+                      ),
                     ),
                     const SizedBox(height: 14),
                     Expanded(
@@ -98,11 +105,21 @@ class SideMenu extends ConsumerWidget {
                         ],
                       ),
                     ),
-                    _Account(
-                      small: small,
-                      refreshing: refreshing,
-                      onRefresh: onRefresh,
-                    ),
+                    if (small)
+                      _Account(
+                        small: small,
+                        refreshing: refreshing,
+                        onRefresh: onRefresh,
+                      )
+                    else
+                      EggAnchor(
+                        EggSpot.account,
+                        child: _Account(
+                          small: small,
+                          refreshing: refreshing,
+                          onRefresh: onRefresh,
+                        ),
+                      ),
                   ],
                 ),
               ),

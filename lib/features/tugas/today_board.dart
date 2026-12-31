@@ -248,7 +248,12 @@ class BoardRowTile extends StatelessWidget {
               endIndent: focus ? 18 : 14,
               color: look == TaskLook.done ? c.mutedLine : c.divider,
             ),
-          TaskRow(row.task, look: look, leaving: row.leaving),
+          TaskRow(
+            row.task,
+            look: look,
+            leaving: row.leaving,
+            swipeHint: look != TaskLook.done && row.task.isOpen,
+          ),
         ],
       ),
     );

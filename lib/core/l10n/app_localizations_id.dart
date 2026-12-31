@@ -2321,4 +2321,259 @@ class AppLocalizationsId extends AppLocalizations {
   String homeMadeBy(String name) {
     return 'Dibuat oleh $name';
   }
+
+  @override
+  String get reminderPageTitle => 'Pengingat';
+
+  @override
+  String get reminderAsk => 'Mau kami ingatkan?';
+
+  @override
+  String get reminderWhy1 => 'Supaya rencana dan Daily Quest-mu';
+
+  @override
+  String get reminderWhy2 => 'tidak terlewat.';
+
+  @override
+  String get reminderPlan => 'Rencana pagi';
+
+  @override
+  String reminderDailyAt(String time) {
+    return 'Tiap hari $time';
+  }
+
+  @override
+  String reminderSundayAt(String time) {
+    return 'Minggu $time';
+  }
+
+  @override
+  String get reminderQuiet => 'Kalau sudah selesai, kami tidak mengganggumu.';
+
+  @override
+  String get reminderChangeLater => 'Jamnya bisa diubah di Pengaturan.';
+
+  @override
+  String get reminderEnable => 'Nyalakan pengingat';
+
+  @override
+  String get reminderNotNow => 'Nanti saja';
+
+  @override
+  String get notifications => 'Notifikasi';
+
+  @override
+  String notificationsOnCount(int count) {
+    return '$count pengingat menyala';
+  }
+
+  @override
+  String get notificationsOff => 'Mati';
+
+  @override
+  String get reminderDaily => 'Tiap hari';
+
+  @override
+  String get reminderIfNotDone => 'Kalau belum selesai';
+
+  @override
+  String get reminderEverySunday => 'Tiap hari Minggu';
+
+  @override
+  String get notificationsHint => 'Ketuk jamnya untuk mengubah.';
+
+  @override
+  String get notificationsLocal => 'Hanya berlaku di HP ini.';
+
+  @override
+  String get notificationsBlocked => 'Izin notifikasi untuk aplikasi ini mati.';
+
+  @override
+  String get openPhoneSettings => 'Buka pengaturan HP';
+
+  @override
+  String changeTimeOf(String name) {
+    return 'Ubah jam $name';
+  }
+
+  @override
+  String get planReminderTitle => 'Rencanakan harimu';
+
+  @override
+  String get planReminderBody1 => 'Hindari panik dikejar tenggat sore nanti.';
+
+  @override
+  String get planReminderBody2 => 'Selesai lebih awal, malammu bisa santai.';
+
+  @override
+  String get planReminderBody3 =>
+      'Lewati bingung \"mulai dari mana\" hari ini.';
+
+  @override
+  String get questReminderTitle => 'Daily Quest belum selesai';
+
+  @override
+  String get questReminderBody =>
+      'Selesaikan sebelum hari berganti untuk bonus +30 XP.';
+
+  @override
+  String get reviewReminderTitle => 'Saatnya Review Minggu';
+
+  @override
+  String get reviewReminderBody1 => 'Sejauh apa kamu melangkah minggu ini?';
+
+  @override
+  String get reviewReminderBody2 =>
+      'Quest mana yang paling membanggakan minggu ini?';
+
+  @override
+  String get reviewReminderBody3 =>
+      'Penasaran berapa quest yang kamu taklukkan?';
+
+  @override
+  String get eggBalloonTitle => 'Balon Peta Tersesat';
+
+  @override
+  String get eggBalloonStory =>
+      'Seorang pembuat peta berbaju hijau kehilangan balonnya. Ia berterima kasih dan memberimu sebuah gelar.';
+
+  @override
+  String eggTitleBadge(String name) {
+    return 'Gelar: $name';
+  }
+
+  @override
+  String get eggTitleName => 'Sahabat Peta';
+
+  @override
+  String get eggTapClose => 'Ketuk di mana saja untuk menutup';
+
+  @override
+  String get eggClickClose => 'Klik di mana saja untuk menutup';
+
+  @override
+  String introPage(int page, int count) {
+    return 'Halaman $page dari $count';
+  }
+
+  @override
+  String welcomeHello(String name) {
+    return 'Halo, $name!';
+  }
+
+  @override
+  String get welcomeHelloPlain => 'Halo!';
+
+  @override
+  String get welcomeStory =>
+      'Kamu mulai sebagai Novice.\nSelesaikan tugas untuk naik level.';
+
+  @override
+  String get welcomeWhere => 'Mau mulai dari mana?';
+
+  @override
+  String get welcomePlanTitle => 'Rencanakan hari ini';
+
+  @override
+  String get welcomePlanText => 'Tulis tugasmu, lalu pilih fokusnya.';
+
+  @override
+  String get welcomeBoardText => 'Belum ada ide? Pilih quest ringan.';
+
+  @override
+  String get hintGotIt => 'Mengerti';
+
+  @override
+  String get hintDailyText =>
+      'Selesaikan 3 tugas hari ini untuk bonus 30 XP dan menjaga Api semangat.';
+
+  @override
+  String hintDailyProgress(int done) {
+    return '$done dari 3 tugas';
+  }
+
+  @override
+  String get hintSwipeTitle => 'Geser untuk hapus';
+
+  @override
+  String get hintSwipeText => 'Geser tugas ke kiri untuk menghapusnya.';
+
+  @override
+  String get hintSwipeBefore => 'Salah geser? Ketuk ';
+
+  @override
+  String get hintSwipeAfter => ' yang muncul di bawah.';
+
+  @override
+  String get hintQuestlineText =>
+      'Kumpulan tugas untuk satu tujuan.\nAda dua bentuk yang bisa dipilih:';
+
+  @override
+  String get hintStagedInfo => 'Untuk tahap berurutan';
+
+  @override
+  String get hintListInfo => 'Untuk kelompok bebas';
+
+  @override
+  String get hintHabitTitle => 'Tiga jenis habit';
+
+  @override
+  String get hintHabitText => 'Jenisnya menentukan tombol yang kamu tekan.';
+
+  @override
+  String get hintHabitTraining => 'Tekan + saat kamu melakukannya';
+
+  @override
+  String get hintHabitVow => '+ kalau ditepati, − kalau tidak';
+
+  @override
+  String get hintHabitTemptation => 'Tekan − saat kamu tergoda';
+
+  @override
+  String get hintClassText =>
+      'Class memberi bonus XP 20% untuk tugas yang kategorinya sesuai. Boleh diganti kapan saja.';
+
+  @override
+  String hintClassTask(String category) {
+    return 'Tugas $category, sulit';
+  }
+
+  @override
+  String get hintMoveTitle => 'Pindahkan tugas';
+
+  @override
+  String get hintMovePhone =>
+      'Tekan dan tahan tugas, lalu seret ke hari lain. Lepas di Belum dijadwalkan kalau harinya belum pasti.';
+
+  @override
+  String get hintMoveWide =>
+      'Seret tugas ke hari lain. Lepas di Belum dijadwalkan kalau harinya belum pasti.';
+
+  @override
+  String get hintMissedTitle => 'Tugas Terlewat';
+
+  @override
+  String get hintMissedText =>
+      'Sudah tidak bisa dikumpulkan? Nyalakan Terlewat. Tugasnya tetap tercatat, tetapi tidak ditanyakan lagi.';
+
+  @override
+  String get hintMissedExample => 'Laporan lab';
+
+  @override
+  String get hintMissedDue => 'tenggat kemarin';
+
+  @override
+  String get hintMissedDone => 'terlewat';
+
+  @override
+  String get hintMissedFooter => 'Berubah pikiran? Matikan saja.';
+
+  @override
+  String get hintsRow => 'Petunjuk';
+
+  @override
+  String get hintsReplay => 'Ulangi';
+
+  @override
+  String get hintsReplayed => 'Petunjuk akan muncul lagi.';
 }

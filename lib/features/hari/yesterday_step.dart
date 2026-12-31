@@ -16,6 +16,8 @@ import '../habit/habit.dart';
 import '../habit/habit_today.dart';
 import '../karakter/xp_repository.dart';
 import '../kategori/category_repository.dart';
+import '../petunjuk/hint.dart';
+import '../petunjuk/hint_anchor.dart';
 import '../tugas/missed_switch.dart';
 import '../tugas/task.dart';
 import '../tugas/task_labels.dart';
@@ -114,56 +116,60 @@ class YesterdayStep extends ConsumerWidget {
                 for (final (i, task) in tasks.indexed) ...[
                   if (i > 0) Divider(height: 1, color: c.divider),
                   const SizedBox(height: 14),
-                  TaskAndChoices(
-                    about: Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                task.title,
-                                style: TextStyle(
-                                  color: missed.contains(task.id)
-                                      ? c.textSecondary
-                                      : c.text,
-                                  fontSize: 15.5,
-                                  height: 1.25,
-                                  fontWeight: FontWeight.w700,
+                  HintAnchor(
+                    Hint.missed,
+                    enabled: task.canBeMissed(today),
+                    child: TaskAndChoices(
+                      about: Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  task.title,
+                                  style: TextStyle(
+                                    color: missed.contains(task.id)
+                                        ? c.textSecondary
+                                        : c.text,
+                                    fontSize: 15.5,
+                                    height: 1.25,
+                                    fontWeight: FontWeight.w700,
+                                  ),
                                 ),
-                              ),
-                              Text(
-                                taskInfo(
-                                  task,
-                                  today: today,
-                                  categories: categories,
-                                  playerClass: ref.watch(playerClassProvider),
-                                  l10n: l10n,
-                                  missed: missed.contains(task.id),
+                                Text(
+                                  taskInfo(
+                                    task,
+                                    today: today,
+                                    categories: categories,
+                                    playerClass: ref.watch(playerClassProvider),
+                                    l10n: l10n,
+                                    missed: missed.contains(task.id),
+                                  ),
+                                  style: TextStyle(
+                                    color: missed.contains(task.id)
+                                        ? c.missedMark
+                                        : c.textSecondary,
+                                    fontSize: 13,
+                                    height: 1.25,
+                                  ),
                                 ),
-                                style: TextStyle(
-                                  color: missed.contains(task.id)
-                                      ? c.missedMark
-                                      : c.textSecondary,
-                                  fontSize: 13,
-                                  height: 1.25,
-                                ),
-                              ),
-                            ],
+                              ],
+                            ),
                           ),
-                        ),
-                        if (task.canBeMissed(today)) ...[
-                          const SizedBox(width: 10),
-                          MissedSwitch(
-                            value: missed.contains(task.id),
-                            task: task.title,
-                            onChanged: (value) => onMissed(task, value),
-                          ),
+                          if (task.canBeMissed(today)) ...[
+                            const SizedBox(width: 10),
+                            MissedSwitch(
+                              value: missed.contains(task.id),
+                              task: task.title,
+                              onChanged: (value) => onMissed(task, value),
+                            ),
+                          ],
                         ],
-                      ],
+                      ),
+                      choices: _choices(context, task, today),
                     ),
-                    choices: _choices(context, task, today),
                   ),
                   const SizedBox(height: 6),
                 ],

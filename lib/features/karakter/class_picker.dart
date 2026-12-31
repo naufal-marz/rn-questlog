@@ -12,6 +12,8 @@ import '../../game/level.dart';
 import '../../game/xp.dart';
 import '../kategori/category.dart';
 import '../kategori/class_badge.dart';
+import '../petunjuk/hint.dart';
+import '../petunjuk/hint_anchor.dart';
 import '../tugas/task.dart';
 import 'settings_parts.dart';
 import 'xp_repository.dart';
@@ -118,53 +120,56 @@ class ClassCards extends ConsumerWidget {
               const SizedBox(height: 8),
             ],
             const SizedBox(height: 4),
-            DecoratedBox(
-              decoration: ShapeDecoration(
-                color: c.panel,
-                shape: cutCorners(12, color: c.gold, width: 1.4),
-              ),
-              child: Padding(
-                padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
-                child: Row(
-                  children: [
-                    Text(
-                      '+20%',
-                      style: TextStyle(
-                        fontFamily: titleFont,
-                        color: c.goldTitle,
-                        fontSize: 24,
-                        fontWeight: FontWeight.w700,
+            HintAnchor(
+              Hint.questClass,
+              child: DecoratedBox(
+                decoration: ShapeDecoration(
+                  color: c.panel,
+                  shape: cutCorners(12, color: c.gold, width: 1.4),
+                ),
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
+                  child: Row(
+                    children: [
+                      Text(
+                        '+20%',
+                        style: TextStyle(
+                          fontFamily: titleFont,
+                          color: c.goldTitle,
+                          fontSize: 24,
+                          fontWeight: FontWeight.w700,
+                        ),
                       ),
-                    ),
-                    Container(
-                      width: 1,
-                      height: 34,
-                      margin: const EdgeInsets.symmetric(horizontal: 14),
-                      color: c.divider,
-                    ),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            l10n.classBonusFor(shown.category(l10n)),
-                            style: TextStyle(
-                              color: c.text,
-                              fontSize: 15,
-                              fontWeight: FontWeight.w700,
-                            ),
-                          ),
-                          Text(
-                            l10n.classBonusExample(hard.xp, bonus),
-                            style: TextStyle(
-                              color: c.textSecondary,
-                              fontSize: 13.5,
-                            ),
-                          ),
-                        ],
+                      Container(
+                        width: 1,
+                        height: 34,
+                        margin: const EdgeInsets.symmetric(horizontal: 14),
+                        color: c.divider,
                       ),
-                    ),
-                  ],
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              l10n.classBonusFor(shown.category(l10n)),
+                              style: TextStyle(
+                                color: c.text,
+                                fontSize: 15,
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
+                            Text(
+                              l10n.classBonusExample(hard.xp, bonus),
+                              style: TextStyle(
+                                color: c.textSecondary,
+                                fontSize: 13.5,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
               ),
             ),

@@ -3,6 +3,8 @@ import 'dart:math' as math;
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
+import '../../features/easter_egg/egg_anchor.dart';
+import '../../features/easter_egg/egg_layers.dart';
 import '../device/phone_design.dart';
 import '../l10n/app_localizations.dart';
 import '../navigation/page_transitions.dart';
@@ -27,6 +29,8 @@ class RelicHeader extends StatelessWidget {
     this.shrink = 0,
     this.titleSize = 28,
     this.middle,
+    this.eggTab,
+    this.note,
   });
 
   final String title;
@@ -47,6 +51,14 @@ class RelicHeader extends StatelessWidget {
   /// Menggantikan judulnya, misalnya kotak pencarian. Ukurannya tetap.
   final Widget? middle;
 
+  /// Tab yang bisa didatangi easter egg balon.
+  final int? eggTab;
+
+  /// Baris di bawah judul. Headernya lebih tinggi [noteExtent].
+  final Widget? note;
+
+  static const noteExtent = 20.0;
+
   /// Jarak turun selama menyinkronkan.
   static const syncExtent = 48.0;
 
@@ -59,9 +71,10 @@ class RelicHeader extends StatelessWidget {
     final c = context.relic;
     final top = MediaQuery.paddingOf(context).top;
     final small = shrink;
-    final height = heightOf(context) - 30 * small + pull;
+    final extra = note == null ? 0.0 : noteExtent;
+    final height = heightOf(context) + extra - 30 * small + pull;
 
-    return SizedBox(
+    final header = SizedBox(
       height: height,
       child: MediaQuery.withClampedTextScaling(
         maxScaleFactor: 1.3,
@@ -69,6 +82,12 @@ class RelicHeader extends StatelessWidget {
           fit: StackFit.expand,
           children: [
             RelicWash(shrink: small),
+            if (eggTab case final tab?) ...[
+              // Dipotong di tepi header: di bawahnya balon digambar di belakang
+              // isi halaman.
+              ClipRect(child: BalloonLayer(tab)),
+              BalloonTarget(tab),
+            ],
             if (pull > 0)
               Positioned(
                 left: 16,
@@ -82,19 +101,31 @@ class RelicHeader extends StatelessWidget {
               top: top + pull - 7 * small,
               left: 20,
               right: 20,
-              height: 60,
+              height: 60 + extra,
               child: _ButtonShrink(
                 shrink: small,
                 child: CustomMultiChildLayout(
                   delegate: _HeaderRow(small, middle != null),
                   children: [
                     if (leading case final leading?)
-                      LayoutId(id: _Slot.leading, child: leading),
+                      LayoutId(
+                        id: _Slot.leading,
+                        child: EggAnchor(EggSpot.obstacle, child: leading),
+                      ),
                     if (trailing case final trailing?)
-                      LayoutId(id: _Slot.trailing, child: trailing),
+                      LayoutId(
+                        id: _Slot.trailing,
+                        child: EggAnchor(EggSpot.obstacle, child: trailing),
+                      ),
                     LayoutId(
                       id: _Slot.middle,
-                      child: middle ?? MovingPart(child: _title(c)),
+                      child: switch (middle) {
+                        final middle? => EggAnchor(
+                          EggSpot.obstacle,
+                          child: middle,
+                        ),
+                        null => MovingPart(child: _title(c)),
+                      },
                     ),
                   ],
                 ),
@@ -104,6 +135,7 @@ class RelicHeader extends StatelessWidget {
         ),
       ),
     );
+    return eggTab == null ? header : EggAnchor(EggSpot.header, child: header);
   }
 
   /// Judul yang panjang mengecil sedikit, lalu dipotong dengan titik-titik.
@@ -112,7 +144,7 @@ class RelicHeader extends StatelessWidget {
       fit: BoxFit.scaleDown,
       child: ConstrainedBox(
         constraints: BoxConstraints(maxWidth: box.maxWidth / 0.7),
-        child: _titleLines(c),
+        child: EggAnchor(EggSpot.obstacle, child: _titleLines(c)),
       ),
     ),
   );
@@ -159,6 +191,7 @@ class RelicHeader extends StatelessWidget {
             ),
           ),
         ),
+        ?note,
       ],
     );
   }

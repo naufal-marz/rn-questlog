@@ -2,7 +2,7 @@
 -- Semua data di sini dibatalkan lagi di akhir (rollback).
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(25);
+select plan(30);
 
 insert into auth.users (instance_id, id, aud, role, email, raw_user_meta_data) values
   ('00000000-0000-0000-0000-000000000000', '11111111-1111-4111-8111-111111111111',
@@ -54,6 +54,19 @@ select lives_ok(
 select throws_ok(
   $$update public.profiles set seen_hints = 'questline,lainnya'$$,
   '23514', null, 'petunjuk yang tidak dikenal ditolak');
+-- Gelar "Sahabat Peta": yang paling awal disimpan, dan tidak bisa hilang.
+update public.profiles set map_friend_at = '2026-12-29 10:00+00';
+select is((select map_friend_at from public.profiles),
+  '2026-12-29 10:00+00'::timestamptz, 'gelar Sahabat Peta tersimpan');
+update public.profiles set map_friend_at = '2026-12-30 10:00+00';
+select is((select map_friend_at from public.profiles),
+  '2026-12-29 10:00+00'::timestamptz, 'waktu yang lebih baru tidak menimpa');
+update public.profiles set map_friend_at = null;
+select is((select map_friend_at from public.profiles),
+  '2026-12-29 10:00+00'::timestamptz, 'gelar tidak bisa dikosongkan');
+update public.profiles set map_friend_at = '2026-12-28 10:00+00';
+select is((select map_friend_at from public.profiles),
+  '2026-12-28 10:00+00'::timestamptz, 'waktu yang lebih awal menang');
 select lives_ok(
   $$update public.tasks set missed_at = now()$$,
   'tugas bisa ditandai terlewat');
@@ -71,6 +84,8 @@ select is((select count(*)::int from public.xp_events), 0, 'akun Dua tidak melih
 select is((select count(*)::int from public.profiles), 1, 'akun Dua hanya melihat profilnya sendiri');
 update public.tasks set title = 'Diubah akun Dua';
 delete from public.tasks;
+update public.profiles set map_friend_at = '2020-01-01 00:00+00'
+  where id = '11111111-1111-4111-8111-111111111111';
 select throws_ok(
   $$insert into public.tasks (user_id, title)
     values ('11111111-1111-4111-8111-111111111111', 'Titipan')$$,
@@ -89,6 +104,8 @@ set local role authenticated;
 select set_config('request.jwt.claims',
   '{"sub":"11111111-1111-4111-8111-111111111111","role":"authenticated"}', true);
 select is((select title from public.tasks), 'Tugas Satu', 'tugas akun Satu tidak berubah');
+select is((select map_friend_at from public.profiles),
+  '2026-12-28 10:00+00'::timestamptz, 'akun Dua tidak bisa mengubah gelar akun Satu');
 
 delete from public.categories where id = '11111111-0000-4000-8000-000000000001';
 select is(
